@@ -1,0 +1,169 @@
+{
+  "id": "file.get",
+  "title": "Open a file's details",
+  "description": "Reads metadata and a content snippet for one Google Drive file by its ID. Set includeRichMetadata for owner names, who last changed the file, sharing visibility and published status.",
+  "effect": "read",
+  "tool": "get_file_metadata",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The file's ID."
+      },
+      "excludeContentSnippets": {
+        "type": "boolean",
+        "description": "Leave out the generated content snippet. Do not set with snippetVerbosity."
+      },
+      "snippetVerbosity": {
+        "enum": [
+          "BRIEF",
+          "MEDIUM",
+          "DETAILED",
+          "MAX_ALLOWED"
+        ],
+        "description": "How much snippet text to include. Do not set when excludeContentSnippets is true."
+      },
+      "includeRichMetadata": {
+        "type": "boolean",
+        "description": "Also return owner name, who last changed the file, sharing visibility, last comment time and published URL."
+      },
+      "includeExternalityState": {
+        "type": "boolean",
+        "description": "Also return whether the file is shared outside your organisation."
+      }
+    },
+    "required": ["fileId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "title": { "type": "string" },
+      "mimeType": { "type": "string" },
+      "extension": { "type": ["string", "null"] },
+      "size": { "type": ["number", "null"] },
+      "url": { "type": ["string", "null"] },
+      "owner": { "type": ["string", "null"] },
+      "ownerName": { "type": ["string", "null"] },
+      "modifiedBy": { "type": ["string", "null"] },
+      "modifiedByEmail": { "type": ["string", "null"] },
+      "modifiedTime": { "type": ["string", "null"], "format": "date-time" },
+      "createdTime": { "type": ["string", "null"], "format": "date-time" },
+      "viewedTime": { "type": ["string", "null"], "format": "date-time" },
+      "sharedTime": { "type": ["string", "null"], "format": "date-time" },
+      "lastCommentedTime": { "type": ["string", "null"], "format": "date-time" },
+      "description": { "type": "string" },
+      "snippet": { "type": "string" },
+      "parentId": { "type": ["string", "null"] },
+      "sharedDriveId": { "type": ["string", "null"] },
+      "starred": { "type": "boolean" },
+      "trashed": { "type": "boolean" },
+      "readOnly": { "type": "boolean" },
+      "readOnlyReason": { "type": "string" },
+      "visibility": { "type": ["string", "null"] },
+      "externalityState": { "type": ["string", "null"] },
+      "writersCanShare": { "type": "boolean" },
+      "canEdit": { "type": "boolean" },
+      "canTrash": { "type": "boolean" },
+      "publishedUrl": { "type": ["string", "null"] },
+      "etag": { "type": ["string", "null"] },
+      "followUps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "commentId": { "type": "string" },
+            "type": { "type": "string" }
+          },
+          "required": ["commentId", "type"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "mimeType",
+      "extension",
+      "size",
+      "url",
+      "owner",
+      "ownerName",
+      "modifiedBy",
+      "modifiedByEmail",
+      "modifiedTime",
+      "createdTime",
+      "viewedTime",
+      "sharedTime",
+      "lastCommentedTime",
+      "description",
+      "snippet",
+      "parentId",
+      "sharedDriveId",
+      "starred",
+      "trashed",
+      "readOnly",
+      "readOnlyReason",
+      "visibility",
+      "externalityState",
+      "writersCanShare",
+      "canEdit",
+      "canTrash",
+      "publishedUrl",
+      "etag",
+      "followUps"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text" },
+    "title": { "path": "title", "type": "text", "default": "" },
+    "mimeType": { "path": "mimeType", "type": "text", "default": "" },
+    "extension": { "path": "fileExtension", "type": "text", "default": null },
+    "size": { "path": "fileSize", "type": "number", "default": null },
+    "url": { "path": "viewUrl", "type": "url", "default": null },
+    "owner": { "path": "owner", "type": "text", "default": null },
+    "ownerName": [
+      { "path": "ownerName", "type": "text" },
+      { "path": "owner", "type": "text", "default": null }
+    ],
+    "modifiedBy": [
+      { "path": "lastModifyingUserName", "type": "text" },
+      { "path": "lastModifyingUserEmail", "type": "text", "default": null }
+    ],
+    "modifiedByEmail": { "path": "lastModifyingUserEmail", "type": "text", "default": null },
+    "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null },
+    "createdTime": { "path": "createdTime", "type": "date", "default": null },
+    "viewedTime": { "path": "viewedByMeTime", "type": "date", "default": null },
+    "sharedTime": { "path": "sharedWithMeTime", "type": "date", "default": null },
+    "lastCommentedTime": { "path": "lastCommentedTime", "type": "date", "default": null },
+    "description": { "path": "description", "type": "text", "default": "" },
+    "snippet": { "path": "contentSnippet", "type": "text", "default": "" },
+    "parentId": { "path": "parentId", "type": "text", "default": null },
+    "sharedDriveId": { "path": "sharedDriveId", "type": "text", "default": null },
+    "starred": { "path": "starred", "default": false },
+    "trashed": { "path": "trashed", "default": false },
+    "readOnly": { "path": "readOnly", "default": false },
+    "readOnlyReason": { "path": "readOnlyReason", "type": "text", "default": "" },
+    "visibility": { "path": "visibility", "type": "text", "default": null },
+    "externalityState": { "path": "externalityState", "type": "text", "default": null },
+    "writersCanShare": { "path": "writersCanShare", "default": false },
+    "canEdit": { "path": "capabilities.canEdit", "default": false },
+    "canTrash": { "path": "capabilities.canTrash", "default": false },
+    "publishedUrl": { "path": "publishMetadata.publishedUrl", "type": "url", "default": null },
+    "etag": { "path": "etag", "type": "text", "default": null },
+    "followUps": {
+      "path": "followUps",
+      "default": [],
+      "each": {
+        "commentId": { "path": "commentId", "type": "text", "default": "" },
+        "type": { "path": "type", "type": "text", "default": "" }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Hypotheekrente",
+  "about": "De nieuwste gemiddelde hypotheekrente in een euroland.",
+  "via": "open data van de ECB",
+  "operations": {
+    "rate.latest": {
+      "title": "De gemiddelde hypotheekrente in een euroland",
+      "sends": "Het land dat je kiest gaat naar de datadienst van de Europese Centrale Bank (data-api.ecb.europa.eu), die het samen met je internetadres ziet."
+    }
+  }
+}

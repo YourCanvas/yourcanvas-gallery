@@ -1,0 +1,53 @@
+{
+  "id": "sections.add",
+  "title": "Add sections",
+  "description": "Creates one or more sections in a project.",
+  "effect": "action",
+  "tool": "add-sections",
+  "input": {
+    "type": "object",
+    "properties": {
+      "sections": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The name of the section.",
+              "maxLength": 16384
+            },
+            "projectId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the project to add the section to. Project ID should be an ID string, or the text \"inbox\", for inbox tasks.",
+              "maxLength": 16384
+            },
+            "description": {
+              "description": "The description of the section. Supports Markdown.",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "name",
+            "projectId"
+          ]
+        },
+        "description": "The array of sections to add (up to 25 per call)."
+      }
+    },
+    "required": [
+      "sections"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

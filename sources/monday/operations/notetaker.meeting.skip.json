@@ -1,0 +1,37 @@
+{
+  "id": "notetaker.meeting.skip",
+  "title": "Skip recording a meeting",
+  "description": "Prevents monday.com Notetaker from joining an upcoming meeting.",
+  "effect": "action",
+  "tool": "skip_meeting",
+  "input": {
+    "type": "object",
+    "properties": {
+      "meeting_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The meeting_id printed by list_upcoming_meetings, if it has one.",
+        "maxLength": 16384
+      },
+      "provider": {
+        "type": "string",
+        "enum": [
+          "googleCalendar",
+          "outlookCalendar"
+        ],
+        "description": "The provider printed by list_upcoming_meetings."
+      },
+      "provider_event_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The provider_event_id printed by list_upcoming_meetings. Send it together with provider.",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

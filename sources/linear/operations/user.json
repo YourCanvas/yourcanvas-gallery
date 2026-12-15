@@ -1,0 +1,119 @@
+{
+  "id": "user",
+  "title": "A workspace member",
+  "description": "Retrieves one member's profile and team memberships.",
+  "effect": "read",
+  "tool": "get_user",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "User ID, name, email, or \"me\"",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "displayName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "avatarUrl": {},
+      "isAdmin": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "isGuest": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "isActive": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "teams": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "key": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "extract": "text-json"
+}

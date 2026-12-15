@@ -1,0 +1,100 @@
+{
+  "id": "database.rows",
+  "title": "Rows of a database",
+  "description": "Lists rows from a Notion database data source with optional filters and sorting.",
+  "effect": "read",
+  "tool": "notion-query-data-sources",
+  "call": {
+    "data": {
+      "mode": "rows"
+    }
+  },
+  "inputAt": "data",
+  "input": {
+    "type": "object",
+    "properties": {
+      "data_source_url": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "description": "The data source URL, starting with collection://."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Maximum number of rows to return, 1 to 100."
+      },
+      "start_cursor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "Pagination cursor from a previous query."
+      },
+      "filter_properties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "maxItems": 50,
+        "description": "Property names or IDs to include in each row."
+      },
+      "filter": {
+        "type": "object",
+        "description": "Structured property filter object."
+      },
+      "sort": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "maxItems": 10,
+        "description": "Sort rules for rows."
+      }
+    },
+    "required": [
+      "data_source_url"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "has_more": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "next_cursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data_source_ids": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "required": [
+      "results"
+    ]
+  },
+  "extract": "structured"
+}

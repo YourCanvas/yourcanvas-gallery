@@ -1,0 +1,201 @@
+{
+  "about": "Verbindt je assistent met je Notion-pagina's, -databases, -reacties en werkruimte.",
+  "note": "Bij het koppelen van Notion kies je welke pagina's en databases het mag zien.",
+  "operations": {
+    "async-task": {
+      "title": "Status van een achtergrondtaak"
+    },
+    "attachment.create": {
+      "title": "Een bijlage uploaden"
+    },
+    "attachment.download": {
+      "title": "Een tekstbijlage ophalen"
+    },
+    "backlinks": {
+      "title": "Verwijzingen naar een pagina"
+    },
+    "calendar.calendars": {
+      "title": "Gekoppelde agenda's"
+    },
+    "calendar.contacts": {
+      "title": "Agendacontacten"
+    },
+    "calendar.coworkers": {
+      "title": "Agenda-afspraken van collega's"
+    },
+    "calendar.events": {
+      "title": "Agenda-afspraken"
+    },
+    "calendar.events.cancel": {
+      "title": "Agenda-afspraken annuleren"
+    },
+    "calendar.events.create": {
+      "title": "Agenda-afspraken maken"
+    },
+    "calendar.events.update": {
+      "title": "Agenda-afspraken wijzigen"
+    },
+    "calendar.resources": {
+      "title": "Vergaderruimtes en middelen"
+    },
+    "comment.create": {
+      "title": "Een reactie plaatsen"
+    },
+    "comment.delete": {
+      "title": "Een reactie verwijderen"
+    },
+    "comment.react": {
+      "title": "Reageren met emoji op reactie"
+    },
+    "comment.update": {
+      "title": "Een reactie wijzigen"
+    },
+    "comments": {
+      "title": "Reacties op een pagina"
+    },
+    "context": {
+      "title": "Context uit je werkruimte"
+    },
+    "data-source.update": {
+      "title": "Een gegevensbron wijzigen"
+    },
+    "database.create": {
+      "title": "Een database maken"
+    },
+    "database.query": {
+      "title": "Een database bevragen"
+    },
+    "database.rows": {
+      "title": "Rijen van een database"
+    },
+    "database.to-meetings": {
+      "title": "Omzetten naar vergaderdatabase"
+    },
+    "databases.delete": {
+      "title": "Databases naar de prullenbak verplaatsen"
+    },
+    "discussion.resolve": {
+      "title": "Een discussie oplossen of heropenen"
+    },
+    "file-upload.create": {
+      "title": "Een uploadlink aanmaken"
+    },
+    "files.urls": {
+      "title": "Downloadlinks van bestanden"
+    },
+    "folder.create": {
+      "title": "Een map maken"
+    },
+    "folder.update": {
+      "title": "Een map wijzigen"
+    },
+    "groups": {
+      "title": "Rechtengroepen"
+    },
+    "me": {
+      "title": "Jij op Notion"
+    },
+    "meeting-note.create": {
+      "title": "Een vergadernotitie maken"
+    },
+    "meeting-note.link": {
+      "title": "Vergadernotitie aan afspraak koppelen"
+    },
+    "meeting-notes": {
+      "title": "Vergadernotities"
+    },
+    "memory.search": {
+      "title": "Zoeken in Notion-geheugen"
+    },
+    "page": {
+      "title": "Een pagina of database"
+    },
+    "page.duplicate": {
+      "title": "Een pagina dupliceren"
+    },
+    "page.favorites.update": {
+      "title": "Pagina's als favoriet instellen"
+    },
+    "page.update": {
+      "title": "Een pagina wijzigen"
+    },
+    "pages": {
+      "title": "Pagina's ophalen"
+    },
+    "pages.create": {
+      "title": "Pagina's maken"
+    },
+    "pages.delete": {
+      "title": "Pagina's naar de prullenbak verplaatsen"
+    },
+    "pages.move": {
+      "title": "Pagina's verplaatsen"
+    },
+    "pages.restore": {
+      "title": "Pagina's uit de prullenbak herstellen"
+    },
+    "search": {
+      "title": "Zoeken in Notion"
+    },
+    "setup-guide": {
+      "title": "Notion-handleiding"
+    },
+    "setup.complete": {
+      "title": "Notion-instelling afronden"
+    },
+    "sidebar": {
+      "title": "Zijbalktabbladen"
+    },
+    "sidebar.update": {
+      "title": "Zijbalktabbladen aanpassen"
+    },
+    "skill.convert": {
+      "title": "Een pagina omzetten naar vaardigheid"
+    },
+    "skill.download": {
+      "title": "Een Notion-vaardigheid ophalen"
+    },
+    "skill.settings.update": {
+      "title": "Instellingen van een vaardigheid wijzigen"
+    },
+    "skill.upload": {
+      "title": "Een vaardigheid uploaden"
+    },
+    "skills": {
+      "title": "Ingeschakelde Notion-vaardigheden"
+    },
+    "suggested-edit": {
+      "title": "Een voorgestelde wijziging"
+    },
+    "suggested-edit.create": {
+      "title": "Een wijziging voorstellen"
+    },
+    "suggested-edit.resolve": {
+      "title": "Een voorgestelde wijziging goed- of afkeuren"
+    },
+    "teams": {
+      "title": "Teamspaces"
+    },
+    "tool-access": {
+      "title": "Beschikbaarheid van tools"
+    },
+    "users": {
+      "title": "Leden van de werkruimte"
+    },
+    "version.changes": {
+      "title": "Wijzigingsgeschiedenis van een pagina"
+    },
+    "version.restore": {
+      "title": "Een eerdere paginaversie herstellen"
+    },
+    "version.view": {
+      "title": "Een eerdere paginaversie"
+    },
+    "view.create": {
+      "title": "Een databaseweergave maken"
+    },
+    "view.update": {
+      "title": "Een databaseweergave wijzigen"
+    }
+  }
+}

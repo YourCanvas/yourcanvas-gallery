@@ -1,0 +1,17 @@
+{
+  "id": "0ADriveProduct",
+  "name": "Product Launch",
+  "createTime": "2025-03-14T09:00:00Z",
+  "creator": "anna@northwind.example",
+  "hidden": false,
+  "capabilities": {
+    "canAddChildren": true,
+    "canDownloadFiles": true
+  },
+  "restrictions": {
+    "copyRequiresWriterPermission": false,
+    "domainUsersOnly": true,
+    "driveMembersOnly": false,
+    "sharingFoldersRequiresOrganizerPermission": true
+  }
+}

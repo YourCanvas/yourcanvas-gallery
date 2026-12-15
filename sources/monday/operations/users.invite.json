@@ -1,0 +1,53 @@
+{
+  "id": "users.invite",
+  "title": "Invite users by email",
+  "description": "Invites people by email address to join your monday.com account.",
+  "effect": "action",
+  "tool": "invite_users",
+  "input": {
+    "type": "object",
+    "properties": {
+      "emails": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "The emails of the users to invite."
+      },
+      "user_role": {
+        "description": "The new user's role. Omit for the account's default.",
+        "type": "string",
+        "enum": [
+          "GUEST",
+          "VIEW_ONLY",
+          "MEMBER",
+          "ADMIN"
+        ]
+      },
+      "product": {
+        "description": "The product to invite the users to.",
+        "type": "string",
+        "enum": [
+          "work_management",
+          "crm",
+          "dev",
+          "service",
+          "whiteboard",
+          "knowledge",
+          "forms",
+          "workflows"
+        ]
+      }
+    },
+    "required": [
+      "emails"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

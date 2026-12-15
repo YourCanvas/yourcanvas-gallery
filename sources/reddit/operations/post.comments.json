@@ -1,0 +1,269 @@
+{
+  "id": "post.comments",
+  "title": "List a post's comments",
+  "description": "Opens one post on old.reddit.com by its id. It gives the post itself (title, subreddit, author, score, time posted, its own text as plain text, its thumbnail as a picture, link and number of comments) and the comments the page shows (nested replies included, in page order), each with its author, text, score, time posted, the parent comment and a link. The page loads about as many comments as you asked for, as Reddit counts them. Collapsed \"load more comments\" are not expanded, and placeholder rows without a comment id are left out. A deleted comment has no author, a hidden score is left empty, and a comment on the post itself has no parent comment.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "post": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{4,12}$",
+        "description": "The post id, as in /comments/<id>/ (without t3_)."
+      },
+      "sort": {
+        "enum": [
+          "confidence",
+          "top",
+          "new",
+          "controversial",
+          "old",
+          "qa"
+        ]
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "description": "About this many comments, as Reddit's own limit for the page."
+      }
+    },
+    "required": [
+      "post",
+      "limit"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The post's title."
+      },
+      "subreddit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "author": {
+        "type": "string",
+        "description": "Empty for a deleted post."
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "created": {
+        "type": "string",
+        "format": "date-time",
+        "minLength": 1
+      },
+      "text": {
+        "type": "string",
+        "description": "The post's own text, as plain text in paragraphs; empty for a link or a picture."
+      },
+      "picture": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The post's thumbnail, as a picture's id the app shows; null when it has none."
+      },
+      "link": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Where the post links to; its own page for a text post."
+      },
+      "permalink": {
+        "type": "string",
+        "pattern": "^https://old\\.reddit\\.com/"
+      },
+      "commentCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The number of comments Reddit counts, also those the page does not show."
+      },
+      "comments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^t1_"
+            },
+            "author": {
+              "type": "string",
+              "description": "Empty for a deleted comment."
+            },
+            "text": {
+              "type": "string"
+            },
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "null where the score is hidden."
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            },
+            "parentId": {
+              "type": "string",
+              "description": "The id of the comment it replies to; empty for a comment on the post itself."
+            },
+            "permalink": {
+              "type": "string",
+              "pattern": "^https://old\\.reddit\\.com/"
+            }
+          },
+          "required": [
+            "id",
+            "author",
+            "text",
+            "score",
+            "created",
+            "parentId",
+            "permalink"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "title",
+      "subreddit",
+      "author",
+      "score",
+      "created",
+      "text",
+      "picture",
+      "link",
+      "permalink",
+      "commentCount",
+      "comments"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/comments/{input.post}/",
+      "query": {
+        "sort": "{input.sort}",
+        "limit": "{input.limit}"
+      }
+    },
+    {
+      "wait": "div.commentarea div.thing.comment, div.commentarea p.error, div.commentarea div.sitetable.nestedlisting:empty"
+    },
+    {
+      "extract": {
+        "title": {
+          "css": "#siteTable > div.thing.link a.title"
+        },
+        "subreddit": {
+          "css": "#siteTable > div.thing.link",
+          "get": "@data-subreddit"
+        },
+        "author": {
+          "css": "#siteTable > div.thing.link",
+          "get": "@data-author",
+          "default": ""
+        },
+        "score": {
+          "css": "#siteTable > div.thing.link",
+          "get": "@data-score",
+          "type": "number",
+          "default": null
+        },
+        "created": {
+          "css": "#siteTable > div.thing.link p.tagline time",
+          "get": "@datetime",
+          "type": "date"
+        },
+        "text": {
+          "css": "#siteTable > div.thing.link div.expando div.usertext-body div.md",
+          "default": ""
+        },
+        "picture": {
+          "css": "#siteTable > div.thing.link a.thumbnail img",
+          "get": "@src",
+          "type": "picture",
+          "default": null
+        },
+        "link": {
+          "css": "#siteTable > div.thing.link",
+          "get": "@data-url",
+          "type": "url"
+        },
+        "permalink": {
+          "css": "#siteTable > div.thing.link",
+          "get": "@data-permalink",
+          "type": "url"
+        },
+        "commentCount": {
+          "css": "#siteTable > div.thing.link",
+          "get": "@data-comments-count",
+          "type": "number",
+          "default": null
+        },
+        "comments": {
+          "css": "div.commentarea div.thing.comment",
+          "only": "[data-fullname^='t1_']",
+          "each": {
+            "id": {
+              "get": "@data-fullname"
+            },
+            "author": {
+              "get": "@data-author",
+              "default": ""
+            },
+            "text": {
+              "css": ":scope > div.entry div.usertext-body div.md",
+              "default": ""
+            },
+            "score": {
+              "css": ":scope > div.entry p.tagline span.score.unvoted",
+              "get": "@title",
+              "type": "number",
+              "default": null
+            },
+            "created": {
+              "css": ":scope > div.entry p.tagline time",
+              "get": "@datetime",
+              "type": "date"
+            },
+            "parentId": {
+              "up": "div.thing.comment[data-fullname^='t1_']",
+              "get": "@data-fullname",
+              "default": ""
+            },
+            "permalink": {
+              "get": "@data-permalink",
+              "type": "url"
+            }
+          }
+        }
+      },
+      "as": "post"
+    }
+  ],
+  "returns": "post",
+  "test": {
+    "input": {
+      "post": {
+        "$from": "feed.list",
+        "path": "items.0.post"
+      },
+      "limit": 5
+    }
+  }
+}

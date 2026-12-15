@@ -1,0 +1,166 @@
+{
+  "id": "sent.list",
+  "title": "List sent mail",
+  "description": "Your sent mail, newest first, page by page up to the number you ask for, or Gmail's first page of 50 when you ask for none. For each conversation the first person it went to (name and address), the subject, the start of the text, when it was sent, and how many messages the conversation has. Via MCP the person, subject, text and time come from your first sent mail among the up to five of the conversation Google returns, the person by address only. When none of those five is yours they are empty and the time is null, and the count is there only where Google gives it.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 50,
+        "description": "At most this many conversations, read page by page from the top. Gmail's first page of 50 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The conversation's id, as mail.open, mail.reply and mail.forward take it."
+            },
+            "to": {
+              "type": "string"
+            },
+            "toAddress": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "snippet": {
+              "type": "string"
+            },
+            "sentAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "minLength": 1
+            },
+            "messages": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id",
+            "to",
+            "toAddress",
+            "subject",
+            "snippet",
+            "sentAt",
+            "messages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#sent"
+    },
+    {
+      "wait": "div[role='main'] tr.zA, div[role='main'] td.TC"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "div[role='main'] tr.zA",
+          "each": {
+            "id": {
+              "css": "[data-legacy-thread-id]",
+              "get": "@data-legacy-thread-id"
+            },
+            "to": {
+              "css": "div.yW span[email]",
+              "get": "@name",
+              "default": ""
+            },
+            "toAddress": {
+              "css": "div.yW span[email]",
+              "get": "@email",
+              "default": ""
+            },
+            "subject": {
+              "css": "span.bog",
+              "default": ""
+            },
+            "snippet": {
+              "css": "span.y2",
+              "after": "-",
+              "default": ""
+            },
+            "sentAt": {
+              "css": "td.xW span[title]",
+              "get": "@title",
+              "type": "date"
+            },
+            "messages": {
+              "css": "span.bx0",
+              "type": "number",
+              "default": 1
+            }
+          }
+        }
+      },
+      "as": "sent"
+    }
+  ],
+  "returns": "sent",
+  "limit": "{input.limit}",
+  "more": {
+    "next": "div[role='main'] div[role='button']:has(> img.amJ):not([aria-disabled='true'])",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "div[role='main'] td.TC"
+  },
+  "mcp": {
+    "tool": "search_threads",
+    "args": { "query": "in:sent", "pageSize": 50, "view": "THREAD_VIEW_MINIMAL" },
+    "extract": "structured",
+    "more": { "from": "nextPageToken", "arg": "pageToken" },
+    "partial": "omittedContent",
+    "map": {
+      "items": {
+        "path": "threads",
+        "default": [],
+        "each": {
+          "id": { "path": "id" },
+          "to": { "path": "messages", "find": { "labelIds": { "has": "SENT" } }, "get": "toRecipients.0", "default": "" },
+          "toAddress": { "path": "messages", "find": { "labelIds": { "has": "SENT" } }, "get": "toRecipients.0", "default": "" },
+          "subject": { "path": "messages", "find": { "labelIds": { "has": "SENT" } }, "get": "subject", "default": "" },
+          "snippet": { "path": "messages", "find": { "labelIds": { "has": "SENT" } }, "get": "snippet", "default": "" },
+          "sentAt": {
+            "path": "messages",
+            "find": { "labelIds": { "has": "SENT" } },
+            "get": "date",
+            "type": "date",
+            "default": null
+          },
+          "messages": { "path": "messageCount", "type": "number", "default": null }
+        }
+      }
+    }
+  }
+}

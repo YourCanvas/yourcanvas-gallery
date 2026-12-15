@@ -1,0 +1,11 @@
+{
+  "name": "Brandstofprijzen",
+  "about": "De gemiddelde pompprijs in Nederland, voor benzine, diesel of lpg.",
+  "via": "open data van het CBS",
+  "operations": {
+    "prices.days": {
+      "title": "Gemiddelde pompprijs van een brandstof per dag",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt het CBS (datasets.cbs.nl) om de landelijke cijfers, en het CBS ziet je internetadres."
+    }
+  }
+}

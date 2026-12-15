@@ -1,0 +1,37 @@
+{
+  "id": "sprints.boards",
+  "title": "Sprints boards",
+  "description": "Finds monday dev sprints boards and their paired task boards.",
+  "effect": "read",
+  "tool": "get_monday_dev_sprints_boards",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "boards_checked": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "pairs": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "message"
+    ]
+  },
+  "extract": "structured"
+}

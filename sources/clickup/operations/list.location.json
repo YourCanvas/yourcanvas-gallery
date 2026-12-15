@@ -1,0 +1,62 @@
+{
+  "id": "list.location",
+  "title": "A list's location",
+  "description": "Returns the space and folders containing a ClickUp list.",
+  "effect": "read",
+  "tool": "clickup_get_list_location",
+  "input": {
+    "type": "object",
+    "properties": {
+      "list_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ID of the list.",
+        "maxLength": 16384
+      },
+      "space_id": {
+        "description": "ID of the space that contains the list, when known.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "list_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "crumbs": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

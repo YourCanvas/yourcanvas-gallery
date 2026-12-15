@@ -1,0 +1,36 @@
+{
+  "id": "project.stats",
+  "title": "Project activity stats",
+  "description": "Daily and weekly task completion counts for a project.",
+  "effect": "read",
+  "tool": "get-project-activity-stats",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the project to get activity stats for.",
+        "maxLength": 16384
+      },
+      "weeks": {
+        "description": "Number of weeks of activity data to retrieve (1-12, default 2).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12
+      },
+      "includeWeeklyCounts": {
+        "description": "Include weekly rollup counts alongside daily counts.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "projectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

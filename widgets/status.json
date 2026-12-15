@@ -1,0 +1,621 @@
+{
+  "format": 7,
+  "id": "status",
+  "version": 4,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Is it up?",
+  "line": "A service's own status page, Statuspage or one like it. How it is now, then its newest incidents with where each stands.",
+  "taskName": "Status of {page.host}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "asks": {
+    "page": {
+      "kind": "address",
+      "label": "The status page's address",
+      "sample": {
+        "value": "https://status.example.com"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "now",
+      "source": "status-page",
+      "operation": "status.now",
+      "settings": {
+        "page": {
+          "$ask": "page",
+          "field": "origin"
+        }
+      }
+    },
+    {
+      "id": "recent",
+      "source": "status-page",
+      "operation": "incidents.list",
+      "input": {
+        "limit": 20
+      },
+      "settings": {
+        "page": {
+          "$ask": "page",
+          "field": "origin"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Status",
+    "sub": "{page.host}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "children": [
+            {
+              "type": "dot",
+              "tone": "good",
+              "when": {
+                "on": {
+                  "$from": "now",
+                  "path": "state"
+                },
+                "is": {
+                  "equals": "none"
+                }
+              }
+            },
+            {
+              "type": "dot",
+              "tone": "bad",
+              "when": {
+                "on": {
+                  "$from": "now",
+                  "path": "state"
+                },
+                "is": {
+                  "in": [
+                    "minor",
+                    "major",
+                    "critical"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "dot",
+              "tone": "off",
+              "when": {
+                "on": {
+                  "$from": "now",
+                  "path": "state"
+                },
+                "is": {
+                  "equals": "maintenance"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 1,
+              "grow": true,
+              "value": {
+                "cases": {
+                  "on": {
+                    "$from": "now",
+                    "path": "state"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "equals": "none"
+                      },
+                      "value": "All systems up"
+                    },
+                    {
+                      "is": {
+                        "equals": "minor"
+                      },
+                      "value": "Minor problems"
+                    },
+                    {
+                      "is": {
+                        "equals": "major"
+                      },
+                      "value": "Major outage"
+                    },
+                    {
+                      "is": {
+                        "equals": "critical"
+                      },
+                      "value": "Critical outage"
+                    }
+                  ],
+                  "otherwise": "Maintenance"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "recent",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No incidents",
+          "priority": "low",
+          "slot": "Incidents",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "start",
+            "children": [
+              {
+                "type": "dot",
+                "tone": {
+                  "bad": {
+                    "field": "status",
+                    "in": [
+                      "investigating",
+                      "identified",
+                      "monitoring"
+                    ]
+                  },
+                  "good": {
+                    "field": "status",
+                    "in": [
+                      "resolved",
+                      "postmortem"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "name"
+                    },
+                    "lines": 2,
+                    "key": "text"
+                  }
+                ]
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "align": "end",
+                "priority": "high",
+                "slot": "State and time",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "cases": {
+                        "on": {
+                          "$item": "status"
+                        },
+                        "when": [
+                          {
+                            "is": {
+                              "equals": "investigating"
+                            },
+                            "value": "investigating"
+                          },
+                          {
+                            "is": {
+                              "equals": "identified"
+                            },
+                            "value": "cause found"
+                          },
+                          {
+                            "is": {
+                              "equals": "monitoring"
+                            },
+                            "value": "fix applied"
+                          }
+                        ],
+                        "otherwise": "solved"
+                      }
+                    },
+                    "tone": {
+                      "bad": {
+                        "field": "status",
+                        "in": [
+                          "investigating",
+                          "identified",
+                          "monitoring"
+                        ]
+                      },
+                      "good": {
+                        "field": "status",
+                        "in": [
+                          "resolved",
+                          "postmortem"
+                        ]
+                      }
+                    },
+                    "priority": "high"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "$item": "started",
+                      "as": "time"
+                    },
+                    "priority": "low"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "center",
+            "children": [
+              {
+                "type": "dot",
+                "tone": "good",
+                "when": {
+                  "on": {
+                    "$from": "now",
+                    "path": "state"
+                  },
+                  "is": {
+                    "equals": "none"
+                  }
+                }
+              },
+              {
+                "type": "dot",
+                "tone": "bad",
+                "when": {
+                  "on": {
+                    "$from": "now",
+                    "path": "state"
+                  },
+                  "is": {
+                    "in": [
+                      "minor",
+                      "major",
+                      "critical"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "dot",
+                "tone": "off",
+                "when": {
+                  "on": {
+                    "$from": "now",
+                    "path": "state"
+                  },
+                  "is": {
+                    "equals": "maintenance"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "head",
+                "lines": 1,
+                "grow": true,
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$from": "now",
+                      "path": "state"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "equals": "none"
+                        },
+                        "value": "All systems up"
+                      },
+                      {
+                        "is": {
+                          "equals": "minor"
+                        },
+                        "value": "Minor problems"
+                      },
+                      {
+                        "is": {
+                          "equals": "major"
+                        },
+                        "value": "Major outage"
+                      },
+                      {
+                        "is": {
+                          "equals": "critical"
+                        },
+                        "value": "Critical outage"
+                      }
+                    ],
+                    "otherwise": "Maintenance"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "recent",
+              "path": "items"
+            },
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No incidents",
+            "item": {
+              "type": "row",
+              "gap": "sm",
+              "align": "start",
+              "children": [
+                {
+                  "type": "dot",
+                  "tone": {
+                    "bad": {
+                      "field": "status",
+                      "in": [
+                        "investigating",
+                        "identified",
+                        "monitoring"
+                      ]
+                    },
+                    "good": {
+                      "field": "status",
+                      "in": [
+                        "resolved",
+                        "postmortem"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "grow": true,
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "body",
+                      "value": {
+                        "$item": "name"
+                      },
+                      "lines": 2,
+                      "key": "text"
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "$item": "latest"
+                      },
+                      "lines": 3
+                    }
+                  ]
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "align": "end",
+                  "priority": "high",
+                  "slot": "State and time",
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "cases": {
+                          "on": {
+                            "$item": "status"
+                          },
+                          "when": [
+                            {
+                              "is": {
+                                "equals": "investigating"
+                              },
+                              "value": "investigating"
+                            },
+                            {
+                              "is": {
+                                "equals": "identified"
+                              },
+                              "value": "cause found"
+                            },
+                            {
+                              "is": {
+                                "equals": "monitoring"
+                              },
+                              "value": "fix applied"
+                            }
+                          ],
+                          "otherwise": "solved"
+                        }
+                      },
+                      "tone": {
+                        "bad": {
+                          "field": "status",
+                          "in": [
+                            "investigating",
+                            "identified",
+                            "monitoring"
+                          ]
+                        },
+                        "good": {
+                          "field": "status",
+                          "in": [
+                            "resolved",
+                            "postmortem"
+                          ]
+                        }
+                      },
+                      "priority": "high"
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "$item": "started",
+                        "as": "time"
+                      },
+                      "priority": "low"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "now": {
+      "name": "Example",
+      "state": "minor",
+      "description": "Partially Degraded Service"
+    },
+    "recent": {
+      "items": [
+        {
+          "id": "k3v8m2",
+          "name": "Label creation is slow",
+          "status": "investigating",
+          "impact": "minor",
+          "started": "2026-12-05T06:12:00Z",
+          "resolved": null,
+          "updated": "2026-12-05T06:40:00Z",
+          "latest": "Creating labels takes longer than usual. We are looking into it.",
+          "link": null
+        },
+        {
+          "id": "h7q1x9",
+          "name": "API errors for some carriers",
+          "status": "monitoring",
+          "impact": "major",
+          "started": "2026-12-03T14:02:00Z",
+          "resolved": null,
+          "updated": "2026-12-03T15:30:00Z",
+          "latest": "A fix is in place and we are watching the results.",
+          "link": null
+        },
+        {
+          "id": "p2d5w4",
+          "name": "Tracking pages load slowly",
+          "status": "resolved",
+          "impact": "minor",
+          "started": "2026-12-01T09:20:00Z",
+          "resolved": "2026-12-01T10:05:00Z",
+          "updated": "2026-12-01T10:05:00Z",
+          "latest": "This incident has been resolved.",
+          "link": null
+        },
+        {
+          "id": "b9f3c6",
+          "name": "Login fails for some accounts",
+          "status": "postmortem",
+          "impact": "critical",
+          "started": "2026-11-27T19:44:00Z",
+          "resolved": "2026-11-27T20:31:00Z",
+          "updated": "2026-11-28T11:00:00Z",
+          "latest": "We have published what went wrong and what we changed.",
+          "link": null
+        },
+        {
+          "id": "r6t0n8",
+          "name": "Webhooks delayed",
+          "status": "resolved",
+          "impact": "minor",
+          "started": "2026-11-24T07:15:00Z",
+          "resolved": "2026-11-24T08:02:00Z",
+          "updated": "2026-11-24T08:02:00Z",
+          "latest": "This incident has been resolved.",
+          "link": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Doet hij het?",
+      "line": "De eigen statuspagina van een dienst, Statuspage of een die erop lijkt. Hoe hij er nu voor staat, en de nieuwste storingen met hoe elk ervoor staat.",
+      "taskName": "Status van {page.host}",
+      "asks": {
+        "page": {
+          "label": "Het adres van de statuspagina"
+        }
+      },
+      "tile": {
+        "label": "Status",
+        "texts": {
+          "view.children.0.children.3.value.cases.when.0.value": "Alles werkt",
+          "view.children.0.children.3.value.cases.when.1.value": "Kleine problemen",
+          "view.children.0.children.3.value.cases.when.2.value": "Grote storing",
+          "view.children.0.children.3.value.cases.when.3.value": "Ernstige storing",
+          "view.children.0.children.3.value.cases.otherwise": "Onderhoud",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen storingen",
+          "view.children.1.item.children.2.children.0.value.cases.when.0.value": "onderzoek",
+          "view.children.1.item.children.2.children.0.value.cases.when.1.value": "oorzaak gevonden",
+          "view.children.1.item.children.2.children.0.value.cases.when.2.value": "fix toegepast",
+          "view.children.1.item.children.2.children.0.value.cases.otherwise": "opgelost",
+          "detail.view.children.0.children.3.value.cases.when.0.value": "Alles werkt",
+          "detail.view.children.0.children.3.value.cases.when.1.value": "Kleine problemen",
+          "detail.view.children.0.children.3.value.cases.when.2.value": "Grote storing",
+          "detail.view.children.0.children.3.value.cases.when.3.value": "Ernstige storing",
+          "detail.view.children.0.children.3.value.cases.otherwise": "Onderhoud",
+          "detail.view.children.1.more": "nog {n}",
+          "detail.view.children.1.empty": "Geen storingen",
+          "detail.view.children.1.item.children.2.children.0.value.cases.when.0.value": "onderzoek",
+          "detail.view.children.1.item.children.2.children.0.value.cases.when.1.value": "oorzaak gevonden",
+          "detail.view.children.1.item.children.2.children.0.value.cases.when.2.value": "fix toegepast",
+          "detail.view.children.1.item.children.2.children.0.value.cases.otherwise": "opgelost"
+        }
+      }
+    }
+  }
+}

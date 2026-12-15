@@ -1,0 +1,48 @@
+{
+  "id": "folders.update",
+  "title": "Rename workspace folders",
+  "description": "Renames one or more folders in a workspace.",
+  "effect": "action",
+  "tool": "update-folders",
+  "input": {
+    "type": "object",
+    "properties": {
+      "folders": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the folder to rename.",
+              "maxLength": 16384
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The new name of the folder.",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ]
+        },
+        "description": "The folders to rename (up to 25 per call)."
+      }
+    },
+    "required": [
+      "folders"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

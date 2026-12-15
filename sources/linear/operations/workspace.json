@@ -1,0 +1,36 @@
+{
+  "id": "workspace",
+  "title": "Connected workspace",
+  "description": "The connected Linear workspace's ID, name and link.",
+  "effect": "read",
+  "tool": "get_workspace",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json"
+}

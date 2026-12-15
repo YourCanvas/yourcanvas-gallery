@@ -1,0 +1,85 @@
+{
+  "id": "comment.get",
+  "title": "A comment",
+  "description": "Fetches one Todoist comment by its ID.",
+  "effect": "read",
+  "tool": "fetch-object",
+  "call": {
+    "type": "comment"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^\\s*(?:[A-Za-z0-9_\\-]+|[Hh][Tt][Tt][Pp][Ss]:\\/\\/(?:[A-Za-z0-9\\-]+\\.)*[Tt][Oo][Dd][Oo][Ii][Ss][Tt]\\.[Cc][Oo][Mm](?:\\/\\S*)?)\\s*$",
+        "description": "The unique ID of the object to fetch. For a template, also a gallery slug (\"product-launch\") or a Todoist template URL."
+      },
+      "includeChildren": {
+        "description": "Also return the direct children of the object: subtasks for a task, sub-projects for a project. Returns childCount plus a compact list, flagging each child that has children of its own. Use this to check whether a task has subtasks. Ignored for comments, sections and templates.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "object": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "taskId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "postedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "postedUid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

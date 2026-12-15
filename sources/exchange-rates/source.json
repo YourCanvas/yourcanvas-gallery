@@ -1,0 +1,19 @@
+{
+  "id": "exchange-rates",
+  "name": "Euro exchange rates",
+  "about": "What the euro is worth in other currencies, day by day.",
+  "via": "ECB open data",
+  "category": "money",
+  "site": "https://www.ecb.europa.eu",
+  "kind": "open",
+  "operationOrigins": [
+    "https://data-api.ecb.europa.eu"
+  ],
+  "credit": {
+    "text": "Source: ECB Data Portal (European Central Bank)",
+    "licence": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html"
+  },
+  "pacing": {
+    "minRefetchMs": 3600000
+  }
+}

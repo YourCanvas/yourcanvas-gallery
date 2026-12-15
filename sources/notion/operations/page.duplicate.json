@@ -1,0 +1,26 @@
+{
+  "id": "page.duplicate",
+  "title": "Duplicate a page",
+  "description": "Duplicates an existing Notion page within the workspace.",
+  "effect": "action",
+  "tool": "notion-duplicate-page",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "description": "The page ID, with or without dashes, or a Notion page URL.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "page_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

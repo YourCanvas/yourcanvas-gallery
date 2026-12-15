@@ -1,0 +1,40 @@
+{
+  "id": "workspace.members",
+  "title": "A workspace's members",
+  "description": "The members of a workspace, with their role.",
+  "effect": "read",
+  "tool": "trelloReadMember",
+  "call": {
+    "action": "list_by_workspace"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspaceId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "limit": {
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      }
+    },
+    "required": [
+      "workspaceId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

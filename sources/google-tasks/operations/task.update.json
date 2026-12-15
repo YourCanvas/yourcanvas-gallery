@@ -1,0 +1,176 @@
+{
+  "id": "task.update",
+  "title": "Change a task",
+  "description": "Changes a Google Tasks task's title, notes, scheduled day and time, or deadline. Give the title it has now (currentTitle) with its ID: the approval shows it, and nothing is sent when the task's title is another. A field left out stays as it is; an empty text clears it. Waits for your approval of exactly this input. On a task shared from a document or a Chat space, others see the change.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "update_task",
+  "args": {
+    "taskId": "{input.taskId}",
+    "title": "{input.title}",
+    "description": "{input.description}",
+    "scheduledDate": "{input.scheduledDate}",
+    "scheduledTime": "{input.scheduledTime}",
+    "deadlineDate": "{input.deadlineDate}",
+    "timeZone": "{input.timeZone}",
+    "updateSeries": "{input.updateSeries}"
+  },
+  "before": {
+    "tool": "get_task",
+    "args": {
+      "taskId": "{input.taskId}"
+    },
+    "extract": "structured",
+    "map": {
+      "id": {
+        "path": "id"
+      },
+      "title": {
+        "path": "title",
+        "type": "text"
+      }
+    }
+  },
+  "readBack": [
+    {
+      "before": "id",
+      "input": "taskId"
+    },
+    {
+      "before": "title",
+      "input": "currentTitle"
+    }
+  ],
+  "input": {
+    "type": "object",
+    "properties": {
+      "currentTitle": {
+        "type": "string",
+        "maxLength": 1024,
+        "description": "The task's title now, exactly as tasks.list or task.get gives it. The approval shows it, and the engine checks it against the task before it acts."
+      },
+      "taskId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The task's ID, as tasks.list gives it."
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 1024,
+        "description": "The new title."
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 8192,
+        "description": "The new notes. Empty clears them."
+      },
+      "scheduledDate": {
+        "type": "string",
+        "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+        "description": "The new day to do it (YYYY-MM-DD). Empty clears it, except on a repeating task."
+      },
+      "scheduledTime": {
+        "type": "string",
+        "pattern": "^(\\d{2}:\\d{2}(:\\d{2})?)?$",
+        "description": "The new time (HH:MM:SS). Empty clears it."
+      },
+      "deadlineDate": {
+        "type": "string",
+        "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+        "description": "The new deadline (YYYY-MM-DD). Empty clears it."
+      },
+      "timeZone": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "IANA time zone, such as Europe/Amsterdam, that the dates and time are in. Set it whenever a date or time is given. UTC when left out on a new task, the task's own zone on an update."
+      },
+      "updateSeries": {
+        "type": "boolean",
+        "description": "Change the whole repeating series instead of this one task."
+      }
+    },
+    "required": [
+      "currentTitle",
+      "taskId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string"
+      },
+      "completed": {
+        "type": "boolean"
+      },
+      "deleted": {
+        "type": "boolean"
+      },
+      "due": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "completed",
+      "deleted",
+      "due",
+      "listId"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": {
+      "path": "id",
+      "type": "text"
+    },
+    "title": {
+      "path": "title",
+      "type": "text",
+      "default": ""
+    },
+    "completed": {
+      "path": "completed",
+      "default": false
+    },
+    "deleted": {
+      "path": "deleted",
+      "default": false
+    },
+    "due": [
+      {
+        "path": "scheduledDate",
+        "type": "date"
+      },
+      {
+        "path": "deadlineDate",
+        "type": "date",
+        "default": null
+      }
+    ],
+    "listId": {
+      "path": "taskListId",
+      "type": "text",
+      "default": null
+    }
+  }
+}

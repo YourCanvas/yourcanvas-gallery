@@ -1,0 +1,132 @@
+{
+  "id": "brain.ask",
+  "title": "Ask ClickUp Brain",
+  "description": "Sends a prompt to ClickUp Brain, which may run workspace actions.",
+  "effect": "action",
+  "tool": "clickup_ask_brain",
+  "input": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000
+      },
+      "request_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "description": "Unique request identity. A timeout is not permission to send again."
+      },
+      "root_comment_id": {
+        "description": "Resume this existing Brain thread; omit to start a new one.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "conversation_id": {
+        "description": "Follow up in this conversation from an earlier direct ask; omit to start a new one.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "confirm_parallel": {
+        "description": "Pass true to start this run although you already have several AI runs in progress. Without it, a refusal at the soft limit lists the running handles to poll.",
+        "type": "boolean"
+      },
+      "attachment_ids": {
+        "not": {}
+      },
+      "uploads": {
+        "description": "Original upload handles; every file must be verified ready for this thread. Raw IDs are unsupported.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "room_id": {
+              "type": "string",
+              "maxLength": 255,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            },
+            "root_comment_id": {
+              "type": "string",
+              "maxLength": 32,
+              "pattern": "^[1-9]\\d*$"
+            },
+            "upload_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+            },
+            "attachment_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "room_id",
+            "upload_id",
+            "attachment_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "selected_model": {
+        "description": "Native chat model ID from get_brain_controls; auto resets to Brain. Omit to inherit the thread preference.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "selected_items": {
+        "description": "Replace the entire saved selection, including app/source/MCP/attachment pills, with Task/List/Folder/Space references. [] clears all pills; omission preserves them.",
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "location"
+            },
+            "context": {
+              "type": "string",
+              "enum": [
+                "task",
+                "list",
+                "folder",
+                "space"
+              ]
+            },
+            "contextId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "kind",
+            "context",
+            "contextId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "prompt",
+      "request_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,20 @@
+{
+  "boards": [
+    {
+      "id": "ari:cloud:trello::board/workspace/d2935e5b7ec843b14f9db1f3/6ddc92d20876249ff527e1f8",
+      "objectId": "6ddc92d20876249ff527e1f8",
+      "name": "Sign-off on the price page",
+      "url": "https://trello.com/b/cb11f8ab/item",
+      "closed": false,
+      "lastActivityAt": "2026-12-09T20:23:10.824Z",
+      "workspace": {
+        "id": "ari:cloud:trello::workspace/d2935e5b7ec843b14f9db1f3",
+        "displayName": "Homepage hero copy",
+        "name": "Send Q4 invoices",
+        "url": "https://trello.com/w/4a67d169/item"
+      }
+    }
+  ],
+  "nextCursor": "eyJwYWdlIjoxfQ",
+  "hasMore": false
+}

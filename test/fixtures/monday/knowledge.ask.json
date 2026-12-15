@@ -1,0 +1,31 @@
+{
+  "answer": "The Status Column in monday.com helps you track items visually (e.g., to-do, in progress, done) using customizable labels [1].\n\n1) Add a Status Column [1]\n1. Click the + sign on the far right of your board’s columns.\n2. Choose **Status** from the dropdown.\n\n2) Customize Status labels [1]\n1. Click any Status cell in the column.\n2. Click **Edit Labels** (at the bottom).\n3. Change label text, color, order, and add labels (up to 40), then click **Apply**.\n\n3) Add label descriptions (optional) [1]\n1. In **Edit Labels**, click the three dots next to a label.\n2. Select **Add label description**.\n\n4) Show a column summary (optional) [1]\n1. Click the three dots at the top-right of the Status column.\n2. Go to **Settings** → **Show column summary**.\n3. Choose whether to show what’s done or all labels.\n\n5) Comment inside a Status label (optional) [1]\n1. Click the **+** in the top-right corner of a Status box to add a Status Update.\n2. The update will also appear in the item’s **Updates** section.\n\nSources:\n1. https://support.monday.com/hc/en-us/articles/360001269685-The-Status-Column",
+  "sources": [
+    {
+      "title": "The Status Column",
+      "url": "https://support.monday.com/hc/en-us/articles/360001269685-The-Status-Column",
+      "snippet": "Feature Here at monday.com, we strive to give you an intuitive, visual platform that manages everything in one place. Our Status Column is a key factor in helping you plan, organize, and track all of your team's work according to status labels. Easily see if a task is yet to be completed, in progress, done, or any other status that you wish. Add the Column To add the Status Column, simply click on the + sign in the far right of the board's column section and choose Status from the dropdown menu: Customize the labels Now it's time to edit the Status labels specialized to your workflow. To do this, click on one of the Status column cells and click on the \"Edit Labels\" button at the bottom: Here you can change the order of the Status labels, text, color, and add additional labels to suit your needs. You can"
+    },
+    {
+      "title": "Conditional status changes",
+      "url": "https://support.monday.com/hc/en-us/articles/16157142497810-Conditional-status-changes",
+      "snippet": "select the status, they'll receive an error message: Deleted columns If a column connected to a conditional status change has been deleted, any teammate who selects that status will receive an error message: You will see that the conditional status change directs to a deleted column. To see this, open your Status column settings and select Set label change conditions. You will see Unavailable Column followed by a unique ID for the deleted column: Important informationThere are a few safeguards in place to make sure that your operations continue to run smoothly. The conditions you set on a status change will be skipped if the status is changed as the result of an automation, Batch Actions, or an API call. Conditions will also be skipped if an item's status is changed on a dashboard. Currently, this feature will only work when you or your team are using monday.com from a"
+    },
+    {
+      "title": "The Status Column",
+      "url": "https://support.monday.com/hc/en-us/articles/360001269685-The-Status-Column",
+      "snippet": "smoother! Add a column summary to show progress Add a column summary to your Status Column to see the progress in one glance. Click on the three dots at the top right of the column to access Settings and choose \"Show column summary\". You have a choice to show a thumbnail of what's done or all the Status labels in the column summary. Just click on the column summary and choose to your liking! Communicate inside the Status box Enhance your team's communication by corresponding directly within the Status Column! To communicate on a specific Status, simply click the + sign located in the top right corner of any Status box. The Status Update will also be showcased in the item's Updates section! Note: If you change a Status label with an Update, the Update will disappear within the Status box, but will remain in the item's Updates section. Create"
+    },
+    {
+      "title": "Conditional status changes",
+      "url": "https://support.monday.com/hc/en-us/articles/16157142497810-Conditional-status-changes",
+      "snippet": "was only allowed to choose two labels to indicate the reason for the delay: Restricting edit permissions If you've set up column permissions to restrict editing to certain users, this restriction will carry over when that column is connected to a conditional status change. If a teammate selects the correlated status and does not have permission to edit the connected column, they will receive an error message: Hidden columns If you've restricted viewing access for a column, the members who do not have viewing permission will not be able to select a status that correlates to that column. If they select the status, they'll receive an error message: Deleted columns If a column connected to a conditional status change has been deleted, any teammate who selects that status will receive an error message: You will see that the conditional status change directs to a deleted column. To see this, open"
+    },
+    {
+      "title": "The Status Column",
+      "url": "https://support.monday.com/hc/en-us/articles/360001269685-The-Status-Column",
+      "snippet": "the Status labels specialized to your workflow. To do this, click on one of the Status column cells and click on the \"Edit Labels\" button at the bottom: Here you can change the order of the Status labels, text, color, and add additional labels to suit your needs. You can have up to 40 status labels with different colors. Don't forget to click \"Apply\" once you've finished customizing. 😊 Note: The gray label is the default label that appears when an item is created. We recommend leaving the gray Status label blank, as assigning it a Status can cause confusion amongst your team. You can also add a description to your labels to ensure that you align all users on the board with an understanding of the purpose and function of each label. Click on the three dots next to the label and select \"Add label description\". Once a description"
+    }
+  ],
+  "kind": "general"
+}

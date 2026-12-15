@@ -1,0 +1,59 @@
+{
+  "id": "home.resources",
+  "title": "Home resources",
+  "description": "Lists sections, pinned documents and links on a team or workspace home.",
+  "effect": "read",
+  "tool": "list_home_resources",
+  "input": {
+    "type": "object",
+    "properties": {
+      "team": {
+        "description": "Team name or ID. The team whose home to use. Omit to use the workspace home",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "home": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "teamId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "keyDocuments": {
+        "type": "array",
+        "items": {}
+      },
+      "sections": {
+        "type": "array",
+        "items": {}
+      },
+      "ungroupedResources": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "sections"
+    ]
+  },
+  "extract": "text-json"
+}

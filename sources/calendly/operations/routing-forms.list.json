@@ -1,0 +1,53 @@
+{
+  "id": "routing-forms.list",
+  "title": "Routing forms",
+  "description": "Lists routing forms for a Calendly organization.",
+  "effect": "read",
+  "tool": "routing_forms-list_routing_forms",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "organization": {
+        "description": "View organization routing forms associated with the organization's URI.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "count": {
+        "default": null,
+        "description": "The number of rows to return",
+        "maximum": 100,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "page_token": {
+        "default": null,
+        "description": "The token to pass to get the next or previous portion of the collection",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "sort": {
+        "default": null,
+        "description": "Order results by the specified field and direction. Accepts comma-separated list of {field}:{direction} values. Supported fields are - created_at. Sort direction is specified as - asc, desc.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "organization"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

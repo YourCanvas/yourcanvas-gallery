@@ -1,0 +1,60 @@
+{
+  "id": "backlinks",
+  "title": "Page backlinks",
+  "description": "Lists pages in the workspace that link to or mention a page.",
+  "effect": "read",
+  "tool": "notion-list-page-backlinks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "description": "ID or URL of the page or database to find backlinks for.",
+        "maxLength": 16384
+      },
+      "types": {
+        "description": "Only return these kinds of backlinks. page_mention is an inline @-mention in text, a title, or a caption; link_to_page is a link-to-page block; property_mention is a mention in a database property; comment_mention is a mention in a comment. Omit for all kinds.",
+        "maxItems": 4,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "page_mention",
+            "link_to_page",
+            "property_mention",
+            "comment_mention"
+          ],
+          "description": "One of: page_mention, link_to_page, property_mention, comment_mention"
+        }
+      },
+      "page_size": {
+        "description": "Maximum backlinks to return (1-100; default 25).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "cursor": {
+        "description": "next_cursor from the previous call.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "page_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "backlinks": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "backlinks"
+    ]
+  },
+  "extract": "structured"
+}

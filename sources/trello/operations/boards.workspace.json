@@ -1,0 +1,177 @@
+{
+  "id": "boards.workspace",
+  "title": "A workspace's boards",
+  "description": "Every board you can open in a workspace.",
+  "effect": "read",
+  "tool": "trelloReadBoard",
+  "call": {
+    "action": "list_by_workspace"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspaceId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "limit": {
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      }
+    },
+    "required": [
+      "workspaceId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "boards": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "closed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "creator": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "avatarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fullName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lastActivityAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "shortLink": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "visibility": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "workspace": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "displayName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "pageInfo": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "endCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hasNextPage": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "boards"
+    ]
+  },
+  "extract": "text-json"
+}

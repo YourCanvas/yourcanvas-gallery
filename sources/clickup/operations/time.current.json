@@ -1,0 +1,37 @@
+{
+  "id": "time.current",
+  "title": "Running timer",
+  "description": "Shows your currently running ClickUp time entry, if any.",
+  "effect": "read",
+  "tool": "clickup_get_current_time_entry",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "currentEntry": {},
+      "isTracking": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

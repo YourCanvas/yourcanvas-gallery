@@ -1,0 +1,26 @@
+{
+  "lists": [
+    {
+      "id": "ari:cloud:trello::list/workspace/d2935e5b7ec843b14f9db1f3/84854aa04915237438c98076",
+      "name": "Approve the new logo",
+      "position": 1,
+      "objectId": "84854aa04915237438c98076"
+    },
+    {
+      "id": "ari:cloud:trello::list/workspace/d2935e5b7ec843b14f9db1f3/35db517c4b9fa72badbd2b99",
+      "name": "Pick photos for the team page",
+      "position": 2,
+      "objectId": "35db517c4b9fa72badbd2b99"
+    },
+    {
+      "id": "ari:cloud:trello::list/workspace/d2935e5b7ec843b14f9db1f3/e2188939b06e419a52cd1395",
+      "name": "Fix the contact form on mobile",
+      "position": 3,
+      "objectId": "e2188939b06e419a52cd1395"
+    }
+  ],
+  "pageInfo": {
+    "endCursor": "eyJwYWdlIjoxfQ",
+    "hasNextPage": false
+  }
+}

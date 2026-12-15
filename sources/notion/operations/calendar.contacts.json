@@ -1,0 +1,26 @@
+{
+  "id": "calendar.contacts",
+  "title": "Calendar contacts",
+  "description": "Searches contacts across your connected Notion Calendar accounts.",
+  "effect": "read",
+  "tool": "notion-calendar-list-contacts",
+  "input": {
+    "type": "object",
+    "properties": {
+      "queries": {
+        "description": "Optional search queries to filter contacts by name or email. Results matching any query are included.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

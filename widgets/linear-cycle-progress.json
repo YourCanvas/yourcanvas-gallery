@@ -1,0 +1,474 @@
+{
+  "format": 14,
+  "id": "linear-cycle-progress",
+  "version": 2,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Linear cycle progress",
+  "line": "How far along your Linear team's cycle is, with a progress bar and every issue with its state and owner. Every 30 minutes.",
+  "taskName": "Linear cycle progress",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "team": {
+      "kind": "choice",
+      "label": "Team",
+      "pick": "Which team should it follow?",
+      "from": {
+        "source": "linear",
+        "operation": "teams",
+        "items": "teams",
+        "value": "key",
+        "label": "name",
+        "hint": "key"
+      },
+      "sample": "HAR"
+    },
+    "cycle": {
+      "kind": "choice",
+      "label": "Cycle",
+      "options": [
+        {
+          "value": "current",
+          "label": "Current cycle"
+        },
+        {
+          "value": "previous",
+          "label": "Previous cycle"
+        },
+        {
+          "value": "next",
+          "label": "Next cycle"
+        }
+      ],
+      "default": "current"
+    }
+  },
+  "steps": [
+    {
+      "id": "cycle",
+      "source": "linear",
+      "operation": "issues",
+      "input": {
+        "team": {
+          "$setting": "team"
+        },
+        "cycle": {
+          "$setting": "cycle"
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Cycle progress",
+    "sub": "{team}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "count": {
+                  "$from": "cycle",
+                  "path": "issues",
+                  "where": {
+                    "field": "statusType",
+                    "equals": "completed"
+                  }
+                }
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                "of ",
+                {
+                  "count": {
+                    "$from": "cycle",
+                    "path": "issues"
+                  }
+                },
+                " issues done"
+              ],
+              "lines": 1,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "meter",
+          "value": {
+            "count": {
+              "$from": "cycle",
+              "path": "issues",
+              "where": {
+                "field": "statusType",
+                "equals": "completed"
+              }
+            }
+          },
+          "max": {
+            "count": {
+              "$from": "cycle",
+              "path": "issues"
+            }
+          },
+          "style": "bar",
+          "tone": "good",
+          "slot": "Progress bar"
+        },
+        {
+          "type": "table",
+          "items": {
+            "$from": "cycle",
+            "path": "issues"
+          },
+          "grow": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No issues in this cycle",
+          "tap": "open",
+          "priority": "low",
+          "slot": "Issues",
+          "columns": [
+            {
+              "header": "Issue",
+              "value": {
+                "$item": "title"
+              }
+            },
+            {
+              "header": "State",
+              "value": {
+                "$item": "status"
+              },
+              "tone": {
+                "good": {
+                  "field": "statusType",
+                  "equals": "completed"
+                },
+                "hi": {
+                  "field": "statusType",
+                  "equals": "started"
+                }
+              }
+            },
+            {
+              "header": "Owner",
+              "value": {
+                "$item": "assignee"
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "cycle",
+          "path": "issues"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No issues in this cycle",
+        "tap": "open",
+        "columns": [
+          {
+            "header": "ID",
+            "value": {
+              "$item": "id"
+            }
+          },
+          {
+            "header": "Issue",
+            "value": {
+              "$item": "title"
+            }
+          },
+          {
+            "header": "State",
+            "value": {
+              "$item": "status"
+            },
+            "tone": {
+              "good": {
+                "field": "statusType",
+                "equals": "completed"
+              },
+              "hi": {
+                "field": "statusType",
+                "equals": "started"
+              }
+            }
+          },
+          {
+            "header": "Owner",
+            "value": {
+              "$item": "assignee"
+            }
+          }
+        ]
+      },
+      "open": {
+        "read": {
+          "source": "linear",
+          "operation": "issue",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "id"
+                },
+                " · ",
+                {
+                  "$open": "status"
+                }
+              ],
+              "lines": 1
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "priority.name"
+                },
+                " · ",
+                {
+                  "$open": "project"
+                }
+              ],
+              "lines": 1,
+              "when": {
+                "on": {
+                  "$open": "project"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "description"
+              },
+              "when": {
+                "on": {
+                  "$open": "description"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Linear",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "cycle": {
+      "issues": [
+        {
+          "id": "HAR-31",
+          "title": "Split payments in checkout",
+          "status": "In Progress",
+          "statusType": "started",
+          "assignee": "Paolo",
+          "url": "https://linear.app/harbor-studio/issue/HAR-31"
+        },
+        {
+          "id": "HAR-34",
+          "title": "VAT on shipping costs",
+          "status": "In Review",
+          "statusType": "started",
+          "assignee": "Thijs",
+          "url": "https://linear.app/harbor-studio/issue/HAR-34"
+        },
+        {
+          "id": "HAR-36",
+          "title": "Saved cards on mobile",
+          "status": "Todo",
+          "statusType": "unstarted",
+          "assignee": "Ama",
+          "url": "https://linear.app/harbor-studio/issue/HAR-36"
+        },
+        {
+          "id": "HAR-28",
+          "title": "Apple Pay on web",
+          "status": "Done",
+          "statusType": "completed",
+          "assignee": "Paolo",
+          "url": "https://linear.app/harbor-studio/issue/HAR-28"
+        },
+        {
+          "id": "HAR-29",
+          "title": "Promo code field",
+          "status": "Done",
+          "statusType": "completed",
+          "assignee": "Aino",
+          "url": "https://linear.app/harbor-studio/issue/HAR-29"
+        }
+      ],
+      "hasNextPage": false
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Voortgang van Linear-cyclus",
+      "line": "Hoe ver de cyclus van je Linear-team is, met een voortgangsbalk en alle issues met status en eigenaar. Elk halfuur.",
+      "taskName": "Voortgang van Linear-cyclus",
+      "settings": {
+        "team": {
+          "label": "Team",
+          "pick": "Welk team moet hij volgen?"
+        },
+        "cycle": {
+          "label": "Cyclus",
+          "options": {
+            "current": {
+              "label": "Huidige cyclus"
+            },
+            "previous": {
+              "label": "Vorige cyclus"
+            },
+            "next": {
+              "label": "Volgende cyclus"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Cyclusvoortgang",
+        "texts": {
+          "view.children.0.children.1.parts.0": "van ",
+          "view.children.0.children.1.parts.2": " issues klaar",
+          "view.children.2.more": "nog {n}",
+          "view.children.2.empty": "Geen issues in deze cyclus",
+          "view.children.2.columns.0.header": "Issue",
+          "view.children.2.columns.1.header": "Status",
+          "view.children.2.columns.2.header": "Eigenaar",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen issues in deze cyclus",
+          "detail.view.columns.0.header": "Code",
+          "detail.view.columns.1.header": "Issue",
+          "detail.view.columns.2.header": "Status",
+          "detail.view.columns.3.header": "Eigenaar",
+          "detail.open.view.children.4.value": "Open in Linear"
+        }
+      },
+      "sample": {
+        "cycle": {
+          "issues": [
+            {
+              "id": "HAR-31",
+              "title": "Gesplitst betalen in checkout",
+              "status": "In Progress",
+              "statusType": "started",
+              "assignee": "Paolo",
+              "url": "https://linear.app/harbor-studio/issue/HAR-31"
+            },
+            {
+              "id": "HAR-34",
+              "title": "Btw op verzendkosten",
+              "status": "In Review",
+              "statusType": "started",
+              "assignee": "Thijs",
+              "url": "https://linear.app/harbor-studio/issue/HAR-34"
+            },
+            {
+              "id": "HAR-36",
+              "title": "Opgeslagen kaarten op mobiel",
+              "status": "Todo",
+              "statusType": "unstarted",
+              "assignee": "Ama",
+              "url": "https://linear.app/harbor-studio/issue/HAR-36"
+            },
+            {
+              "id": "HAR-28",
+              "title": "Apple Pay op web",
+              "status": "Done",
+              "statusType": "completed",
+              "assignee": "Paolo",
+              "url": "https://linear.app/harbor-studio/issue/HAR-28"
+            },
+            {
+              "id": "HAR-29",
+              "title": "Veld voor kortingscode",
+              "status": "Done",
+              "statusType": "completed",
+              "assignee": "Aino",
+              "url": "https://linear.app/harbor-studio/issue/HAR-29"
+            }
+          ],
+          "hasNextPage": false
+        }
+      }
+    }
+  }
+}

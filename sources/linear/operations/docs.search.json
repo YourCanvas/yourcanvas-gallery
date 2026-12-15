@@ -1,0 +1,62 @@
+{
+  "id": "docs.search",
+  "title": "Search Linear docs",
+  "description": "Searches Linear's product documentation.",
+  "effect": "read",
+  "tool": "search_documentation",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Feature name, topic, or question to search for in Linear's product documentation",
+        "maxLength": 16384
+      },
+      "page": {
+        "default": 0,
+        "description": "Zero-based page number. Increment by one to fetch the next page for the same query",
+        "type": "number"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "array",
+    "items": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snippet": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "extract": "text-json"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "chat.message.update",
+  "title": "Edit a chat message",
+  "description": "Edits a ClickUp chat message or reply you sent.",
+  "effect": "action",
+  "tool": "clickup_update_chat_message",
+  "input": {
+    "type": "object",
+    "properties": {
+      "message_id": {
+        "type": "string",
+        "description": "ID of the message or reply to edit. Use clickup_get_chat_channel_messages or clickup_get_chat_message_replies to find it.",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "The full new message in Markdown. To @mention a person, write [@Name](#user_mention#<user_id>) inline with their numeric user id from clickup_find_member_by_name or clickup_resolve_assignees; plain @Name text stays text and notifies nobody. A GitHub pull request URL written bare or as [url](url) shows as a live pull request chip; [title](url) stays a titled link. Keep the file links and images...",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "post_title": {
+        "description": "New title. Posts only.",
+        "type": "string",
+        "maxLength": 255
+      },
+      "post_type": {
+        "description": "New kind of post. Posts only; a message can't become a post.",
+        "type": "string",
+        "enum": [
+          "Update",
+          "Announcement",
+          "Idea",
+          "Discussion"
+        ]
+      },
+      "resolved": {
+        "description": "Mark the message resolved (true) or unresolved (false).",
+        "type": "boolean"
+      },
+      "assignee": {
+        "description": "User to assign: user ID, email, username, or \"me\" (resolved automatically), or \"unassigned\" to clear.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "group_assignee": {
+        "description": "Group ID to assign the message to.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "message_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

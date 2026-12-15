@@ -1,0 +1,19 @@
+{
+  "name": "Weer",
+  "about": "Het weer nu en de komende uren, met zonsopkomst en zonsondergang.",
+  "via": "open data van MET Norway",
+  "operations": {
+    "forecast.hours": {
+      "title": "Het weer de komende uren",
+      "sends": "Je coördinaten, afgekapt op vier decimalen, gaan naar de weerdienst van MET Norway (api.met.no), die ze met je internetadres in zijn log bewaart."
+    },
+    "forecast.now": {
+      "title": "Het weer nu",
+      "sends": "Je coördinaten, afgekapt op vier decimalen, gaan naar de weerdienst van MET Norway (api.met.no), die ze met je internetadres in zijn log bewaart."
+    },
+    "sun.today": {
+      "title": "Zonsopkomst en zonsondergang vandaag",
+      "sends": "Je coördinaten, afgekapt op vier decimalen, gaan naar de zonnedienst van MET Norway (api.met.no), die ze met je internetadres in zijn log bewaart."
+    }
+  }
+}

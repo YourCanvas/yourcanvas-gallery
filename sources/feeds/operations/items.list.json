@@ -1,0 +1,62 @@
+{
+  "id": "items.list",
+  "title": "The newest items",
+  "description": "The newest items of the feed, newest first. Each has its title, time, link and a short summary, as plain text, and where the feed gives them its author, a picture and the number of comments. Each also names the feed (its title) and the site it links to.",
+  "effect": "read",
+  "sends": "The engine asks the feed's own site for the feed, as any feed reader does. That site sees your internet address. Nothing else goes with it.",
+  "input": {
+    "type": "object",
+    "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 50, "description": "At most this many items. All the feed holds unless given." } },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "published": { "type": ["string", "null"], "format": "date-time", "description": "When it was published, if the feed says." },
+            "link": { "type": ["string", "null"], "description": "The address of the item's page, as text." },
+            "summary": { "type": "string", "description": "A short summary, as plain text; empty when the feed has none." },
+            "feed": { "type": ["string", "null"], "description": "The feed's own title, the same on every item." },
+            "host": { "type": ["string", "null"], "description": "The site the item links to, as its host name without www. (nos.nl)." },
+            "author": { "type": ["string", "null"], "description": "Who wrote it, if the feed says." },
+            "image": { "type": ["string", "null"], "description": "The item's picture, as a picture's id the app shows; null when the feed gives none, or it is not on the feed's own site." },
+            "comments": { "type": ["integer", "null"], "minimum": 0, "description": "The number of comments, if the feed says." }
+          },
+          "required": ["title", "published", "link", "summary", "feed", "host", "author", "image", "comments"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "steps": [
+    { "fetch": "{settings.feed}", "body": "feed" },
+    {
+      "extract": {
+        "items": {
+          "path": "items",
+          "each": {
+            "title": { "path": "title", "type": "text" },
+            "published": { "path": "published", "type": "date", "default": null },
+            "link": { "path": "link", "type": "url", "default": null },
+            "summary": { "path": "summary", "type": "text", "default": "" },
+            "feed": { "path": "feed", "type": "text", "default": null },
+            "host": { "path": "link", "type": "host", "default": null },
+            "author": { "path": "author", "type": "text", "default": null },
+            "image": { "path": "image", "type": "picture", "default": null },
+            "comments": { "path": "comments", "type": "number", "default": null }
+          }
+        }
+      },
+      "as": "feed"
+    }
+  ],
+  "returns": "feed",
+  "limit": "{input.limit}"
+}

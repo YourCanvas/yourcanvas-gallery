@@ -1,0 +1,168 @@
+{
+  "id": "workspace.info",
+  "title": "Workspace details",
+  "description": "Lists boards, docs and folders inside a monday.com workspace.",
+  "effect": "read",
+  "tool": "workspace_info",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspace_id": {
+        "type": "number",
+        "description": "The ID of the workspace to get information for"
+      }
+    },
+    "required": [
+      "workspace_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "workspace": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "created_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "is_default_workspace": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "owners_subscribers": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "email": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "folders": {
+            "type": "array",
+            "items": {}
+          },
+          "root_items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "boards": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "docs": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

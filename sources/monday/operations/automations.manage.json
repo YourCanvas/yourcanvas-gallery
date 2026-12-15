@@ -1,0 +1,37 @@
+{
+  "id": "automations.manage",
+  "title": "Manage an automation",
+  "description": "Activates, deactivates or deletes an automation on monday.com.",
+  "effect": "action",
+  "tool": "manage_automations",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "activate",
+          "deactivate",
+          "delete"
+        ],
+        "description": "The operation to perform. activate - enables a paused automation so it responds to its trigger. deactivate - pauses an automation without deleting it. delete - permanently removes an automation (irreversible)."
+      },
+      "workflowId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The automation ID to operate on. Obtain from list_automations.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "action",
+      "workflowId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,217 @@
+{
+  "id": "release-note.save",
+  "title": "Create or update release notes",
+  "description": "Creates or updates release notes.",
+  "effect": "action",
+  "tool": "save_release_note",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Release notes ID or slug to update. Omit to create new release notes.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "pipeline": {
+        "description": "Release pipeline ID, slug, or exact name (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "title": {
+        "description": "Release notes title",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. A user written as @displayName (e.g., @johndoe) or as <user id=\"…\" /> becomes a mention, but mentions in release notes never notify the user",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "patch": {
+        "description": "Partial edits applied to the current content, in order and atomically (one failing operation aborts the whole save). Every anchor string must match the current content exactly once. Only valid on update, in place of the full content/description field",
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "replace"
+                },
+                "old_string": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to replace. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "Replacement text. Empty string deletes the match",
+                  "maxLength": 16384
+                },
+                "replace_all": {
+                  "description": "Replace every occurrence instead of requiring a unique match",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "op",
+                "old_string",
+                "new_string"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "insert_before"
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to insert before. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert directly before the anchor. Include separators (e.g. \"\\n\\n\")",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "anchor",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "insert_after"
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to insert after. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert directly after the anchor. Include separators (e.g. \"\\n\\n\")",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "anchor",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "prepend"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert at the very start of the content",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "append"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert at the very end of the content",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "replace_range"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text where the range starts (inclusive). Must match exactly once",
+                  "maxLength": 16384
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text where the range ends (exclusive, stays in place). Must match exactly once after from",
+                  "maxLength": 16384
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "Text replacing the range. Empty string deletes it",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "from",
+                "to",
+                "new_string"
+              ]
+            }
+          ]
+        }
+      },
+      "releases": {
+        "description": "Release IDs or slugs to include in the note",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "rangeFromRelease": {
+        "description": "Oldest release ID or slug in the note range",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "rangeToRelease": {
+        "description": "Newest release ID or slug in the note range",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

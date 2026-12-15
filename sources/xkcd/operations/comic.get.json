@@ -1,0 +1,115 @@
+{
+  "id": "comic.get",
+  "title": "A comic by its number",
+  "description": "One xkcd comic by its number (such as 927, Standards), with its title, picture, hover text and the day it was posted.",
+  "effect": "read",
+  "sends": "The number you ask for goes to xkcd.com, and the picture comes from imgs.xkcd.com. Both see it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "number": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000,
+        "description": "The comic's number, as in its address https://xkcd.com/927/."
+      }
+    },
+    "required": [
+      "number"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "number": {
+        "type": "integer",
+        "description": "The comic's number; its page is https://xkcd.com/<number>/."
+      },
+      "title": {
+        "type": "string",
+        "description": "The comic's title."
+      },
+      "alt": {
+        "type": "string",
+        "description": "The comic's hover text, the joke under the joke; empty when it has none."
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The comic itself, as a picture's id the app shows; null for an interactive comic without one picture."
+      },
+      "year": {
+        "type": "integer",
+        "description": "The year it was posted."
+      },
+      "month": {
+        "type": "integer",
+        "description": "The month it was posted, 1 to 12."
+      },
+      "day": {
+        "type": "integer",
+        "description": "The day of the month it was posted."
+      }
+    },
+    "required": [
+      "number",
+      "title",
+      "alt",
+      "image",
+      "year",
+      "month",
+      "day"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/{input.number}/info.0.json",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "number": {
+          "path": "num",
+          "type": "number"
+        },
+        "title": {
+          "path": "safe_title",
+          "type": "text"
+        },
+        "alt": {
+          "path": "alt",
+          "type": "text",
+          "default": ""
+        },
+        "image": {
+          "path": "img",
+          "type": "picture",
+          "default": null
+        },
+        "year": {
+          "path": "year",
+          "type": "number"
+        },
+        "month": {
+          "path": "month",
+          "type": "number"
+        },
+        "day": {
+          "path": "day",
+          "type": "number"
+        }
+      },
+      "as": "comic"
+    }
+  ],
+  "returns": "comic",
+  "test": {
+    "input": {
+      "number": 927
+    }
+  }
+}

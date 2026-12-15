@@ -1,0 +1,29 @@
+{
+  "id": "inbox.card.archive",
+  "title": "Archive an Inbox card",
+  "description": "Archives a card in your Inbox.",
+  "effect": "action",
+  "tool": "trelloWriteInbox",
+  "call": {
+    "action": "archive"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      }
+    },
+    "required": [
+      "cardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

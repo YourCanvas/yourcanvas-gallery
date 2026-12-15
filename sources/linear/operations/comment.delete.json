@@ -1,0 +1,26 @@
+{
+  "id": "comment.delete",
+  "title": "Delete a comment",
+  "description": "Deletes a Linear comment.",
+  "effect": "action",
+  "tool": "delete_comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Comment ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

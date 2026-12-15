@@ -1,0 +1,45 @@
+{
+  "id": "list.archive",
+  "title": "Archive a list",
+  "description": "Archives a list. Trello deletes nothing.",
+  "effect": "action",
+  "tool": "trelloWriteList",
+  "call": {
+    "action": "archive"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "listId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      }
+    },
+    "required": [
+      "listId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "boardId": {},
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

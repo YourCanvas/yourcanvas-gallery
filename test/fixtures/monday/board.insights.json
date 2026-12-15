@@ -1,0 +1,10 @@
+{
+  "message": "Board insights retrieved",
+  "board_name": "Product Launch",
+  "board_url": "https://harbor-studio.monday.com/boards/8001002",
+  "data": [
+    {
+      "COUNT_ITEMS_0": 2
+    }
+  ]
+}

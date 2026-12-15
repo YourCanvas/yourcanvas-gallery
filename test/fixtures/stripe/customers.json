@@ -1,0 +1,100 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "cus_VmTXB9SAokknlh",
+      "object": "customer",
+      "address": null,
+      "balance": 0,
+      "created": 1796860041,
+      "currency": "eur",
+      "customer_account": null,
+      "default_source": null,
+      "delinquent": false,
+      "description": null,
+      "discount": null,
+      "email": "sofia.rossi@example.com",
+      "invoice_prefix": "FQ5GWUNK",
+      "invoice_settings": {
+        "custom_fields": null,
+        "default_payment_method": null,
+        "footer": null,
+        "rendering_options": null
+      },
+      "livemode": false,
+      "metadata": {
+        "yc_test": "stripe"
+      },
+      "name": "Sofia Rossi",
+      "phone": null,
+      "preferred_locales": [],
+      "shipping": null,
+      "tax_exempt": "none",
+      "test_clock": null
+    },
+    {
+      "id": "cus_VmTWYPClnBiR4Y",
+      "object": "customer",
+      "address": null,
+      "balance": 0,
+      "created": 1796860039,
+      "currency": "eur",
+      "customer_account": null,
+      "default_source": null,
+      "delinquent": false,
+      "description": null,
+      "discount": null,
+      "email": "lars.berg@example.com",
+      "invoice_prefix": "GSWDLGSW",
+      "invoice_settings": {
+        "custom_fields": null,
+        "default_payment_method": "pm_1UkuZvPbFSnioIPI8QLZRzW0",
+        "footer": null,
+        "rendering_options": null
+      },
+      "livemode": false,
+      "metadata": {
+        "yc_test": "stripe"
+      },
+      "name": "Lars Berg",
+      "phone": null,
+      "preferred_locales": [],
+      "shipping": null,
+      "tax_exempt": "none",
+      "test_clock": null
+    },
+    {
+      "id": "cus_VmTWUDde8hAl8k",
+      "object": "customer",
+      "address": null,
+      "balance": 0,
+      "created": 1796860037,
+      "currency": "eur",
+      "customer_account": null,
+      "default_source": null,
+      "delinquent": false,
+      "description": null,
+      "discount": null,
+      "email": "mei.tanaka@example.com",
+      "invoice_prefix": "6MIK8SVA",
+      "invoice_settings": {
+        "custom_fields": null,
+        "default_payment_method": "pm_1UkuZtPbFSnioIPISRlRXR2m",
+        "footer": null,
+        "rendering_options": null
+      },
+      "livemode": false,
+      "metadata": {
+        "yc_test": "stripe"
+      },
+      "name": "Mei Tanaka",
+      "phone": null,
+      "preferred_locales": [],
+      "shipping": null,
+      "tax_exempt": "none",
+      "test_clock": null
+    }
+  ],
+  "has_more": false,
+  "url": "/v1/customers"
+}

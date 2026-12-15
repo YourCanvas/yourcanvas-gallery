@@ -1,0 +1,14 @@
+{
+  "id": "r-7302551948825167112",
+  "threadId": "19b0d3f8a62c4e07",
+  "messageId": "19b0d3f8a62c4e07",
+  "subject": "Saturday",
+  "snippet": "See you at ten. Sam",
+  "sender": "sam.porter@example.com",
+  "toRecipients": ["lena.brooks@example.com"],
+  "ccRecipients": ["mira.holt@example.com"],
+  "date": "2026-12-10T15:02:44Z",
+  "labelIds": ["DRAFT"],
+  "plaintextBody": "See you at ten.\n\n-- \nSam\n",
+  "viewUrl": "https://mail.google.com/mail/u/0/#drafts?compose=19b0d3f8a62c4e07"
+}

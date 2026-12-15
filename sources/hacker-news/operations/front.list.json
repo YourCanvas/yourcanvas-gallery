@@ -1,0 +1,168 @@
+{
+  "id": "front.list",
+  "title": "The front page",
+  "description": "The stories on Hacker News's front page now, the most points first (Hacker News's own order also weighs how new a story is, which this list does not give). Each has its title, who posted it, points, number of comments, when, its link and the site it is on, and for a story of text its text as plain text. From Hacker News's search by Algolia. In English.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks Hacker News's search by Algolia (hn.algolia.com) for the front page, and it sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "At most this many stories. Thirty unless given."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[0-9]{1,12}$",
+              "description": "The story's id, as item.open takes it."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "author": {
+              "type": "string",
+              "description": "Who posted it; empty when Hacker News gives no one."
+            },
+            "points": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1,
+              "description": "When it was posted."
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Where the story links to; null for a story of text alone, such as Ask HN.",
+              "format": "uri"
+            },
+            "host": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The site the story links to, as its host name without www. (nos.nl); null without a link."
+            },
+            "text": {
+              "type": "string",
+              "description": "The story's own text (Ask HN, Show HN), as plain text in paragraphs; empty for a link alone."
+            },
+            "comments": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The number of comments."
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "author",
+            "points",
+            "created",
+            "link",
+            "host",
+            "text",
+            "comments"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/v1/search",
+      "query": {
+        "tags": "front_page",
+        "hitsPerPage": "30"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "path": "hits",
+          "each": {
+            "id": {
+              "path": "objectID",
+              "type": "text"
+            },
+            "title": {
+              "path": "title",
+              "type": "text"
+            },
+            "author": {
+              "path": "author",
+              "type": "text",
+              "default": ""
+            },
+            "points": {
+              "path": "points",
+              "type": "number",
+              "default": null
+            },
+            "comments": {
+              "path": "num_comments",
+              "type": "number",
+              "default": null
+            },
+            "created": {
+              "path": "created_at",
+              "type": "date"
+            },
+            "link": {
+              "path": "url",
+              "type": "url",
+              "default": null
+            },
+            "host": {
+              "path": "url",
+              "type": "host",
+              "default": null
+            },
+            "text": {
+              "path": "story_text",
+              "type": "markup",
+              "default": ""
+            }
+          }
+        }
+      },
+      "as": "front"
+    }
+  ],
+  "returns": "front",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "list.update",
+  "title": "Update a list",
+  "description": "Updates a ClickUp list's name, description or status.",
+  "effect": "action",
+  "tool": "clickup_update_list",
+  "input": {
+    "type": "object",
+    "properties": {
+      "list_id": {
+        "type": "string",
+        "description": "ID of the list to update.",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "New name for the list.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "New description or content for the list. Pass an empty string to clear it.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "status": {
+        "description": "New status for the list.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "list_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

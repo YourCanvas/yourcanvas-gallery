@@ -1,0 +1,20 @@
+{
+  "name": "Statuspagina",
+  "about": "Of een dienst zoals GitHub werkt, volgens zijn statuspagina.",
+  "via": "Atlassian Statuspage",
+  "settings": {
+    "page": {
+      "description": "Het adres van de statuspagina, zoals https://www.githubstatus.com. Een pagina gemaakt met Statuspage, of een die net zo antwoordt."
+    }
+  },
+  "operations": {
+    "status.now": {
+      "title": "Hoe de dienst er nu voor staat",
+      "sends": "Your Canvas vraagt de statuspagina die je gaf om haar overzicht. Die site ziet je internetadres, verder gaat er niets mee."
+    },
+    "incidents.list": {
+      "title": "De nieuwste storingen",
+      "sends": "Your Canvas vraagt de statuspagina die je gaf om haar storingen. Die site ziet je internetadres, verder gaat er niets mee."
+    }
+  }
+}

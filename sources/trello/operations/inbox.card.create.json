@@ -1,0 +1,38 @@
+{
+  "id": "inbox.card.create",
+  "title": "Add an Inbox card",
+  "description": "Adds a card to your Inbox.",
+  "effect": "action",
+  "tool": "trelloWriteInbox",
+  "call": {
+    "action": "create"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
+      "desc": {
+        "maxLength": 2048,
+        "type": "string"
+      },
+      "due": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string",
+        "description": "UTC, ISO 8601."
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

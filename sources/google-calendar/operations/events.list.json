@@ -1,0 +1,97 @@
+{
+  "id": "events.list",
+  "title": "List events",
+  "description": "Events on your Google Calendar, defaulting to the start of today through the 30 days after in your time zone, ordered by start time ascending. Give a calendarId for another calendar you own or subscribe to, or startTime and endTime for another range.",
+  "effect": "read",
+  "tool": "list_events",
+  "args": {
+    "calendarId": "{input.calendarId}",
+    "startTime": { "$if": "{input.startTime}", "then": "{input.startTime}", "else": "{days.0.start}" },
+    "endTime": { "$if": "{input.endTime}", "then": "{input.endTime}", "else": "{days.30.end}" },
+    "eventType": "{input.eventType}",
+    "fullText": "{input.fullText}",
+    "orderBy": { "$if": "{input.orderBy}", "then": "{input.orderBy}", "else": "startTime" },
+    "pageSize": { "$if": "{input.pageSize}", "then": "{input.pageSize}", "else": 100 },
+    "timeZone": "{input.timeZone}"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "calendarId": { "type": "string", "minLength": 1, "maxLength": 320, "description": "Calendar ID (email address). Primary calendar when left out." },
+      "startTime": { "type": "string", "minLength": 10, "maxLength": 64, "description": "Lower bound of the time range as an ISO 8601 timestamp (for example 2026-12-10T00:00:00 or with a UTC offset). Start of today in your time zone when left out." },
+      "endTime": { "type": "string", "minLength": 10, "maxLength": 64, "description": "Upper bound of the time range as an ISO 8601 timestamp. End of the day thirty days from today in your time zone when left out." },
+      "eventType": {
+        "type": "array",
+        "maxItems": 7,
+        "items": { "enum": ["DEFAULT", "OUT_OF_OFFICE", "FOCUS_TIME", "WORKING_LOCATION", "BIRTHDAY", "FROM_GMAIL"] },
+        "description": "Event types to include. Defaults to regular, out-of-office, focus-time and Gmail events."
+      },
+      "fullText": { "type": "string", "minLength": 1, "maxLength": 500, "description": "Case-insensitive words that must appear in the title, description, location or attendees." },
+      "orderBy": { "enum": ["default", "startTime", "startTimeDesc", "lastModified"], "description": "Sort order. Start time ascending when left out." },
+      "pageSize": { "type": "integer", "minimum": 1, "maximum": 250, "description": "Events per page, at most 250. A hundred when left out." },
+      "timeZone": { "type": "string", "minLength": 1, "maxLength": 64, "description": "IANA time zone for timezone-less startTime and endTime. Your calendar's own zone when left out." }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "calendar": { "type": ["string", "null"], "description": "The calendar's title." },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string" },
+            "start": { "type": "string", "format": "date-time", "minLength": 1 },
+            "end": { "type": "string", "format": "date-time", "minLength": 1 },
+            "where": { "type": "string" },
+            "notes": { "type": "string" },
+            "status": { "type": "string" },
+            "eventType": { "type": "string" },
+            "availability": { "type": "string" },
+            "link": { "type": ["string", "null"] },
+            "organizer": { "type": ["string", "null"] },
+            "organizerEmail": { "type": ["string", "null"] },
+            "recurringEventId": { "type": ["string", "null"] }
+          },
+          "required": ["id", "title", "start", "end", "where", "notes", "status", "eventType", "availability", "link", "organizer", "organizerEmail", "recurringEventId"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["calendar", "items"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "more": { "from": "nextPageToken", "arg": "pageToken" },
+  "map": {
+    "calendar": { "path": "summary", "type": "text", "default": null },
+    "items": {
+      "path": "events",
+      "default": [],
+      "each": {
+        "id": { "path": "id", "type": "text" },
+        "title": { "path": "summary", "type": "text", "default": "" },
+        "start": [{ "path": "start.dateTime", "type": "date" }, { "path": "start.date", "type": "date" }],
+        "end": [{ "path": "end.dateTime", "type": "date" }, { "path": "end.date", "type": "date" }],
+        "where": { "path": "location", "type": "text", "default": "" },
+        "notes": { "path": "description", "type": "markup", "default": "" },
+        "status": { "path": "status", "type": "text", "default": "confirmed" },
+        "eventType": { "path": "eventType", "type": "text", "default": "DEFAULT" },
+        "availability": { "path": "availability", "type": "text", "default": "AVAILABILITY_BUSY" },
+        "link": [
+          { "path": "conferenceData.videoEntryPoint.uri", "type": "url" },
+          { "path": "htmlLink", "type": "url", "default": null }
+        ],
+        "organizer": [
+          { "path": "organizer.displayName", "type": "text" },
+          { "path": "organizer.email", "type": "text", "default": null }
+        ],
+        "organizerEmail": { "path": "organizer.email", "type": "text", "default": null },
+        "recurringEventId": { "path": "recurringEventId", "type": "text", "default": null }
+      }
+    }
+  }
+}

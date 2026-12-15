@@ -1,0 +1,345 @@
+{
+  "id": "board.info",
+  "title": "Board details",
+  "description": "Reads metadata, columns, groups, owners and views for a monday.com board.",
+  "effect": "read",
+  "tool": "get_board_info",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The id of the board to get information for"
+      },
+      "includeKnowledge": {
+        "description": "Optional. Returns generated business context - workflow and status meanings, column purposes, people roles, related boards. Set it when you must interpret the board, e.g. pick a status from the user's intent rather than an exact label name. Leave it off for structural lookups. Adds latency and may be null while being generated. Defaults to false.",
+        "type": "boolean"
+      },
+      "includeSubscribers": {
+        "description": "Optional. Set to true to also return the board subscribers and team subscribers (id and name). Subscribers include both people and AI agents subscribed to the board (agents appear with their agent user id). Omitted by default because the subscriber list can be long on large boards. Defaults to false.",
+        "type": "boolean"
+      },
+      "filters": {
+        "description": "Optional response-shaping filters for large boards. Omit to return the full board info payload.",
+        "type": "object",
+        "properties": {
+          "views": {
+            "description": "Optional view selection controls.",
+            "type": "object",
+            "properties": {
+              "ids": {
+                "description": "Optional. Restrict returned views to these view ids.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "names": {
+                "description": "Optional. Restrict returned views to these view names (case-insensitive). Only the matching views are returned.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "only": {
+                "description": "Optional. When true, omit columns and return only views plus the board metadata needed around them.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "columns": {
+            "description": "Optional column selection controls.",
+            "type": "object",
+            "properties": {
+              "ids": {
+                "description": "Optional. Restrict returned columns to these column ids.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "only": {
+                "description": "Optional. When true, omit views and return only columns plus the board metadata needed around them.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "board": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "board_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "permissions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "hierarchy_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "item_terminology": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "items_count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "items_limit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "creator": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "workspace": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {}
+            }
+          },
+          "board_folder_id": {},
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "settings": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {}
+                },
+                "revision": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "owners": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "team_owners": {
+            "type": "array",
+            "items": {}
+          },
+          "tags": {
+            "type": "array",
+            "items": {}
+          },
+          "top_group": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "views": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      }
+    },
+    "required": [
+      "board"
+    ]
+  },
+  "extract": "structured"
+}

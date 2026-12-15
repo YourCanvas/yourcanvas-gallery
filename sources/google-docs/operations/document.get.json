@@ -1,0 +1,946 @@
+{
+  "id": "document.get",
+  "title": "Read a document",
+  "description": "Reads a Google Docs document by its ID, returning its title, revision, tabs (including nested child tabs up to three levels deep) and first-tab body blocks with paragraph styles and text runs. Each top-level block gives its first 14 text runs as run1 to run14, its trimmed first run as text, and every run with bold, italic and link details in runs.",
+  "effect": "read",
+  "tool": "read_doc",
+  "input": {
+    "type": "object",
+    "properties": {
+      "documentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The document's ID, the part of its address between /d/ and the next slash."
+      }
+    },
+    "required": [
+      "documentId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "documentId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string"
+      },
+      "revisionId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "blocks": {
+        "type": "array",
+        "description": "Body structural elements of the first tab, or the document body when tabs are absent.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "startIndex": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "endIndex": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "style": {
+              "type": "string"
+            },
+            "headingId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "run1": {
+              "type": "string"
+            },
+            "run2": {
+              "type": "string"
+            },
+            "run3": {
+              "type": "string"
+            },
+            "run4": {
+              "type": "string"
+            },
+            "run5": {
+              "type": "string"
+            },
+            "run6": {
+              "type": "string"
+            },
+            "run7": {
+              "type": "string"
+            },
+            "run8": {
+              "type": "string"
+            },
+            "run9": {
+              "type": "string"
+            },
+            "run10": {
+              "type": "string"
+            },
+            "run11": {
+              "type": "string"
+            },
+            "run12": {
+              "type": "string"
+            },
+            "run13": {
+              "type": "string"
+            },
+            "run14": {
+              "type": "string"
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "bold": {
+                    "type": "boolean"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "link": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "bold",
+                  "italic",
+                  "link"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "startIndex",
+            "endIndex",
+            "style",
+            "headingId",
+            "text",
+            "run1",
+            "run2",
+            "run3",
+            "run4",
+            "run5",
+            "run6",
+            "run7",
+            "run8",
+            "run9",
+            "run10",
+            "run11",
+            "run12",
+            "run13",
+            "run14",
+            "runs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "tabs": {
+        "type": "array",
+        "description": "All tabs in the document, including nested childTabs up to three levels deep, each with its tabId, title, index and body blocks.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tabId": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "index": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "startIndex": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "endIndex": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "style": {
+                    "type": "string"
+                  },
+                  "headingId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "runs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "bold": {
+                          "type": "boolean"
+                        },
+                        "italic": {
+                          "type": "boolean"
+                        },
+                        "link": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "bold",
+                        "italic",
+                        "link"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "startIndex",
+                  "endIndex",
+                  "style",
+                  "headingId",
+                  "text",
+                  "runs"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "childTabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "tabId": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "blocks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "startIndex": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "endIndex": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "style": {
+                          "type": "string"
+                        },
+                        "headingId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "runs": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "bold": {
+                                "type": "boolean"
+                              },
+                              "italic": {
+                                "type": "boolean"
+                              },
+                              "link": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "text",
+                              "bold",
+                              "italic",
+                              "link"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "startIndex",
+                        "endIndex",
+                        "style",
+                        "headingId",
+                        "text",
+                        "runs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "childTabs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "tabId": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "index": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "blocks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "startIndex": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "endIndex": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "style": {
+                                "type": "string"
+                              },
+                              "headingId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "runs": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "bold": {
+                                      "type": "boolean"
+                                    },
+                                    "italic": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "text",
+                                    "bold",
+                                    "italic",
+                                    "link"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "startIndex",
+                              "endIndex",
+                              "style",
+                              "headingId",
+                              "text",
+                              "runs"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "tabId",
+                        "title",
+                        "index",
+                        "blocks"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "tabId",
+                  "title",
+                  "index",
+                  "blocks",
+                  "childTabs"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "tabId",
+            "title",
+            "index",
+            "blocks",
+            "childTabs"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "documentId",
+      "title",
+      "revisionId",
+      "url",
+      "blocks",
+      "tabs"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "documentId": {
+      "path": "content.documentId",
+      "type": "text"
+    },
+    "title": {
+      "path": "content.title",
+      "type": "text",
+      "default": ""
+    },
+    "revisionId": {
+      "path": "content.revisionId",
+      "type": "text",
+      "default": null
+    },
+    "url": [
+      {
+        "path": "content.url",
+        "type": "url"
+      },
+      {
+        "path": "content.documentUrl",
+        "type": "url"
+      },
+      {
+        "path": "content.webViewLink",
+        "type": "url",
+        "default": null
+      }
+    ],
+    "blocks": [
+      {
+        "path": "content.tabs.0.documentTab.body.content",
+        "each": {
+          "startIndex": {
+            "path": "startIndex",
+            "default": null
+          },
+          "endIndex": {
+            "path": "endIndex",
+            "default": null
+          },
+          "style": {
+            "path": "paragraph.paragraphStyle.namedStyleType",
+            "type": "text",
+            "default": ""
+          },
+          "headingId": {
+            "path": "paragraph.paragraphStyle.headingId",
+            "type": "text",
+            "default": null
+          },
+          "text": {
+            "path": "paragraph.elements.0.textRun.content",
+            "type": "text",
+            "default": ""
+          },
+          "run1": {
+            "path": "paragraph.elements.0.textRun.content",
+            "default": ""
+          },
+          "run2": {
+            "path": "paragraph.elements.1.textRun.content",
+            "default": ""
+          },
+          "run3": {
+            "path": "paragraph.elements.2.textRun.content",
+            "default": ""
+          },
+          "run4": {
+            "path": "paragraph.elements.3.textRun.content",
+            "default": ""
+          },
+          "run5": {
+            "path": "paragraph.elements.4.textRun.content",
+            "default": ""
+          },
+          "run6": {
+            "path": "paragraph.elements.5.textRun.content",
+            "default": ""
+          },
+          "run7": {
+            "path": "paragraph.elements.6.textRun.content",
+            "default": ""
+          },
+          "run8": {
+            "path": "paragraph.elements.7.textRun.content",
+            "default": ""
+          },
+          "run9": {
+            "path": "paragraph.elements.8.textRun.content",
+            "default": ""
+          },
+          "run10": {
+            "path": "paragraph.elements.9.textRun.content",
+            "default": ""
+          },
+          "run11": {
+            "path": "paragraph.elements.10.textRun.content",
+            "default": ""
+          },
+          "run12": {
+            "path": "paragraph.elements.11.textRun.content",
+            "default": ""
+          },
+          "run13": {
+            "path": "paragraph.elements.12.textRun.content",
+            "default": ""
+          },
+          "run14": {
+            "path": "paragraph.elements.13.textRun.content",
+            "default": ""
+          },
+          "runs": {
+            "path": "paragraph.elements",
+            "default": [],
+            "each": {
+              "text": {
+                "path": "textRun.content",
+                "default": ""
+              },
+              "bold": {
+                "path": "textRun.textStyle.bold",
+                "default": false
+              },
+              "italic": {
+                "path": "textRun.textStyle.italic",
+                "default": false
+              },
+              "link": {
+                "path": "textRun.textStyle.link.url",
+                "type": "url",
+                "default": null
+              }
+            }
+          }
+        }
+      },
+      {
+        "path": "content.body.content",
+        "default": [],
+        "each": {
+          "startIndex": {
+            "path": "startIndex",
+            "default": null
+          },
+          "endIndex": {
+            "path": "endIndex",
+            "default": null
+          },
+          "style": {
+            "path": "paragraph.paragraphStyle.namedStyleType",
+            "type": "text",
+            "default": ""
+          },
+          "headingId": {
+            "path": "paragraph.paragraphStyle.headingId",
+            "type": "text",
+            "default": null
+          },
+          "text": {
+            "path": "paragraph.elements.0.textRun.content",
+            "type": "text",
+            "default": ""
+          },
+          "run1": {
+            "path": "paragraph.elements.0.textRun.content",
+            "default": ""
+          },
+          "run2": {
+            "path": "paragraph.elements.1.textRun.content",
+            "default": ""
+          },
+          "run3": {
+            "path": "paragraph.elements.2.textRun.content",
+            "default": ""
+          },
+          "run4": {
+            "path": "paragraph.elements.3.textRun.content",
+            "default": ""
+          },
+          "run5": {
+            "path": "paragraph.elements.4.textRun.content",
+            "default": ""
+          },
+          "run6": {
+            "path": "paragraph.elements.5.textRun.content",
+            "default": ""
+          },
+          "run7": {
+            "path": "paragraph.elements.6.textRun.content",
+            "default": ""
+          },
+          "run8": {
+            "path": "paragraph.elements.7.textRun.content",
+            "default": ""
+          },
+          "run9": {
+            "path": "paragraph.elements.8.textRun.content",
+            "default": ""
+          },
+          "run10": {
+            "path": "paragraph.elements.9.textRun.content",
+            "default": ""
+          },
+          "run11": {
+            "path": "paragraph.elements.10.textRun.content",
+            "default": ""
+          },
+          "run12": {
+            "path": "paragraph.elements.11.textRun.content",
+            "default": ""
+          },
+          "run13": {
+            "path": "paragraph.elements.12.textRun.content",
+            "default": ""
+          },
+          "run14": {
+            "path": "paragraph.elements.13.textRun.content",
+            "default": ""
+          },
+          "runs": {
+            "path": "paragraph.elements",
+            "default": [],
+            "each": {
+              "text": {
+                "path": "textRun.content",
+                "default": ""
+              },
+              "bold": {
+                "path": "textRun.textStyle.bold",
+                "default": false
+              },
+              "italic": {
+                "path": "textRun.textStyle.italic",
+                "default": false
+              },
+              "link": {
+                "path": "textRun.textStyle.link.url",
+                "type": "url",
+                "default": null
+              }
+            }
+          }
+        }
+      }
+    ],
+    "tabs": {
+      "path": "content.tabs",
+      "default": [],
+      "each": {
+        "tabId": {
+          "path": "tabProperties.tabId",
+          "type": "text",
+          "default": ""
+        },
+        "title": {
+          "path": "tabProperties.title",
+          "type": "text",
+          "default": ""
+        },
+        "index": {
+          "path": "tabProperties.index",
+          "default": null
+        },
+        "blocks": {
+          "path": "documentTab.body.content",
+          "default": [],
+          "each": {
+            "startIndex": {
+              "path": "startIndex",
+              "default": null
+            },
+            "endIndex": {
+              "path": "endIndex",
+              "default": null
+            },
+            "style": {
+              "path": "paragraph.paragraphStyle.namedStyleType",
+              "type": "text",
+              "default": ""
+            },
+            "headingId": {
+              "path": "paragraph.paragraphStyle.headingId",
+              "type": "text",
+              "default": null
+            },
+            "text": {
+              "path": "paragraph.elements.0.textRun.content",
+              "type": "text",
+              "default": ""
+            },
+            "runs": {
+              "path": "paragraph.elements",
+              "default": [],
+              "each": {
+                "text": {
+                  "path": "textRun.content",
+                  "default": ""
+                },
+                "bold": {
+                  "path": "textRun.textStyle.bold",
+                  "default": false
+                },
+                "italic": {
+                  "path": "textRun.textStyle.italic",
+                  "default": false
+                },
+                "link": {
+                  "path": "textRun.textStyle.link.url",
+                  "type": "url",
+                  "default": null
+                }
+              }
+            }
+          }
+        },
+        "childTabs": {
+          "path": "childTabs",
+          "default": [],
+          "each": {
+            "tabId": {
+              "path": "tabProperties.tabId",
+              "type": "text",
+              "default": ""
+            },
+            "title": {
+              "path": "tabProperties.title",
+              "type": "text",
+              "default": ""
+            },
+            "index": {
+              "path": "tabProperties.index",
+              "default": null
+            },
+            "blocks": {
+              "path": "documentTab.body.content",
+              "default": [],
+              "each": {
+                "startIndex": {
+                  "path": "startIndex",
+                  "default": null
+                },
+                "endIndex": {
+                  "path": "endIndex",
+                  "default": null
+                },
+                "style": {
+                  "path": "paragraph.paragraphStyle.namedStyleType",
+                  "type": "text",
+                  "default": ""
+                },
+                "headingId": {
+                  "path": "paragraph.paragraphStyle.headingId",
+                  "type": "text",
+                  "default": null
+                },
+                "text": {
+                  "path": "paragraph.elements.0.textRun.content",
+                  "type": "text",
+                  "default": ""
+                },
+                "runs": {
+                  "path": "paragraph.elements",
+                  "default": [],
+                  "each": {
+                    "text": {
+                      "path": "textRun.content",
+                      "default": ""
+                    },
+                    "bold": {
+                      "path": "textRun.textStyle.bold",
+                      "default": false
+                    },
+                    "italic": {
+                      "path": "textRun.textStyle.italic",
+                      "default": false
+                    },
+                    "link": {
+                      "path": "textRun.textStyle.link.url",
+                      "type": "url",
+                      "default": null
+                    }
+                  }
+                }
+              }
+            },
+            "childTabs": {
+              "path": "childTabs",
+              "default": [],
+              "each": {
+                "tabId": {
+                  "path": "tabProperties.tabId",
+                  "type": "text",
+                  "default": ""
+                },
+                "title": {
+                  "path": "tabProperties.title",
+                  "type": "text",
+                  "default": ""
+                },
+                "index": {
+                  "path": "tabProperties.index",
+                  "default": null
+                },
+                "blocks": {
+                  "path": "documentTab.body.content",
+                  "default": [],
+                  "each": {
+                    "startIndex": {
+                      "path": "startIndex",
+                      "default": null
+                    },
+                    "endIndex": {
+                      "path": "endIndex",
+                      "default": null
+                    },
+                    "style": {
+                      "path": "paragraph.paragraphStyle.namedStyleType",
+                      "type": "text",
+                      "default": ""
+                    },
+                    "headingId": {
+                      "path": "paragraph.paragraphStyle.headingId",
+                      "type": "text",
+                      "default": null
+                    },
+                    "text": {
+                      "path": "paragraph.elements.0.textRun.content",
+                      "type": "text",
+                      "default": ""
+                    },
+                    "runs": {
+                      "path": "paragraph.elements",
+                      "default": [],
+                      "each": {
+                        "text": {
+                          "path": "textRun.content",
+                          "default": ""
+                        },
+                        "bold": {
+                          "path": "textRun.textStyle.bold",
+                          "default": false
+                        },
+                        "italic": {
+                          "path": "textRun.textStyle.italic",
+                          "default": false
+                        },
+                        "link": {
+                          "path": "textRun.textStyle.link.url",
+                          "type": "url",
+                          "default": null
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

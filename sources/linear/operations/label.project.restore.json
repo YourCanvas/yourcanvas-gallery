@@ -1,0 +1,26 @@
+{
+  "id": "label.project.restore",
+  "title": "Restore a project label",
+  "description": "Restores a retired project label.",
+  "effect": "action",
+  "tool": "restore_project_label",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Label or label group ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

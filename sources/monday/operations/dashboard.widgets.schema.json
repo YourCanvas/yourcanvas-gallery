@@ -1,0 +1,39 @@
+{
+  "id": "dashboard.widgets.schema",
+  "title": "Dashboard widget schemas",
+  "description": "Reads JSON Schema definitions for monday.com dashboard widget types.",
+  "effect": "read",
+  "tool": "all_widgets_schema",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

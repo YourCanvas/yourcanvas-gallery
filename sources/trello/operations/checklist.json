@@ -1,0 +1,89 @@
+{
+  "id": "checklist",
+  "title": "A checklist",
+  "description": "One checklist with all its items.",
+  "effect": "read",
+  "tool": "trelloReadChecklist",
+  "call": {
+    "action": "get"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "checklistId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      }
+    },
+    "required": [
+      "checklistId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "checkItems": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "due": {},
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "member": {},
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "position": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "state": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "checkItems"
+    ]
+  },
+  "extract": "text-json"
+}

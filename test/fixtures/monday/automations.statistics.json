@@ -1,0 +1,11 @@
+{
+  "message": "Totals (account-wide): success=0, failure=0, total=0.",
+  "scope": "account-wide",
+  "breakdown": "totals",
+  "statistics": {
+    "id": "account-trigger-statistics",
+    "success": 0,
+    "failure": 0,
+    "total": 0
+  }
+}

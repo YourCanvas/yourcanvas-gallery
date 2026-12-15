@@ -1,0 +1,11 @@
+{
+  "name": "Aardbevingen",
+  "about": "Recente aardbevingen bij elke plek ter wereld, en hoe zwaar ze waren.",
+  "via": "open data van EMSC",
+  "operations": {
+    "quakes.list": {
+      "title": "Aardbevingen bij een plaats",
+      "sends": "De coördinaten van je plaats, afgekapt op twee decimalen (zo'n kilometer), en de afstand gaan naar de SeismicPortal van het EMSC (www.seismicportal.eu), die ze samen met je internetadres ziet."
+    }
+  }
+}

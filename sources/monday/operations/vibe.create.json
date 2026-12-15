@@ -1,0 +1,78 @@
+{
+  "id": "vibe.create",
+  "title": "Create a Vibe app",
+  "description": "Creates a new monday.com Vibe app from a plain-language prompt.",
+  "effect": "action",
+  "tool": "vibe_create",
+  "input": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Natural-language description of the app to build",
+        "maxLength": 16384
+      },
+      "variant": {
+        "type": "string",
+        "enum": [
+          "board_view",
+          "item_view",
+          "vibe_item_view",
+          "object",
+          "vibe_dashboard_widget",
+          "object_fullstack",
+          "monday_campaigns"
+        ],
+        "description": "App variant.",
+        "default": "object"
+      },
+      "workspace_id": {
+        "type": "string",
+        "pattern": "^[1-9]\\d*$",
+        "description": "Workspace ID to create the app in (you must have create permissions on it). Omit to use the default Vibe workspace. Board-hosted variants (board_view, vibe_item_view, vibe_dashboard_widget) live on their host board — there this only sets where auto-created boards go.",
+        "maxLength": 16384
+      },
+      "board_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "maxItems": 50,
+        "description": "Existing board IDs to connect (they must exist and you must have edit access). For multi-board variants (object, object_fullstack) these are connected as data sources. the number allowed depends on your account tier. For single-board variants (board_view, vibe_dashboard_widget, item views) provide one board id, used as the host board. Omit to have a new..."
+      },
+      "view_id": {
+        "type": "string",
+        "description": "ID of the dashboard, or of a board's dashboard view, that hosts the widget — required for vibe_dashboard_widget, together with the board_id the widget reads from. Not a workspace, board, widget or table view id.",
+        "maxLength": 16384
+      },
+      "model": {
+        "type": "string",
+        "enum": [
+          "GEMINI_4_HYDROGEN",
+          "GEMINI_4_NEON",
+          "CLAUDE_5_5_SONNET",
+          "CLAUDE_OPUS_5_5",
+          "GPT_6_2_SOL"
+        ],
+        "description": "LLM model for code generation, one of the models the Vibe editor offers. Set it only when the user explicitly asks for a specific model. otherwise omit it for automatic selection. The account admin's AI vendor policy may block some vendors - a blocked model fails with MODEL_UNAVAILABLE and lists the models available to you in details.available_models."
+      },
+      "wait_seconds": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 45,
+        "description": "Seconds to wait for the build turn (0-45, default 0). See the tool description for turn_status."
+      }
+    },
+    "required": [
+      "prompt"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

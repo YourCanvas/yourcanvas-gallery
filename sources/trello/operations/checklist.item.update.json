@@ -1,0 +1,94 @@
+{
+  "id": "checklist.item.update",
+  "title": "Tick or change a checklist item",
+  "description": "Ticks an item off or back on, renames it, moves it, or moves it to another checklist on the same card.",
+  "effect": "action",
+  "tool": "trelloWriteChecklist",
+  "call": {
+    "action": "update_item"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "checklistId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "itemId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "checked": {
+        "type": "boolean"
+      },
+      "text": {
+        "maxLength": 16384,
+        "minLength": 1,
+        "type": "string"
+      },
+      "pos": {
+        "anyOf": [
+          {
+            "const": "top",
+            "type": "string"
+          },
+          {
+            "const": "bottom",
+            "type": "string"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "toChecklistId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      }
+    },
+    "required": [
+      "checklistId",
+      "itemId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "due": {},
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "member": {},
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "state": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

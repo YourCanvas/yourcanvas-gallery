@@ -1,0 +1,82 @@
+{
+  "id": "brain.upload.complete",
+  "title": "Complete a Brain file upload",
+  "description": "Finalizes a multipart ClickUp Brain file upload.",
+  "effect": "action",
+  "tool": "clickup_complete_brain_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "upload": {
+        "type": "object",
+        "properties": {
+          "room_id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "root_comment_id": {
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^[1-9]\\d*$"
+          },
+          "upload_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+          },
+          "attachment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "room_id",
+          "upload_id",
+          "attachment_id"
+        ],
+        "additionalProperties": false
+      },
+      "parts": {
+        "minItems": 1,
+        "maxItems": 10000,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "part_number": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "etag": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "part_number",
+            "etag"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "upload",
+      "parts"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

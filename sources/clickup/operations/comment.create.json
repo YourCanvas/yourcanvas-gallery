@@ -1,0 +1,62 @@
+{
+  "id": "comment.create",
+  "title": "Add a comment",
+  "description": "Adds a comment or threaded reply on a task, list or view.",
+  "effect": "action",
+  "tool": "clickup_create_comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "entity_type": {
+        "default": "task",
+        "description": "Entity type to comment on. Use with entity_id.",
+        "type": "string",
+        "enum": [
+          "task",
+          "list",
+          "view"
+        ]
+      },
+      "entity_id": {
+        "type": "string",
+        "description": "ID of the entity to comment on.",
+        "maxLength": 16384
+      },
+      "comment_text": {
+        "type": "string",
+        "maxLength": 40000,
+        "description": "Comment content. Supports Markdown formatting. To @mention a user, write a markdown link [@Name](#user_mention#user_id) inline, e.g. 'Hey [@Jane](#user_mention#81344), please review' — user_id MUST be a numeric ClickUp user id from clickup_resolve_assignees (the display name is resolved server-side). A GitHub pull request URL written bare or as [url](url) shows as a live pull request chip; [tit..."
+      },
+      "reply_to_id": {
+        "type": "string",
+        "description": "ID of a parent comment to reply to. When provided, the comment is posted as a threaded reply instead of a top-level comment.",
+        "maxLength": 16384
+      },
+      "notify_all": {
+        "type": "boolean",
+        "description": "Whether to notify all assignees. Default is false."
+      },
+      "assignee": {
+        "description": "User to assign the comment to: user ID, email, username, or \"me\" (resolved automatically).",
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "comment_text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,172 @@
+{
+  "id": "notifications.list",
+  "title": "List your notifications",
+  "description": "Your notifications, newest first, as X lists them under All. Each gives what happened in X's words (\"Recent post from …\", \"New notifications for posts from …\"), the post it is about with its text and first picture where there is one, who (the first picture of a person), when, and the link. Reading them does not mark them seen. It scrolls until it has the number you asked for, or for at most half a minute.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      }
+    },
+    "required": [
+      "limit"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "link": {
+              "type": "string",
+              "pattern": "^https://x\\.com/",
+              "description": "Where the notification leads: a post, or X's own page of it."
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9]+$",
+              "description": "The post's id when it is about a post, as post.thread takes it; null otherwise."
+            },
+            "handle": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The post's author's handle when it is about a post; null otherwise."
+            },
+            "summary": {
+              "type": "string",
+              "description": "What happened, in X's words and language, without its time."
+            },
+            "text": {
+              "type": "string",
+              "description": "The post's text, cut where X cuts it; empty when there is none."
+            },
+            "created": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When: a moment, or a date alone where X shows only the day; null when the page shows neither."
+            },
+            "avatar": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The first person's picture, as a picture's id the app shows; null when the page did not load one."
+            },
+            "image": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The post's first picture, or a video's still, as a picture's id the app shows; null when it has none."
+            }
+          },
+          "required": [
+            "link",
+            "id",
+            "handle",
+            "summary",
+            "text",
+            "created",
+            "avatar",
+            "image"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/notifications"
+    },
+    {
+      "wait": "main li[data-index] > div[role='link'][data-href], main section > div > div > h2"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "main li[data-index] > div[role='link'][data-href]",
+          "each": {
+            "link": {
+              "get": "@data-href",
+              "type": "url"
+            },
+            "id": {
+              "get": "@data-href",
+              "after": "/status/",
+              "default": null
+            },
+            "handle": {
+              "self": "[data-href*='/status/']",
+              "get": "@data-href",
+              "after": "/",
+              "before": "/status/",
+              "default": null
+            },
+            "summary": {
+              "css": "div[dir='auto']:not([lang])",
+              "without": "span[aria-hidden='true'], span:has(> span[dir='auto'][id])",
+              "default": ""
+            },
+            "text": {
+              "css": "div[dir='auto'][lang]",
+              "without": "button",
+              "default": ""
+            },
+            "created": {
+              "css": "div[dir='auto']:not([lang]) span[dir='auto'][id]",
+              "type": "date",
+              "default": null
+            },
+            "avatar": {
+              "css": "div.x-avatar img[src^='https://pbs.twimg.com/']",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "image": {
+              "css": "img[src^='https://pbs.twimg.com/media/'], img[src^='https://pbs.twimg.com/amplify_video_thumb/'], img[src^='https://pbs.twimg.com/ext_tw_video_thumb/']",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "notifications"
+    }
+  ],
+  "returns": "notifications",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "main",
+    "key": "link"
+  },
+  "empty": {
+    "selector": "main section > div > div > h2"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

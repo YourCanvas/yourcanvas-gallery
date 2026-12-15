@@ -1,0 +1,27 @@
+{
+  "message": "Updates retrieved",
+  "items": [
+    {
+      "item_id": "6001004",
+      "url": "https://harbor-studio.monday.com/boards/8001002/pulses/6001004",
+      "updates": [
+        {
+          "id": "5001001",
+          "text_body": "Reviewed responsive breakpoints with design.",
+          "created_at": "2026-12-10T20:02:14.000Z",
+          "updated_at": "2026-12-10T20:02:14.000Z",
+          "creator": {
+            "id": "9001001",
+            "name": "Robin van Dijk"
+          },
+          "item_id": "6001004"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 25
+  }
+}

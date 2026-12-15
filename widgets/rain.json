@@ -1,0 +1,452 @@
+{
+  "format": 11,
+  "id": "rain",
+  "version": 3,
+  "group": "day",
+  "wall": "misty-forest",
+  "name": "Rain",
+  "line": "When rain comes where you are, and how much falls hour by hour over the next twelve hours, fresh every hour.",
+  "taskName": "Rain",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place",
+      "pick": "Pick your place",
+      "sample": {
+        "name": "Utrecht",
+        "region": "Utrecht",
+        "country": "Netherlands",
+        "latitude": 52.09,
+        "longitude": 5.12
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "forecast",
+      "source": "weather",
+      "operation": "forecast.hours",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        },
+        "hours": 24
+      }
+    },
+    {
+      "id": "wet",
+      "list": {
+        "from": [
+          {
+            "$from": "forecast",
+            "items": "hours"
+          }
+        ],
+        "where": [
+          {
+            "field": "rain",
+            "above": 0.1
+          }
+        ],
+        "orderBy": {
+          "field": "at",
+          "dir": "asc"
+        },
+        "limit": 1
+      }
+    },
+    {
+      "id": "total",
+      "list": {
+        "from": [
+          {
+            "$from": "forecast",
+            "items": "hours"
+          }
+        ],
+        "totals": {
+          "rain": {
+            "sum": "rain"
+          }
+        },
+        "limit": 1
+      }
+    }
+  ],
+  "tile": {
+    "label": "Rain",
+    "sub": "{place.name}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "head",
+          "parts": [
+            "Rain from ",
+            {
+              "$from": "wet",
+              "path": "items",
+              "first": "at",
+              "as": "time"
+            }
+          ],
+          "lines": 1,
+          "when": {
+            "on": {
+              "count": {
+                "$from": "wet",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          },
+          "key": "text"
+        },
+        {
+          "type": "text",
+          "role": "head",
+          "value": "Dry in the coming hours",
+          "lines": 1,
+          "when": {
+            "on": {
+              "count": {
+                "$from": "wet",
+                "path": "items"
+              }
+            },
+            "is": {
+              "equals": 0
+            }
+          },
+          "key": "text"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+            {
+              "$from": "total",
+              "path": "totals.rain",
+              "as": "number",
+              "unit": "millimeter"
+            },
+            " in the coming hours"
+          ],
+          "lines": 1,
+          "priority": "low",
+          "slot": "Total"
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "forecast",
+            "path": "hours"
+          },
+          "value": {
+            "$item": "rain",
+            "as": "number",
+            "unit": "millimeter"
+          },
+          "label": {
+            "$item": "at",
+            "as": "time"
+          },
+          "labels": true,
+          "limit": 12,
+          "tone": {
+            "hi": {
+              "field": "rain",
+              "above": 1
+            }
+          },
+          "grow": true
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "text",
+            "role": "head",
+            "parts": [
+              "Rain from ",
+              {
+                "$from": "wet",
+                "path": "items",
+                "first": "at",
+                "as": "time"
+              }
+            ],
+            "lines": 1,
+            "when": {
+              "on": {
+                "count": {
+                  "$from": "wet",
+                  "path": "items"
+                }
+              },
+              "is": {
+                "above": 0
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "head",
+            "value": "Dry in the coming hours",
+            "lines": 1,
+            "when": {
+              "on": {
+                "count": {
+                  "$from": "wet",
+                  "path": "items"
+                }
+              },
+              "is": {
+                "equals": 0
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              {
+                "$from": "total",
+                "path": "totals.rain",
+                "as": "number",
+                "unit": "millimeter"
+              },
+              " in the coming hours"
+            ],
+            "lines": 1
+          },
+          {
+            "type": "bars",
+            "items": {
+              "$from": "forecast",
+              "path": "hours"
+            },
+            "value": {
+              "$item": "rain",
+              "as": "number",
+              "unit": "millimeter"
+            },
+            "label": {
+              "$item": "at",
+              "as": "time"
+            },
+            "labels": true,
+            "limit": 24,
+            "tone": {
+              "hi": {
+                "field": "rain",
+                "above": 1
+              }
+            }
+          },
+          {
+            "type": "table",
+            "items": {
+              "$from": "forecast",
+              "path": "hours"
+            },
+            "limit": 24,
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No forecast yet",
+            "columns": [
+              {
+                "header": "Time",
+                "value": {
+                  "$item": "at",
+                  "as": "time"
+                }
+              },
+              {
+                "header": "Temp.",
+                "value": {
+                  "$item": "temperature",
+                  "as": "number",
+                  "unit": "celsius"
+                }
+              },
+              {
+                "header": "Rain",
+                "value": {
+                  "$item": "rain",
+                  "as": "number",
+                  "unit": "millimeter"
+                },
+                "tone": {
+                  "hi": {
+                    "field": "rain",
+                    "above": 1
+                  }
+                }
+              },
+              {
+                "header": "Wind",
+                "value": {
+                  "$item": "windSpeed",
+                  "as": "number",
+                  "unit": "meter-per-second"
+                },
+                "priority": "low"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "forecast": {
+      "hours": [
+        {
+          "at": "2026-12-05T08:00:00Z",
+          "temperature": 6,
+          "windSpeed": 3.2,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T09:00:00Z",
+          "temperature": 6,
+          "windSpeed": 3.8,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T10:00:00Z",
+          "temperature": 7,
+          "windSpeed": 4.1,
+          "symbol": "partlycloudy_day",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T11:00:00Z",
+          "temperature": 7,
+          "windSpeed": 4.6,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T12:00:00Z",
+          "temperature": 8,
+          "windSpeed": 5.2,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T13:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.4,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T14:00:00Z",
+          "temperature": 9,
+          "windSpeed": 3.2,
+          "symbol": "lightrain",
+          "rain": 0.3
+        },
+        {
+          "at": "2026-12-05T15:00:00Z",
+          "temperature": 9,
+          "windSpeed": 3.8,
+          "symbol": "rain",
+          "rain": 0.9
+        },
+        {
+          "at": "2026-12-05T16:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.1,
+          "symbol": "heavyrain",
+          "rain": 1.6
+        },
+        {
+          "at": "2026-12-05T17:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.6,
+          "symbol": "rain",
+          "rain": 1.2
+        },
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "temperature": 7,
+          "windSpeed": 5.2,
+          "symbol": "lightrain",
+          "rain": 0.6
+        },
+        {
+          "at": "2026-12-05T19:00:00Z",
+          "temperature": 6,
+          "windSpeed": 4.4,
+          "symbol": "lightrain",
+          "rain": 0.2
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Regen",
+      "line": "Wanneer de regen komt waar je bent, en hoeveel er valt per uur in de komende twaalf uur, elk uur vers.",
+      "taskName": "Regen",
+      "settings": {
+        "place": {
+          "label": "Plaats",
+          "pick": "Kies je plaats"
+        }
+      },
+      "tile": {
+        "label": "Regen",
+        "texts": {
+          "view.children.0.parts.0": "Regen vanaf ",
+          "view.children.1.value": "Droog de komende uren",
+          "view.children.2.parts.1": " de komende uren",
+          "detail.view.children.0.parts.0": "Regen vanaf ",
+          "detail.view.children.1.value": "Droog de komende uren",
+          "detail.view.children.2.parts.1": " de komende uren",
+          "detail.view.children.4.columns.0.header": "Tijd",
+          "detail.view.children.4.columns.1.header": "Temp.",
+          "detail.view.children.4.columns.2.header": "Regen",
+          "detail.view.children.4.columns.3.header": "Wind",
+          "detail.view.children.4.more": "nog {n}",
+          "detail.view.children.4.empty": "Nog geen verwachting"
+        }
+      }
+    }
+  }
+}

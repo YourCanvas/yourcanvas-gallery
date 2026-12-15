@@ -1,0 +1,337 @@
+{
+  "format": 9,
+  "id": "package-versions",
+  "version": 1,
+  "group": "work",
+  "wall": "sea-of-cloud",
+  "name": "Package versions",
+  "line": "The newest version of each npm and PyPI package you follow, and when PyPI's came out. New this week is marked. Every three hours.",
+  "taskName": "Package versions",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "settings": {
+    "npm": {
+      "kind": "list",
+      "label": "npm packages",
+      "pick": "Add the npm packages you follow",
+      "max": 10,
+      "default": [],
+      "sample": [
+        "react",
+        "typescript",
+        "vite"
+      ]
+    },
+    "pypi": {
+      "kind": "list",
+      "label": "PyPI projects",
+      "pick": "Add the PyPI projects you follow",
+      "max": 10,
+      "default": [],
+      "sample": [
+        "django",
+        "pydantic",
+        "requests"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "npm",
+      "source": "package-versions",
+      "operation": "npm.latest",
+      "input": {
+        "name": {
+          "$item": "value"
+        }
+      },
+      "each": {
+        "$setting": "npm",
+        "limit": 10
+      }
+    },
+    {
+      "id": "pypi",
+      "source": "package-versions",
+      "operation": "pypi.latest",
+      "input": {
+        "project": {
+          "$item": "value"
+        }
+      },
+      "each": {
+        "$setting": "pypi",
+        "limit": 10
+      }
+    },
+    {
+      "id": "packages",
+      "list": {
+        "from": [
+          {
+            "$from": "npm",
+            "items": "output",
+            "tag": {
+              "registry": "npm"
+            }
+          },
+          {
+            "$from": "pypi",
+            "items": "output",
+            "carry": [
+              {
+                "field": "item",
+                "as": "name"
+              }
+            ],
+            "tag": {
+              "registry": "PyPI"
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "name",
+          "dir": "asc"
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "Packages",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "packages",
+        "path": "items"
+      },
+      "divide": true,
+      "fill": true,
+      "more": "{n} more",
+      "empty": "Add the packages you follow",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 1,
+            "grow": true,
+            "value": {
+              "$item": "name"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "lines": 1,
+            "value": {
+              "$item": "version"
+            },
+            "tone": {
+              "hi": {
+                "field": "published",
+                "after": "now",
+                "days": -7
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "$item": "published",
+              "as": "relative"
+            },
+            "priority": "low",
+            "slot": "Released"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "packages",
+          "path": "items"
+        },
+        "divide": true,
+        "empty": "Add the packages you follow",
+        "columns": [
+          {
+            "header": "Package",
+            "value": {
+              "$item": "name"
+            }
+          },
+          {
+            "header": "Version",
+            "value": {
+              "$item": "version"
+            },
+            "tone": {
+              "hi": {
+                "field": "published",
+                "after": "now",
+                "days": -7
+              }
+            }
+          },
+          {
+            "header": "Released",
+            "value": {
+              "$item": "published",
+              "as": "time"
+            }
+          },
+          {
+            "header": "From",
+            "value": {
+              "$item": "registry"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "npm": [
+      {
+        "item": "react",
+        "output": {
+          "name": "react",
+          "version": "19.3.1",
+          "description": ""
+        }
+      },
+      {
+        "item": "typescript",
+        "output": {
+          "name": "typescript",
+          "version": "7.0.2",
+          "description": ""
+        }
+      },
+      {
+        "item": "vite",
+        "output": {
+          "name": "vite",
+          "version": "8.1.0",
+          "description": ""
+        }
+      }
+    ],
+    "pypi": [
+      {
+        "item": "django",
+        "output": {
+          "version": "5.2.20",
+          "published": "2026-12-02T12:55:05.000Z",
+          "link": "https://pypi.org/project/django/5.2.20/"
+        }
+      },
+      {
+        "item": "pydantic",
+        "output": {
+          "version": "2.14.1",
+          "published": "2026-11-28T09:12:40.000Z",
+          "link": "https://pypi.org/project/pydantic/2.14.1/"
+        }
+      },
+      {
+        "item": "requests",
+        "output": {
+          "version": "2.34.2",
+          "published": "2026-05-14T19:25:26.000Z",
+          "link": "https://pypi.org/project/requests/2.34.2/"
+        }
+      }
+    ],
+    "packages": {
+      "items": [
+        {
+          "name": "django",
+          "registry": "PyPI",
+          "version": "5.2.20",
+          "published": "2026-12-02T12:55:05.000Z"
+        },
+        {
+          "name": "pydantic",
+          "registry": "PyPI",
+          "version": "2.14.1",
+          "published": "2026-11-28T09:12:40.000Z"
+        },
+        {
+          "name": "react",
+          "registry": "npm",
+          "version": "19.3.1"
+        },
+        {
+          "name": "requests",
+          "registry": "PyPI",
+          "version": "2.34.2",
+          "published": "2026-05-14T19:25:26.000Z"
+        },
+        {
+          "name": "typescript",
+          "registry": "npm",
+          "version": "7.0.2"
+        },
+        {
+          "name": "vite",
+          "registry": "npm",
+          "version": "8.1.0"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Pakketversies",
+      "line": "De nieuwste versie van elk npm- en PyPI-pakket dat je volgt, en wanneer die van PyPI uitkwam. Nieuw deze week valt op. Elke drie uur.",
+      "taskName": "Pakketversies",
+      "settings": {
+        "npm": {
+          "label": "npm-pakketten",
+          "pick": "Voeg de npm-pakketten toe die je volgt"
+        },
+        "pypi": {
+          "label": "PyPI-projecten",
+          "pick": "Voeg de PyPI-projecten toe die je volgt"
+        }
+      },
+      "tile": {
+        "label": "Pakketten",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Voeg de pakketten toe die je volgt",
+          "detail.view.empty": "Voeg de pakketten toe die je volgt",
+          "detail.view.columns.0.header": "Pakket",
+          "detail.view.columns.1.header": "Versie",
+          "detail.view.columns.2.header": "Uitgebracht",
+          "detail.view.columns.3.header": "Van"
+        }
+      }
+    }
+  }
+}

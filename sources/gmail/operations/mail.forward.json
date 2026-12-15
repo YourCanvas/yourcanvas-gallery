@@ -1,0 +1,159 @@
+{
+  "id": "mail.forward",
+  "title": "Forward a mail",
+  "description": "Forwards the last mail of one conversation to one to ten addresses, with your text above it. It waits for your approval first. Via browser the engine checks that the last mail is still the one you approved, the recipients and your text on the page before it clicks Send, and opening the conversation marks it read. Via MCP it forwards the mail you approved by its id.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{6,32}$",
+        "description": "The conversation's id, as inbox.list, search.list or sent.list gives it."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The conversation's subject, exactly as the list gives it."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "description": "The sender's address, the fromAddress of inbox.list or search.list."
+      },
+      "messageId": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{6,32}$",
+        "description": "The id of the mail forwarded, the conversation's last, as mail.open gives it (its id). A mail that came in after is not forwarded."
+      },
+      "to": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who it goes to. One to ten mail addresses, separated by commas, each a bare address (sanne@example.com)."
+      },
+      "text": {
+        "type": "string",
+        "maxLength": 20000,
+        "description": "Your text above the forwarded mail. It may be empty."
+      }
+    },
+    "required": [
+      "id",
+      "subject",
+      "fromAddress",
+      "messageId",
+      "to"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "notice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      }
+    },
+    "required": [
+      "notice"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#all/{input.id}"
+    },
+    {
+      "wait": "div[role='main'] span.ams.bkG"
+    },
+    {
+      "click": "div[role='main'] span.ams.bkG"
+    },
+    {
+      "wait": "div[role='main'] div[name='to'] input"
+    },
+    {
+      "fill": "div[role='main'] div[name='to'] input",
+      "value": "{input.to}",
+      "press": "Enter",
+      "entries": true
+    },
+    {
+      "fill": "div[role='main'] div[role='textbox'][contenteditable='true'] > div:first-child, div[role='main'] div[role='textbox'][contenteditable='true']:not(:has(> div))",
+      "value": "{input.text}"
+    },
+    {
+      "click": "div[role='main'] div.T-I.aoO[role='button']",
+      "acts": true
+    },
+    {
+      "wait": "div.vh #link_vsm"
+    },
+    {
+      "extract": {
+        "notice": {
+          "page": "div.vh span.bAq"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "div[role='main'] h2.hP[data-legacy-thread-id='{input.id}']",
+      "input": "subject"
+    },
+    {
+      "selector": "div[role='main'] div[role='list'] > div[role='listitem']:first-child span.gD",
+      "get": "@email",
+      "input": "fromAddress"
+    },
+    {
+      "selector": "div[role='main'] div[role='list'] > div[role='listitem']:last-child div.adn.ads",
+      "get": "@data-legacy-message-id",
+      "input": "messageId"
+    },
+    {
+      "selector": "div[role='main'] div[name='to']",
+      "entries": "div[role='option']",
+      "get": "@data-hovercard-id",
+      "input": "to"
+    },
+    {
+      "selector": "div[role='main'] div[role='textbox'][contenteditable='true']",
+      "without": ".gmail_signature, .gmail_signature_prefix, .gmail_quote",
+      "input": "text"
+    }
+  ],
+  "sendsOut": true,
+  "mcp": {
+    "tool": "forward",
+    "args": {
+      "messageId": "{input.messageId}",
+      "to": { "$split": "{input.to}" },
+      "forwardText": "{input.text}",
+      "includeSignature": true
+    },
+    "extract": "answer",
+    "map": { "notice": { "default": null } }
+  },
+  "confirm": {
+    "operation": "search.list",
+    "input": {
+      "query": "in:sent subject:\"{input.subject}\"",
+      "limit": 100
+    },
+    "pairs": [
+      {
+        "row": "snippet",
+        "input": "text"
+      }
+    ]
+  }
+}

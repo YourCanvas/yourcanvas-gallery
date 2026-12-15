@@ -1,0 +1,25 @@
+{
+  "id": "saved-action.get",
+  "title": "A saved script",
+  "description": "Reads one saved reusable script by ID.",
+  "effect": "read",
+  "tool": "get_action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Action ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

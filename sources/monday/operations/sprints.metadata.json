@@ -1,0 +1,31 @@
+{
+  "id": "sprints.metadata",
+  "title": "Sprints metadata",
+  "description": "Lists sprints and their dates and status on a monday dev sprints board.",
+  "effect": "read",
+  "tool": "get_sprints_metadata",
+  "input": {
+    "type": "object",
+    "properties": {
+      "sprintsBoardId": {
+        "type": "number",
+        "description": "The ID of the monday-dev board containing the sprints"
+      },
+      "limit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 25,
+        "description": "The number of sprints to retrieve (default - 25, max - 100)"
+      }
+    },
+    "required": [
+      "sprintsBoardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

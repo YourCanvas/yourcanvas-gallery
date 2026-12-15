@@ -1,0 +1,974 @@
+{
+  "format": 6,
+  "id": "google-docs-document",
+  "version": 1,
+  "group": "work",
+  "wall": "lake-mcdonald",
+  "name": "A document",
+  "line": "The title and opening paragraphs of one of your Google Docs. Open it to read further. Every 15 minutes.",
+  "taskName": "A Google Doc",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "document": {
+      "kind": "text",
+      "label": "Document ID, from its address",
+      "pick": "Paste the ID from its address",
+      "sample": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
+    }
+  },
+  "steps": [
+    {
+      "id": "doc",
+      "source": "google-docs",
+      "operation": "document.get",
+      "input": {
+        "documentId": {
+          "$setting": "document"
+        }
+      }
+    },
+    {
+      "id": "paragraphs",
+      "list": {
+        "from": [
+          {
+            "$from": "doc",
+            "items": "blocks"
+          }
+        ],
+        "where": [
+          {
+            "any": [
+              {
+                "field": "run1",
+                "matches": "\\S"
+              },
+              {
+                "field": "run2",
+                "matches": "\\S"
+              },
+              {
+                "field": "run3",
+                "matches": "\\S"
+              },
+              {
+                "field": "run4",
+                "matches": "\\S"
+              },
+              {
+                "field": "run5",
+                "matches": "\\S"
+              },
+              {
+                "field": "run6",
+                "matches": "\\S"
+              },
+              {
+                "field": "run7",
+                "matches": "\\S"
+              },
+              {
+                "field": "run8",
+                "matches": "\\S"
+              },
+              {
+                "field": "run9",
+                "matches": "\\S"
+              },
+              {
+                "field": "run10",
+                "matches": "\\S"
+              },
+              {
+                "field": "run11",
+                "matches": "\\S"
+              },
+              {
+                "field": "run12",
+                "matches": "\\S"
+              }
+            ]
+          }
+        ],
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Document",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "tap": "open",
+      "children": [
+        {
+          "type": "text",
+          "role": "head",
+          "value": {
+            "$from": "doc",
+            "path": "title"
+          },
+          "lines": 2,
+          "key": "text",
+          "slot": "Document title",
+          "when": {
+            "on": {
+              "$from": "doc",
+              "path": "title"
+            },
+            "is": {
+              "matches": "\\S"
+            }
+          }
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "paragraphs",
+            "path": "items"
+          },
+          "fill": true,
+          "gap": "xs",
+          "more": "{n} more",
+          "empty": "This document is empty",
+          "item": {
+            "type": "col",
+            "gap": "none",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "parts": [
+                  {
+                    "$item": "run1"
+                  },
+                  {
+                    "$item": "run2"
+                  },
+                  {
+                    "$item": "run3"
+                  },
+                  {
+                    "$item": "run4"
+                  },
+                  {
+                    "$item": "run5"
+                  },
+                  {
+                    "$item": "run6"
+                  },
+                  {
+                    "$item": "run7"
+                  },
+                  {
+                    "$item": "run8"
+                  },
+                  {
+                    "$item": "run9"
+                  },
+                  {
+                    "$item": "run10"
+                  },
+                  {
+                    "$item": "run11"
+                  },
+                  {
+                    "$item": "run12"
+                  },
+                  {
+                    "$item": "run13"
+                  },
+                  {
+                    "$item": "run14"
+                  }
+                ],
+                "lines": 2,
+                "when": {
+                  "on": {
+                    "$item": "style"
+                  },
+                  "is": {
+                    "matches": "^(TITLE|SUBTITLE|HEADING_[1-6])$"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "body",
+                "parts": [
+                  {
+                    "$item": "run1"
+                  },
+                  {
+                    "$item": "run2"
+                  },
+                  {
+                    "$item": "run3"
+                  },
+                  {
+                    "$item": "run4"
+                  },
+                  {
+                    "$item": "run5"
+                  },
+                  {
+                    "$item": "run6"
+                  },
+                  {
+                    "$item": "run7"
+                  },
+                  {
+                    "$item": "run8"
+                  },
+                  {
+                    "$item": "run9"
+                  },
+                  {
+                    "$item": "run10"
+                  },
+                  {
+                    "$item": "run11"
+                  },
+                  {
+                    "$item": "run12"
+                  },
+                  {
+                    "$item": "run13"
+                  },
+                  {
+                    "$item": "run14"
+                  }
+                ],
+                "lines": 3,
+                "when": {
+                  "on": {
+                    "$item": "style"
+                  },
+                  "is": {
+                    "not": {
+                      "matches": "^(TITLE|SUBTITLE|HEADING_[1-6])$"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "text",
+            "role": "head",
+            "value": {
+              "$from": "doc",
+              "path": "title"
+            },
+            "lines": 3,
+            "when": {
+              "on": {
+                "$from": "doc",
+                "path": "title"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "paragraphs",
+              "path": "items"
+            },
+            "gap": "sm",
+            "more": "{n} more",
+            "empty": "This document is empty",
+            "item": {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "parts": [
+                    {
+                      "$item": "run1"
+                    },
+                    {
+                      "$item": "run2"
+                    },
+                    {
+                      "$item": "run3"
+                    },
+                    {
+                      "$item": "run4"
+                    },
+                    {
+                      "$item": "run5"
+                    },
+                    {
+                      "$item": "run6"
+                    },
+                    {
+                      "$item": "run7"
+                    },
+                    {
+                      "$item": "run8"
+                    },
+                    {
+                      "$item": "run9"
+                    },
+                    {
+                      "$item": "run10"
+                    },
+                    {
+                      "$item": "run11"
+                    },
+                    {
+                      "$item": "run12"
+                    },
+                    {
+                      "$item": "run13"
+                    },
+                    {
+                      "$item": "run14"
+                    }
+                  ],
+                  "when": {
+                    "on": {
+                      "$item": "style"
+                    },
+                    "is": {
+                      "matches": "^(TITLE|SUBTITLE|HEADING_[1-6])$"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "body",
+                  "parts": [
+                    {
+                      "$item": "run1"
+                    },
+                    {
+                      "$item": "run2"
+                    },
+                    {
+                      "$item": "run3"
+                    },
+                    {
+                      "$item": "run4"
+                    },
+                    {
+                      "$item": "run5"
+                    },
+                    {
+                      "$item": "run6"
+                    },
+                    {
+                      "$item": "run7"
+                    },
+                    {
+                      "$item": "run8"
+                    },
+                    {
+                      "$item": "run9"
+                    },
+                    {
+                      "$item": "run10"
+                    },
+                    {
+                      "$item": "run11"
+                    },
+                    {
+                      "$item": "run12"
+                    },
+                    {
+                      "$item": "run13"
+                    },
+                    {
+                      "$item": "run14"
+                    }
+                  ],
+                  "when": {
+                    "on": {
+                      "$item": "style"
+                    },
+                    "is": {
+                      "not": {
+                        "matches": "^(TITLE|SUBTITLE|HEADING_[1-6])$"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": "Open in Google Docs",
+            "lines": 1,
+            "tap": {
+              "link": {
+                "$from": "doc",
+                "path": "url"
+              }
+            },
+            "when": {
+              "on": {
+                "$from": "doc",
+                "path": "url"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "doc": {
+      "documentId": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      "title": "Q1 Studio Plan",
+      "revisionId": "ALm37BV_104",
+      "url": null,
+      "blocks": [
+        {
+          "startIndex": 0,
+          "endIndex": 1,
+          "style": "",
+          "headingId": null,
+          "text": "",
+          "run1": "",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": []
+        },
+        {
+          "startIndex": 1,
+          "endIndex": 10,
+          "style": "HEADING_1",
+          "headingId": "h.overview",
+          "text": "Overview",
+          "run1": "Overview\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Overview\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 10,
+          "endIndex": 135,
+          "style": "NORMAL_TEXT",
+          "headingId": null,
+          "text": "Three client launches land between",
+          "run1": "Three client launches land between ",
+          "run2": "January and March",
+          "run3": ". Each one has a single owner, a shared timeline and a weekly review.\n",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Three client launches land between ",
+              "bold": false,
+              "italic": false,
+              "link": null
+            },
+            {
+              "text": "January and March",
+              "bold": true,
+              "italic": false,
+              "link": null
+            },
+            {
+              "text": ". Each one has a single owner, a shared timeline and a weekly review.\n",
+              "bold": false,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 135,
+          "endIndex": 146,
+          "style": "HEADING_1",
+          "headingId": "h.milestones",
+          "text": "Milestones",
+          "run1": "Milestones\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Milestones\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 146,
+          "endIndex": 250,
+          "style": "NORMAL_TEXT",
+          "headingId": null,
+          "text": "Harbor Bakery goes live on 19 January after final copy sign-off and print proofs from the Utrecht studio.",
+          "run1": "Harbor Bakery goes live on 19 January after final copy sign-off and print proofs from the Utrecht studio.\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Harbor Bakery goes live on 19 January after final copy sign-off and print proofs from the Utrecht studio.\n",
+              "bold": false,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 250,
+          "endIndex": 348,
+          "style": "NORMAL_TEXT",
+          "headingId": null,
+          "text": "Linde & Co opens its new store pages on 9 February with refreshed photography and shorter checkout steps.",
+          "run1": "Linde & Co opens its new store pages on 9 February with refreshed photography and shorter checkout steps.\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Linde & Co opens its new store pages on 9 February with refreshed photography and shorter checkout steps.\n",
+              "bold": false,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 348,
+          "endIndex": 360,
+          "style": "HEADING_1",
+          "headingId": "h.open",
+          "text": "Open points",
+          "run1": "Open points\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Open points\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 360,
+          "endIndex": 456,
+          "style": "NORMAL_TEXT",
+          "headingId": null,
+          "text": "Confirm the March workshop date with Studio Noord and send draft budgets to Mira before Friday.",
+          "run1": "Confirm the March workshop date with Studio Noord and send draft budgets to Mira before Friday.\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Confirm the March workshop date with Studio Noord and send draft budgets to Mira before Friday.\n",
+              "bold": false,
+              "italic": false,
+              "link": null
+            }
+          ]
+        }
+      ],
+      "tabs": []
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Een document",
+      "line": "De titel en eerste alinea's van een van je Google Docs. Open hem om verder te lezen. Elk kwartier.",
+      "taskName": "Een Google Doc",
+      "settings": {
+        "document": {
+          "label": "Document-ID, uit het adres",
+          "pick": "Plak de ID uit het adres"
+        }
+      },
+      "tile": {
+        "label": "Document",
+        "texts": {
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Dit document is leeg",
+          "detail.view.children.1.more": "nog {n}",
+          "detail.view.children.1.empty": "Dit document is leeg",
+          "detail.view.children.2.value": "Openen in Google Docs"
+        }
+      },
+      "sample": {
+        "doc": {
+          "documentId": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+          "title": "Studioplan Q1",
+          "revisionId": "ALm37BV_104",
+          "url": null,
+          "blocks": [
+            {
+              "startIndex": 0,
+              "endIndex": 1,
+              "style": "",
+              "headingId": null,
+              "text": "",
+              "run1": "",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": []
+            },
+            {
+              "startIndex": 1,
+              "endIndex": 11,
+              "style": "HEADING_1",
+              "headingId": "h.overview",
+              "text": "Overzicht",
+              "run1": "Overzicht\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Overzicht\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 11,
+              "endIndex": 135,
+              "style": "NORMAL_TEXT",
+              "headingId": null,
+              "text": "Tussen januari en maart gaan",
+              "run1": "Tussen januari en maart gaan ",
+              "run2": "drie klantprojecten",
+              "run3": " live. Elk project heeft één eigenaar, een gedeelde planning en een vast weekmoment.\n",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Tussen januari en maart gaan ",
+                  "bold": false,
+                  "italic": false,
+                  "link": null
+                },
+                {
+                  "text": "drie klantprojecten",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                },
+                {
+                  "text": " live. Elk project heeft één eigenaar, een gedeelde planning en een vast weekmoment.\n",
+                  "bold": false,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 135,
+              "endIndex": 146,
+              "style": "HEADING_1",
+              "headingId": "h.milestones",
+              "text": "Mijlpalen",
+              "run1": "Mijlpalen\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Mijlpalen\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 146,
+              "endIndex": 250,
+              "style": "NORMAL_TEXT",
+              "headingId": null,
+              "text": "Bakkerij De Haven gaat op 19 januari live na akkoord op de teksten en drukproeven uit de studio in Utrecht.",
+              "run1": "Bakkerij De Haven gaat op 19 januari live na akkoord op de teksten en drukproeven uit de studio in Utrecht.\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Bakkerij De Haven gaat op 19 januari live na akkoord op de teksten en drukproeven uit de studio in Utrecht.\n",
+                  "bold": false,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 250,
+              "endIndex": 348,
+              "style": "NORMAL_TEXT",
+              "headingId": null,
+              "text": "Linde & Co opent de nieuwe winkelpagina's op 9 februari met nieuwe foto's en een kortere afrekenstap.",
+              "run1": "Linde & Co opent de nieuwe winkelpagina's op 9 februari met nieuwe foto's en een kortere afrekenstap.\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Linde & Co opent de nieuwe winkelpagina's op 9 februari met nieuwe foto's en een kortere afrekenstap.\n",
+                  "bold": false,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 348,
+              "endIndex": 360,
+              "style": "HEADING_1",
+              "headingId": "h.open",
+              "text": "Open punten",
+              "run1": "Open punten\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Open punten\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 360,
+              "endIndex": 456,
+              "style": "NORMAL_TEXT",
+              "headingId": null,
+              "text": "Bevestig de workshopdatum in maart met Studio Noord en stuur de conceptbegroting voor vrijdag naar Mira.",
+              "run1": "Bevestig de workshopdatum in maart met Studio Noord en stuur de conceptbegroting voor vrijdag naar Mira.\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Bevestig de workshopdatum in maart met Studio Noord en stuur de conceptbegroting voor vrijdag naar Mira.\n",
+                  "bold": false,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            }
+          ],
+          "tabs": []
+        }
+      }
+    }
+  }
+}

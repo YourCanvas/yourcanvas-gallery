@@ -1,0 +1,45 @@
+{
+  "id": "chat.replies",
+  "title": "Chat thread replies",
+  "description": "Lists threaded replies for a ClickUp chat message.",
+  "effect": "read",
+  "tool": "clickup_get_chat_message_replies",
+  "input": {
+    "type": "object",
+    "properties": {
+      "message_id": {
+        "type": "string",
+        "description": "ID of the chat message to get replies from.",
+        "maxLength": 16384
+      },
+      "cursor": {
+        "description": "Cursor for pagination. Use the next_cursor value from the previous response to fetch the next page of results.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "description": "Maximum number of replies to return (1-100). Defaults to 100, or 25 when include_reactions is true; values above 25 are rejected together with include_reactions.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "include_reactions": {
+        "description": "When true, attach reactions (count, user IDs, and reacted_by_me per emoji shortcode) to each returned item. Costs one extra upstream call per item, so limit must be 25 or fewer. Default false.",
+        "type": "boolean"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "message_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

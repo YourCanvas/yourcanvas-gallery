@@ -1,0 +1,117 @@
+{
+  "about": "Verbindt je assistent met je Calendly-afspraken, boekingspagina's en beschikbaarheid.",
+  "note": "Bij het koppelen van Calendly kan Your Canvas je geplande afspraken, boekingspagina's en beschikbaarheid lezen en beheren.",
+  "operations": {
+    "availability.busy-times": {
+      "title": "Bezette tijden"
+    },
+    "availability.schedule.get": {
+      "title": "Een beschikbaarheidsschema"
+    },
+    "availability.schedules": {
+      "title": "Beschikbaarheidsschema's"
+    },
+    "event-type.availability": {
+      "title": "Beschikbaarheid van een boekingspagina"
+    },
+    "event-type.availability.update": {
+      "title": "Beschikbaarheid van boekingspagina wijzigen"
+    },
+    "event-type.available-times": {
+      "title": "Beschikbare tijdsloten"
+    },
+    "event-type.create": {
+      "title": "Een boekingspagina maken"
+    },
+    "event-type.get": {
+      "title": "Een boekingspagina"
+    },
+    "event-type.update": {
+      "title": "Een boekingspagina wijzigen"
+    },
+    "event-types.list": {
+      "title": "Boekingspagina's"
+    },
+    "locations.list": {
+      "title": "Vergaderlocaties"
+    },
+    "me": {
+      "title": "Je Calendly-account"
+    },
+    "meeting.book": {
+      "title": "Een afspraak boeken"
+    },
+    "meeting.cancel": {
+      "title": "Een afspraak annuleren"
+    },
+    "meeting.get": {
+      "title": "Een geplande afspraak"
+    },
+    "meeting.invitee.get": {
+      "title": "Een genodigde van een afspraak"
+    },
+    "meeting.invitees": {
+      "title": "Genodigden van een afspraak"
+    },
+    "meeting.no-show.create": {
+      "title": "Genodigde als afwezig markeren"
+    },
+    "meeting.no-show.delete": {
+      "title": "Afwezigheidsmarkering verwijderen"
+    },
+    "meeting.no-show.get": {
+      "title": "Een afwezigheidsmelding"
+    },
+    "meetings.list": {
+      "title": "Geplande afspraken"
+    },
+    "notetaker.recap.get": {
+      "title": "Een Notetaker-samenvatting"
+    },
+    "notetaker.recap.transcript": {
+      "title": "Een Notetaker-transcript"
+    },
+    "notetaker.recaps": {
+      "title": "Notetaker-samenvattingen"
+    },
+    "organization.get": {
+      "title": "Een organisatie"
+    },
+    "organization.invitation.create": {
+      "title": "Een lid uitnodigen voor de organisatie"
+    },
+    "organization.invitation.revoke": {
+      "title": "Een organisatie-uitnodiging intrekken"
+    },
+    "organization.invitations": {
+      "title": "Uitnodigingen van een organisatie"
+    },
+    "organization.membership.get": {
+      "title": "Een organisatielid"
+    },
+    "organization.memberships": {
+      "title": "Leden van een organisatie"
+    },
+    "routing-form.get": {
+      "title": "Een routeringsformulier"
+    },
+    "routing-form.submission.get": {
+      "title": "Een inzending van een routeringsformulier"
+    },
+    "routing-form.submissions": {
+      "title": "Inzendingen van een routeringsformulier"
+    },
+    "routing-forms.list": {
+      "title": "Routeringsformulieren"
+    },
+    "scheduling-link.create": {
+      "title": "Een eenmalige boekingslink maken"
+    },
+    "share.create": {
+      "title": "Een aangepaste deellink maken"
+    },
+    "user.get": {
+      "title": "Een Calendly-gebruiker"
+    }
+  }
+}

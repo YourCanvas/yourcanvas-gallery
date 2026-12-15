@@ -1,0 +1,34 @@
+{
+  "id": "chat.message",
+  "title": "A chat message",
+  "description": "Retrieves one ClickUp chat message or thread reply.",
+  "effect": "read",
+  "tool": "clickup_get_chat_message",
+  "input": {
+    "type": "object",
+    "properties": {
+      "message_id": {
+        "type": "string",
+        "description": "ID of the chat message or reply to read.",
+        "maxLength": 16384
+      },
+      "include_reactions": {
+        "description": "When true, include reactions (count, user IDs, and reacted_by_me per emoji shortcode) for this message. Costs one extra upstream call. Default false.",
+        "type": "boolean"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "message_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

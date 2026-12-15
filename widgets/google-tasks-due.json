@@ -1,0 +1,917 @@
+{
+  "format": 8,
+  "id": "google-tasks-due",
+  "version": 2,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Due today in Google Tasks",
+  "line": "Your Google Tasks planned or due today, with late ones in red. Tick one off from here. Every 15 minutes.",
+  "taskName": "Google Tasks due today",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "steps": [
+    {
+      "id": "tasks",
+      "source": "google-tasks",
+      "operation": "tasks.list",
+      "input": {
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "due",
+      "list": {
+        "from": [
+          {
+            "$from": "tasks",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "any": [
+              {
+                "field": "scheduledDate",
+                "day": "today"
+              },
+              {
+                "field": "deadlineDate",
+                "day": "today"
+              },
+              {
+                "all": [
+                  {
+                    "field": "scheduledDate",
+                    "before": "now"
+                  },
+                  {
+                    "not": {
+                      "field": "scheduledDate",
+                      "day": "tomorrow"
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "deadlineDate",
+                    "before": "now"
+                  },
+                  {
+                    "not": {
+                      "field": "deadlineDate",
+                      "day": "tomorrow"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "orderBy": {
+          "field": "due",
+          "dir": "asc"
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Due today",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "due",
+                "path": "items"
+              }
+            },
+            " to do · ",
+            {
+              "count": {
+                "$from": "due",
+                "path": "items",
+                "where": {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "field": "scheduledDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "field": "deadlineDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            " late"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "due",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "Nothing due today",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": "open",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 2,
+                "key": "text",
+                "grow": true
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "due",
+                  "as": "time"
+                },
+                "lines": 1,
+                "slot": "Date",
+                "tone": {
+                  "bad": {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "field": "scheduledDate",
+                            "before": "now"
+                          },
+                          {
+                            "not": {
+                              "field": "scheduledDate",
+                              "day": "today"
+                            }
+                          },
+                          {
+                            "not": {
+                              "field": "scheduledDate",
+                              "day": "tomorrow"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "field": "deadlineDate",
+                            "before": "now"
+                          },
+                          {
+                            "not": {
+                              "field": "deadlineDate",
+                              "day": "today"
+                            }
+                          },
+                          {
+                            "not": {
+                              "field": "deadlineDate",
+                              "day": "tomorrow"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "when": {
+                  "on": {
+                    "$item": "due"
+                  },
+                  "is": {
+                    "not": {
+                      "equals": null
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "due",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing due today",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "tap": "open",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 2,
+              "key": "text",
+              "grow": true
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$item": "due",
+                "as": "time"
+              },
+              "lines": 1,
+              "slot": "Date",
+              "tone": {
+                "bad": {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "field": "scheduledDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "field": "deadlineDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "when": {
+                "on": {
+                  "$item": "due"
+                },
+                "is": {
+                  "not": {
+                    "equals": null
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "google-tasks",
+          "operation": "task.get",
+          "input": {
+            "taskId": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Planned ",
+                    {
+                      "$open": "scheduledDate",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "tone": {
+                    "bad": {
+                      "all": [
+                        {
+                          "field": "scheduledDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "when": {
+                    "on": {
+                      "$open": "scheduledDate"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Deadline ",
+                    {
+                      "$open": "deadlineDate",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "tone": {
+                    "bad": {
+                      "all": [
+                        {
+                          "field": "deadlineDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "when": {
+                    "on": {
+                      "$open": "deadlineDate"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "notes"
+              },
+              "when": {
+                "on": {
+                  "$open": "notes"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Google Tasks",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "link"
+                }
+              },
+              "when": {
+                "on": {
+                  "$open": "link"
+                },
+                "is": {
+                  "not": {
+                    "equals": null
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "aside": {
+      "verb": "Done",
+      "act": {
+        "source": "google-tasks",
+        "operation": "task.complete",
+        "input": {
+          "taskId": {
+            "$item": "id"
+          },
+          "title": {
+            "$item": "title"
+          }
+        }
+      },
+      "back": [
+        "updated"
+      ]
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "tasks": {
+      "items": [
+        {
+          "id": "gt-1",
+          "title": "Send the Q4 invoice to Northwind",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-05",
+          "scheduledDate": "2026-12-05",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-1",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-2",
+          "title": "Renew the passport",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-06",
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": "2026-12-06",
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-2",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-3",
+          "title": "Book the plumber",
+          "notes": "",
+          "listId": "list-home",
+          "due": "2026-12-07",
+          "scheduledDate": "2026-12-07",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-3",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-4",
+          "title": "Call Grandma about Christmas",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-07",
+          "scheduledDate": "2026-12-07",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-4",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-5",
+          "title": "Return the library books",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-07",
+          "scheduledDate": "2026-12-07",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-5",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        }
+      ]
+    },
+    "due": {
+      "items": [
+        {
+          "id": "gt-1",
+          "title": "Send the Q4 invoice to Northwind",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-05",
+          "scheduledDate": "2026-12-05",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-1",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-2",
+          "title": "Renew the passport",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-06",
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": "2026-12-06",
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-2",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-3",
+          "title": "Book the plumber",
+          "notes": "",
+          "listId": "list-home",
+          "due": "2026-12-07",
+          "scheduledDate": "2026-12-07",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-3",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-4",
+          "title": "Call Grandma about Christmas",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-07",
+          "scheduledDate": "2026-12-07",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-4",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gt-5",
+          "title": "Return the library books",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-07",
+          "scheduledDate": "2026-12-07",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gt-5",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Vandaag te doen in Google Tasks",
+      "line": "Je Google Tasks voor vandaag, met te late in het rood. Vink ze hier af. Elk kwartier.",
+      "taskName": "Google Tasks voor vandaag",
+      "tile": {
+        "label": "Vandaag",
+        "texts": {
+          "view.children.0.parts.1": " te doen · ",
+          "view.children.0.parts.3": " te laat",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Niets te doen vandaag",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets te doen vandaag",
+          "detail.open.view.children.1.children.0.parts.0": "Gepland ",
+          "detail.open.view.children.1.children.1.parts.0": "Deadline ",
+          "detail.open.view.children.3.value": "Openen in Google Tasks"
+        },
+        "aside": "Klaar"
+      },
+      "sample": {
+        "tasks": {
+          "items": [
+            {
+              "id": "gt-1",
+              "title": "Q4-factuur naar Northwind sturen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-05",
+              "scheduledDate": "2026-12-05",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-1",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-2",
+              "title": "Paspoort verlengen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-06",
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": "2026-12-06",
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-2",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-3",
+              "title": "Loodgieter bellen",
+              "notes": "",
+              "listId": "list-home",
+              "due": "2026-12-07",
+              "scheduledDate": "2026-12-07",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-3",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-4",
+              "title": "Oma bellen over kerst",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-07",
+              "scheduledDate": "2026-12-07",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-4",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-5",
+              "title": "Bibliotheekboeken terugbrengen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-07",
+              "scheduledDate": "2026-12-07",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-5",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            }
+          ]
+        },
+        "due": {
+          "items": [
+            {
+              "id": "gt-1",
+              "title": "Q4-factuur naar Northwind sturen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-05",
+              "scheduledDate": "2026-12-05",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-1",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-2",
+              "title": "Paspoort verlengen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-06",
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": "2026-12-06",
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-2",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-3",
+              "title": "Loodgieter bellen",
+              "notes": "",
+              "listId": "list-home",
+              "due": "2026-12-07",
+              "scheduledDate": "2026-12-07",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-3",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-4",
+              "title": "Oma bellen over kerst",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-07",
+              "scheduledDate": "2026-12-07",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-4",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gt-5",
+              "title": "Bibliotheekboeken terugbrengen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-07",
+              "scheduledDate": "2026-12-07",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gt-5",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "vibe.get",
+  "title": "A Vibe app",
+  "description": "Reads metadata, status or messages of a monday.com Vibe app.",
+  "effect": "read",
+  "tool": "vibe_get",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id"
+      },
+      "include": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "boolean",
+            "default": true,
+            "description": "Refresh status (transitions stuck statuses) and add is_busy flag (default - true)"
+          },
+          "messages": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "default": 20
+              },
+              "from_date": {
+                "type": "string",
+                "format": "date-time",
+                "description": "ISO date — only return messages after this time",
+                "maxLength": 16384
+              }
+            },
+            "additionalProperties": false,
+            "description": "Include chat message history"
+          },
+          "code": {
+            "type": "object",
+            "properties": {
+              "version_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Code version id to read the files from (as returned by code_versions)",
+                "maxLength": 16384
+              },
+              "version_status": {
+                "type": "string",
+                "enum": [
+                  "LIVE",
+                  "DRAFT"
+                ],
+                "description": "Read the files from the latest version in this status — LIVE is the deployed one. If the app has no version in this status (e.g. unpublished for LIVE), code_version is omitted and code_files is empty"
+              },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "minItems": 1,
+                "maxItems": 200,
+                "description": "Only these files. A path ending in / matches every file under it. Exact paths with no file are listed in missing_paths"
+              },
+              "content": {
+                "type": "boolean",
+                "description": "false - code_files list each file path and size in bytes, without content (default - true)"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Include generated code files and current_version_id. Defaults to the current version (the one the builder shows). pass either version_id or version_status to read a specific one. Use content - false to list the files first, then paths to read only the ones you need"
+          },
+          "code_versions": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 50,
+                "default": 10
+              }
+            },
+            "additionalProperties": false,
+            "description": "Include code version history"
+          },
+          "base_hash": {
+            "type": "boolean",
+            "description": "Include base_hash - the hash of the code the next save starts from, which vibe_edit_code needs. With include.code for the current version, code_files are the files this hash covers. Null when the app has no code yet or editing code is not enabled"
+          }
+        },
+        "additionalProperties": false,
+        "default": {
+          "status": true
+        },
+        "description": "Conditional fetch — app metadata is always returned. flags add expensive slices"
+      },
+      "wait_seconds": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 45,
+        "description": "Seconds to wait for the build turn (0-45, default 0). See the tool description for turn_status."
+      },
+      "since": {
+        "type": "string",
+        "format": "date-time",
+        "description": "With wait_seconds - follow the running build from this time (ISO date). omit to follow from this call",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "app_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

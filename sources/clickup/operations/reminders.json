@@ -1,0 +1,133 @@
+{
+  "id": "reminders",
+  "title": "Your reminders",
+  "description": "Lists and filters your personal ClickUp reminders.",
+  "effect": "read",
+  "tool": "clickup_search_reminders",
+  "input": {
+    "type": "object",
+    "properties": {
+      "due_date_status": {
+        "description": "Filter reminders by due date status (TODO, LATER, DELETED)",
+        "type": "string",
+        "enum": [
+          "TODO",
+          "LATER",
+          "DELETED"
+        ]
+      },
+      "reminder_type": {
+        "description": "Filter by type of reminder (ASSIGNED_COMMENT, UNANSWERED_MENTION, APPROVAL, SAVED, REMINDER)",
+        "type": "string",
+        "enum": [
+          "ASSIGNED_COMMENT",
+          "UNANSWERED_MENTION",
+          "APPROVAL",
+          "SAVED",
+          "REMINDER"
+        ]
+      },
+      "is_overdue": {
+        "description": "Filter to show only overdue reminders",
+        "type": "boolean"
+      },
+      "is_completed": {
+        "description": "Filter to show only completed or incomplete reminders",
+        "type": "boolean"
+      },
+      "limit": {
+        "description": "Maximum number of reminders to return per page (default: 25, max: 100)",
+        "type": "number",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "cursor": {
+        "description": "Cursor for pagination. Use the next_cursor value from the previous response to fetch the next page of results",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "since": {
+        "description": "Filter reminders updated since this date in YYYY-MM-DD format or date-time in YYYY-MM-DD HH:MM format (e.g., '2025-01-01' or '2025-01-01 09:00'). For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock.",
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "reminders": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "userId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dueDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "dueDateStatus": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "total_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "next_cursor": {},
+      "has_more": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "reminders"
+    ]
+  },
+  "extract": "structured"
+}

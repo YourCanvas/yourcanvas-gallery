@@ -1,0 +1,382 @@
+{
+  "format": 12,
+  "id": "doc-mentions",
+  "version": 3,
+  "any": {
+    "mail": "mail"
+  },
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Mentioned in documents",
+  "line": "Comments in Google Docs, Sheets and Slides and in Notion that mention you or answer you, from their mails of the last two weeks (or the days you set), newest first. Every half hour.",
+  "taskName": "Mentions in documents for {account.mail}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "days": {
+      "kind": "number",
+      "label": "Days back",
+      "min": 1,
+      "max": 60,
+      "default": 14
+    }
+  },
+  "steps": [
+    {
+      "id": "mails",
+      "source": "mail",
+      "operation": "search.list",
+      "input": {
+        "query": {
+          "$query": [
+            {
+              "setting": "days",
+              "prefix": "newer_than:",
+              "suffix": "d"
+            },
+            " (from:comments-noreply@docs.google.com OR (from:notify@mail.notion.so (mentioned OR replied OR commented)))"
+          ]
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "tile": {
+    "label": "Mentions",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "mails",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "Nobody mentioned you lately",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "dot",
+                "tone": "hi",
+                "when": {
+                  "on": {
+                    "$item": "unread"
+                  },
+                  "is": {
+                    "equals": true
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "grow": true,
+                "value": {
+                  "$item": "from"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "receivedAt",
+                  "as": "time"
+                },
+                "slot": "When it came",
+                "priority": "low"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "key": "text",
+            "value": {
+              "$item": "subject"
+            }
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "lines": 2,
+            "value": {
+              "$item": "snippet"
+            },
+            "priority": "low",
+            "slot": "The comment"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "mails",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nobody mentioned you lately",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "$item": "from"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "receivedAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 2,
+              "value": {
+                "$item": "subject"
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 2,
+              "value": {
+                "$item": "snippet"
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "mail",
+          "operation": "mail.open",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "subject"
+              },
+              "lines": 3
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$open": "from"
+                  },
+                  "lines": 1,
+                  "grow": true
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$open": "sentAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "mails": {
+      "items": [
+        {
+          "id": "19b4c7d2e0f5a700",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Maya Chen (Google Docs)",
+          "subject": "2027 plan",
+          "snippet": "Maya Chen mentioned you in a comment: @Anna could you add the Q4 figures?",
+          "receivedAt": "2026-12-07T06:48:00Z",
+          "unread": true
+        },
+        {
+          "id": "19b4c7d2e0f5a701",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Notion",
+          "subject": "Leo Martins mentioned you in Shop launch",
+          "snippet": "@Anna the copy for the product pages is ready to read.",
+          "receivedAt": "2026-12-06T13:20:00Z",
+          "unread": true
+        },
+        {
+          "id": "19b4c7d2e0f5a702",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Priya Shah (Google Sheets)",
+          "subject": "Event budget",
+          "snippet": "Priya Shah replied to your comment: the venue is now €1,850.",
+          "receivedAt": "2026-12-04T10:05:00Z",
+          "unread": false
+        },
+        {
+          "id": "19b4c7d2e0f5a703",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Notion",
+          "subject": "Tom Becker replied in Weekly planning",
+          "snippet": "Right, the photographer comes on Thursday at ten.",
+          "receivedAt": "2026-12-02T16:42:00Z",
+          "unread": false
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Genoemd in documenten",
+      "line": "Opmerkingen in Google Docs, Sheets en Slides en in Notion die je noemen of je antwoorden, uit hun mails van de laatste twee weken (of de dagen die je kiest), nieuwste eerst. Elk halfuur.",
+      "taskName": "Vermeldingen in documenten voor {account.mail}",
+      "settings": {
+        "days": {
+          "label": "Dagen terug"
+        }
+      },
+      "tile": {
+        "label": "Vermeldingen",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Niemand noemde je de laatste tijd",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niemand noemde je de laatste tijd"
+        }
+      },
+      "sample": {
+        "mails": {
+          "items": [
+            {
+              "id": "19b4c7d2e0f5a700",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Lotte van Dijk (Google Docs)",
+              "subject": "Jaarplan 2027",
+              "snippet": "Lotte van Dijk heeft je genoemd in een opmerking: @Anna kun jij de cijfers van Q4 nog aanvullen?",
+              "receivedAt": "2026-12-07T06:48:00Z",
+              "unread": true
+            },
+            {
+              "id": "19b4c7d2e0f5a701",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Notion",
+              "subject": "Ruben Vos mentioned you in Lancering winkel",
+              "snippet": "@Anna de teksten voor de productpagina's staan klaar om te lezen.",
+              "receivedAt": "2026-12-06T13:20:00Z",
+              "unread": true
+            },
+            {
+              "id": "19b4c7d2e0f5a702",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Sanne Bakker (Google Sheets)",
+              "subject": "Begroting evenement",
+              "snippet": "Sanne Bakker heeft gereageerd op je opmerking: de zaalhuur is nu 1.850 euro.",
+              "receivedAt": "2026-12-04T10:05:00Z",
+              "unread": false
+            },
+            {
+              "id": "19b4c7d2e0f5a703",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Notion",
+              "subject": "Ilse de Wit replied in Weekplanning",
+              "snippet": "Klopt, de fotograaf komt donderdag om tien uur.",
+              "receivedAt": "2026-12-02T16:42:00Z",
+              "unread": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "me",
+  "title": "You on ClickUp",
+  "description": "Your ClickUp profile, time zone and current local time.",
+  "effect": "read",
+  "tool": "clickup_get_user",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "username": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "initials": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "color": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "timezone": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "week_start_day": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "current_time": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "current_time_utc": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "utc_offset": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "day_of_week": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

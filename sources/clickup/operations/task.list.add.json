@@ -1,0 +1,37 @@
+{
+  "id": "task.list.add",
+  "title": "Add task to another list",
+  "description": "Adds a task to an additional ClickUp list.",
+  "effect": "action",
+  "tool": "clickup_add_task_to_list",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "ID of the task to add. Works with regular and custom IDs (like 'DEV-1234'). Use clickup_search to find task ID by name if needed.",
+        "maxLength": 16384
+      },
+      "list_id": {
+        "type": "string",
+        "description": "Numeric ID of the additional list to add the task to. The task remains in its original list. Resolve a list name with clickup_get_list (list_name) first.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "list_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

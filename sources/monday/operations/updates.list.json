@@ -1,0 +1,208 @@
+{
+  "id": "updates.list",
+  "title": "Item or board updates",
+  "description": "Reads comments and replies on monday.com items or boards.",
+  "effect": "read",
+  "tool": "get_updates",
+  "input": {
+    "type": "object",
+    "properties": {
+      "objectIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "minItems": 1,
+        "maxItems": 25,
+        "description": "The IDs to get updates from. For Item, up to 25 item IDs in one call, with limit and page applied to each item. For Board, exactly one board ID."
+      },
+      "objectId": {
+        "type": "string",
+        "description": "A single item or board ID. Same as passing it alone in objectIds, which is preferred.",
+        "maxLength": 16384
+      },
+      "objectType": {
+        "type": "string",
+        "enum": [
+          "Item",
+          "Board"
+        ],
+        "description": "Type of object the IDs in objectIds belong to"
+      },
+      "limit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Number of updates per page (default - 25, or 10 per item when reading several items, max - 100)"
+      },
+      "page": {
+        "type": "number",
+        "minimum": 1,
+        "default": 1,
+        "description": "Page number for pagination (default - 1)"
+      },
+      "includeReplies": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include update replies in the response"
+      },
+      "includeAssets": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include file attachments in the response"
+      },
+      "includeFullText": {
+        "type": "boolean",
+        "default": false,
+        "description": "Leave this off by default. Set it only to re-read one item whose update came back with text_body_truncated and whose full body you need. It returns every update and reply body in full, which can make the response very large, so pass only that item's ID."
+      },
+      "fromDate": {
+        "type": "string",
+        "description": "Start of date range filter (e.g. \"2025-01-01\" or \"2025-01-01T00:00:00Z\"). Must be used together with toDate. For Item queries it filters the updates in the fetched page by creation time, so raise limit to cover the range.",
+        "maxLength": 16384
+      },
+      "toDate": {
+        "type": "string",
+        "description": "End of date range filter (e.g. \"2025-06-01\" or \"2025-06-01T23:59:59Z\"). Must be used together with fromDate.",
+        "maxLength": 16384
+      },
+      "includeItemUpdates": {
+        "type": "boolean",
+        "default": false,
+        "description": "When objectType is Board, also include updates on individual items. Defaults to false, returning only board discussion. Set to true to retrieve all updates on a board, including updates on individual items."
+      }
+    },
+    "required": [
+      "objectType"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "item_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "updates": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "text_body": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "created_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "updated_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "creator": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "item_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "count": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "page": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "items"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "playlist.tracks",
+  "title": "Songs in a playlist",
+  "description": "Opens one playlist by its Spotify id and gives its name, who made it, and its songs in the playlist's order. For each song it gives the track's id, title, artists, album, how long it is and whether it is explicit. Nothing is played.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "playlist": {
+        "type": "string",
+        "pattern": "^[0-9A-Za-z]{22}$",
+        "description": "The playlist's Spotify id, as library.list gives it, or the part after /playlist/ in its link."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 50,
+        "description": "At most this many songs. 50 when left out."
+      }
+    },
+    "required": [
+      "playlist"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The track's Spotify id, as track.save takes it."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artists": {
+              "type": "string",
+              "description": "The artists as Spotify lists them, comma-separated."
+            },
+            "album": {
+              "type": "string",
+              "description": "The album's name; empty where the page shows none."
+            },
+            "duration": {
+              "type": "string",
+              "description": "How long it is, as Spotify shows it (3:20)."
+            },
+            "explicit": {
+              "type": "boolean"
+            },
+            "saved": {
+              "type": "boolean",
+              "description": "Whether it is saved, in your Liked Songs or in one of your playlists."
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "artists",
+            "album",
+            "duration",
+            "explicit",
+            "saved"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/playlist/{input.playlist}"
+    },
+    {
+      "wait": "[data-testid='playlist-page'] [data-testid='tracklist-row'] a[href^='/track/'], [data-testid='playlist-page'] [data-testid='entityTitle']"
+    },
+    {
+      "wait": "[data-testid='playlist-page'] [data-testid='playlist-tracklist'], [data-testid='playlist-page'] section:has(> h1)"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "[data-testid='playlist-page'] [data-testid='tracklist-row']",
+          "each": {
+            "id": {
+              "css": "a[href^='/track/']",
+              "get": "@href",
+              "after": "/track/"
+            },
+            "title": {
+              "css": "a[href^='/track/']"
+            },
+            "artists": {
+              "css": "div:has(> a[href^='/artist/']), span:has(> a[href^='/artist/'])",
+              "default": ""
+            },
+            "album": {
+              "css": "a[href^='/album/']",
+              "default": ""
+            },
+            "duration": {
+              "css": "[role='gridcell']:last-child div[data-encore-id]",
+              "default": ""
+            },
+            "explicit": {
+              "css": "[role='gridcell'] span[role='img'][title]",
+              "get": "exists"
+            },
+            "saved": {
+              "css": "[role='gridcell']:last-child button[aria-checked='true']",
+              "get": "exists"
+            }
+          }
+        }
+      },
+      "as": "playlist"
+    }
+  ],
+  "returns": "playlist",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": ".main-view-container [data-overlayscrollbars-viewport]",
+    "key": "id"
+  },
+  "test": {
+    "input": {
+      "playlist": "37i9dQZF1DXcBWIGoYBM5M",
+      "limit": 5
+    }
+  }
+}

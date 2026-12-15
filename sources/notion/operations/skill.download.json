@@ -1,0 +1,25 @@
+{
+  "id": "skill.download",
+  "title": "Download a Notion skill",
+  "description": "Gets a temporary download link for a Notion skill archive.",
+  "effect": "read",
+  "tool": "notion-download-skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Identifier for a Notion skill page.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

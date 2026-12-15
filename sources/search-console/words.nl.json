@@ -1,0 +1,21 @@
+{
+  "about": "Hoe je site het doet in Google Zoeken, van klikken tot ontbrekende pagina's.",
+  "via": "de website",
+  "operations": {
+    "performance.get": {
+      "title": "Klikken en vertoningen van een property bekijken"
+    },
+    "queries.list": {
+      "title": "De zoekopdrachten van een property bekijken"
+    },
+    "pages.list": {
+      "title": "De pagina's van een property bekijken"
+    },
+    "indexing.problems": {
+      "title": "Waarom pagina's niet worden geïndexeerd"
+    },
+    "property.current": {
+      "title": "De property die Search Console opent"
+    }
+  }
+}

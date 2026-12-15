@@ -1,0 +1,81 @@
+{
+  "id": "folder.create",
+  "title": "Create a folder",
+  "description": "Creates a new folder inside a monday.com workspace.",
+  "effect": "action",
+  "tool": "create_folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspaceId": {
+        "type": "string",
+        "description": "The ID of the workspace where the folder will be created",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "description": "The name of the folder to be created",
+        "maxLength": 16384
+      },
+      "color": {
+        "type": "string",
+        "enum": [
+          "AQUAMARINE",
+          "BRIGHT_BLUE",
+          "BRIGHT_GREEN",
+          "CHILI_BLUE",
+          "DARK_ORANGE",
+          "DARK_PURPLE",
+          "DARK_RED",
+          "DONE_GREEN",
+          "INDIGO",
+          "LIPSTICK",
+          "NULL",
+          "PURPLE",
+          "SOFIA_PINK",
+          "STUCK_RED",
+          "SUNSET",
+          "WORKING_ORANGE"
+        ],
+        "description": "The color of the folder"
+      },
+      "fontWeight": {
+        "type": "string",
+        "enum": [
+          "FONT_WEIGHT_BOLD",
+          "FONT_WEIGHT_LIGHT",
+          "FONT_WEIGHT_NORMAL",
+          "FONT_WEIGHT_VERY_LIGHT",
+          "NULL"
+        ],
+        "description": "The font weight of the folder"
+      },
+      "customIcon": {
+        "type": "string",
+        "enum": [
+          "FOLDER",
+          "MOREBELOW",
+          "MOREBELOWFILLED",
+          "NULL",
+          "WORK"
+        ],
+        "description": "The custom icon of the folder"
+      },
+      "parentFolderId": {
+        "type": "string",
+        "description": "The ID of the parent folder",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "workspaceId",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

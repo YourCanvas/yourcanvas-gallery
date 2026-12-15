@@ -1,0 +1,65 @@
+{
+  "id": "document.share",
+  "title": "Share a document",
+  "description": "Shares a Linear document with workspace members or changes its access.",
+  "effect": "action",
+  "tool": "share_document",
+  "input": {
+    "type": "object",
+    "properties": {
+      "document": {
+        "type": "string",
+        "description": "Document ID or slug",
+        "maxLength": 16384
+      },
+      "users": {
+        "description": "Users to share the document with, or whose role to change. Each is an email address or UUID.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "role": {
+        "description": "The role of users: edit to read and edit, comment to read and comment, view to read only. Defaults to edit",
+        "type": "string",
+        "enum": [
+          "edit",
+          "comment",
+          "view"
+        ]
+      },
+      "generalAccess": {
+        "description": "What everyone who can open the document through its teams can do: edit, comment or view. On a workspace document it applies to every workspace member. comment and view need a document owner. Not available on private documents",
+        "type": "string",
+        "enum": [
+          "edit",
+          "comment",
+          "view"
+        ]
+      },
+      "workspaceAccess": {
+        "description": "What workspace members outside the document's teams can do with a document in a public team: edit, comment or view. It can't be above the document's general access. Change it in a separate call from generalAccess. Not available on private or workspace documents",
+        "type": "string",
+        "enum": [
+          "edit",
+          "comment",
+          "view"
+        ]
+      },
+      "applyToSubDocuments": {
+        "description": "Also change generalAccess and workspaceAccess on the pages that had the same access as the document. Defaults to false",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "document"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

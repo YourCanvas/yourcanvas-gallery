@@ -1,0 +1,100 @@
+{
+  "id": "column.type.info",
+  "title": "Column type details",
+  "description": "Reads schema or settings details for a monday.com column type.",
+  "effect": "read",
+  "tool": "get_column_type_info",
+  "input": {
+    "type": "object",
+    "properties": {
+      "columnType": {
+        "type": "string",
+        "enum": [
+          "auto_number",
+          "board_relation",
+          "button",
+          "checkbox",
+          "color_picker",
+          "country",
+          "creation_log",
+          "date",
+          "dependency",
+          "direct_doc",
+          "doc",
+          "dropdown",
+          "email",
+          "file",
+          "formula",
+          "group",
+          "hour",
+          "integration",
+          "item_assignees",
+          "item_id",
+          "last_updated",
+          "link",
+          "location",
+          "long_text",
+          "mirror",
+          "name",
+          "numbers",
+          "people",
+          "phone",
+          "progress",
+          "rating",
+          "status",
+          "subtasks",
+          "tags",
+          "team",
+          "text",
+          "time_tracking",
+          "timeline",
+          "unsupported",
+          "vote",
+          "week",
+          "world_clock"
+        ],
+        "description": "The column type to retrieve information for (e.g., \"text\", \"status\", \"date\", \"numbers\")"
+      },
+      "fetchMode": {
+        "type": "string",
+        "enum": [
+          "schema",
+          "guidelines"
+        ],
+        "default": "schema",
+        "description": "fetchMode \"schema\" - JSON settings schema only (GraphQL). fetchMode \"guidelines\" - guidelines.filter and guidelines.aggregation only — no GraphQL round-trip."
+      }
+    },
+    "required": [
+      "columnType"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

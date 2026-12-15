@@ -1,0 +1,31 @@
+{
+  "id": "google-tasks",
+  "name": "Google Tasks",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://tasksmcp.googleapis.com",
+  "about": "See what is due in Google Tasks, and add, change or tick off your tasks.",
+  "note": "Needs your own Google app, set up once.",
+  "mcp": {
+    "url": "https://tasksmcp.googleapis.com/mcp/v1",
+    "tools": {
+      "complete_task": "write",
+      "create_task": "write",
+      "delete_task": "write",
+      "get_task": "read",
+      "list_task_lists": "read",
+      "list_tasks": "read",
+      "uncomplete_task": "write",
+      "undelete_task": "write",
+      "update_task": "write"
+    },
+    "needs": "own-app",
+    "help": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "scopes": [
+      "https://www.googleapis.com/auth/tasks.readonly",
+      "https://www.googleapis.com/auth/tasks"
+    ],
+    "authorize": { "access_type": "offline", "prompt": "consent" },
+    "account": { "claim": "email" }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "file.create",
+  "title": "Create a file",
+  "description": "Creates a new file or folder in Google Drive, optionally with UTF-8 text or base64 content. Waits for your approval of exactly this input. A file placed in a shared folder or shared drive is visible to everyone with access.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "create_file",
+  "input": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "description": "The file or folder's title."
+      },
+      "contentMimeType": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "MIME type of the content or Google type to create, such as application/vnd.google-apps.document or application/vnd.google-apps.folder."
+      },
+      "textContent": {
+        "type": "string",
+        "maxLength": 1000000,
+        "description": "UTF-8 text content to upload. Do not set together with base64Content."
+      },
+      "base64Content": {
+        "type": "string",
+        "maxLength": 2000000,
+        "description": "Base64-encoded binary content to upload. Do not set together with textContent."
+      },
+      "parentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Destination folder ID. Your root folder when left out."
+      },
+      "disableConversionToGoogleType": {
+        "type": "boolean",
+        "description": "Keep the uploaded MIME type instead of converting to a Google Doc, Sheet or Slides file."
+      },
+      "inheritedPermissionsDisabled": {
+        "type": "boolean",
+        "description": "For a new folder, restrict access to users with direct permissions only."
+      },
+      "pregeneratedId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Optional pregenerated file ID for binary files or folders."
+      }
+    },
+    "required": ["title"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "title": { "type": "string" },
+      "mimeType": { "type": "string" },
+      "url": { "type": ["string", "null"] },
+      "parentId": { "type": ["string", "null"] },
+      "modifiedTime": { "type": ["string", "null"], "format": "date-time" },
+      "etag": { "type": ["string", "null"] }
+    },
+    "required": ["id", "title", "mimeType", "url", "parentId", "modifiedTime", "etag"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text" },
+    "title": { "path": "title", "type": "text", "default": "" },
+    "mimeType": { "path": "mimeType", "type": "text", "default": "" },
+    "url": { "path": "viewUrl", "type": "url", "default": null },
+    "parentId": { "path": "parentId", "type": "text", "default": null },
+    "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null },
+    "etag": { "path": "etag", "type": "text", "default": null }
+  }
+}

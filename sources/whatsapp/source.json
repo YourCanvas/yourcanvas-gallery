@@ -1,0 +1,47 @@
+{
+  "id": "whatsapp",
+  "name": "WhatsApp",
+  "about": "Read, search and answer your WhatsApp chats.",
+  "via": "WhatsApp Web",
+  "category": "social",
+  "site": "https://web.whatsapp.com",
+  "origins": [
+    "https://web.whatsapp.com",
+    "https://static.whatsapp.net",
+    "https://*.cdn.whatsapp.net"
+  ],
+  "operationOrigins": [
+    "https://web.whatsapp.com"
+  ],
+  "login": {
+    "url": "https://web.whatsapp.com/"
+  },
+  "sockets": [
+    {
+      "origin": "wss://web.whatsapp.com",
+      "path": "/ws/chat"
+    },
+    {
+      "origin": "wss://web.whatsapp.com:5222",
+      "path": "/ws/chat"
+    }
+  ],
+  "signedIn": "#pane-side",
+  "account": [
+    {
+      "storage": "last-wid-md",
+      "after": "\"",
+      "before": ":"
+    },
+    {
+      "storage": "last-wid-md",
+      "after": "\"",
+      "before": "@"
+    }
+  ],
+  "signedOut": "[data-testid='link-device-qr-code'], canvas[aria-label], div[data-ref]",
+  "pacing": {
+    "actionsPerDay": 30,
+    "minActionIntervalMs": 20000
+  }
+}

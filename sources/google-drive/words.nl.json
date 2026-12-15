@@ -1,0 +1,24 @@
+{
+  "about": "Vind, lees en beheer je bestanden, mappen, opmerkingen en delen in Google Drive.",
+  "note": "Werkt met je eigen Google-app, één keer ingesteld.",
+  "operations": {
+    "comment.reply": { "title": "Op een opmerking antwoorden" },
+    "comment.resolve": { "title": "Een opmerking oplossen of heropenen" },
+    "file.copy": { "title": "Een bestand kopiëren" },
+    "file.create": { "title": "Een bestand maken" },
+    "file.download": { "title": "Een bestand downloaden" },
+    "file.get": { "title": "Details van een bestand bekijken" },
+    "file.permissions": { "title": "Zien wie toegang heeft" },
+    "file.read": { "title": "Tekst van een bestand lezen" },
+    "file.request-access": { "title": "Toegang tot een bestand vragen" },
+    "file.revisions": { "title": "Versies van een bestand bekijken" },
+    "file.share": { "title": "Een bestand delen" },
+    "file.trash": { "title": "Een bestand naar de prullenbak verplaatsen" },
+    "file.update": { "title": "Een bestand wijzigen" },
+    "file.upload": { "title": "Een nieuwe bestandsversie uploaden" },
+    "files.recent": { "title": "Recente bestanden" },
+    "files.search": { "title": "Bestanden zoeken" },
+    "shared-drive.get": { "title": "Details van een gedeelde Drive bekijken" },
+    "shared-drives.list": { "title": "Gedeelde Drives bekijken" }
+  }
+}

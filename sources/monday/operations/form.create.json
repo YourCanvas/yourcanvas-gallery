@@ -1,0 +1,82 @@
+{
+  "id": "form.create",
+  "title": "Create a form",
+  "description": "Creates a monday.com WorkForm and its backing board.",
+  "effect": "action",
+  "tool": "create_form",
+  "input": {
+    "type": "object",
+    "properties": {
+      "destination_workspace_id": {
+        "type": "string",
+        "description": "ID of the workspace in which the form and its board are created.",
+        "maxLength": 16384
+      },
+      "destination_folder_id": {
+        "type": "string",
+        "description": "ID of the folder for the form board in the destination workspace.",
+        "maxLength": 16384
+      },
+      "destination_folder_name": {
+        "type": "string",
+        "description": "Name of the folder for the form board in the destination workspace.",
+        "maxLength": 16384
+      },
+      "board_kind": {
+        "type": "string",
+        "enum": [
+          "private",
+          "public",
+          "share"
+        ],
+        "description": "Board kind for the board that stores form responses. \"private\" - a private board, \"public\" - a public board, \"share\" - a shareable board."
+      },
+      "destination_name": {
+        "type": "string",
+        "description": "Board name (stores form responses).",
+        "maxLength": 16384
+      },
+      "board_owner_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "User IDs to set as owners of the board that stores form responses."
+      },
+      "board_owner_team_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Team IDs to set as owners of the board that stores form responses."
+      },
+      "board_subscriber_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "User IDs to notify on board activity."
+      },
+      "board_subscriber_teams_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Team IDs to notify on board activity."
+      }
+    },
+    "required": [
+      "destination_workspace_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "inbox",
+  "title": "Your Inbox",
+  "description": "Your Trello Inbox board itself.",
+  "effect": "read",
+  "tool": "trelloReadInbox",
+  "call": {
+    "action": "get"
+  },
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastActivityAt": {},
+      "objectId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json"
+}

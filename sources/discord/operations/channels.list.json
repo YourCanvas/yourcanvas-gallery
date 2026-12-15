@@ -1,0 +1,126 @@
+{
+  "id": "channels.list",
+  "title": "Channels of a server",
+  "description": "The channels of one Discord server you can see, in the order of its channel list. For each it gives its id, its name, whether it is a text channel, and whether it has unread messages. Collapsed categories hide their channels. Nothing is opened or marked read.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "server": {
+        "type": "string",
+        "pattern": "^[0-9]{15,22}$",
+        "description": "The server's id, as servers.list gives it."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 100,
+        "description": "At most this many channels. 100 when left out."
+      }
+    },
+    "required": [
+      "server"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The channel's id, as channel.messages takes it."
+            },
+            "name": {
+              "type": "string"
+            },
+            "text": {
+              "type": "boolean",
+              "description": "true for a channel of messages; false for a voice or stage channel, or one that only shows a number."
+            },
+            "unread": {
+              "type": "boolean"
+            },
+            "server": {
+              "type": "string",
+              "description": "The server's id, as channel.messages takes it; empty for a channel that is no link."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "text",
+            "unread",
+            "server"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/channels/{input.server}"
+    },
+    {
+      "wait": "nav[aria-label] [data-list-item-id^='channels___']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "nav[aria-label] [data-list-item-id^='channels___']:not([data-list-item-id*='-']):not(:has(h3))",
+          "each": {
+            "id": {
+              "get": "@data-list-item-id",
+              "after": "channels___"
+            },
+            "name": {
+              "css": "[class*='name_']",
+              "default": ""
+            },
+            "text": {
+              "self": "a[role='link']",
+              "get": "exists"
+            },
+            "unread": {
+              "up": "[class*='modeUnread']",
+              "get": "exists"
+            },
+            "server": {
+              "get": "@href",
+              "after": "/channels/",
+              "before": "/",
+              "default": ""
+            }
+          }
+        }
+      },
+      "as": "channels"
+    }
+  ],
+  "returns": "channels",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "nav[aria-label] [class*='scroller_']:has([data-list-item-id^='channels___'])",
+    "key": "id"
+  },
+  "test": {
+    "input": {
+      "server": {
+        "$from": "servers.list",
+        "path": "items.0.id"
+      },
+      "limit": 5
+    }
+  }
+}

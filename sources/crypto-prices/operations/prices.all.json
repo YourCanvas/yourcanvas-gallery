@@ -1,0 +1,108 @@
+{
+  "id": "prices.all",
+  "title": "All prices on the exchange",
+  "description": "The price now of every pair Bitstamp trades (about 280, such as BTC/EUR and ETH/USD), each with how much it moved in the last 24 hours in percent. Pairs ending in -PERP are futures.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks Bitstamp (www.bitstamp.net) for all its prices, and it sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "pairs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "pair": {
+              "type": "string",
+              "description": "The pair, the coin then the currency, such as BTC/EUR."
+            },
+            "last": {
+              "type": "number",
+              "description": "The last price, in the pair's currency."
+            },
+            "change": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "How much the price moved since 24 hours ago, in percent; null when nothing traded."
+            },
+            "high": {
+              "type": "number",
+              "description": "The highest price of the last 24 hours."
+            },
+            "low": {
+              "type": "number",
+              "description": "The lowest price of the last 24 hours."
+            },
+            "volume": {
+              "type": "number",
+              "description": "How many coins changed hands in the last 24 hours."
+            }
+          },
+          "required": [
+            "pair",
+            "last",
+            "change",
+            "high",
+            "low",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Every pair, in Bitstamp's order."
+      }
+    },
+    "required": [
+      "pairs"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/v2/ticker/",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "pairs": {
+          "each": {
+            "pair": {
+              "path": "pair",
+              "type": "text"
+            },
+            "last": {
+              "path": "last",
+              "type": "number"
+            },
+            "change": {
+              "path": "percent_change_24",
+              "type": "number",
+              "default": null
+            },
+            "high": {
+              "path": "high",
+              "type": "number"
+            },
+            "low": {
+              "path": "low",
+              "type": "number"
+            },
+            "volume": {
+              "path": "volume",
+              "type": "number"
+            }
+          }
+        }
+      },
+      "as": "prices"
+    }
+  ],
+  "returns": "prices"
+}

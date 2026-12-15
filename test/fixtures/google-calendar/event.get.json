@@ -1,0 +1,22 @@
+{
+  "id": "evt_standup_20261210",
+  "summary": "Morning stand-up",
+  "start": { "dateTime": "2026-12-10T09:15:00+01:00", "timeZone": "Europe/Amsterdam" },
+  "end": { "dateTime": "2026-12-10T09:30:00+01:00", "timeZone": "Europe/Amsterdam" },
+  "location": "Room 4.12",
+  "description": "<p>Quick check-in on today's priorities.</p>",
+  "status": "confirmed",
+  "eventType": "DEFAULT",
+  "availability": "AVAILABILITY_BUSY",
+  "htmlLink": "https://calendar.google.com/calendar/event?eid=standup1",
+  "conferenceData": {
+    "solutionName": "Google Meet",
+    "videoEntryPoint": { "uri": "https://meet.google.com/abc-defg-hij" }
+  },
+  "organizer": { "displayName": "Lena Brooks", "email": "lena.brooks@example.com" },
+  "attendees": [
+    { "displayName": "Lena Brooks", "email": "lena.brooks@example.com", "responseStatus": "accepted", "optionalAttendee": false },
+    { "displayName": "Sam Porter", "email": "sam.porter@example.com", "responseStatus": "tentative", "optionalAttendee": true }
+  ],
+  "updated": "2026-12-09T17:20:00Z"
+}

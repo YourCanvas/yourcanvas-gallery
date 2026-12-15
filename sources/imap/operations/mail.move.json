@@ -1,0 +1,48 @@
+{
+  "id": "mail.move",
+  "title": "Move a mail",
+  "description": "Moves one mail to another folder in your mailbox after checking its sender and subject on the server. It waits for your approval first.",
+  "effect": "action",
+  "command": "mail.move",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400,
+        "description": "The message's id."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The message's subject."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "The sender's address."
+      },
+      "folder": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The destination folder's exact IMAP name."
+      }
+    },
+    "required": ["id", "subject", "fromAddress", "folder"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": ["string", "null"] },
+      "folder": { "type": "string" },
+      "notice": { "type": ["string", "null"] }
+    },
+    "required": ["id", "folder", "notice"],
+    "additionalProperties": false
+  }
+}

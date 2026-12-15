@@ -1,0 +1,42 @@
+{
+  "id": "comment.replies",
+  "title": "Comment replies",
+  "description": "Lists threaded replies to a ClickUp comment.",
+  "effect": "read",
+  "tool": "clickup_get_threaded_comments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "ID of the parent comment to get threaded replies for.",
+        "maxLength": 16384
+      },
+      "start": {
+        "description": "Timestamp (in milliseconds) to start retrieving replies from, as a number or as the date text returned on a comment. Used for pagination.",
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "start_id": {
+        "type": "string",
+        "description": "Reply ID to start from. Used together with start for pagination.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "comment_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

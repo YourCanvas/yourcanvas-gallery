@@ -1,0 +1,45 @@
+{
+  "id": "sun.today",
+  "title": "Sunrise and sunset today",
+  "description": "When the sun rises and sets at a place today, and when it stands highest. Each is a moment in UTC, or null where the sun does not rise or set that day. Today is the day in UTC, so just after midnight in Europe it is still yesterday's. From MET Norway's sunrise service.",
+  "effect": "read",
+  "sends": "Your coordinates, cut to four decimals, go to MET Norway's sunrise service (api.met.no), which keeps them in its log with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "lat": { "type": "number", "minimum": -90, "maximum": 90, "description": "Latitude in degrees, north positive." },
+      "lon": { "type": "number", "minimum": -180, "maximum": 180, "description": "Longitude in degrees, east positive." }
+    },
+    "required": ["lat", "lon"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "sunrise": { "type": ["string", "null"], "format": "date-time", "description": "When the sun rises, or null if it does not." },
+      "sunset": { "type": ["string", "null"], "format": "date-time", "description": "When the sun sets, or null if it does not." },
+      "noon": { "type": ["string", "null"], "format": "date-time", "description": "When the sun stands highest." },
+      "noonElevation": { "type": ["number", "null"], "description": "How high the sun then stands above the horizon, in degrees." }
+    },
+    "required": ["sunrise", "sunset", "noon", "noonElevation"],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/weatherapi/sunrise/3.0/sun",
+      "query": { "lat": { "value": "{input.lat}", "decimals": 4 }, "lon": { "value": "{input.lon}", "decimals": 4 } },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "sunrise": { "path": "properties.sunrise.time", "type": "date", "default": null },
+        "sunset": { "path": "properties.sunset.time", "type": "date", "default": null },
+        "noon": { "path": "properties.solarnoon.time", "type": "date", "default": null },
+        "noonElevation": { "path": "properties.solarnoon.disc_centre_elevation", "type": "number", "default": null }
+      },
+      "as": "sun"
+    }
+  ],
+  "returns": "sun",
+  "test": { "input": { "lat": 52.37, "lon": 4.9 } }
+}

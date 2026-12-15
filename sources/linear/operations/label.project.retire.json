@@ -1,0 +1,26 @@
+{
+  "id": "label.project.retire",
+  "title": "Retire a project label",
+  "description": "Retires a project label.",
+  "effect": "action",
+  "tool": "retire_project_label",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Label or label group ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

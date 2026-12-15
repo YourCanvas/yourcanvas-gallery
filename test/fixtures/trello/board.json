@@ -1,0 +1,22 @@
+{
+  "id": "ari:cloud:trello::board/workspace/d2935e5b7ec843b14f9db1f3/6ddc92d20876249ff527e1f8",
+  "objectId": "6ddc92d20876249ff527e1f8",
+  "name": "Sign-off on the price page",
+  "closed": false,
+  "shortLink": "8e223135",
+  "lastActivityAt": null,
+  "url": "https://trello.com/b/cb11f8ab/item",
+  "visibility": "private",
+  "description": "Homepage hero copy",
+  "creator": {
+    "id": "ari:cloud:trello::user/7f4ee38169681f60871985bb",
+    "fullName": "Lena Brooks",
+    "avatarUrl": "https://trello-members.s3.amazonaws.com/339fc4e259f46f50d98efad9/avatar"
+  },
+  "workspace": {
+    "id": "ari:cloud:trello::workspace/d2935e5b7ec843b14f9db1f3",
+    "displayName": "Send Q4 invoices"
+  },
+  "lists": [],
+  "listsHasMore": false
+}

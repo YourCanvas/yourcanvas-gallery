@@ -1,0 +1,32 @@
+[
+  {
+    "id": "b90f7b75-d349-42b6-ae91-97a47dfce217",
+    "type": "started",
+    "name": "In Progress"
+  },
+  {
+    "id": "9226f544-97a2-402a-972a-12445716a759",
+    "type": "unstarted",
+    "name": "Todo"
+  },
+  {
+    "id": "8c013ad5-e165-4a2e-93cb-81bb2d734dad",
+    "type": "backlog",
+    "name": "Backlog"
+  },
+  {
+    "id": "78345408-7534-460c-b1d6-98c03a666341",
+    "type": "duplicate",
+    "name": "Duplicate"
+  },
+  {
+    "id": "6eed0218-1b63-4ea8-9504-14b4a8408b8a",
+    "type": "canceled",
+    "name": "Canceled"
+  },
+  {
+    "id": "3184bb4b-cc1f-4603-bd6f-8607116ea6df",
+    "type": "completed",
+    "name": "Done"
+  }
+]

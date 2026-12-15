@@ -1,0 +1,106 @@
+{
+  "id": "prices",
+  "title": "Prices",
+  "description": "Your prices, each with its product, amount and whether it recurs; a payment link takes one by its id.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetPrices",
+    "parameters": {
+      "expand": [
+        "data.product"
+      ]
+    }
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "How many, newest first: 10 when left out, at most 100."
+      },
+      "active": {
+        "type": "boolean"
+      },
+      "starting_after": {
+        "type": "string",
+        "pattern": "^[a-z]+_[A-Za-z0-9]{1,250}$",
+        "description": "The id of the last item of the page before, for the next page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "list"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "object": {
+              "const": "price"
+            },
+            "id": {
+              "type": "string"
+            },
+            "unit_amount": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": "string",
+              "description": "Three letters, lower case: eur."
+            },
+            "type": {
+              "type": "string"
+            },
+            "active": {
+              "type": "boolean"
+            },
+            "recurring": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "product": {
+              "type": [
+                "string",
+                "object"
+              ]
+            },
+            "nickname": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "object",
+            "id",
+            "currency"
+          ]
+        }
+      },
+      "has_more": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "data",
+      "has_more"
+    ]
+  },
+  "extract": "structured"
+}

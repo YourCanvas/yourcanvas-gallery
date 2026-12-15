@@ -1,0 +1,19 @@
+{
+  "notifications": [
+    {
+      "id": "3c4a1803-bbc1-48c5-bb6f-acecec0fc56b",
+      "type": "workspaceWelcome",
+      "title": "Welcome to Harbor Studio",
+      "subtitle": "Welcome to the workspace",
+      "url": "https://linear.app/harbor-studio/inbox/notification/3c4a1803",
+      "category": "system",
+      "isPriority": true,
+      "createdAt": "2026-12-10T16:29:59.184Z",
+      "updatedAt": "2026-12-10T16:29:59.184Z",
+      "readAt": null,
+      "archivedAt": null,
+      "snoozedUntilAt": null
+    }
+  ],
+  "hasNextPage": false
+}

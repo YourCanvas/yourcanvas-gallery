@@ -1,0 +1,48 @@
+{
+  "id": "task.comment.create",
+  "title": "Add a task comment",
+  "description": "Adds a comment to a ClickUp task.",
+  "effect": "action",
+  "tool": "clickup_create_task_comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "comment_text": {
+        "type": "string",
+        "description": "Comment content. Supports Markdown formatting. External image URLs are not shown as images; send the URL as a plain link.",
+        "maxLength": 16384
+      },
+      "notify_all": {
+        "type": "boolean",
+        "description": "Whether to notify all assignees. Default is false."
+      },
+      "assignee": {
+        "description": "User to assign the comment to: user ID, email, username, or \"me\" (resolved automatically).",
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "comment_text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,87 @@
+{
+  "id": "filters.update",
+  "title": "Update filters",
+  "description": "Updates existing personal filters.",
+  "effect": "action",
+  "tool": "update-filters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "filters": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the filter to update.",
+              "maxLength": 16384
+            },
+            "name": {
+              "description": "The new name of the filter.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "query": {
+              "description": "The new filter query string. Examples: \"today & p1\", \"#Work & overdue\", \"@email & today\".",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "description": {
+              "type": "string",
+              "description": "A markdown description explaining what the filter is for. Use \"remove\" to clear the description; omit the field to leave it unchanged.",
+              "maxLength": 16384
+            },
+            "color": {
+              "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe.",
+              "type": "string",
+              "enum": [
+                "berry_red",
+                "red",
+                "orange",
+                "yellow",
+                "olive_green",
+                "lime_green",
+                "green",
+                "mint_green",
+                "teal",
+                "sky_blue",
+                "light_blue",
+                "blue",
+                "grape",
+                "violet",
+                "lavender",
+                "magenta",
+                "salmon",
+                "charcoal",
+                "grey",
+                "taupe"
+              ]
+            },
+            "isFavorite": {
+              "description": "Whether to mark the filter as a favorite.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "description": "The filters to update (up to 25 per call)."
+      }
+    },
+    "required": [
+      "filters"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

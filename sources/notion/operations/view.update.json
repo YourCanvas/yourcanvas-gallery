@@ -1,0 +1,36 @@
+{
+  "id": "view.update",
+  "title": "Update a database view",
+  "description": "Updates a database view's name, filters, sorts or layout.",
+  "effect": "action",
+  "tool": "notion-update-view",
+  "input": {
+    "type": "object",
+    "properties": {
+      "view_id": {
+        "type": "string",
+        "description": "The view to update. Accepts a view:// URI, a Notion URL with ?v= parameter, or a bare UUID.",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "New name for the view.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "configure": {
+        "description": "View configuration DSL string. Supports FILTER, QUICK FILTER, SORT BY, GROUP BY, SUB GROUP BY, CARD LAYOUT, CARD SIZE, CALENDAR BY, TIMELINE BY, MAP BY, CHART, FORM, SHOW, HIDE, COVER, WRAP CELLS, WRAP PROPERTIES, FREEZE COLUMNS, ICON, WIDTH, SUBSET, and CLEAR directives. BY OPTION and BY GROUP apply only to status properties and rollups that return status values (Show original or Show unique)....",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "view_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "folders",
+  "title": "Workspace folders",
+  "description": "Lists the folders that group a workspace's projects.",
+  "effect": "read",
+  "tool": "find-folders",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspace": {
+        "description": "The workspace to list folders for, by name or ID. Omit to list the folders of every workspace.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "calendar.calendars",
+  "title": "Connected calendars",
+  "description": "Lists calendars connected to Notion Calendar.",
+  "effect": "read",
+  "tool": "notion-calendar-list-calendars",
+  "input": {
+    "type": "object",
+    "properties": {
+      "onlyAccountEmails": {
+        "description": "Return only accounts linked to these email addresses. Useful to get calendars from a work account only for example. Do not specify if you are interested in getting the whole picture of someone's agenda across work and personal accounts.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,306 @@
+{
+  "id": "item.open",
+  "title": "Open a story",
+  "description": "One story of Hacker News by its id, with its comments as the thread holds them. Each comment comes with who wrote it, its text as plain text in paragraphs and when, and its replies, three levels deep (replies deeper than that are not given). From Hacker News's search by Algolia. In English.",
+  "effect": "read",
+  "sends": "The story's id goes to Hacker News's search by Algolia (hn.algolia.com), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9]{1,12}$",
+        "description": "The story's id, as front.list gives it."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9]{1,12}$",
+        "description": "The story's id, as item.open takes it."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "author": {
+        "type": "string",
+        "description": "Who posted it; empty when Hacker News gives no one."
+      },
+      "points": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "created": {
+        "type": "string",
+        "format": "date-time",
+        "minLength": 1,
+        "description": "When it was posted."
+      },
+      "link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Where the story links to; null for a story of text alone, such as Ask HN.",
+        "format": "uri"
+      },
+      "host": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The site the story links to, as its host name without www. (nos.nl); null without a link."
+      },
+      "text": {
+        "type": "string",
+        "description": "The story's own text (Ask HN, Show HN), as plain text in paragraphs; empty for a link alone."
+      },
+      "comments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[0-9]{1,12}$"
+            },
+            "author": {
+              "type": "string",
+              "description": "Empty for a deleted comment."
+            },
+            "text": {
+              "type": "string",
+              "description": "As plain text in paragraphs; empty for a deleted comment."
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            },
+            "replies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,12}$"
+                  },
+                  "author": {
+                    "type": "string",
+                    "description": "Empty for a deleted comment."
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "As plain text in paragraphs; empty for a deleted comment."
+                  },
+                  "created": {
+                    "type": "string",
+                    "format": "date-time",
+                    "minLength": 1
+                  },
+                  "replies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[0-9]{1,12}$"
+                        },
+                        "author": {
+                          "type": "string",
+                          "description": "Empty for a deleted comment."
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "As plain text in paragraphs; empty for a deleted comment."
+                        },
+                        "created": {
+                          "type": "string",
+                          "format": "date-time",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "author",
+                        "text",
+                        "created"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "author",
+                  "text",
+                  "created",
+                  "replies"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "author",
+            "text",
+            "created",
+            "replies"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "author",
+      "points",
+      "created",
+      "link",
+      "host",
+      "text",
+      "comments"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/v1/items/{input.id}",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "id": {
+          "path": "id",
+          "type": "text"
+        },
+        "title": {
+          "path": "title",
+          "type": "text"
+        },
+        "author": {
+          "path": "author",
+          "type": "text",
+          "default": ""
+        },
+        "points": {
+          "path": "points",
+          "type": "number",
+          "default": null
+        },
+        "created": {
+          "path": "created_at",
+          "type": "date"
+        },
+        "link": {
+          "path": "url",
+          "type": "url",
+          "default": null
+        },
+        "host": {
+          "path": "url",
+          "type": "host",
+          "default": null
+        },
+        "text": {
+          "path": "text",
+          "type": "markup",
+          "default": ""
+        },
+        "comments": {
+          "path": "children",
+          "each": {
+            "id": {
+              "path": "id",
+              "type": "text"
+            },
+            "author": {
+              "path": "author",
+              "type": "text",
+              "default": ""
+            },
+            "text": {
+              "path": "text",
+              "type": "markup",
+              "default": ""
+            },
+            "created": {
+              "path": "created_at",
+              "type": "date"
+            },
+            "replies": {
+              "path": "children",
+              "each": {
+                "id": {
+                  "path": "id",
+                  "type": "text"
+                },
+                "author": {
+                  "path": "author",
+                  "type": "text",
+                  "default": ""
+                },
+                "text": {
+                  "path": "text",
+                  "type": "markup",
+                  "default": ""
+                },
+                "created": {
+                  "path": "created_at",
+                  "type": "date"
+                },
+                "replies": {
+                  "path": "children",
+                  "each": {
+                    "id": {
+                      "path": "id",
+                      "type": "text"
+                    },
+                    "author": {
+                      "path": "author",
+                      "type": "text",
+                      "default": ""
+                    },
+                    "text": {
+                      "path": "text",
+                      "type": "markup",
+                      "default": ""
+                    },
+                    "created": {
+                      "path": "created_at",
+                      "type": "date"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "as": "story"
+    }
+  ],
+  "returns": "story",
+  "test": {
+    "input": {
+      "id": {
+        "$from": "front.list",
+        "path": "items.0.id"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "about": "Zie rijen en cijfers uit je Google Sheets, en vul je spreadsheets aan of wijzig ze.",
+  "note": "Werkt met je eigen Google-app, één keer ingesteld.",
+  "operations": {
+    "dimension.insert": { "title": "Rijen of kolommen invoegen" },
+    "formulas.update": { "title": "Formules schrijven" },
+    "sheet.copy": { "title": "Een blad naar een andere spreadsheet kopiëren" },
+    "spreadsheet.get": { "title": "De bladen van een spreadsheet bekijken" },
+    "spreadsheet.update": { "title": "Een spreadsheet wijzigen" },
+    "values.append": { "title": "Rijen toevoegen" },
+    "values.clear": { "title": "Cellen leegmaken" },
+    "values.get": { "title": "Cellen uit een blad lezen" },
+    "values.update": { "title": "Cellen invullen" }
+  }
+}

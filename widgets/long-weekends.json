@@ -1,0 +1,737 @@
+{
+  "format": 11,
+  "id": "long-weekends",
+  "version": 1,
+  "group": "day",
+  "wall": "valley-cloud",
+  "name": "Long weekends",
+  "line": "The coming public holidays that make a long weekend in the country you pick, and the ones a single day off turns into one. Every day.",
+  "taskName": "Long weekends",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "settings": {
+    "country": {
+      "kind": "choice",
+      "label": "Country",
+      "pick": "Pick your country",
+      "options": [
+        {
+          "value": "NL",
+          "label": "Netherlands"
+        },
+        {
+          "value": "BE",
+          "label": "Belgium"
+        },
+        {
+          "value": "DE",
+          "label": "Germany"
+        },
+        {
+          "value": "FR",
+          "label": "France"
+        },
+        {
+          "value": "GB",
+          "label": "United Kingdom"
+        },
+        {
+          "value": "IE",
+          "label": "Ireland"
+        },
+        {
+          "value": "LU",
+          "label": "Luxembourg"
+        },
+        {
+          "value": "AT",
+          "label": "Austria"
+        },
+        {
+          "value": "CH",
+          "label": "Switzerland"
+        },
+        {
+          "value": "ES",
+          "label": "Spain"
+        },
+        {
+          "value": "PT",
+          "label": "Portugal"
+        },
+        {
+          "value": "IT",
+          "label": "Italy"
+        },
+        {
+          "value": "GR",
+          "label": "Greece"
+        },
+        {
+          "value": "DK",
+          "label": "Denmark"
+        },
+        {
+          "value": "SE",
+          "label": "Sweden"
+        },
+        {
+          "value": "NO",
+          "label": "Norway"
+        },
+        {
+          "value": "FI",
+          "label": "Finland"
+        },
+        {
+          "value": "IS",
+          "label": "Iceland"
+        },
+        {
+          "value": "PL",
+          "label": "Poland"
+        },
+        {
+          "value": "CZ",
+          "label": "Czechia"
+        },
+        {
+          "value": "HU",
+          "label": "Hungary"
+        },
+        {
+          "value": "RO",
+          "label": "Romania"
+        },
+        {
+          "value": "TR",
+          "label": "Türkiye"
+        },
+        {
+          "value": "US",
+          "label": "United States"
+        },
+        {
+          "value": "CA",
+          "label": "Canada"
+        },
+        {
+          "value": "MX",
+          "label": "Mexico"
+        },
+        {
+          "value": "BR",
+          "label": "Brazil"
+        },
+        {
+          "value": "AU",
+          "label": "Australia"
+        },
+        {
+          "value": "NZ",
+          "label": "New Zealand"
+        },
+        {
+          "value": "JP",
+          "label": "Japan"
+        }
+      ],
+      "sample": "DE"
+    }
+  },
+  "steps": [
+    {
+      "id": "holidays",
+      "source": "public-holidays",
+      "operation": "holidays.next",
+      "input": {
+        "country": {
+          "$setting": "country"
+        }
+      }
+    },
+    {
+      "id": "long",
+      "list": {
+        "from": [
+          {
+            "$from": "holidays",
+            "items": "holidays"
+          }
+        ],
+        "where": [
+          {
+            "field": "kind",
+            "equals": "Public"
+          },
+          {
+            "field": "date",
+            "weekday": [
+              "mon",
+              "tue",
+              "thu",
+              "fri"
+            ]
+          }
+        ],
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Long weekends",
+    "sub": "{country.label}",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "long",
+        "path": "items"
+      },
+      "time": {
+        "$item": "date",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "No long weekends this coming year",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "value": {
+              "$item": "name"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "date"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "weekday": [
+                        "mon",
+                        "fri"
+                      ]
+                    },
+                    "value": "Long weekend"
+                  },
+                  {
+                    "is": {
+                      "weekday": [
+                        "tue",
+                        "thu"
+                      ]
+                    },
+                    "value": "Possible long weekend"
+                  }
+                ],
+                "otherwise": ""
+              }
+            },
+            "slot": "Bridge days"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "priority": "low",
+            "slot": "Regions",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "national"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "equals": false
+                    },
+                    "value": "Only in some regions"
+                  }
+                ],
+                "otherwise": ""
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "long",
+          "path": "items"
+        },
+        "divide": true,
+        "empty": "No long weekends this coming year",
+        "columns": [
+          {
+            "header": "Holiday",
+            "value": {
+              "$item": "name"
+            }
+          },
+          {
+            "header": "Day",
+            "value": {
+              "$item": "date",
+              "as": "time"
+            }
+          },
+          {
+            "header": "Weekend",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "date"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "weekday": [
+                        "mon",
+                        "fri"
+                      ]
+                    },
+                    "value": "Long weekend"
+                  },
+                  {
+                    "is": {
+                      "weekday": [
+                        "tue",
+                        "thu"
+                      ]
+                    },
+                    "value": "Possible long weekend"
+                  }
+                ],
+                "otherwise": ""
+              }
+            }
+          },
+          {
+            "header": "Where",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "national"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "equals": false
+                    },
+                    "value": "Some regions"
+                  }
+                ],
+                "otherwise": "Everywhere"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "holidays": {
+      "holidays": [
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2026-12-26",
+          "name": "St. Stephen's Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-01-01",
+          "name": "New Year's Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-01-06",
+          "name": "Epiphany",
+          "national": false,
+          "kind": "Public",
+          "regions": [
+            {
+              "code": "DE-BW"
+            },
+            {
+              "code": "DE-BY"
+            },
+            {
+              "code": "DE-ST"
+            }
+          ]
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Easter Monday",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-05-01",
+          "name": "Labour Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-05-06",
+          "name": "Ascension Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Whit Monday",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        }
+      ]
+    },
+    "long": {
+      "items": [
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-01-01",
+          "name": "New Year's Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Easter Monday",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-05-06",
+          "name": "Ascension Day",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        },
+        {
+          "date": "2027-05-17",
+          "name": "Whit Monday",
+          "national": true,
+          "kind": "Public",
+          "regions": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Lange weekenden",
+      "line": "De komende feestdagen die een lang weekend geven in het land dat je kiest, en die waar één vrije dag er een van maakt. Elke dag.",
+      "taskName": "Lange weekenden",
+      "settings": {
+        "country": {
+          "label": "Land",
+          "pick": "Kies je land",
+          "options": {
+            "NL": {
+              "label": "Nederland"
+            },
+            "BE": {
+              "label": "België"
+            },
+            "DE": {
+              "label": "Duitsland"
+            },
+            "FR": {
+              "label": "Frankrijk"
+            },
+            "GB": {
+              "label": "Verenigd Koninkrijk"
+            },
+            "IE": {
+              "label": "Ierland"
+            },
+            "LU": {
+              "label": "Luxemburg"
+            },
+            "AT": {
+              "label": "Oostenrijk"
+            },
+            "CH": {
+              "label": "Zwitserland"
+            },
+            "ES": {
+              "label": "Spanje"
+            },
+            "PT": {
+              "label": "Portugal"
+            },
+            "IT": {
+              "label": "Italië"
+            },
+            "GR": {
+              "label": "Griekenland"
+            },
+            "DK": {
+              "label": "Denemarken"
+            },
+            "SE": {
+              "label": "Zweden"
+            },
+            "NO": {
+              "label": "Noorwegen"
+            },
+            "FI": {
+              "label": "Finland"
+            },
+            "IS": {
+              "label": "IJsland"
+            },
+            "PL": {
+              "label": "Polen"
+            },
+            "CZ": {
+              "label": "Tsjechië"
+            },
+            "HU": {
+              "label": "Hongarije"
+            },
+            "RO": {
+              "label": "Roemenië"
+            },
+            "TR": {
+              "label": "Turkije"
+            },
+            "US": {
+              "label": "Verenigde Staten"
+            },
+            "CA": {
+              "label": "Canada"
+            },
+            "MX": {
+              "label": "Mexico"
+            },
+            "BR": {
+              "label": "Brazilië"
+            },
+            "AU": {
+              "label": "Australië"
+            },
+            "NZ": {
+              "label": "Nieuw-Zeeland"
+            },
+            "JP": {
+              "label": "Japan"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Lange weekenden",
+        "sub": "{country.label}",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Komend jaar geen lange weekenden",
+          "view.item.children.1.value.cases.when.0.value": "Lang weekend",
+          "view.item.children.1.value.cases.when.1.value": "Mogelijk lang weekend",
+          "view.item.children.2.value.cases.when.0.value": "Alleen in sommige regio's",
+          "detail.view.empty": "Komend jaar geen lange weekenden",
+          "detail.view.columns.0.header": "Feestdag",
+          "detail.view.columns.1.header": "Dag",
+          "detail.view.columns.2.header": "Weekend",
+          "detail.view.columns.3.header": "Waar",
+          "detail.view.columns.2.value.cases.when.0.value": "Lang weekend",
+          "detail.view.columns.2.value.cases.when.1.value": "Mogelijk lang weekend",
+          "detail.view.columns.3.value.cases.when.0.value": "Sommige regio's",
+          "detail.view.columns.3.value.cases.otherwise": "Overal"
+        }
+      },
+      "sample": {
+        "holidays": {
+          "holidays": [
+            {
+              "date": "2026-12-25",
+              "name": "Eerste Kerstdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2026-12-26",
+              "name": "Tweede Kerstdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-01-01",
+              "name": "Nieuwjaarsdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-01-06",
+              "name": "Driekoningen",
+              "national": false,
+              "kind": "Public",
+              "regions": [
+                {
+                  "code": "DE-BW"
+                },
+                {
+                  "code": "DE-BY"
+                },
+                {
+                  "code": "DE-ST"
+                }
+              ]
+            },
+            {
+              "date": "2027-03-26",
+              "name": "Goede Vrijdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-03-29",
+              "name": "Tweede Paasdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-05-01",
+              "name": "Dag van de Arbeid",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-05-06",
+              "name": "Hemelvaartsdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-05-17",
+              "name": "Tweede Pinksterdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            }
+          ]
+        },
+        "long": {
+          "items": [
+            {
+              "date": "2026-12-25",
+              "name": "Eerste Kerstdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-01-01",
+              "name": "Nieuwjaarsdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-03-26",
+              "name": "Goede Vrijdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-03-29",
+              "name": "Tweede Paasdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-05-06",
+              "name": "Hemelvaartsdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            },
+            {
+              "date": "2027-05-17",
+              "name": "Tweede Pinksterdag",
+              "national": true,
+              "kind": "Public",
+              "regions": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "tasks": [
+    {
+      "id": "6j8W34Jc423FfV3j",
+      "content": "Confirm catering order",
+      "dueDate": "2026-12-10",
+      "priority": "p4",
+      "projectId": "6j8W3427cCpmX4Gj",
+      "checked": true,
+      "completedAt": "2026-12-10T16:39:46.360Z"
+    }
+  ],
+  "hasMore": false,
+  "appliedFilters": {
+    "getBy": "completion",
+    "since": "2026-12-01",
+    "until": "2026-12-31",
+    "limit": 50
+  },
+  "notes": [
+    "Completions of recurring tasks that are still active are not in this list. The user's plan keeps only the last 7 days of activity. To include the ones from then, call find-activity with objectType \"task\", eventType \"completed\" and dateTo \"2027-01-01T00:00:00+01:00\", without dateFrom, and tell the user that earlier ones were not checked."
+  ]
+}

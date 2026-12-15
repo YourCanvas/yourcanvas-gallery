@@ -1,0 +1,34 @@
+{
+  "id": "automation.create",
+  "title": "Create an automation",
+  "description": "Creates a new automation on a monday.com board.",
+  "effect": "action",
+  "tool": "create_automation",
+  "input": {
+    "type": "object",
+    "properties": {
+      "userPrompt": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Structured description of the automation to create.",
+        "maxLength": 16384
+      },
+      "boardId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The numeric board ID as a string.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "userPrompt",
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

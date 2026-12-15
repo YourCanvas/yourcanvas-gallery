@@ -1,0 +1,77 @@
+{
+  "id": "payment.links",
+  "title": "Payment links",
+  "description": "Your payment links, each with its address and whether it is active.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetPaymentLinks"
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "How many, newest first: 10 when left out, at most 100."
+      },
+      "active": {
+        "type": "boolean"
+      },
+      "starting_after": {
+        "type": "string",
+        "pattern": "^[a-z]+_[A-Za-z0-9]{1,250}$",
+        "description": "The id of the last item of the page before, for the next page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "list"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "object": {
+              "const": "payment_link"
+            },
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "active": {
+              "type": "boolean"
+            },
+            "livemode": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object",
+            "id",
+            "url",
+            "active"
+          ]
+        }
+      },
+      "has_more": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "data",
+      "has_more"
+    ]
+  },
+  "extract": "structured"
+}

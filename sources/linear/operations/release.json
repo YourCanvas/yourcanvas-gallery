@@ -1,0 +1,30 @@
+{
+  "id": "release",
+  "title": "A release",
+  "description": "Retrieves details of one release.",
+  "effect": "read",
+  "tool": "get_release",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Release ID or slug",
+        "maxLength": 16384
+      },
+      "includeReleaseNotes": {
+        "default": false,
+        "description": "Include associated release notes",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

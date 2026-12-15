@@ -1,0 +1,48 @@
+{
+  "id": "comment.update",
+  "title": "Edit a comment",
+  "description": "Edits or resolves an existing ClickUp comment.",
+  "effect": "action",
+  "tool": "clickup_update_comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ID of the comment to update. Use clickup_get_task_comments or clickup_get_threaded_comments to find the comment ID.",
+        "maxLength": 16384
+      },
+      "comment_text": {
+        "type": "string",
+        "maxLength": 40000,
+        "description": "New comment content that replaces the existing text. Cannot be empty or whitespace-only. Supports Markdown formatting. To @mention a user, write [@Name](#user_mention#user_id) inline — user_id MUST be a numeric ClickUp user id from clickup_resolve_assignees. A GitHub pull request URL written bare or as [url](url) shows as a live pull request chip; [title](url) stays a titled link. External imag..."
+      },
+      "resolved": {
+        "type": "boolean",
+        "description": "Mark the comment as resolved (true) or unresolved (false)."
+      },
+      "assignee": {
+        "description": "User to assign the comment to: user ID, email, username, or \"me\" (resolved automatically).",
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "comment_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

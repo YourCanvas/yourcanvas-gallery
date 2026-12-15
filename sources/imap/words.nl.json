@@ -1,0 +1,58 @@
+{
+  "name": "E-mail (IMAP)",
+  "about": "Lees, zoek, verstuur en orden je e-mail op elke IMAP- en SMTP-mailbox.",
+  "via": "IMAP en SMTP",
+  "settings": {
+    "imapHost": {
+      "title": "IMAP-server",
+      "description": "De hostnaam van de mailserver om e-mail te lezen."
+    },
+    "imapPort": {
+      "title": "IMAP-poort",
+      "description": "Versleutelde IMAP-poort 993."
+    },
+    "smtpHost": {
+      "title": "SMTP-server",
+      "description": "De hostnaam van de mailserver om e-mail te versturen."
+    },
+    "smtpPort": {
+      "title": "SMTP-poort",
+      "description": "Versleutelde SMTP-poort, 465 of 587."
+    },
+    "username": {
+      "title": "Gebruikersnaam",
+      "description": "Laat leeg als je mailserver je e-mailadres als inlognaam gebruikt."
+    },
+    "archiveFolder": {
+      "title": "Archiefmap",
+      "description": "Optionele mapnaam voor archiveren als je server geen Archiefmap opgeeft."
+    },
+    "sentFolder": {
+      "title": "Map Verzonden",
+      "description": "Optionele mapnaam voor verzonden e-mail als je server er geen opgeeft."
+    },
+    "draftsFolder": {
+      "title": "Map Concepten",
+      "description": "Optionele mapnaam voor concepten als je server er geen opgeeft."
+    },
+    "preset": {
+      "title": "Aanbieder",
+      "description": "Optionele aanbieder die de servergegevens invult."
+    }
+  },
+  "operations": {
+    "inbox.list": { "title": "Je inbox bekijken" },
+    "sent.list": { "title": "Je verzonden mail bekijken" },
+    "drafts.list": { "title": "Je concepten bekijken" },
+    "folders.list": { "title": "Je mappen bekijken" },
+    "search.list": { "title": "In je mail zoeken" },
+    "mail.open": { "title": "Een mail openen" },
+    "mail.send": { "title": "Een mail versturen" },
+    "mail.reply": { "title": "Op een mail antwoorden" },
+    "mail.archive": { "title": "Een mail archiveren" },
+    "mail.flag": { "title": "Een mail markeren" },
+    "mail.move": { "title": "Een mail verplaatsen" },
+    "mail.draft": { "title": "Een concept schrijven" },
+    "mail.forward": { "title": "Een mail doorsturen" }
+  }
+}

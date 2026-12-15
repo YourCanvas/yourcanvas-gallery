@@ -1,0 +1,125 @@
+{
+  "templates": [
+    {
+      "templateId": "student-project",
+      "name": "Student Project",
+      "description": "Share this project with your classmates and make your way towards an A. ",
+      "source": "todoist"
+    },
+    {
+      "templateId": "kirsti-lang-projects-time-tracker",
+      "name": "Projects Time Tracker by Kirsti Lang",
+      "description": "Time-block your tasks by project, let your AI assistant total up the week, and find out where your time actually went. Works on Pro and Business plans, with any AI assistant you've connected to Todoist.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "carl-pullein-project-organizer",
+      "name": "Project Organizer by Carl Pullein",
+      "description": "Keep every part of a project in one place and always know what to do next.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "internal-test-project",
+      "name": "Internal Test Project",
+      "description": "Only for test purposes. Do not link this entry with a Category.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "sales-pipeline",
+      "name": "Sales Pipeline",
+      "description": "Ensure great client service and communication by following this pipeline.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "todoist-refresh",
+      "name": "New Year Todoist Refresh",
+      "description": "Get your to-do lists in tip top shape with this handy Todoist Refresh checklist.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "book-writing",
+      "name": "Book Writing",
+      "description": "Plan your writing and organize your schedule as you draft your book.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "student-planning",
+      "name": "Student Planning",
+      "description": "Never forget a single reading or assignment with this handy checklist for organizing each course.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "educator-planning",
+      "name": "Educator Planning",
+      "description": "Stay productive as an educator whether you’re in front of the classroom or planning and grading after-hours.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "feature-requests",
+      "name": "Feature Requests",
+      "description": "Monitor (and act on) the valuable feedback that your Support team receives.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "new-year-resolutions",
+      "name": "New Year's Resolutions",
+      "description": "Develop a plan to prepare, make progress on, and achieve your resolution.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "design-sprint",
+      "name": "Design Sprint",
+      "description": "Inspired by the book Sprint, create a solution from an idea in just 5 days.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "blog-post",
+      "name": "Blog Post",
+      "description": "Go from inspiration to publication with this template for your blog.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "hannah-zhang-linkedin-content-planner",
+      "name": "LinkedIn Content Planner by Hannah Zhang",
+      "description": "Organize and sort your upcoming LinkedIn posts by goal, pick your handful for the week, and keep briefs, feedback, and results together in one place.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "peter-akkies-review-routine",
+      "name": "Review Routine by Peter Akkies",
+      "description": "Stay on top of everything with a daily, weekly and quarterly review routine.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "work-shutdown-ritual",
+      "name": "Work Shutdown Ritual",
+      "description": "Grant yourself peace of mind by ending your workday right.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "todoist-onboarding",
+      "name": "Todoist Onboarding",
+      "description": "Get the most out of Todoist with these tips, tricks, and best practices.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "social-media-calendar",
+      "name": "Social Media Calendar",
+      "description": "Build your brand by planning and publishing top-notch social media content.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "running-a-meetup",
+      "name": "Running a Meetup",
+      "description": "Track all your meetup's details and ensure the event runs smoothly.",
+      "source": "todoist"
+    },
+    {
+      "templateId": "content-calendar",
+      "name": "Content Calendar",
+      "description": "Strategize, organize, and publish your marketing content on schedule.",
+      "source": "todoist"
+    }
+  ],
+  "nextCursor": "lcQJdGVtcGxhdGVzxCDgGkDfoa5vvxd42puVqLOXFzX2Xp___alFzjBPTYAfpQAAJA.kEPf8JNuy8MphXpN"
+}

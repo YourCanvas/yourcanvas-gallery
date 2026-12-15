@@ -1,0 +1,53 @@
+{
+  "id": "reminders",
+  "title": "Task reminders",
+  "description": "Lists reminders for a task or gets one reminder by ID.",
+  "effect": "read",
+  "tool": "find-reminders",
+  "input": {
+    "type": "object",
+    "properties": {
+      "taskId": {
+        "description": "Find all reminders for a specific task. Returns both time-based and location reminders.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "reminderId": {
+        "description": "Get a specific time-based reminder (relative or absolute) by its ID.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "locationReminderId": {
+        "description": "Get a specific location reminder by its ID.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "reminders": {
+        "type": "array",
+        "items": {}
+      },
+      "searchType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "searchId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "reminders"
+    ]
+  },
+  "extract": "structured"
+}

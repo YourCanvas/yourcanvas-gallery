@@ -1,0 +1,32 @@
+{
+  "id": "diff.thread.resolve",
+  "title": "Resolve or reopen a diff thread",
+  "description": "Resolves or reopens a comment thread on a Linear diff.",
+  "effect": "action",
+  "tool": "resolve_diff_thread",
+  "input": {
+    "type": "object",
+    "properties": {
+      "threadId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Top-level diff thread/comment ID",
+        "maxLength": 16384
+      },
+      "resolved": {
+        "default": true,
+        "description": "True to resolve the thread; false to reopen it",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "threadId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

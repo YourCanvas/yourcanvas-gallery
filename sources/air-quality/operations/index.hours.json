@@ -1,0 +1,58 @@
+{
+  "id": "index.hours",
+  "title": "Air quality near you, hour by hour",
+  "description": "The air quality index (LKI, 1 good to 11 very bad) at a place in the Netherlands, from the last hour through the coming day, hour by hour, as Luchtmeetnet's model calculates it from the measuring stations. Outside the Netherlands it has no answer. From Luchtmeetnet.",
+  "effect": "read",
+  "sends": "Your coordinates, cut to three decimals (about a hundred metres), go to Luchtmeetnet (api.luchtmeetnet.nl), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "lat": { "type": "number", "minimum": 50, "maximum": 54, "description": "Latitude in degrees, north positive, of a place in the Netherlands." },
+      "lon": { "type": "number", "minimum": 3, "maximum": 8, "description": "Longitude in degrees, east positive, of a place in the Netherlands." },
+      "hours": { "type": "integer", "minimum": 1, "maximum": 48, "description": "How many hours, starting with the last one. All of them unless given." }
+    },
+    "required": ["lat", "lon"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "hours": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": { "type": "string", "format": "date-time", "description": "The hour this is the air quality of." },
+            "index": { "type": "number", "minimum": 0, "description": "The air quality index (LKI): 1 to 3 good, 4 to 6 moderate, 7 and 8 insufficient, 9 and 10 bad, 11 very bad; as Luchtmeetnet gives it, with many decimals." }
+          },
+          "required": ["at", "index"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["hours"],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/open_api/concentrations",
+      "query": { "formula": "LKI", "latitude": { "value": "{input.lat}", "decimals": 3 }, "longitude": { "value": "{input.lon}", "decimals": 3 } },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "hours": {
+          "path": "data",
+          "each": {
+            "at": { "path": "timestamp_measured", "type": "date" },
+            "index": { "path": "value", "type": "number" }
+          }
+        }
+      },
+      "as": "air"
+    }
+  ],
+  "returns": "air",
+  "limit": "{input.hours}",
+  "test": { "input": { "lat": 52.09, "lon": 5.12 } }
+}

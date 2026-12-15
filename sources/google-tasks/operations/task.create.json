@@ -1,0 +1,130 @@
+{
+  "id": "task.create",
+  "title": "Add a task",
+  "description": "Adds a task to one of your Google Tasks lists, your default list when taskListId is left out. A scheduled date with a time also reminds you then. Waits for your approval of exactly this input. Repeating tasks and Drive attachments are not set here.",
+  "effect": "action",
+  "tool": "create_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "description": "The task's title, usually starting with a verb."
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 8192,
+        "description": "Notes for the task."
+      },
+      "taskListId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The list's ID from lists.list. Your default list when left out."
+      },
+      "scheduledDate": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "The day to do it (YYYY-MM-DD), for \"on Friday\" or \"for tomorrow\"."
+      },
+      "scheduledTime": {
+        "type": "string",
+        "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$",
+        "description": "The time to do it (HH:MM:SS), with scheduledDate. You get a reminder then."
+      },
+      "deadlineDate": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "The day it must be done by (YYYY-MM-DD), only for \"by\", \"due\" or \"deadline\"."
+      },
+      "timeZone": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "IANA time zone, such as Europe/Amsterdam, that the dates and time are in. Set it whenever a date or time is given. UTC when left out on a new task, the task's own zone on an update."
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string"
+      },
+      "completed": {
+        "type": "boolean"
+      },
+      "deleted": {
+        "type": "boolean"
+      },
+      "due": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "completed",
+      "deleted",
+      "due",
+      "listId"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": {
+      "path": "id",
+      "type": "text"
+    },
+    "title": {
+      "path": "title",
+      "type": "text",
+      "default": ""
+    },
+    "completed": {
+      "path": "completed",
+      "default": false
+    },
+    "deleted": {
+      "path": "deleted",
+      "default": false
+    },
+    "due": [
+      {
+        "path": "scheduledDate",
+        "type": "date"
+      },
+      {
+        "path": "deadlineDate",
+        "type": "date",
+        "default": null
+      }
+    ],
+    "listId": {
+      "path": "taskListId",
+      "type": "text",
+      "default": null
+    }
+  }
+}

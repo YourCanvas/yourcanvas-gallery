@@ -1,0 +1,99 @@
+{
+  "id": "payouts",
+  "title": "Payouts",
+  "description": "Payouts to your bank, newest first, with the day each arrives and its status (pending, in_transit, paid, failed, canceled).",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetPayouts"
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "How many, newest first: 10 when left out, at most 100."
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "in_transit",
+          "paid",
+          "failed",
+          "canceled"
+        ]
+      },
+      "starting_after": {
+        "type": "string",
+        "pattern": "^[a-z]+_[A-Za-z0-9]{1,250}$",
+        "description": "The id of the last item of the page before, for the next page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "list"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "object": {
+              "const": "payout"
+            },
+            "id": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer",
+              "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+            },
+            "currency": {
+              "type": "string",
+              "description": "Three letters, lower case: eur."
+            },
+            "arrival_date": {
+              "type": "integer",
+              "description": "Unix seconds."
+            },
+            "created": {
+              "type": "integer",
+              "description": "Unix seconds."
+            },
+            "status": {
+              "type": "string"
+            },
+            "livemode": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object",
+            "id",
+            "amount",
+            "currency",
+            "arrival_date",
+            "status"
+          ]
+        }
+      },
+      "has_more": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "data",
+      "has_more"
+    ]
+  },
+  "extract": "structured"
+}

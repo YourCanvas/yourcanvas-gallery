@@ -1,0 +1,376 @@
+{
+  "id": "data-source.update",
+  "title": "Update a data source",
+  "description": "Updates a Notion data source's schema, title or attributes.",
+  "effect": "action",
+  "tool": "notion-update-data-source",
+  "input": {
+    "type": "object",
+    "properties": {
+      "data_source_id": {
+        "type": "string",
+        "description": "The data source to update. Accepts a collection:// URI from <data-source> tags, a bare UUID, or a database ID (only if the database has a single data source).",
+        "maxLength": 16384
+      },
+      "statements": {
+        "description": "Semicolon-separated SQL DDL statements to update the schema. Supports ADD COLUMN, DROP COLUMN, RENAME COLUMN, and ALTER COLUMN SET. Property type syntax: - Simple: TITLE, RICH_TEXT, DATE, PEOPLE, CHECKBOX, URL, EMAIL, PHONE_NUMBER, FILES - SELECT('opt':color, ...) / MULTI_SELECT('opt':color, ...) - Option names can't contain commas: use '$1000+', not '$1,000+'. List separate options as 'A', 'B'...",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "title": {
+        "description": "The new title of the data source.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "The new description of the data source.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "is_inline": {
+        "description": "Whether the database should display inline (true) or as full page (false). Only applicable for single-source databases.",
+        "type": "boolean"
+      },
+      "in_trash": {
+        "description": "Move data source to trash. Cannot be undone without Notion UI.",
+        "type": "boolean"
+      },
+      "page_layout": {
+        "description": "Replaces the data source's page layout. Refer to existing properties by name. See notion://docs/database-page-layouts. Example: <example>{\"main\":[{\"type\":\"title\",\"pinnedProperties\":[\"Status\",\"Owner\"]},{\"type\":\"editor\"},{\"type\":\"discussions\"}],\"sidebar\":[{\"type\":\"properties\"}]}</example>.",
+        "type": "object",
+        "properties": {
+          "main": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "cover",
+                        "editor",
+                        "discussions",
+                        "relations",
+                        "backlinks",
+                        "page_sections"
+                      ],
+                      "description": "The module type."
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "$ref": "#/$defs/pageLayoutPropertiesModule"
+                },
+                {
+                  "$ref": "#/$defs/pageLayoutPropertiesSectionsModule"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "title"
+                      ],
+                      "description": "The module type."
+                    },
+                    "pinnedProperties": {
+                      "description": "Property names to show under the title.",
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "propertyLabels": {
+                      "description": "Whether pinned properties show their names.",
+                      "type": "string",
+                      "enum": [
+                        "show",
+                        "hide"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "$ref": "#/$defs/pageLayoutPropertyModule"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "views"
+                      ],
+                      "description": "The module type."
+                    },
+                    "relation": {
+                      "type": "string",
+                      "description": "The name of a two-way relation property whose related pages show as a view.",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "relation"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "description": "Main area modules in order. Include a title, an editor (unless the layout has a tab), and discussions. Discussions can go before or after the editor, but no other module can come after it."
+          },
+          "sidebar": {
+            "description": "Sidebar modules in order. Only properties and property modules are allowed.",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/pageLayoutPropertiesModule"
+                },
+                {
+                  "$ref": "#/$defs/pageLayoutPropertiesSectionsModule"
+                },
+                {
+                  "$ref": "#/$defs/pageLayoutPropertyModule"
+                }
+              ]
+            }
+          },
+          "tab": {
+            "description": "Puts page content in a tab next to database views. Omit for a simple layout.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "The existing tab ID from fetch. Omit for a new tab. Starts with view_tab_.",
+                "type": "string",
+                "maxLength": 16384
+              },
+              "modules": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "editor",
+                            "discussions",
+                            "relations"
+                          ],
+                          "description": "The module type."
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "$ref": "#/$defs/pageLayoutPropertiesModule"
+                    },
+                    {
+                      "$ref": "#/$defs/pageLayoutPropertiesSectionsModule"
+                    },
+                    {
+                      "$ref": "#/$defs/pageLayoutPropertyModule"
+                    }
+                  ]
+                },
+                "description": "Tab modules in order. Must include an editor. Discussions can go before or after the editor, but no other module can come after it. Only properties, property modules, discussions, relations, and the editor are allowed."
+              }
+            },
+            "required": [
+              "modules"
+            ],
+            "additionalProperties": false
+          },
+          "format": {
+            "description": "Page display options.",
+            "type": "object",
+            "properties": {
+              "propertyIcons": {
+                "description": "Whether property icons show on the page.",
+                "type": "string",
+                "enum": [
+                  "show",
+                  "hide"
+                ]
+              },
+              "pageFullWidth": {
+                "description": "Whether pages open at full width.",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "main"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "data_source_id"
+    ],
+    "$defs": {
+      "pageLayoutPropertiesModule": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "properties"
+            ],
+            "description": "The module type."
+          },
+          "properties": {
+            "description": "Properties in order. Unlisted properties follow in their current order and show. Don't list the title or properties placed elsewhere in the layout.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/pageLayoutPropertyEntry"
+            }
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "pageLayoutPropertyEntry": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "The property name.",
+            "maxLength": 16384
+          },
+          "visibility": {
+            "description": "Defaults to show. Changes how pages look, not who can see the value.",
+            "type": "string",
+            "enum": [
+              "show",
+              "hide_if_empty",
+              "hide"
+            ]
+          }
+        },
+        "required": [
+          "property"
+        ],
+        "additionalProperties": false
+      },
+      "pageLayoutPropertiesSectionsModule": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "properties"
+            ],
+            "description": "The module type."
+          },
+          "sections": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The section name.",
+                  "maxLength": 16384
+                },
+                "properties": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/pageLayoutPropertyEntry"
+                  },
+                  "description": "Properties in this section, in order. Don't list the title or properties placed elsewhere in the layout."
+                }
+              },
+              "required": [
+                "name",
+                "properties"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Named sections in order. Unlisted properties go in the last section and show."
+          }
+        },
+        "required": [
+          "type",
+          "sections"
+        ],
+        "additionalProperties": false
+      },
+      "pageLayoutPropertyModule": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "property"
+            ],
+            "description": "The module type."
+          },
+          "property": {
+            "type": "string",
+            "description": "The name of the property to show.",
+            "maxLength": 16384
+          },
+          "config": {
+            "description": "How the property looks.",
+            "type": "object",
+            "properties": {
+              "style": {
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "large",
+                  "small",
+                  "landscape",
+                  "portrait",
+                  "square",
+                  "map",
+                  "text"
+                ],
+                "description": "Display style. Which styles apply depends on the property type."
+              }
+            },
+            "required": [
+              "style"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "property"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

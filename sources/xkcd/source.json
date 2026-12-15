@@ -1,0 +1,23 @@
+{
+  "id": "xkcd",
+  "name": "xkcd",
+  "about": "The newest xkcd comic by Randall Munroe, three times a week.",
+  "via": "xkcd's JSON interface",
+  "category": "media",
+  "site": "https://xkcd.com",
+  "kind": "open",
+  "operationOrigins": [
+    "https://xkcd.com"
+  ],
+  "pictureOrigins": [
+    "https://imgs.xkcd.com"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "credit": {
+    "text": "xkcd by Randall Munroe, CC BY-NC 2.5",
+    "licence": "https://xkcd.com/license.html"
+  },
+  "pacing": {
+    "minRefetchMs": 1800000
+  }
+}

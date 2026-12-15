@@ -1,0 +1,348 @@
+{
+  "format": 6,
+  "id": "google-contacts-directory",
+  "version": 1,
+  "group": "work",
+  "wall": "sea-of-cloud",
+  "name": "People in your organisation",
+  "line": "People in your organisation's Google Workspace directory who match a name or email, with their email. For work and school accounts. Every 6 hours.",
+  "taskName": "Google Workspace directory search",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=6"
+  },
+  "settings": {
+    "query": {
+      "kind": "text",
+      "label": "Name or email",
+      "pick": "Type a name or an email",
+      "sample": "Ann"
+    }
+  },
+  "steps": [
+    {
+      "id": "people",
+      "source": "google-contacts",
+      "operation": "directory.search",
+      "input": {
+        "query": {
+          "$setting": "query"
+        },
+        "pageSize": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "“{query}”",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "people",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "Nobody found",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "col",
+            "gap": "none",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 1,
+                "key": "text",
+                "value": {
+                  "$item": "name"
+                },
+                "when": {
+                  "on": {
+                    "$item": "name"
+                  },
+                  "is": {
+                    "matches": "\\S"
+                  }
+                }
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "when": {
+                  "on": {
+                    "$item": "name"
+                  },
+                  "is": {
+                    "not": {
+                      "matches": "\\S"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "lines": 1,
+                    "key": "text",
+                    "value": {
+                      "$item": "email"
+                    },
+                    "when": {
+                      "on": {
+                        "$item": "email"
+                      },
+                      "is": {
+                        "not": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "lines": 1,
+                    "key": "text",
+                    "value": "Contact without a name",
+                    "when": {
+                      "on": {
+                        "$item": "email"
+                      },
+                      "is": {
+                        "equals": null
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "col",
+            "gap": "none",
+            "slot": "Email",
+            "when": {
+              "on": {
+                "$item": "name"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "value": {
+                  "$item": "email"
+                },
+                "when": {
+                  "on": {
+                    "$item": "email"
+                  },
+                  "is": {
+                    "not": {
+                      "equals": null
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "people",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nobody found",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 1,
+                  "key": "text",
+                  "value": {
+                    "$item": "name"
+                  },
+                  "when": {
+                    "on": {
+                      "$item": "name"
+                    },
+                    "is": {
+                      "matches": "\\S"
+                    }
+                  }
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "when": {
+                    "on": {
+                      "$item": "name"
+                    },
+                    "is": {
+                      "not": {
+                        "matches": "\\S"
+                      }
+                    }
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "lines": 1,
+                      "key": "text",
+                      "value": {
+                        "$item": "email"
+                      },
+                      "when": {
+                        "on": {
+                          "$item": "email"
+                        },
+                        "is": {
+                          "not": {
+                            "equals": null
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "lines": 1,
+                      "key": "text",
+                      "value": "Contact without a name",
+                      "when": {
+                        "on": {
+                          "$item": "email"
+                        },
+                        "is": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "slot": "Email",
+              "when": {
+                "on": {
+                  "$item": "name"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "value": {
+                    "$item": "email"
+                  },
+                  "when": {
+                    "on": {
+                      "$item": "email"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "people": {
+      "items": [
+        {
+          "name": "Anna de Vries",
+          "email": "anna@northwind.example"
+        },
+        {
+          "name": "Anouk Bakker",
+          "email": "anouk@northwind.example"
+        },
+        {
+          "name": "Anil Kapoor",
+          "email": "anil@northwind.example"
+        },
+        {
+          "name": "Annelies Smit",
+          "email": "annelies@northwind.example"
+        },
+        {
+          "name": "Anton Visser",
+          "email": "anton@northwind.example"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Mensen in je organisatie",
+      "line": "Mensen uit de Google Workspace-adreslijst van je organisatie die passen bij een naam of e-mail, met hun e-mail. Voor werk- en schoolaccounts. Elke 6 uur.",
+      "taskName": "Zoeken in de Google Workspace-adreslijst",
+      "settings": {
+        "query": {
+          "label": "Naam of e-mail",
+          "pick": "Typ een naam of een e-mailadres"
+        }
+      },
+      "tile": {
+        "label": "“{query}”",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Niemand gevonden",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niemand gevonden",
+          "view.item.children.0.children.1.children.1.value": "Contact zonder naam",
+          "detail.view.item.children.0.children.1.children.1.value": "Contact zonder naam"
+        }
+      }
+    }
+  }
+}

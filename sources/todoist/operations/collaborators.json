@@ -1,0 +1,63 @@
+{
+  "id": "collaborators",
+  "title": "Project collaborators",
+  "description": "Lists people who share a Todoist project with you.",
+  "effect": "read",
+  "tool": "find-project-collaborators",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "description": "Optional. If provided, searches only collaborators of this project. If omitted, searches the collaborators of every shared project the user can access, plus the user themselves.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "searchTerm": {
+        "description": "Search for a user by name or email (partial and case insensitive match). If omitted, all users are returned.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collaborators": {
+        "type": "array",
+        "items": {}
+      },
+      "projectInfo": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isShared": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "collaborators"
+    ]
+  },
+  "extract": "structured"
+}

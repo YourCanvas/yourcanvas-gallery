@@ -1,0 +1,38 @@
+{
+  "total_count": 4,
+  "has_more": false,
+  "next_cursor": "",
+  "channels": [
+    {
+      "id": "1amrxayexkv-112",
+      "type": "DM",
+      "visibility": "PRIVATE",
+      "creator": "314641518",
+      "created_at": "1796920346818"
+    },
+    {
+      "id": "1amrxayexkv-92",
+      "name": "Harbor Studio",
+      "type": "CHANNEL",
+      "visibility": "PUBLIC",
+      "creator": "314641518",
+      "created_at": "1796920346850"
+    },
+    {
+      "id": "1amrxayexkv-152",
+      "name": "Campaigns",
+      "type": "CHANNEL",
+      "visibility": "PUBLIC",
+      "creator": "314641518",
+      "created_at": "1796920346892"
+    },
+    {
+      "id": "1amrxayexkv-132",
+      "name": "Welcome",
+      "type": "CHANNEL",
+      "visibility": "PUBLIC",
+      "creator": "314641518",
+      "created_at": "1796920346848"
+    }
+  ]
+}

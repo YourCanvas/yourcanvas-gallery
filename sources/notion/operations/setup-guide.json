@@ -1,0 +1,34 @@
+{
+  "id": "setup-guide",
+  "title": "Notion agent guide",
+  "description": "Reads a Notion guide document.",
+  "effect": "read",
+  "tool": "notion-get-setup-guide",
+  "input": {
+    "type": "object",
+    "properties": {
+      "guide_name": {
+        "description": "Which guide to return. \"setup\" (the default) walks the user through setting up Notion as shared context for their agents. \"welcome\" helps a user who is new to Notion learn what it does and decide whether to try it, then leads into setup. \"updates\" returns the latest setup prompt version, changelog, and current custom-instructions and daily-loop templates for existing users checking for updates.",
+        "type": "string",
+        "enum": [
+          "setup",
+          "welcome",
+          "updates"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "guide": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

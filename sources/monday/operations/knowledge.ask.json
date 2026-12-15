@@ -1,0 +1,80 @@
+{
+  "id": "knowledge.ask",
+  "title": "Ask monday.com help",
+  "description": "Gets an answer from the official monday.com knowledge base.",
+  "effect": "read",
+  "tool": "get_monday_knowledge",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "The question or topic to search for in the monday.com knowledge base.",
+        "maxLength": 16384
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "developer_docs",
+          "general"
+        ],
+        "description": "The knowledge domain to search. Use \"developer_docs\" for questions about the monday.com API — GraphQL queries and mutations, authentication, rate limits, webhooks, schema, API best practices, and building apps. Use \"general\" for questions about using monday.com — features, automations, UI, help center, and settings."
+      }
+    },
+    "required": [
+      "query",
+      "kind"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "snippet": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "kind": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "answer"
+    ]
+  },
+  "extract": "structured"
+}

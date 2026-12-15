@@ -1,0 +1,55 @@
+{
+  "id": "workspace",
+  "title": "A workspace",
+  "description": "One workspace by its ARI.",
+  "effect": "read",
+  "tool": "trelloReadWorkspace",
+  "call": {
+    "action": "get"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspaceId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      }
+    },
+    "required": [
+      "workspaceId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "displayName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json"
+}

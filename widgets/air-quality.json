@@ -1,0 +1,416 @@
+{
+  "format": 11,
+  "id": "air-quality",
+  "version": 1,
+  "group": "day",
+  "wall": "misty-forest",
+  "name": "Air quality",
+  "line": "How clean the air is right now at a place in the Netherlands on the LKI scale, with the next twelve hours as bars. Every hour.",
+  "taskName": "Air quality",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place in the Netherlands",
+      "pick": "Pick your place",
+      "sample": {
+        "name": "Utrecht",
+        "region": "Utrecht",
+        "country": "Netherlands",
+        "latitude": 52.09,
+        "longitude": 5.12
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "air",
+      "source": "air-quality",
+      "operation": "index.hours",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        },
+        "hours": 24
+      }
+    }
+  ],
+  "tile": {
+    "label": "Air quality",
+    "sub": "{place.name}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "air",
+            "path": "hours"
+          },
+          "limit": 1,
+          "empty": "No readings for this place",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$item": "index",
+                  "as": "number",
+                  "decimals": 1
+                },
+                "tone": {
+                  "bad": {
+                    "field": "index",
+                    "above": 8
+                  },
+                  "hi": {
+                    "field": "index",
+                    "above": 6
+                  },
+                  "good": {
+                    "field": "index",
+                    "below": 4
+                  }
+                },
+                "key": "value"
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "lines": 1,
+                    "key": "text",
+                    "value": {
+                      "cases": {
+                        "on": {
+                          "$item": "index"
+                        },
+                        "when": [
+                          {
+                            "is": {
+                              "below": 4
+                            },
+                            "value": "Good"
+                          },
+                          {
+                            "is": {
+                              "below": 7
+                            },
+                            "value": "Moderate"
+                          },
+                          {
+                            "is": {
+                              "below": 9
+                            },
+                            "value": "Insufficient"
+                          },
+                          {
+                            "is": {
+                              "below": 11
+                            },
+                            "value": "Bad"
+                          }
+                        ],
+                        "otherwise": "Very bad"
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "lines": 1,
+                    "value": "LKI scale 1 to 11",
+                    "priority": "low",
+                    "slot": "Scale"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "air",
+            "path": "hours"
+          },
+          "value": {
+            "$item": "index",
+            "as": "number",
+            "decimals": 1
+          },
+          "label": {
+            "$item": "at",
+            "as": "time"
+          },
+          "labels": true,
+          "limit": 12,
+          "tone": {
+            "bad": {
+              "field": "index",
+              "above": 8
+            },
+            "hi": {
+              "field": "index",
+              "above": 6
+            }
+          },
+          "slot": "Next hours",
+          "grow": true
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "air",
+              "path": "hours"
+            },
+            "limit": 1,
+            "empty": "No readings for this place",
+            "item": {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "figure",
+                  "value": {
+                    "$item": "index",
+                    "as": "number",
+                    "decimals": 1
+                  },
+                  "tone": {
+                    "bad": {
+                      "field": "index",
+                      "above": 8
+                    },
+                    "hi": {
+                      "field": "index",
+                      "above": 6
+                    },
+                    "good": {
+                      "field": "index",
+                      "below": 4
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "head",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$item": "index"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "below": 4
+                          },
+                          "value": "Good"
+                        },
+                        {
+                          "is": {
+                            "below": 7
+                          },
+                          "value": "Moderate"
+                        },
+                        {
+                          "is": {
+                            "below": 9
+                          },
+                          "value": "Insufficient"
+                        },
+                        {
+                          "is": {
+                            "below": 11
+                          },
+                          "value": "Bad"
+                        }
+                      ],
+                      "otherwise": "Very bad"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "table",
+            "items": {
+              "$from": "air",
+              "path": "hours"
+            },
+            "divide": true,
+            "empty": "No air quality readings for this place",
+            "columns": [
+              {
+                "header": "Hour",
+                "value": {
+                  "$item": "at",
+                  "as": "time"
+                }
+              },
+              {
+                "header": "Index",
+                "value": {
+                  "$item": "index",
+                  "as": "number",
+                  "decimals": 1
+                },
+                "tone": {
+                  "bad": {
+                    "field": "index",
+                    "above": 8
+                  },
+                  "hi": {
+                    "field": "index",
+                    "above": 6
+                  },
+                  "good": {
+                    "field": "index",
+                    "below": 4
+                  }
+                }
+              },
+              {
+                "header": "Rating",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$item": "index"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "below": 4
+                        },
+                        "value": "Good"
+                      },
+                      {
+                        "is": {
+                          "below": 7
+                        },
+                        "value": "Moderate"
+                      },
+                      {
+                        "is": {
+                          "below": 9
+                        },
+                        "value": "Insufficient"
+                      },
+                      {
+                        "is": {
+                          "below": 11
+                        },
+                        "value": "Bad"
+                      }
+                    ],
+                    "otherwise": "Very bad"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "air": {
+      "hours": [
+        { "at": "2026-12-07T08:00:00.000Z", "index": 3.4 },
+        { "at": "2026-12-07T09:00:00.000Z", "index": 3.6 },
+        { "at": "2026-12-07T10:00:00.000Z", "index": 3.9 },
+        { "at": "2026-12-07T11:00:00.000Z", "index": 4.2 },
+        { "at": "2026-12-07T12:00:00.000Z", "index": 4.5 },
+        { "at": "2026-12-07T13:00:00.000Z", "index": 4.3 },
+        { "at": "2026-12-07T14:00:00.000Z", "index": 4.1 },
+        { "at": "2026-12-07T15:00:00.000Z", "index": 4.8 },
+        { "at": "2026-12-07T16:00:00.000Z", "index": 5.4 },
+        { "at": "2026-12-07T17:00:00.000Z", "index": 6.2 },
+        { "at": "2026-12-07T18:00:00.000Z", "index": 5.8 },
+        { "at": "2026-12-07T19:00:00.000Z", "index": 4.9 }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Luchtkwaliteit",
+      "line": "Hoe schoon de lucht nu is op een plek in Nederland op de LKI-schaal, met de komende twaalf uur als balken. Elk uur.",
+      "taskName": "Luchtkwaliteit",
+      "settings": {
+        "place": {
+          "label": "Plek in Nederland",
+          "pick": "Kies je plek"
+        }
+      },
+      "tile": {
+        "label": "Luchtkwaliteit",
+        "texts": {
+          "view.children.0.empty": "Geen metingen voor deze plek",
+          "view.children.0.item.children.1.children.0.value.cases.when.0.value": "Goed",
+          "view.children.0.item.children.1.children.0.value.cases.when.1.value": "Matig",
+          "view.children.0.item.children.1.children.0.value.cases.when.2.value": "Onvoldoende",
+          "view.children.0.item.children.1.children.0.value.cases.when.3.value": "Slecht",
+          "view.children.0.item.children.1.children.0.value.cases.otherwise": "Zeer slecht",
+          "view.children.0.item.children.1.children.1.value": "LKI-schaal 1 tot 11",
+          "detail.view.children.0.empty": "Geen metingen voor deze plek",
+          "detail.view.children.0.item.children.1.value.cases.when.0.value": "Goed",
+          "detail.view.children.0.item.children.1.value.cases.when.1.value": "Matig",
+          "detail.view.children.0.item.children.1.value.cases.when.2.value": "Onvoldoende",
+          "detail.view.children.0.item.children.1.value.cases.when.3.value": "Slecht",
+          "detail.view.children.0.item.children.1.value.cases.otherwise": "Zeer slecht",
+          "detail.view.children.1.empty": "Geen luchtkwaliteit voor deze plek",
+          "detail.view.children.1.columns.0.header": "Uur",
+          "detail.view.children.1.columns.1.header": "Index",
+          "detail.view.children.1.columns.2.header": "Waardering",
+          "detail.view.children.1.columns.2.value.cases.when.0.value": "Goed",
+          "detail.view.children.1.columns.2.value.cases.when.1.value": "Matig",
+          "detail.view.children.1.columns.2.value.cases.when.2.value": "Onvoldoende",
+          "detail.view.children.1.columns.2.value.cases.when.3.value": "Slecht",
+          "detail.view.children.1.columns.2.value.cases.otherwise": "Zeer slecht"
+        }
+      }
+    }
+  }
+}

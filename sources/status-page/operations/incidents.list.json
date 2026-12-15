@@ -1,0 +1,179 @@
+{
+  "id": "incidents.list",
+  "title": "The newest incidents",
+  "description": "The newest incidents of a service, newest first, as its own status page lists them (Statuspage's incidents, or a page that answers as it does). It gives every incident open now and those over lately, each with its title, where it stands as the page says, how bad, when it started, when it was over, when the page last wrote about it, the page's latest words on it and its own page. At most fifty, as the page gives them.",
+  "effect": "read",
+  "sends": "Your Canvas asks the status page you gave for its incidents. That site sees your internet address, nothing else goes with it.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 20,
+        "description": "At most this many incidents, newest first. Twenty unless given."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "description": "The incident's title, as the page wrote it."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "investigating",
+                "identified",
+                "monitoring",
+                "resolved",
+                "postmortem"
+              ],
+              "description": "Where the incident stands, as the page says: investigating, identified or monitoring while it is open, resolved or postmortem once it is over."
+            },
+            "impact": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "none",
+                "minor",
+                "major",
+                "critical",
+                "maintenance",
+                null
+              ],
+              "description": "How bad the page says it is: none, minor, major or critical."
+            },
+            "started": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1,
+              "description": "When it started."
+            },
+            "resolved": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "When it was over, null while it is open."
+            },
+            "updated": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1,
+              "description": "When the page last wrote about it."
+            },
+            "latest": {
+              "type": "string",
+              "description": "The page's latest words on it, as plain text; empty when it wrote none."
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri",
+              "description": "Its own page, where the status page gives one."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "status",
+            "impact",
+            "started",
+            "resolved",
+            "updated",
+            "latest",
+            "link"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/v2/incidents.json",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "path": "incidents",
+          "each": {
+            "id": {
+              "path": "id",
+              "type": "text"
+            },
+            "name": {
+              "path": "name",
+              "type": "text"
+            },
+            "status": {
+              "path": "status",
+              "type": "text"
+            },
+            "impact": {
+              "path": "impact",
+              "type": "text",
+              "default": null
+            },
+            "started": [
+              {
+                "path": "started_at",
+                "type": "date"
+              },
+              {
+                "path": "created_at",
+                "type": "date"
+              }
+            ],
+            "resolved": {
+              "path": "resolved_at",
+              "type": "date",
+              "default": null
+            },
+            "updated": {
+              "path": "updated_at",
+              "type": "date"
+            },
+            "latest": {
+              "path": "incident_updates.0.body",
+              "type": "markup",
+              "default": ""
+            },
+            "link": {
+              "path": "shortlink",
+              "type": "url",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "incidents"
+    }
+  ],
+  "returns": "incidents",
+  "limit": "{input.limit}"
+}

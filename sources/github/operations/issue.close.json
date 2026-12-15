@@ -1,0 +1,91 @@
+{
+  "id": "issue.close",
+  "title": "Close an issue",
+  "description": "Closes one open issue on GitHub as completed. Everyone who can see the repository sees it closed, and it can be reopened. It waits for your approval first. The engine opens the issue, checks that it is open and its title on the page, then clicks Close issue.",
+  "effect": "action",
+  "sendsOut": true,
+  "input": {
+    "type": "object",
+    "properties": {
+      "owner": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9-]{1,39}$",
+        "description": "The repository's owner, as issues.list gives it."
+      },
+      "name": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,100}$",
+        "description": "The repository's name without its owner, as issues.list gives it."
+      },
+      "number": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "The issue's number, as issues.list gives it."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The issue's title, exactly as issues.list gives it."
+      }
+    },
+    "required": [
+      "owner",
+      "name",
+      "number",
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string"
+      },
+      "closed": {
+        "type": "boolean",
+        "const": true
+      }
+    },
+    "required": [
+      "title",
+      "closed"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/{input.owner}/{input.name}/issues/{input.number}"
+    },
+    {
+      "wait": "div[data-testid='issue-metadata-fixed'] span[data-testid='header-state'][data-status='issueOpened']"
+    },
+    {
+      "click": "div[data-testid='markdown-editor-footer'] [data-component='ButtonGroup'] > :first-child > button[data-component='Button']",
+      "acts": true
+    },
+    {
+      "wait": "div[data-testid='issue-metadata-fixed'] span[data-testid='header-state'][data-status='closed'], div[data-testid='issue-metadata-fixed'] span[data-testid='header-state'][data-status^='issueClosed']"
+    },
+    {
+      "extract": {
+        "title": {
+          "page": "bdi[data-testid='issue-title']"
+        },
+        "closed": {
+          "page": "div[data-testid='issue-metadata-fixed'] span[data-testid='header-state'][data-status='closed'], div[data-testid='issue-metadata-fixed'] span[data-testid='header-state'][data-status^='issueClosed']",
+          "get": "exists"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "bdi[data-testid='issue-title']",
+      "input": "title"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "about": "Houd issues, reviews, releases en mislukte builds op GitHub bij.",
+  "via": "de website",
+  "operations": {
+    "reviews.list": { "title": "Pull requests die op jouw review wachten" },
+    "issues.list": { "title": "Je open issues bekijken" },
+    "issues.count": { "title": "Hoeveel issues er open staan" },
+    "runs.failed": { "title": "Mislukte workflow-runs bekijken" },
+    "alerts.list": { "title": "Dependabot-meldingen bekijken" },
+    "releases.list": { "title": "Nieuwe releases bekijken" },
+    "notification.done": { "title": "Een melding op klaar zetten" },
+    "issue.close": { "title": "Een issue sluiten" }
+  }
+}

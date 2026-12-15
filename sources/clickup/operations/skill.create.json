@@ -1,0 +1,64 @@
+{
+  "id": "skill.create",
+  "title": "Create an AI Skill",
+  "description": "Creates a ClickUp AI Skill from markdown instructions.",
+  "effect": "action",
+  "tool": "clickup_create_skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "AI Skill name.",
+        "maxLength": 16384
+      },
+      "instructions": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Instructions as Markdown.",
+        "maxLength": 16384
+      },
+      "summary": {
+        "description": "Short description shown in the catalog (max 1024 characters).",
+        "type": "string",
+        "maxLength": 1024
+      },
+      "category": {
+        "description": "Workspace category name without its leading emoji. Top-level AI Skills only; rejected on a sub-skill.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "status": {
+        "description": "Defaults to draft, which only you can see. Use active for a sub-skill others must load.",
+        "type": "string",
+        "enum": [
+          "draft",
+          "active"
+        ]
+      },
+      "parent_id": {
+        "description": "Create the AI Skill as a direct sub-skill of this AI Skill. Omit for a top-level AI Skill.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "name",
+      "instructions"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

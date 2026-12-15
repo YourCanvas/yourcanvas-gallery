@@ -1,0 +1,600 @@
+{
+  "format": 6,
+  "id": "calendar-meeting-load",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Meeting load this week",
+  "line": "How many timed meetings you have each day over the next seven days, as bars, from your iCal calendar. Every half hour.",
+  "taskName": "Meeting load from {calendar.host}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "asks": {
+    "calendar": {
+      "kind": "address",
+      "label": "Your calendar's private iCal address",
+      "sample": {
+        "value": "https://outlook.live.com/owa/calendar/private/calendar.ics"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "events",
+      "source": "calendar",
+      "operation": "events.list",
+      "input": {
+        "limit": 100
+      },
+      "settings": {
+        "calendar": {
+          "$ask": "calendar"
+        }
+      }
+    },
+    {
+      "id": "days",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "field": "allDay",
+            "equals": false
+          },
+          {
+            "field": "start",
+            "before": "now",
+            "days": 7
+          }
+        ],
+        "group": {
+          "by": "start",
+          "per": "day"
+        },
+        "totals": {
+          "meetings": {
+            "count": true
+          }
+        },
+        "orderBy": {
+          "field": "key",
+          "dir": "asc"
+        },
+        "limit": 7
+      }
+    },
+    {
+      "id": "summary",
+      "list": {
+        "from": [
+          {
+            "$from": "days",
+            "items": "items"
+          }
+        ],
+        "totals": {
+          "total": {
+            "sum": "meetings"
+          }
+        },
+        "limit": 7
+      }
+    },
+    {
+      "id": "week",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "field": "allDay",
+            "equals": false
+          },
+          {
+            "field": "start",
+            "before": "now",
+            "days": 7
+          }
+        ],
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Meeting load",
+    "sub": "{calendar.host}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "slot": "Total",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "cases": {
+                  "on": {
+                    "$from": "summary",
+                    "path": "totals.total"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "equals": null
+                      },
+                      "value": "0"
+                    }
+                  ],
+                  "otherwise": {
+                    "$from": "summary",
+                    "path": "totals.total",
+                    "as": "number",
+                    "decimals": 0
+                  }
+                }
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "grow": true,
+              "value": "meetings in the next 7 days"
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "days",
+            "path": "items"
+          },
+          "value": {
+            "$item": "meetings",
+            "as": "number",
+            "decimals": 0
+          },
+          "label": {
+            "$item": "key",
+            "as": "time"
+          },
+          "labels": true,
+          "highlight": "max",
+          "tone": {
+            "bad": {
+              "field": "meetings",
+              "above": 5
+            }
+          },
+          "grow": true
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "bars",
+            "items": {
+              "$from": "days",
+              "path": "items"
+            },
+            "value": {
+              "$item": "meetings",
+              "as": "number",
+              "decimals": 0
+            },
+            "label": {
+              "$item": "key",
+              "as": "time"
+            },
+            "labels": true,
+            "highlight": "max",
+            "tone": {
+              "bad": {
+                "field": "meetings",
+                "above": 5
+              }
+            }
+          },
+          {
+            "type": "timeline",
+            "items": {
+              "$from": "week",
+              "path": "items"
+            },
+            "time": {
+              "$item": "start",
+              "as": "time"
+            },
+            "more": "{n} more",
+            "empty": "No meetings in the next 7 days",
+            "item": {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 1,
+                  "value": {
+                    "$item": "title"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "value": {
+                    "$item": "where"
+                  },
+                  "when": {
+                    "on": {
+                      "$item": "where"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": ""
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "events": {
+      "items": [
+        {
+          "id": "m1",
+          "title": "Weekly stand-up",
+          "start": "2026-12-07T08:30:00.000Z",
+          "end": "2026-12-07T09:00:00.000Z",
+          "allDay": false,
+          "where": "Room 2",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m2",
+          "title": "Design review",
+          "start": "2026-12-07T13:00:00.000Z",
+          "end": "2026-12-07T14:00:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m3",
+          "title": "Client check-in",
+          "start": "2026-12-08T09:30:00.000Z",
+          "end": "2026-12-08T10:30:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Eva",
+          "calendar": "Work"
+        },
+        {
+          "id": "m4",
+          "title": "Sprint planning",
+          "start": "2026-12-08T11:00:00.000Z",
+          "end": "2026-12-08T12:00:00.000Z",
+          "allDay": false,
+          "where": "Room 1",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Jun",
+          "calendar": "Work"
+        },
+        {
+          "id": "m5",
+          "title": "Hiring sync",
+          "start": "2026-12-08T14:00:00.000Z",
+          "end": "2026-12-08T14:45:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Aino",
+          "calendar": "Work"
+        },
+        {
+          "id": "m6",
+          "title": "Roadmap Q1",
+          "start": "2026-12-09T10:00:00.000Z",
+          "end": "2026-12-09T11:00:00.000Z",
+          "allDay": false,
+          "where": "Room 2",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m7",
+          "title": "Release readiness",
+          "start": "2026-12-10T09:00:00.000Z",
+          "end": "2026-12-10T10:00:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Jun",
+          "calendar": "Work"
+        },
+        {
+          "id": "m8",
+          "title": "Demo day",
+          "start": "2026-12-10T15:00:00.000Z",
+          "end": "2026-12-10T16:00:00.000Z",
+          "allDay": false,
+          "where": "Main hall",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m9",
+          "title": "Team retro",
+          "start": "2026-12-11T10:00:00.000Z",
+          "end": "2026-12-11T10:45:00.000Z",
+          "allDay": false,
+          "where": "Room 1",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Aino",
+          "calendar": "Work"
+        }
+      ]
+    },
+    "week": {
+      "items": [
+        {
+          "id": "m1",
+          "title": "Weekly stand-up",
+          "start": "2026-12-07T08:30:00.000Z",
+          "end": "2026-12-07T09:00:00.000Z",
+          "allDay": false,
+          "where": "Room 2",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m2",
+          "title": "Design review",
+          "start": "2026-12-07T13:00:00.000Z",
+          "end": "2026-12-07T14:00:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m3",
+          "title": "Client check-in",
+          "start": "2026-12-08T09:30:00.000Z",
+          "end": "2026-12-08T10:30:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Eva",
+          "calendar": "Work"
+        },
+        {
+          "id": "m4",
+          "title": "Sprint planning",
+          "start": "2026-12-08T11:00:00.000Z",
+          "end": "2026-12-08T12:00:00.000Z",
+          "allDay": false,
+          "where": "Room 1",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Jun",
+          "calendar": "Work"
+        },
+        {
+          "id": "m5",
+          "title": "Hiring sync",
+          "start": "2026-12-08T14:00:00.000Z",
+          "end": "2026-12-08T14:45:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Aino",
+          "calendar": "Work"
+        },
+        {
+          "id": "m6",
+          "title": "Roadmap Q1",
+          "start": "2026-12-09T10:00:00.000Z",
+          "end": "2026-12-09T11:00:00.000Z",
+          "allDay": false,
+          "where": "Room 2",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m7",
+          "title": "Release readiness",
+          "start": "2026-12-10T09:00:00.000Z",
+          "end": "2026-12-10T10:00:00.000Z",
+          "allDay": false,
+          "where": "Online",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Jun",
+          "calendar": "Work"
+        },
+        {
+          "id": "m8",
+          "title": "Demo day",
+          "start": "2026-12-10T15:00:00.000Z",
+          "end": "2026-12-10T16:00:00.000Z",
+          "allDay": false,
+          "where": "Main hall",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Maya",
+          "calendar": "Work"
+        },
+        {
+          "id": "m9",
+          "title": "Team retro",
+          "start": "2026-12-11T10:00:00.000Z",
+          "end": "2026-12-11T10:45:00.000Z",
+          "allDay": false,
+          "where": "Room 1",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Aino",
+          "calendar": "Work"
+        }
+      ]
+    },
+    "days": {
+      "items": [
+        { "key": "2026-12-07", "meetings": 2 },
+        { "key": "2026-12-08", "meetings": 3 },
+        { "key": "2026-12-09", "meetings": 1 },
+        { "key": "2026-12-10", "meetings": 2 },
+        { "key": "2026-12-11", "meetings": 1 }
+      ]
+    },
+    "summary": {
+      "items": [
+        { "key": "2026-12-07", "meetings": 2 },
+        { "key": "2026-12-08", "meetings": 3 },
+        { "key": "2026-12-09", "meetings": 1 },
+        { "key": "2026-12-10", "meetings": 2 },
+        { "key": "2026-12-11", "meetings": 1 }
+      ],
+      "totals": {
+        "total": 9
+      }
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Overlegdruk deze week",
+      "line": "Hoeveel geplande afspraken je elke dag in de komende zeven dagen hebt, als balken, uit je iCal-agenda. Elk halfuur.",
+      "taskName": "Overlegdruk uit {calendar.host}",
+      "asks": {
+        "calendar": {
+          "label": "Het geheime iCal-adres van je agenda"
+        }
+      },
+      "tile": {
+        "label": "Overlegdruk",
+        "texts": {
+          "view.children.0.children.1.value": "afspraken in de komende 7 dagen",
+          "detail.view.children.1.more": "Nog {n}",
+          "detail.view.children.1.empty": "Geen afspraken in de komende 7 dagen"
+        }
+      }
+    }
+  }
+}

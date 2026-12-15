@@ -1,0 +1,53 @@
+{
+  "id": "locations.list",
+  "title": "Meeting locations",
+  "description": "Lists meeting location options available for a Calendly user.",
+  "effect": "read",
+  "tool": "locations-list_user_meeting_locations",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "user": {
+        "description": "The URI associated with the user",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "user"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collection": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "connected": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "collection"
+    ]
+  },
+  "extract": "structured"
+}

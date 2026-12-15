@@ -1,0 +1,64 @@
+{
+  "id": "meeting-note.link",
+  "title": "Link meeting note to calendar event",
+  "description": "Links a Notion meeting note page to a calendar event.",
+  "effect": "action",
+  "tool": "notion-link-meeting-note-to-calendar-event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "meetingNote": {
+        "type": "string",
+        "description": "URL of the existing full-page meeting note to link.",
+        "maxLength": 16384
+      },
+      "calendarEvent": {
+        "description": "The calendar event to link the meeting note to. Copy calendar and eventId from the event returned by calendar tools.",
+        "type": "object",
+        "properties": {
+          "calendar": {
+            "type": "object",
+            "properties": {
+              "accountId": {
+                "type": "string",
+                "description": "ID of the calendar account.",
+                "maxLength": 16384
+              },
+              "calendarId": {
+                "type": "string",
+                "description": "ID of the calendar.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "accountId",
+              "calendarId"
+            ],
+            "additionalProperties": false,
+            "description": "The calendar the event belongs to."
+          },
+          "eventId": {
+            "type": "string",
+            "description": "ID of the event.",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "calendar",
+          "eventId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "meetingNote",
+      "calendarEvent"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

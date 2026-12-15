@@ -1,0 +1,139 @@
+{
+  "id": "message.send",
+  "title": "Send a Telegram message",
+  "description": "Sends one text message to one chat, found by its id. To write to yourself, use Saved Messages. It waits for your approval first. The engine opens the chat, types the text into Telegram's own message box, and reads back the chat and the text before it clicks Send. It then waits for your new message after the last one, and confirms it in the chat with the approved text. It sends one paragraph of plain text, without line breaks or files. Opening the chat marks it read.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "chat": {
+        "type": "string",
+        "pattern": "^-?[0-9]{1,20}$",
+        "description": "The chat's id, as the chat list or a search gives it."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "description": "The message, one paragraph of plain text without line breaks."
+      }
+    },
+    "required": [
+      "chat",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "messageId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "text": {
+        "type": "string"
+      },
+      "at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "messageId",
+      "text",
+      "at"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/k/#{input.chat}"
+    },
+    {
+      "wait": ".chat-info .peer-title[data-peer-id='{input.chat}']"
+    },
+    {
+      "wait": ".chat-input .input-message-input[contenteditable='true'][data-peer-id='{input.chat}']"
+    },
+    {
+      "wait": ".bubbles .bubble[data-mid]:not(.service), .bubbles [class*='empty-bubble-placeholder']"
+    },
+    {
+      "fill": ".chat-input .input-message-input[contenteditable='true'][data-peer-id='{input.chat}']",
+      "value": "{input.text}"
+    },
+    {
+      "wait": ".chat-input .btn-send-container button.btn-send:not(.record)"
+    },
+    {
+      "extract": {
+        "id": {
+          "page": ".bubbles-inner > section.bubbles-date-group:last-of-type .bubbles-group:last-child > .bubble[data-mid]:last-child:not(.service)",
+          "get": "@data-mid",
+          "default": "none"
+        }
+      },
+      "as": "last"
+    },
+    {
+      "click": ".chat-input .btn-send-container button.btn-send:not(.record)",
+      "acts": true
+    },
+    {
+      "wait": ".bubbles-inner > section.bubbles-date-group:last-of-type .bubbles-group:last-child > .bubble[data-mid]:last-child.is-out:not(.service):not(.is-sending):not([data-mid*='.']):not([data-mid='{last.id}'])"
+    },
+    {
+      "extract": {
+        "messageId": {
+          "page": ".bubbles-inner > section.bubbles-date-group:last-of-type .bubbles-group:last-child > .bubble[data-mid]:last-child.is-out:not(.service):not(.is-sending):not([data-mid*='.']):not([data-mid='{last.id}'])",
+          "get": "@data-mid"
+        },
+        "text": {
+          "page": ".bubbles-inner > section.bubbles-date-group:last-of-type .bubbles-group:last-child > .bubble[data-mid]:last-child.is-out:not(.service):not(.is-sending):not([data-mid*='.']):not([data-mid='{last.id}']) .message",
+          "without": ".time, .reactions",
+          "default": ""
+        },
+        "at": {
+          "page": ".bubbles-inner > section.bubbles-date-group:last-of-type .bubbles-group:last-child > .bubble[data-mid]:last-child.is-out:not(.service):not(.is-sending):not([data-mid*='.']):not([data-mid='{last.id}']) .time .time-inner",
+          "get": "@title",
+          "type": "date",
+          "default": null
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": ".chat-info .peer-title[data-peer-id='{input.chat}']",
+      "get": "@data-peer-id",
+      "input": "chat"
+    },
+    {
+      "selector": ".chat-input .input-message-input[contenteditable='true'][data-peer-id='{input.chat}']",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "chat.messages",
+    "input": {
+      "chat": "{input.chat}"
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "receipt": "messageId"
+      },
+      {
+        "row": "text",
+        "input": "text"
+      }
+    ]
+  },
+  "sendsOut": true
+}

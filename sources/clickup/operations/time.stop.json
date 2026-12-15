@@ -1,0 +1,41 @@
+{
+  "id": "time.stop",
+  "title": "Stop time tracking",
+  "description": "Stops your currently running ClickUp time tracker.",
+  "effect": "action",
+  "tool": "clickup_stop_time_tracking",
+  "input": {
+    "type": "object",
+    "properties": {
+      "description": {
+        "type": "string",
+        "description": "Description to update or add to the time entry.",
+        "maxLength": 16384
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Array of tag names to assign to the time entry."
+      },
+      "time_entry_id": {
+        "type": "string",
+        "description": "Stop only this time entry: the call fails, stopping nothing, when another timer is running.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

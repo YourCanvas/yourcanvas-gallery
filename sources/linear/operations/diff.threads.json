@@ -1,0 +1,44 @@
+{
+  "id": "diff.threads",
+  "title": "Diff threads",
+  "description": "Retrieves comment threads and drafts on a Linear diff.",
+  "effect": "read",
+  "tool": "get_diff_threads",
+  "input": {
+    "type": "object",
+    "properties": {
+      "urlOrId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Linear review URL, diff slug, pull request ID, Linear full identifier, or GitHub PR URL",
+        "maxLength": 16384
+      },
+      "threadId": {
+        "description": "Optional Linear comment UUID of any comment in the thread (not its externalThreadId); a reply's UUID resolves to its thread root",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "resolved": {
+        "description": "Filter returned threads by resolved state",
+        "type": "boolean"
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Sort: createdAt | updatedAt",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      }
+    },
+    "required": [
+      "urlOrId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

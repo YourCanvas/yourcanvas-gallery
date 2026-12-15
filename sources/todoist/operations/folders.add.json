@@ -1,0 +1,48 @@
+{
+  "id": "folders.add",
+  "title": "Add workspace folders",
+  "description": "Creates one or more folders in a workspace.",
+  "effect": "action",
+  "tool": "add-folders",
+  "input": {
+    "type": "object",
+    "properties": {
+      "folders": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The name of the folder.",
+              "maxLength": 16384
+            },
+            "workspace": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The workspace to create the folder in, by name or ID.",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "name",
+            "workspace"
+          ]
+        },
+        "description": "The folders to add (up to 25 per call)."
+      }
+    },
+    "required": [
+      "folders"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

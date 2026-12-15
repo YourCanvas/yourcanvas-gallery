@@ -1,0 +1,279 @@
+{
+  "format": 6,
+  "id": "monday-search",
+  "version": 2,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Tracked search in monday",
+  "line": "Boards, items or docs in your monday account matching a keyword you choose. Every 30 minutes.",
+  "taskName": "monday search",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "query": {
+      "kind": "text",
+      "label": "Search term",
+      "pick": "Enter a keyword to watch",
+      "sample": "Launch"
+    },
+    "kind": {
+      "kind": "choice",
+      "label": "What to search",
+      "options": [
+        {
+          "value": "ITEMS",
+          "label": "Items"
+        },
+        {
+          "value": "BOARD",
+          "label": "Boards"
+        },
+        {
+          "value": "DOCUMENTS",
+          "label": "Documents"
+        }
+      ],
+      "default": "ITEMS"
+    }
+  },
+  "steps": [
+    {
+      "id": "results",
+      "source": "monday",
+      "operation": "workspace.search",
+      "input": {
+        "searchTerm": {
+          "$setting": "query"
+        },
+        "searchType": {
+          "$setting": "kind"
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "“{query}”",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "results",
+                "path": "data"
+              }
+            },
+            " matches"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "results",
+            "path": "data"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No matches yet",
+          "item": {
+            "type": "col",
+            "gap": "none",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 2,
+                "key": "text"
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "description"
+                },
+                "lines": 1,
+                "priority": "low",
+                "slot": "Description",
+                "when": {
+                  "on": {
+                    "$item": "description"
+                  },
+                  "is": {
+                    "matches": "\\S"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "results",
+          "path": "data"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No matches yet",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 2,
+              "key": "text"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$item": "description"
+              },
+              "lines": 2,
+              "when": {
+                "on": {
+                  "$item": "description"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "results": {
+      "data": [
+        {
+          "id": "6001001",
+          "title": "Launch checklist for mobile app",
+          "url": "/projects/6001001",
+          "description": "Final QA checks before store release",
+          "boardId": "8001001",
+          "workspaceId": "7001001"
+        },
+        {
+          "id": "6001002",
+          "title": "Launch announcement blog post",
+          "url": "/projects/6001002",
+          "description": "Draft ready for editorial review",
+          "boardId": "8001001",
+          "workspaceId": "7001001"
+        },
+        {
+          "id": "6001003",
+          "title": "Customer launch webinar",
+          "url": "/projects/6001003",
+          "description": "Slides and demo environment",
+          "boardId": "8001002",
+          "workspaceId": "7001001"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Zoekopdracht in monday",
+      "line": "Borden, items of documenten in je monday-account voor een zoekwoord naar keuze. Elk half uur.",
+      "taskName": "monday-zoekopdracht",
+      "settings": {
+        "query": {
+          "label": "Zoekterm",
+          "pick": "Vul een trefwoord in om te volgen"
+        },
+        "kind": {
+          "label": "Wat zoeken",
+          "options": {
+            "ITEMS": {
+              "label": "Items"
+            },
+            "BOARD": {
+              "label": "Borden"
+            },
+            "DOCUMENTS": {
+              "label": "Documenten"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "“{query}”",
+        "texts": {
+          "view.children.0.parts.1": " resultaten",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Nog geen resultaten",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen resultaten"
+        }
+      },
+      "sample": {
+        "results": {
+          "data": [
+            {
+              "id": "6001001",
+              "title": "Lanceringschecklist mobiele app",
+              "url": "/projects/6001001",
+              "description": "Laatste QA-controles voor release",
+              "boardId": "8001001",
+              "workspaceId": "7001001"
+            },
+            {
+              "id": "6001002",
+              "title": "Blogbericht voor lancering",
+              "url": "/projects/6001002",
+              "description": "Concept klaar voor redactie",
+              "boardId": "8001001",
+              "workspaceId": "7001001"
+            },
+            {
+              "id": "6001003",
+              "title": "Klantwebinar lancering",
+              "url": "/projects/6001003",
+              "description": "Presentatie en demo-omgeving",
+              "boardId": "8001002",
+              "workspaceId": "7001001"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "format": 6,
+  "id": "gold-price",
+  "version": 1,
+  "group": "money",
+  "wall": "city-blue-hour",
+  "name": "Gold price",
+  "line": "What a gram and a troy ounce of gold cost in euros right now. Every hour.",
+  "taskName": "Gold price",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "steps": [
+    {
+      "id": "gold",
+      "source": "gold-price",
+      "operation": "price.now"
+    }
+  ],
+  "tile": {
+    "label": "Gold",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "wrap": true,
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "gold",
+                "path": "gram",
+                "as": "amount",
+                "currency": "EUR"
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "per gram",
+              "lines": 1,
+              "key": "label"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+            {
+              "$from": "gold",
+              "path": "ounce",
+              "as": "amount",
+              "currency": "EUR"
+            },
+            " per troy ounce"
+          ],
+          "lines": 1,
+          "priority": "low",
+          "slot": "Per ounce"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$from": "gold",
+                  "path": "gram",
+                  "as": "amount",
+                  "currency": "EUR"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": "per gram",
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "head",
+                "value": {
+                  "$from": "gold",
+                  "path": "ounce",
+                  "as": "amount",
+                  "currency": "EUR"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": "per troy ounce (31.1 grams)",
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              "Price of ",
+              {
+                "$from": "gold",
+                "path": "updated",
+                "as": "time"
+              }
+            ],
+            "lines": 1
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "gold": {
+      "ounce": 3474.65,
+      "gram": 111.71,
+      "updated": "2026-12-07T07:38:50Z"
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Goudprijs",
+      "line": "Wat een gram en een troy ounce goud nu kosten in euro's. Elk uur.",
+      "taskName": "Goudprijs",
+      "tile": {
+        "label": "Goud",
+        "texts": {
+          "view.children.0.children.1.value": "per gram",
+          "view.children.1.parts.1": " per troy ounce",
+          "detail.view.children.0.children.1.value": "per gram",
+          "detail.view.children.1.children.1.value": "per troy ounce (31,1 gram)",
+          "detail.view.children.2.parts.0": "Prijs van "
+        }
+      }
+    }
+  }
+}

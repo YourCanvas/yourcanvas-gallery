@@ -1,0 +1,32 @@
+{
+  "id": "template.get",
+  "title": "A template",
+  "description": "Fetches one saved Todoist template by its ID.",
+  "effect": "read",
+  "tool": "fetch-object",
+  "call": {
+    "type": "template"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^\\s*(?:[A-Za-z0-9_\\-]+|[Hh][Tt][Tt][Pp][Ss]:\\/\\/(?:[A-Za-z0-9\\-]+\\.)*[Tt][Oo][Dd][Oo][Ii][Ss][Tt]\\.[Cc][Oo][Mm](?:\\/\\S*)?)\\s*$",
+        "description": "The unique ID of the object to fetch. For a template, also a gallery slug (\"product-launch\") or a Todoist template URL."
+      },
+      "includeChildren": {
+        "description": "Also return the direct children of the object: subtasks for a task, sub-projects for a project. Returns childCount plus a compact list, flagging each child that has children of its own. Use this to check whether a task has subtasks. Ignored for comments, sections and templates.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

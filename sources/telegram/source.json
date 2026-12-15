@@ -1,0 +1,97 @@
+{
+  "id": "telegram",
+  "name": "Telegram",
+  "about": "Read, search and answer your Telegram chats, groups and channels.",
+  "via": "Telegram Web",
+  "category": "social",
+  "site": "https://web.telegram.org",
+  "origins": [
+    "https://web.telegram.org",
+    "https://*.web.telegram.org",
+    "https://t.me",
+    "https://telegram.me",
+    "https://telegram.org"
+  ],
+  "operationOrigins": [
+    "https://web.telegram.org"
+  ],
+  "login": {
+    "url": "https://web.telegram.org/k/"
+  },
+  "sockets": [
+    {
+      "origin": "wss://kws1.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws2.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws3.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws4.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws5.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws1-1.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws2-1.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws3-1.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws4-1.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws5-1.web.telegram.org",
+      "path": "/apiws"
+    },
+    {
+      "origin": "wss://kws1-1.web.telegram.org",
+      "path": "/apiws_premium"
+    },
+    {
+      "origin": "wss://kws2-1.web.telegram.org",
+      "path": "/apiws_premium"
+    },
+    {
+      "origin": "wss://kws3-1.web.telegram.org",
+      "path": "/apiws_premium"
+    },
+    {
+      "origin": "wss://kws4-1.web.telegram.org",
+      "path": "/apiws_premium"
+    },
+    {
+      "origin": "wss://kws5-1.web.telegram.org",
+      "path": "/apiws_premium"
+    }
+  ],
+  "signedIn": "#page-chats:not([style*='display: none']) .sidebar-tools-button, #page-chats:not([style*='display: none']) #folders-container .chatlist-chat",
+  "accountOpen": [
+    ".sidebar-tools-button"
+  ],
+  "account": [
+    {
+      "page": ".btn-menu .btn-menu-item:has(.btn-menu-item-avatar.active) .btn-menu-item-text"
+    }
+  ],
+  "signedOut": ".auth-pages, .page-signQR, .page-sign",
+  "pacing": {
+    "actionsPerDay": 30,
+    "minActionIntervalMs": 20000
+  }
+}

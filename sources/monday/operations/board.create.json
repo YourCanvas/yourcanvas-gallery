@@ -1,0 +1,74 @@
+{
+  "id": "board.create",
+  "title": "Create a board",
+  "description": "Creates a new monday.com board in a workspace.",
+  "effect": "action",
+  "tool": "create_board",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardName": {
+        "type": "string",
+        "description": "The name of the board to create",
+        "maxLength": 16384
+      },
+      "boardKind": {
+        "default": "public",
+        "description": "The kind of board to create",
+        "type": "string",
+        "enum": [
+          "private",
+          "public",
+          "share"
+        ]
+      },
+      "boardDescription": {
+        "description": "The description of the board",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspaceId": {
+        "description": "The workspace ID to create the board in",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "boardOwnerIds": {
+        "description": "The IDs of the board owners",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "folderId": {
+        "description": "The folder ID to create the board in",
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      },
+      "creationPrompt": {
+        "description": "Describe in free text how you want the board to be built. Omit to create an empty board.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "useMlsTemplate": {
+        "description": "Set to true to create a multi-level board, where items can have nested child items several levels deep. Use it when the user asks for multiple levels or hierarchies, nested items, sub-subitems, or a structure like epics > stories > tasks. Internally called MLS/unified board. IMPORTANT - Before creating, you must warn the user that multi-level boards are...",
+        "type": "boolean"
+      },
+      "useDatasetTemplate": {
+        "description": "Set to true to create a board from the dataset template",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "boardName",
+      "boardKind"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

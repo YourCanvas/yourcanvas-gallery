@@ -1,0 +1,65 @@
+{
+  "id": "me",
+  "title": "You on Trello",
+  "description": "Your Trello profile: name, username and time zone (prefs.timezone).",
+  "effect": "read",
+  "tool": "trelloReadMember",
+  "call": {
+    "action": "get_me"
+  },
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "avatarUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fullName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "prefs": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "username": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json"
+}

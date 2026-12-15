@@ -1,0 +1,295 @@
+{
+  "id": "view.table.create",
+  "title": "Create a table view",
+  "description": "Creates a new table view tab with filters and highlighting on a board.",
+  "effect": "action",
+  "tool": "create_view_table",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "The board ID to create the table view on",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "The name of the view",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "filter": {
+        "description": "Filter configuration for the view",
+        "type": "object",
+        "properties": {
+          "rules": {
+            "description": "Filter rules",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column_id": {
+                  "type": "string",
+                  "description": "The column ID to filter by",
+                  "maxLength": 16384
+                },
+                "compare_value": {
+                  "default": [],
+                  "description": "The value(s) to compare against"
+                },
+                "operator": {
+                  "description": "Comparison operator (e.g. any_of, not_any_of, is_empty)",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "column_id",
+                "compare_value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "operator": {
+            "description": "Logical operator between rules (and / or)",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "additionalProperties": false
+      },
+      "sort": {
+        "description": "Sort configuration for the view",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "column_id": {
+              "type": "string",
+              "description": "The column ID to sort by",
+              "maxLength": 16384
+            },
+            "direction": {
+              "description": "Sort direction (asc or desc)",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "column_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "tags": {
+        "description": "Tag names used to categorize and filter views in the board header",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "settings": {
+        "description": "Table-specific settings (column visibility/order, group-by)",
+        "type": "object",
+        "properties": {
+          "conditional_coloring": {
+            "description": "Conditional coloring rules that highlight rows or cells based on column values. Pass human-readable values — they are resolved automatically. Replaces all existing conditions on the view — pass an empty array to clear.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column_id": {
+                  "type": "string",
+                  "description": "The column ID to evaluate (e.g. status, text, numbers)",
+                  "maxLength": 16384
+                },
+                "operator": {
+                  "default": "ANY_OF",
+                  "description": "Comparison operator. Use ANY_OF/NOT_ANY_OF for status/dropdown, EQUALS/NOT_EQUALS for exact single-value match, GREATER_THAN/GREATER_THAN_OR_EQUALS/LOWER_THAN/LOWER_THAN_OR_EQUAL/BETWEEN for numbers/dates, CONTAINS_TEXT/NOT_CONTAINS_TEXT/STARTS_WITH/ENDS_WITH_TEXT for text/name, IS_EMPTY/IS_NOT_EMPTY for any column.",
+                  "type": "string",
+                  "enum": [
+                    "ANY_OF",
+                    "NOT_ANY_OF",
+                    "EQUALS",
+                    "NOT_EQUALS",
+                    "IS_EMPTY",
+                    "IS_NOT_EMPTY",
+                    "GREATER_THAN",
+                    "GREATER_THAN_OR_EQUALS",
+                    "LOWER_THAN",
+                    "LOWER_THAN_OR_EQUAL",
+                    "BETWEEN",
+                    "CONTAINS_TEXT",
+                    "NOT_CONTAINS_TEXT",
+                    "STARTS_WITH",
+                    "ENDS_WITH_TEXT"
+                  ]
+                },
+                "value": {
+                  "description": "Values to compare against. Examples - ['Stuck','Done'] for status, ['85000'] for equals/greater_than/greater_than_or_equals on numbers, ['85000','100000'] for between (exactly 2 values, the range bounds), ['hello'] for contains_text/starts_with. Not needed for IS_EMPTY/IS_NOT_EMPTY. For...",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Highlight color name (e.g. stuck-red, done-green, orange, dark_red, grass_green, dark_purple, bright-green, dark-blue, berry, sofia_pink, lipstick, bubble, winter, egg_yolk, mustered, explosive, blackish, brown)",
+                  "maxLength": 16384
+                },
+                "entire_row": {
+                  "default": true,
+                  "description": "Whether to highlight the entire row or just the column",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "column_id",
+                "operator",
+                "color",
+                "entire_row"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "columns": {
+            "description": "Column visibility and order configuration",
+            "type": "object",
+            "properties": {
+              "column_properties": {
+                "description": "Column visibility configuration",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "column_id": {
+                      "type": "string",
+                      "description": "The ID of the column",
+                      "maxLength": 16384
+                    },
+                    "visible": {
+                      "type": "boolean",
+                      "description": "Whether the column is visible"
+                    }
+                  },
+                  "required": [
+                    "column_id",
+                    "visible"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "subitems_column_properties": {
+                "description": "Subitem column visibility configuration",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "column_id": {
+                      "type": "string",
+                      "description": "The ID of the column",
+                      "maxLength": 16384
+                    },
+                    "visible": {
+                      "type": "boolean",
+                      "description": "Whether the column is visible"
+                    }
+                  },
+                  "required": [
+                    "column_id",
+                    "visible"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "floating_columns_count": {
+                "description": "Number of floating columns",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "column_order": {
+                "description": "Ordered list of column IDs",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "group_by": {
+            "description": "Group-by configuration",
+            "type": "object",
+            "properties": {
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "columnId": {
+                      "type": "string",
+                      "description": "ID of the column to group by",
+                      "maxLength": 16384
+                    },
+                    "config": {
+                      "type": "object",
+                      "properties": {
+                        "sortSettings": {
+                          "type": "object",
+                          "properties": {
+                            "direction": {
+                              "type": "string",
+                              "description": "Sort direction (ASC or DESC)",
+                              "maxLength": 16384
+                            },
+                            "type": {
+                              "description": "Type of sorting to apply",
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "direction"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "columnId"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Group-by conditions"
+              },
+              "hideEmptyGroups": {
+                "description": "Whether to hide groups with no items",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "conditions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

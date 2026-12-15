@@ -1,0 +1,78 @@
+{
+  "id": "feed.list",
+  "title": "List a feed",
+  "description": "Posts from your home feed, or from one subreddit when you name it, through old.reddit.com. Each has its title, subreddit, author, score, number of comments, time posted, link, picture, flair and, where the list holds it, the post's own text. Promoted posts are left out. It reads on, page by page, until it has as many as you asked for.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "subreddit": { "type": "string", "pattern": "^[A-Za-z0-9_]{2,21}$" },
+      "sort": { "enum": ["hot", "new", "top", "rising"] },
+      "limit": { "type": "integer", "minimum": 1, "maximum": 500 }
+    },
+    "required": ["limit"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "pattern": "^t3_" },
+            "post": { "type": "string", "pattern": "^[a-z0-9]{4,12}$", "description": "The post's id as post.comments takes it: the id without t3_." },
+            "title": { "type": "string", "minLength": 1 },
+            "subreddit": { "type": "string", "minLength": 1 },
+            "author": { "type": "string" },
+            "score": { "type": ["number", "null"] },
+            "comments": { "type": ["number", "null"] },
+            "created": { "type": "string", "format": "date-time", "minLength": 1 },
+            "link": { "type": "string", "minLength": 1 },
+            "permalink": { "type": "string", "pattern": "^https://old\\.reddit\\.com/" },
+            "thumbnail": { "type": ["string", "null"], "description": "The post's thumbnail, as a picture's id the app shows; null when the post has none." },
+            "flair": { "type": ["string", "null"], "description": "The post's flair, as its subreddit labels it; null when it has none." },
+            "text": { "type": "string", "description": "The post's own text, as plain text in paragraphs, where the list holds it: a post with a picture and text. Empty for a link, and for a text post, whose text old Reddit's list leaves out (post.comments reads it)." }
+          },
+          "required": ["id", "post", "title", "subreddit", "author", "score", "comments", "created", "link", "permalink", "thumbnail", "flair", "text"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "steps": [
+    { "goto": ["/r/{input.subreddit}/{input.sort}/", "/r/{input.subreddit}/", "/{input.sort}/", "/"] },
+    {
+      "extract": {
+        "items": {
+          "css": "#siteTable > div.thing.link",
+          "skip": ".promoted",
+          "each": {
+            "id": { "get": "@data-fullname" },
+            "post": { "get": "@data-fullname", "after": "t3_" },
+            "title": { "css": "a.title" },
+            "subreddit": { "get": "@data-subreddit" },
+            "author": { "get": "@data-author", "default": "" },
+            "score": { "get": "@data-score", "type": "number", "default": null },
+            "comments": { "get": "@data-comments-count", "type": "number", "default": null },
+            "created": { "css": "p.tagline time", "get": "@datetime", "type": "date" },
+            "link": { "get": "@data-url", "type": "url" },
+            "permalink": { "get": "@data-permalink", "type": "url" },
+            "thumbnail": { "css": "a.thumbnail img", "get": "@src", "type": "picture", "default": null },
+            "flair": { "css": "p.title span.linkflairlabel", "default": null },
+            "text": { "css": "div.expando", "get": "@data-cachedhtml", "after": "<div class=\"md\">", "type": "markup", "default": "" }
+          }
+        }
+      },
+      "as": "feed"
+    }
+  ],
+  "returns": "feed",
+  "limit": "{input.limit}",
+  "more": { "next": "#siteTable span.next-button > a", "key": "id" },
+  "empty": { "selector": "#noresults" },
+  "test": { "input": { "limit": 5 } }
+}

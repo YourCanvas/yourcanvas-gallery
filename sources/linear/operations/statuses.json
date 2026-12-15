@@ -1,0 +1,51 @@
+{
+  "id": "statuses",
+  "title": "Issue statuses",
+  "description": "Lists workflow statuses for a Linear team.",
+  "effect": "read",
+  "tool": "list_issue_statuses",
+  "input": {
+    "type": "object",
+    "properties": {
+      "team": {
+        "type": "string",
+        "description": "Team name or ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "team"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "array",
+    "items": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "extract": "text-json"
+}

@@ -1,0 +1,106 @@
+{
+  "id": "page",
+  "title": "A page or database",
+  "description": "Fetches the content and details of a Notion page, database or data source.",
+  "effect": "read",
+  "tool": "notion-fetch",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "The ID or URL of the Notion page, database, or data source to fetch. Supports notion.so URLs, Notion Sites URLs (*.notion.site), raw UUIDs, and data source URLs (collection://...). A Notion Sites database URL with ?v= returns that view. Some Notion Sites URLs from other workspaces can't be fetched. Pass \"memory\" to fetch the connected user's About page and memory database in this workspace with...",
+        "maxLength": 16384
+      },
+      "include_transcript": {
+        "description": "Whether to include meeting note transcripts. Defaults to false. When true, full transcripts are included; when false, a placeholder with the meeting note URL is shown instead.",
+        "type": "boolean"
+      },
+      "include_discussions": {
+        "description": "Whether to include discussion/comment indicators in the page output. When true, adds a <page-discussions> summary with discussion count, preview snippets, and discussion:// URLs. Use with the get_comments tool to retrieve full discussion content. Defaults to false.",
+        "type": "boolean"
+      },
+      "include_file_urls": {
+        "description": "Has no effect. Fetch never returns signed download URLs: page Markdown cites uploaded files by stable notion-file-block:// references. Call get_file_download_urls with the references when you need those files' contents.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "metadata": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "cover": {},
+      "icon": {},
+      "full_width": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "small_text": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "verification": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "page_last_edited_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      }
+    }
+  },
+  "extract": "structured"
+}

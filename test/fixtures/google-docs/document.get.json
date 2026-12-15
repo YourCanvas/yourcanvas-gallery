@@ -1,0 +1,243 @@
+{
+  "content": {
+    "documentId": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+    "title": "Q1 Studio Plan",
+    "revisionId": "ALm37BV_104",
+    "suggestionsViewMode": "SUGGESTIONS_INLINE",
+    "commentsViewMode": "COMMENTS_VIEW_MODE_OMITTED",
+    "tabs": [
+      {
+        "tabProperties": {
+          "tabId": "t.0",
+          "title": "Tab 1",
+          "index": 0
+        },
+        "documentTab": {
+          "body": {
+            "content": [
+              {
+                "endIndex": 1,
+                "sectionBreak": {}
+              },
+              {
+                "startIndex": 1,
+                "endIndex": 10,
+                "paragraph": {
+                  "elements": [
+                    {
+                      "startIndex": 1,
+                      "endIndex": 10,
+                      "textRun": {
+                        "content": "Overview\n",
+                        "textStyle": { "bold": true }
+                      }
+                    }
+                  ],
+                  "paragraphStyle": {
+                    "namedStyleType": "HEADING_1",
+                    "headingId": "h.overview"
+                  }
+                }
+              },
+              {
+                "startIndex": 10,
+                "endIndex": 135,
+                "paragraph": {
+                  "elements": [
+                    { "startIndex": 10, "endIndex": 45, "textRun": { "content": "Three client launches land between ", "textStyle": {} } },
+                    { "startIndex": 45, "endIndex": 62, "textRun": { "content": "January and March", "textStyle": { "bold": true, "link": { "url": "https://example.com/q1" } } } },
+                    { "startIndex": 62, "endIndex": 82, "textRun": { "content": ". Each one has a ", "textStyle": {} } },
+                    { "startIndex": 82, "endIndex": 94, "textRun": { "content": "single owner", "textStyle": { "italic": true } } },
+                    { "startIndex": 94, "endIndex": 98, "textRun": { "content": ", a ", "textStyle": {} } },
+                    { "startIndex": 98, "endIndex": 113, "textRun": { "content": "shared timeline", "textStyle": { "bold": true } } },
+                    { "startIndex": 113, "endIndex": 135, "textRun": { "content": " and a weekly review.\n", "textStyle": {} } }
+                  ],
+                  "paragraphStyle": {
+                    "namedStyleType": "NORMAL_TEXT"
+                  }
+                }
+              },
+              {
+                "startIndex": 135,
+                "endIndex": 136,
+                "paragraph": {
+                  "elements": [
+                    {
+                      "startIndex": 135,
+                      "endIndex": 136,
+                      "textRun": {
+                        "content": "\n",
+                        "textStyle": {}
+                      }
+                    }
+                  ],
+                  "paragraphStyle": {
+                    "namedStyleType": "NORMAL_TEXT"
+                  }
+                }
+              },
+              {
+                "startIndex": 136,
+                "endIndex": 147,
+                "paragraph": {
+                  "elements": [
+                    {
+                      "startIndex": 136,
+                      "endIndex": 147,
+                      "textRun": {
+                        "content": "Milestones\n",
+                        "textStyle": { "bold": true }
+                      }
+                    }
+                  ],
+                  "paragraphStyle": {
+                    "namedStyleType": "HEADING_1",
+                    "headingId": "h.milestones"
+                  }
+                }
+              },
+              {
+                "startIndex": 147,
+                "endIndex": 175,
+                "paragraph": {
+                  "elements": [
+                    { "startIndex": 147, "endIndex": 154, "textRun": { "content": "Harbor ", "textStyle": { "bold": true } } },
+                    { "startIndex": 154, "endIndex": 160, "textRun": { "content": "Bakery", "textStyle": { "italic": true } } },
+                    { "startIndex": 160, "endIndex": 163, "textRun": { "content": " — ", "textStyle": {} } },
+                    { "startIndex": 163, "endIndex": 166, "textRun": { "content": "Q1 ", "textStyle": { "bold": true } } },
+                    { "startIndex": 166, "endIndex": 170, "textRun": { "content": "2026", "textStyle": {} } },
+                    { "startIndex": 170, "endIndex": 171, "textRun": { "content": " ", "textStyle": {} } },
+                    { "startIndex": 171, "endIndex": 175, "textRun": { "content": "Launch\n", "textStyle": { "bold": true } } }
+                  ],
+                  "paragraphStyle": {
+                    "namedStyleType": "HEADING_2",
+                    "headingId": "h.harbor"
+                  }
+                }
+              },
+              {
+                "startIndex": 175,
+                "endIndex": 280,
+                "paragraph": {
+                  "elements": [
+                    {
+                      "startIndex": 175,
+                      "endIndex": 280,
+                      "textRun": {
+                        "content": "Harbor Bakery goes live on 19 January after final copy sign-off and print proofs from the Utrecht studio.\n",
+                        "textStyle": {}
+                      }
+                    }
+                  ],
+                  "paragraphStyle": {
+                    "namedStyleType": "NORMAL_TEXT"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "tabProperties": {
+          "tabId": "t.1",
+          "title": "Notes",
+          "index": 1
+        },
+        "documentTab": {
+          "body": {
+            "content": [
+              {
+                "startIndex": 1,
+                "endIndex": 17,
+                "paragraph": {
+                  "elements": [
+                    {
+                      "startIndex": 1,
+                      "endIndex": 17,
+                      "textRun": {
+                        "content": "Second tab note\n",
+                        "textStyle": { "italic": true }
+                      }
+                    }
+                  ],
+                  "paragraphStyle": {
+                    "namedStyleType": "NORMAL_TEXT"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "childTabs": [
+          {
+            "tabProperties": {
+              "tabId": "t.1.1",
+              "title": "Weekly reviews",
+              "index": 0
+            },
+            "documentTab": {
+              "body": {
+                "content": [
+                  {
+                    "startIndex": 1,
+                    "endIndex": 22,
+                    "paragraph": {
+                      "elements": [
+                        {
+                          "startIndex": 1,
+                          "endIndex": 22,
+                          "textRun": {
+                            "content": "Friday check-in notes\n",
+                            "textStyle": {}
+                          }
+                        }
+                      ],
+                      "paragraphStyle": {
+                        "namedStyleType": "NORMAL_TEXT"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "childTabs": [
+              {
+                "tabProperties": {
+                  "tabId": "t.1.1.1",
+                  "title": "Week 3",
+                  "index": 0
+                },
+                "documentTab": {
+                  "body": {
+                    "content": [
+                      {
+                        "startIndex": 1,
+                        "endIndex": 17,
+                        "paragraph": {
+                          "elements": [
+                            {
+                              "startIndex": 1,
+                              "endIndex": 17,
+                              "textRun": {
+                                "content": "Print proof okay\n",
+                                "textStyle": {}
+                              }
+                            }
+                          ],
+                          "paragraphStyle": {
+                            "namedStyleType": "NORMAL_TEXT"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "format": 6,
+  "id": "google-contacts-find",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "People in Google Contacts",
+  "line": "Your Google contacts whose name, email or company starts with the words you give, with their email. Every 6 hours.",
+  "taskName": "Google Contacts search",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=6"
+  },
+  "settings": {
+    "query": {
+      "kind": "text",
+      "label": "Name, company or email",
+      "pick": "Type a name or a company",
+      "sample": "Harbor"
+    }
+  },
+  "steps": [
+    {
+      "id": "people",
+      "source": "google-contacts",
+      "operation": "contacts.search",
+      "input": {
+        "query": {
+          "$setting": "query"
+        },
+        "maxResults": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "“{query}”",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "people",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No contacts found",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "col",
+            "gap": "none",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 1,
+                "key": "text",
+                "value": {
+                  "$item": "name"
+                },
+                "when": {
+                  "on": {
+                    "$item": "name"
+                  },
+                  "is": {
+                    "matches": "\\S"
+                  }
+                }
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "when": {
+                  "on": {
+                    "$item": "name"
+                  },
+                  "is": {
+                    "not": {
+                      "matches": "\\S"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "lines": 1,
+                    "key": "text",
+                    "value": {
+                      "$item": "email"
+                    },
+                    "when": {
+                      "on": {
+                        "$item": "email"
+                      },
+                      "is": {
+                        "not": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "lines": 1,
+                    "key": "text",
+                    "value": "Contact without a name",
+                    "when": {
+                      "on": {
+                        "$item": "email"
+                      },
+                      "is": {
+                        "equals": null
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "col",
+            "gap": "none",
+            "slot": "Email",
+            "when": {
+              "on": {
+                "$item": "name"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "value": {
+                  "$item": "email"
+                },
+                "when": {
+                  "on": {
+                    "$item": "email"
+                  },
+                  "is": {
+                    "not": {
+                      "equals": null
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "people",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No contacts found",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 1,
+                  "key": "text",
+                  "value": {
+                    "$item": "name"
+                  },
+                  "when": {
+                    "on": {
+                      "$item": "name"
+                    },
+                    "is": {
+                      "matches": "\\S"
+                    }
+                  }
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "when": {
+                    "on": {
+                      "$item": "name"
+                    },
+                    "is": {
+                      "not": {
+                        "matches": "\\S"
+                      }
+                    }
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "lines": 1,
+                      "key": "text",
+                      "value": {
+                        "$item": "email"
+                      },
+                      "when": {
+                        "on": {
+                          "$item": "email"
+                        },
+                        "is": {
+                          "not": {
+                            "equals": null
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "lines": 1,
+                      "key": "text",
+                      "value": "Contact without a name",
+                      "when": {
+                        "on": {
+                          "$item": "email"
+                        },
+                        "is": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "slot": "Email",
+              "when": {
+                "on": {
+                  "$item": "name"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "value": {
+                    "$item": "email"
+                  },
+                  "when": {
+                    "on": {
+                      "$item": "email"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "people": {
+      "items": [
+        {
+          "name": "Mira Jansen",
+          "email": "mira@harborbakery.example"
+        },
+        {
+          "name": "Tom Harbor",
+          "email": "tom@harborbakery.example"
+        },
+        {
+          "name": "Harbor Bakery orders",
+          "email": "orders@harborbakery.example"
+        },
+        {
+          "name": "",
+          "email": "invoices@harborbakery.example"
+        },
+        {
+          "name": "Sanne Harbers",
+          "email": null
+        },
+        {
+          "name": "",
+          "email": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Mensen in Google Contacts",
+      "line": "Je Google-contacten waarvan naam, e-mail of bedrijf begint met de woorden die je geeft, met hun e-mail. Elke 6 uur.",
+      "taskName": "Zoeken in Google Contacts",
+      "settings": {
+        "query": {
+          "label": "Naam, bedrijf of e-mail",
+          "pick": "Typ een naam of een bedrijf"
+        }
+      },
+      "tile": {
+        "label": "“{query}”",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen contacten gevonden",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen contacten gevonden",
+          "view.item.children.0.children.1.children.1.value": "Contact zonder naam",
+          "detail.view.item.children.0.children.1.children.1.value": "Contact zonder naam"
+        }
+      }
+    }
+  }
+}

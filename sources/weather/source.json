@@ -1,0 +1,12 @@
+{
+  "id": "weather",
+  "name": "Weather",
+  "about": "The weather now and in the coming hours, with sunrise and sunset.",
+  "via": "MET Norway open data",
+  "category": "weather",
+  "site": "https://www.met.no",
+  "kind": "open",
+  "operationOrigins": ["https://api.met.no"],
+  "contact": "https://yourcanvas.ai",
+  "credit": { "text": "Data from MET Norway", "licence": "https://api.met.no/doc/License" }
+}

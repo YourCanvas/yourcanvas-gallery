@@ -1,0 +1,39 @@
+{
+  "id": "database.to-meetings",
+  "title": "Convert to meetings database",
+  "description": "Converts an existing database into a Notion Meetings database.",
+  "effect": "action",
+  "tool": "notion-convert-to-meetings-database",
+  "input": {
+    "type": "object",
+    "properties": {
+      "databaseUrl": {
+        "type": "string",
+        "minLength": 1,
+        "description": "URL of the database to convert, or of its data source or one of its views.",
+        "maxLength": 16384
+      },
+      "dateProperty": {
+        "description": "Name of an existing date property to use as the meeting date.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "attendeesProperty": {
+        "description": "Name of an existing person property to use as the meeting attendees.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "databaseUrl"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

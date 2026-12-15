@@ -1,0 +1,98 @@
+{
+  "id": "task.uncomplete",
+  "title": "Reopen a task",
+  "description": "Marks a completed Google Tasks task as not done again. Waits for your approval. On a task shared from a document or a Chat space, others see the change.",
+  "effect": "action",
+  "tool": "uncomplete_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "taskId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The task's ID, as tasks.list gives it."
+      }
+    },
+    "required": [
+      "taskId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string"
+      },
+      "completed": {
+        "type": "boolean"
+      },
+      "deleted": {
+        "type": "boolean"
+      },
+      "due": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "completed",
+      "deleted",
+      "due",
+      "listId"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": {
+      "path": "id",
+      "type": "text"
+    },
+    "title": {
+      "path": "title",
+      "type": "text",
+      "default": ""
+    },
+    "completed": {
+      "path": "completed",
+      "default": false
+    },
+    "deleted": {
+      "path": "deleted",
+      "default": false
+    },
+    "due": [
+      {
+        "path": "scheduledDate",
+        "type": "date"
+      },
+      {
+        "path": "deadlineDate",
+        "type": "date",
+        "default": null
+      }
+    ],
+    "listId": {
+      "path": "taskListId",
+      "type": "text",
+      "default": null
+    }
+  }
+}

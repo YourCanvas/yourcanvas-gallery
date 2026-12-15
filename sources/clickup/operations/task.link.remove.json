@@ -1,0 +1,37 @@
+{
+  "id": "task.link.remove",
+  "title": "Unlink two tasks",
+  "description": "Removes a link between two ClickUp tasks.",
+  "effect": "action",
+  "tool": "clickup_remove_task_link",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "ID of the task to remove the link from. Works with both regular task IDs and custom IDs (like 'DEV-1234'). Use clickup_search to find task ID by name if needed.",
+        "maxLength": 16384
+      },
+      "links_to": {
+        "type": "string",
+        "description": "ID of the task that was linked to. Works with both regular task IDs and custom IDs (like 'DEV-1234').",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "links_to"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,282 @@
+{
+  "config": {
+    "version": 1,
+    "tabs": [
+      {
+        "id": "default-home",
+        "name": "Home",
+        "icon": "home",
+        "shortcuts": [
+          {
+            "type": "new_page",
+            "id": "mcp-signup-new-note",
+            "dataSourceUrl": "collection://43228d07-ef2e-81e8-944b-000be1322836",
+            "viewId": "43228d07-ef2e-8116-9f2c-000ce1f9c076",
+            "templateUrl": "empty",
+            "label": "New note"
+          },
+          "new_chat",
+          "skills"
+        ],
+        "sections": [
+          "favorites",
+          "private",
+          "teamspaces",
+          "chats"
+        ]
+      }
+    ]
+  },
+  "shortcutCatalog": [
+    {
+      "id": "new_page",
+      "description": "Create a new page. Use the string form for the default action, or the object form to target a data source (optionally with a view and template) or a parent page, and optionally set a label, icon, and openIn. Prefer a label in the form \"New {singular noun}\" when the database's created object is clear; otherwise omit the label. Omit the icon to use the database icon, and override it only when the user asks or there is a clear semantic reason. A tab may contain configured New page shortcuts with different destinations.",
+      "examples": [
+        "new_page",
+        {
+          "type": "new_page",
+          "dataSourceUrl": "collection://<data-source-id>",
+          "templateUrl": "https://notion.so/<template-id>",
+          "label": "New task"
+        },
+        {
+          "type": "new_page",
+          "pageUrl": "https://notion.so/<page-id>",
+          "openIn": "side_peek"
+        }
+      ]
+    },
+    {
+      "id": "agent_companion",
+      "description": "Open the user's companion conversation with Notion Agent.",
+      "examples": [
+        "agent_companion"
+      ]
+    },
+    {
+      "id": "new_chat",
+      "description": "Start a new Notion AI chat.",
+      "examples": [
+        "new_chat"
+      ]
+    },
+    {
+      "id": "new_meeting_note",
+      "description": "Create a new meeting note.",
+      "examples": [
+        "new_meeting_note"
+      ]
+    },
+    {
+      "id": "new_database",
+      "description": "Create a new database.",
+      "examples": [
+        "new_database"
+      ]
+    },
+    {
+      "id": "library",
+      "description": "Open the Library.",
+      "examples": [
+        "library"
+      ]
+    },
+    {
+      "id": "calendar",
+      "description": "Open Notion Calendar.",
+      "examples": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "agents",
+      "description": "Open the agents directory.",
+      "examples": [
+        "agents"
+      ]
+    },
+    {
+      "id": "skills",
+      "description": "Open agent skills.",
+      "examples": [
+        "skills"
+      ]
+    },
+    {
+      "id": "meeting_notes",
+      "description": "Open meeting notes.",
+      "examples": [
+        "meeting_notes"
+      ]
+    },
+    {
+      "id": "tasks",
+      "description": "Open My tasks.",
+      "examples": [
+        "tasks"
+      ]
+    },
+    {
+      "id": "marketplace",
+      "description": "Open the Notion marketplace.",
+      "examples": [
+        "marketplace"
+      ]
+    },
+    {
+      "id": "page_link",
+      "description": "Navigate to a specific page or database. Always use the object form with an explicit pageUrl. For a database, optionally set viewId to a view parented by that database; omit it to open the user's most recently visited view. Optionally set openIn. The shortcut always shows its target's own title and icon. A tab may contain multiple page_link shortcuts when each targets a different page.",
+      "examples": [
+        {
+          "type": "page_link",
+          "pageUrl": "https://notion.so/<page-id>"
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "description": "Open one custom agent. Use the object form with the agent's workflowId.",
+      "examples": [
+        {
+          "type": "agent",
+          "workflowId": "00000000-0000-4000-8000-000000000001"
+        }
+      ]
+    },
+    {
+      "id": "chat_thread",
+      "description": "Open one AI chat thread the user can access. Use the object form with the thread's threadId. A tab may contain one shortcut per thread.",
+      "examples": [
+        {
+          "type": "chat_thread",
+          "threadId": "00000000-0000-4000-8000-000000000002"
+        }
+      ]
+    },
+    {
+      "id": "chat_dashboard",
+      "description": "Open the chat dashboard. Only the new Notion app shows it. A tab may contain at most one. Use the object form.",
+      "examples": [
+        {
+          "type": "chat_dashboard"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "description": "Open Settings. Use the object form and optionally set panel to open a specific visible settings panel.",
+      "examples": [
+        {
+          "type": "settings"
+        }
+      ]
+    }
+  ],
+  "sectionCatalog": [
+    {
+      "id": "favorites",
+      "description": "The user's favorite pages.",
+      "examples": [
+        "favorites"
+      ]
+    },
+    {
+      "id": "teamspaces",
+      "description": "Teamspaces and their pages.",
+      "examples": [
+        "teamspaces"
+      ]
+    },
+    {
+      "id": "teamspace",
+      "description": "One joined teamspace and its top-level pages. Use the object form with a teamspaceUrl. A tab may contain one section per joined teamspace.",
+      "examples": [
+        {
+          "type": "teamspace",
+          "teamspaceUrl": "teamspace://<teamspace-id>"
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "description": "Pages shared with the user.",
+      "examples": [
+        "shared"
+      ]
+    },
+    {
+      "id": "private",
+      "description": "The user's private pages.",
+      "examples": [
+        "private"
+      ]
+    },
+    {
+      "id": "workspace",
+      "description": "The legacy workspace page section.",
+      "examples": [
+        "workspace"
+      ]
+    },
+    {
+      "id": "agents",
+      "description": "Favorite and workspace agents.",
+      "examples": [
+        "agents"
+      ]
+    },
+    {
+      "id": "chats",
+      "description": "Recent Notion AI chats.",
+      "examples": [
+        "chats"
+      ]
+    },
+    {
+      "id": "pinned_chats",
+      "description": "AI chats the user pinned.",
+      "examples": [
+        "pinned_chats"
+      ]
+    },
+    {
+      "id": "meetings_today",
+      "description": "Today's meetings.",
+      "examples": [
+        "meetings_today"
+      ]
+    },
+    {
+      "id": "recents",
+      "description": "Recently visited pages.",
+      "examples": [
+        "recents"
+      ]
+    },
+    {
+      "id": "myMeetings",
+      "description": "The user's meeting notes.",
+      "examples": [
+        "myMeetings"
+      ]
+    },
+    {
+      "id": "developer",
+      "description": "Developer tools and resources.",
+      "examples": [
+        "developer"
+      ]
+    },
+    {
+      "id": "database_view",
+      "description": "Show rows from a database view. Use the object form with an explicit viewUrl, optional itemLimit, and optional customName that replaces the view-name portion of the sidebar label. Optionally set templateUrl for the section's New button, hidePageIcon, and openIn. A tab may contain up to 3 database view sections, each with a different viewUrl.",
+      "examples": [
+        {
+          "type": "database_view",
+          "viewUrl": "view://<view-id>",
+          "itemLimit": 5
+        }
+      ]
+    }
+  ]
+}

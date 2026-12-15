@@ -1,0 +1,119 @@
+{
+  "id": "card.comment.add",
+  "title": "Comment on a card",
+  "description": "Posts a comment on a card. Its answer gives the comment's bare id: to change it later, write it as ari:cloud:trello::action/<id>.",
+  "effect": "action",
+  "tool": "trelloWriteCard",
+  "call": {
+    "action": "add_comment"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "text": {
+        "maxLength": 16384,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "cardId",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "board": {},
+      "boardId": {},
+      "checklists": {
+        "type": "array",
+        "items": {}
+      },
+      "checklistsHasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "closed": {},
+      "commentId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "comments": {
+        "type": "array",
+        "items": {}
+      },
+      "commentsHasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "complete": {},
+      "description": {},
+      "due": {},
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "labels": {
+        "type": "array",
+        "items": {}
+      },
+      "labelsHasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "lastActivityAt": {},
+      "list": {},
+      "listId": {},
+      "members": {
+        "type": "array",
+        "items": {}
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {},
+      "shortUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "startedAt": {},
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "checklists",
+      "comments",
+      "labels",
+      "members"
+    ]
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

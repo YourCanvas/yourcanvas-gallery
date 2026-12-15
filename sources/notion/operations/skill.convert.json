@@ -1,0 +1,27 @@
+{
+  "id": "skill.convert",
+  "title": "Convert a page to a skill",
+  "description": "Marks an existing Notion page as a skill.",
+  "effect": "action",
+  "tool": "notion-convert-page-to-skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_url": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "description": "The full Notion URL of the page to mark as a skill."
+      }
+    },
+    "required": [
+      "page_url"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

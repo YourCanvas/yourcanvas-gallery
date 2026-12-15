@@ -1,0 +1,26 @@
+{
+  "id": "google-docs",
+  "name": "Google Docs",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://docsmcp.googleapis.com",
+  "about": "Read your Google Docs and edit, format or comment on them.",
+  "note": "Needs your own Google app, set up once.",
+  "mcp": {
+    "url": "https://docsmcp.googleapis.com/mcp/v1",
+    "tools": {
+      "read_doc": "read",
+      "update_doc": "write"
+    },
+    "needs": "own-app",
+    "help": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.readonly",
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/documents.readonly",
+      "https://www.googleapis.com/auth/documents"
+    ],
+    "authorize": { "access_type": "offline", "prompt": "consent" },
+    "account": { "claim": "email" }
+  }
+}

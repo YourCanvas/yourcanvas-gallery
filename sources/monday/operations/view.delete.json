@@ -1,0 +1,34 @@
+{
+  "id": "view.delete",
+  "title": "Delete a board view",
+  "description": "Removes a view tab from a monday.com board.",
+  "effect": "action",
+  "tool": "delete_view",
+  "input": {
+    "type": "object",
+    "properties": {
+      "viewId": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "The ID of the view to delete",
+        "maxLength": 16384
+      },
+      "boardId": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "The ID of the board the view belongs to",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "viewId",
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

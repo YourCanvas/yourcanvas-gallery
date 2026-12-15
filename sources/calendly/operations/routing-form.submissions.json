@@ -1,0 +1,53 @@
+{
+  "id": "routing-form.submissions",
+  "title": "Routing form submissions",
+  "description": "Lists responses submitted to a Calendly routing form.",
+  "effect": "read",
+  "tool": "routing_forms-list_routing_form_submissions",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "form": {
+        "description": "View routing form submissions associated with the routing form's URI.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "count": {
+        "default": null,
+        "description": "The number of rows to return",
+        "maximum": 100,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "page_token": {
+        "default": null,
+        "description": "The token to pass to get the next or previous portion of the collection",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "sort": {
+        "default": null,
+        "description": "Order results by the specified field and direction. Accepts comma-separated list of {field}:{direction} values. Supported fields are - created_at. Sort direction is specified as - asc, desc.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "form"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

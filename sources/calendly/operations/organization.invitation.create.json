@@ -1,0 +1,41 @@
+{
+  "id": "organization.invitation.create",
+  "title": "Invite a member to the organization",
+  "description": "Sends an email invitation to join a Calendly organization.",
+  "effect": "action",
+  "tool": "organizations-create_organization_invitation",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "description": "Organization URI. not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "create_organization_invitation_request": {
+        "description": "(required)",
+        "properties": {
+          "email": {
+            "description": "The email of the user being invited",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "uri",
+      "create_organization_invitation_request"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

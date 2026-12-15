@@ -1,0 +1,122 @@
+{
+  "id": "invoice.void",
+  "title": "Void an invoice",
+  "description": "Voids an open invoice, after your approval. This cannot be undone; the customer's invoice page shows it void.",
+  "effect": "action",
+  "tool": "stripe_api_write",
+  "call": {
+    "stripe_api_operation_id": "PostInvoicesInvoiceVoid"
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(in)_[A-Za-z0-9]{1,250}$",
+        "description": "The invoice's id (in_…)."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "invoice"
+      },
+      "id": {
+        "type": "string"
+      },
+      "number": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "customer": {
+        "type": [
+          "string",
+          "object",
+          "null"
+        ],
+        "description": "The customer's id, or the customer itself where the read expands it."
+      },
+      "customer_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "customer_email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "amount_due": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "amount_paid": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "amount_remaining": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "total": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Three letters, lower case: eur."
+      },
+      "due_date": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Unix seconds."
+      },
+      "created": {
+        "type": "integer",
+        "description": "Unix seconds."
+      },
+      "hosted_invoice_url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "collection_method": {
+        "type": "string"
+      },
+      "livemode": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "id",
+      "status",
+      "amount_due",
+      "amount_remaining",
+      "currency",
+      "livemode"
+    ]
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

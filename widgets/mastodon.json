@@ -1,0 +1,283 @@
+{
+  "format": 6,
+  "id": "mastodon",
+  "version": 1,
+  "group": "follow",
+  "wall": "city-blue-hour",
+  "name": "Mastodon account or tag",
+  "line": "Public posts from any Mastodon account or hashtag feed, newest first. Add .rss to the end of a Mastodon profile or tag address. Every half hour.",
+  "taskName": "Mastodon on {feed.host}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "Mastodon profile or tag feed (RSS)",
+      "sample": {
+        "value": "https://mastodon.social/tags/photography.rss"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "posts",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 20
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Mastodon",
+    "sub": "{feed.host}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "posts",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No posts in this feed yet",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": {
+          "link": {
+            "$item": "link"
+          }
+        },
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "slot": "Header",
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "grow": true,
+                "value": {
+                  "$item": "feed"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "published",
+                  "as": "relative"
+                },
+                "priority": "low"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "lines": 3,
+            "key": "text",
+            "value": {
+              "$item": "summary"
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "posts",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No posts in this feed yet",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "$item": "feed"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "published",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$item": "summary"
+              }
+            },
+            {
+              "type": "image",
+              "picture": {
+                "$item": "image",
+                "as": "picture"
+              },
+              "fit": "wide",
+              "when": {
+                "on": {
+                  "$item": "image"
+                },
+                "is": {
+                  "not": {
+                    "equals": null
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "posts": {
+      "items": [
+        {
+          "title": "",
+          "published": "2026-12-07T06:20:00.000Z",
+          "link": "https://mastodon.social/@example/117759386030032696",
+          "summary": "Morning frost along the canal before the first tram passed. Still air and bright winter light.",
+          "feed": "#photography",
+          "host": "mastodon.social",
+          "author": null,
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "",
+          "published": "2026-12-06T19:45:00.000Z",
+          "link": "https://mastodon.social/@example/117741784036639584",
+          "summary": "Tested a new lens on a rainy evening walk through Utrecht. Reflections on the wet cobblestones came out sharp.",
+          "feed": "#photography",
+          "host": "mastodon.social",
+          "author": null,
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "",
+          "published": "2026-12-06T11:15:00.000Z",
+          "link": "https://mastodon.social/@example/117718691877116726",
+          "summary": "Sunrise over the North Sea dunes, shot on medium format film.",
+          "feed": "#photography",
+          "host": "mastodon.social",
+          "author": null,
+          "image": null,
+          "comments": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Mastodon-account of tag",
+      "line": "Openbare berichten van een Mastodon-account of hashtag via RSS, nieuwste eerst. Zet .rss achter een Mastodon-profiel of tag. Elk halfuur.",
+      "taskName": "Mastodon op {feed.host}",
+      "asks": {
+        "feed": {
+          "label": "Mastodon-profiel of tagfeed (RSS)"
+        }
+      },
+      "tile": {
+        "label": "Mastodon",
+        "texts": {
+          "view.more": "Nog {n}",
+          "view.empty": "Nog geen berichten in deze feed",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Nog geen berichten in deze feed"
+        }
+      },
+      "sample": {
+        "posts": {
+          "items": [
+            {
+              "title": "",
+              "published": "2026-12-07T06:20:00.000Z",
+              "link": "https://mastodon.social/@example/117759386030032696",
+              "summary": "Ochtendrijp langs de gracht nog voor de eerste tram langskwam. Windstil en helder winterlicht.",
+              "feed": "#photography",
+              "host": "mastodon.social",
+              "author": null,
+              "image": null,
+              "comments": null
+            },
+            {
+              "title": "",
+              "published": "2026-12-06T19:45:00.000Z",
+              "link": "https://mastodon.social/@example/117741784036639584",
+              "summary": "Nieuwe lens getest tijdens een regenachtige avondwandeling door Utrecht. De weerspiegelingen op de natte klinkers werden scherp.",
+              "feed": "#photography",
+              "host": "mastodon.social",
+              "author": null,
+              "image": null,
+              "comments": null
+            },
+            {
+              "title": "",
+              "published": "2026-12-06T11:15:00.000Z",
+              "link": "https://mastodon.social/@example/117718691877116726",
+              "summary": "Zonsopkomst boven de duinen aan de Noordzee, geschoten op middenformaatfilm.",
+              "feed": "#photography",
+              "host": "mastodon.social",
+              "author": null,
+              "image": null,
+              "comments": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "member",
+  "title": "A Trello member",
+  "description": "A member's profile by their ARI.",
+  "effect": "read",
+  "tool": "trelloReadMember",
+  "call": {
+    "action": "get"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "memberId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      }
+    },
+    "required": [
+      "memberId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

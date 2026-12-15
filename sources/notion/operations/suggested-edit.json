@@ -1,0 +1,25 @@
+{
+  "id": "suggested-edit",
+  "title": "A suggested edit",
+  "description": "Reads the diff and allowed actions for one pending suggested edit.",
+  "effect": "read",
+  "tool": "notion-get-suggested-edit",
+  "input": {
+    "type": "object",
+    "properties": {
+      "suggested_edit_url": {
+        "type": "string",
+        "description": "Pending suggested-edit discussion URL returned by get_comments or create_suggested_edit.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "suggested_edit_url"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "doc.page.create",
+  "title": "Add a doc page",
+  "description": "Adds a new page to a ClickUp document.",
+  "effect": "action",
+  "tool": "clickup_create_document_page",
+  "input": {
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "description": "ID of the document to create the page in (e.g. 'ad-909705'). In ClickUp doc URLs, the document_id is always the first ID after /docs/ or /v/dc/.",
+        "maxLength": 16384
+      },
+      "content": {
+        "type": "string",
+        "description": "Content of the page",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "description": "Name and title of the page",
+        "maxLength": 16384
+      },
+      "sub_title": {
+        "description": "Subtitle of the page",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "parent_page_id": {
+        "description": "ID of the parent page (if this is a sub-page)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content_format": {
+        "default": "text/md",
+        "description": "The format of the page content",
+        "type": "string",
+        "enum": [
+          "text/md",
+          "text/plain"
+        ]
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "document_id",
+      "content",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

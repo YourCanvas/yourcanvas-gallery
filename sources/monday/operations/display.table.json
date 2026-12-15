@@ -1,0 +1,111 @@
+{
+  "id": "display.table",
+  "title": "Board table display data",
+  "description": "Prepares tabular display data for a monday.com board.",
+  "effect": "read",
+  "tool": "show-table",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "string",
+        "description": "The ID of the board to display",
+        "maxLength": 16384
+      },
+      "currentlySelectedItemIdForShowingUpdates": {
+        "type": "string",
+        "description": "The ID of the item currently displaying its updates in the expanded view",
+        "maxLength": 16384
+      },
+      "filters": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "columnId": {
+              "type": "string",
+              "description": "The id of the column to filter by",
+              "maxLength": 16384
+            },
+            "compareAttribute": {
+              "type": "string",
+              "description": "The attribute to compare the value to. This is OPTIONAL property.",
+              "maxLength": 16384
+            },
+            "compareValue": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "maxLength": 16384
+                  }
+                }
+              ],
+              "description": "The value to compare the attribute to. This can be a string or index value depending on the column type."
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "any_of",
+                "not_any_of",
+                "is_empty",
+                "is_not_empty",
+                "greater_than",
+                "greater_than_or_equals",
+                "lower_than",
+                "lower_than_or_equal",
+                "between",
+                "contains_text",
+                "not_contains_text",
+                "contains_terms",
+                "starts_with",
+                "ends_with",
+                "within_the_next",
+                "within_the_last"
+              ],
+              "default": "any_of",
+              "description": "The operator to use for the filter"
+            }
+          },
+          "required": [
+            "columnId",
+            "compareValue"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The configuration of filters to apply on the items. Before sending the filters, use get_board_info tool to check \"filteringGuidelines\" key for filtering by the column."
+      },
+      "filtersOperator": {
+        "type": "string",
+        "enum": [
+          "and",
+          "or"
+        ],
+        "default": "and",
+        "description": "The operator to use for the filters"
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

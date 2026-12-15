@@ -1,0 +1,59 @@
+{
+  "tasks": [
+    {
+      "id": "6j8W349hHXcPCRpC",
+      "content": "Renew domain certificates",
+      "dueDate": "2026-12-10",
+      "priority": "p3",
+      "projectId": "6j8W3427cCpmX4Gj"
+    },
+    {
+      "id": "6j8W34C2PxP8xHPh",
+      "content": "Approve homepage wireframe",
+      "description": "Final review before handoff to engineering.",
+      "dueDate": "2026-12-08",
+      "priority": "p1",
+      "projectId": "6j8W33xv6mCjx4R9",
+      "sectionId": "6j8W3449QHPV6r69",
+      "labels": [
+        "client"
+      ]
+    },
+    {
+      "id": "6j8W34CH4MgJrcH9",
+      "content": "Fix mobile header contrast",
+      "dueDate": "2026-12-09",
+      "priority": "p2",
+      "projectId": "6j8W33xv6mCjx4R9",
+      "sectionId": "6j8W3449QHPV6r69",
+      "labels": [
+        "urgent"
+      ]
+    },
+    {
+      "id": "6j8W34G25h9gWc2h",
+      "content": "Draft release notes for v2",
+      "dueDate": "2026-12-10",
+      "priority": "p2",
+      "projectId": "6j8W33xv6mCjx4R9"
+    },
+    {
+      "id": "6j8W34G3PM92hh9j",
+      "content": "Send December retainer invoices",
+      "dueDate": "2026-12-07",
+      "priority": "p1",
+      "projectId": "6j8W3427cCpmX4Gj",
+      "labels": [
+        "urgent"
+      ]
+    },
+    {
+      "id": "6j8W34JFXpR6MHWj",
+      "content": "Book studio photography slot",
+      "dueDate": "2026-12-14",
+      "priority": "p4",
+      "projectId": "6j8W3427cCpmX4Gj"
+    }
+  ],
+  "hasMore": false
+}

@@ -1,0 +1,392 @@
+{
+  "id": "stats.productivity",
+  "title": "Productivity stats",
+  "description": "Your daily and weekly completion counts, streaks and goals.",
+  "effect": "read",
+  "tool": "get-productivity-stats",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "completedCount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "daysItems": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "totalCompleted": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        }
+      },
+      "weekItems": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "from": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "to": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "totalCompleted": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        }
+      },
+      "goals": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "dailyGoal": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "weeklyGoal": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "currentDailyStreak": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "count": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          },
+          "currentWeeklyStreak": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "count": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          },
+          "lastDailyStreak": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "count": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          },
+          "lastWeeklyStreak": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "count": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          },
+          "maxDailyStreak": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "count": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          },
+          "maxWeeklyStreak": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "count": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          },
+          "vacationMode": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "karmaDisabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "karma": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "karmaTrend": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "karmaLastUpdate": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "karmaGraphData": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "karmaAvg": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "karmaUpdateReasons": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "newKarma": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "positiveKarma": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "negativeKarma": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "positiveKarmaReasons": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "negativeKarmaReasons": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        }
+      },
+      "projectColors": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "6j8W3427cCpmX4Gj": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

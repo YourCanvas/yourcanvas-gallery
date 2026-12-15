@@ -1,0 +1,25 @@
+{
+  "id": "saved-actions.list",
+  "title": "Your saved scripts",
+  "description": "Lists saved reusable scripts for your monday.com account.",
+  "effect": "read",
+  "tool": "list_actions",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "actions": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "actions"
+    ]
+  },
+  "extract": "structured"
+}

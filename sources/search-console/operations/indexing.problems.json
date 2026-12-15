@@ -1,0 +1,113 @@
+{
+  "id": "indexing.problems",
+  "title": "Why pages are not indexed",
+  "description": "Why pages of a property are not in Google's index, as Search Console's page indexing report lists the reasons. Each reason comes in Search Console's words (\"Not found (404)\", \"Excluded by 'noindex' tag\") with whether the website or Google's systems cause it, the state of its validation, and how many pages it holds, as the report orders them.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "property": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^(https?://[^\\s]+|sc-domain:[^\\s]+)$",
+        "description": "The property as Search Console names it. That is a web address with its / at the end (https://www.example.nl/), or sc-domain with the domain after it (sc-domain:example.nl)."
+      }
+    },
+    "required": [
+      "property"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "description": "Who causes it: Website or Google systems, in Search Console's words."
+            },
+            "validation": {
+              "type": "string",
+              "description": "The state of its validation in Search Console's words, such as Not Started or Passed."
+            },
+            "pages": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "reason",
+            "source",
+            "validation",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/search-console/index",
+      "query": {
+        "resource_id": "{input.property}",
+        "hl": "en"
+      }
+    },
+    {
+      "wait": "[data-guidedhelpid='scorecard_0']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "table tbody tr",
+          "each": {
+            "reason": {
+              "css": "td:nth-child(1) span[title]",
+              "get": "@title"
+            },
+            "source": {
+              "css": "td:nth-child(2)",
+              "default": ""
+            },
+            "validation": {
+              "css": "td:nth-child(3)",
+              "default": ""
+            },
+            "pages": {
+              "css": "td[data-numeric-value]",
+              "get": "@data-numeric-value",
+              "type": "number"
+            }
+          }
+        }
+      },
+      "as": "problems"
+    }
+  ],
+  "returns": "problems",
+  "empty": {
+    "selector": "[role='main']:has([data-guidedhelpid='scorecard_0']):not(:has(table tbody tr))"
+  },
+  "test": {
+    "input": {
+      "property": {
+        "$from": "property.current",
+        "path": "property"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "forecast.hours",
+  "title": "The weather in the coming hours",
+  "description": "The weather at a place hour by hour from now, with temperature, wind, the sky and rain. Further ahead MET Norway's forecast has a step of six hours. From MET Norway's forecast.",
+  "effect": "read",
+  "sends": "Your coordinates, cut to four decimals, go to MET Norway's weather service (api.met.no), which keeps them in its log with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "lat": { "type": "number", "minimum": -90, "maximum": 90, "description": "Latitude in degrees, north positive." },
+      "lon": { "type": "number", "minimum": -180, "maximum": 180, "description": "Longitude in degrees, east positive." },
+      "hours": { "type": "integer", "minimum": 1, "maximum": 48, "description": "How many steps of the forecast. All of them unless given." }
+    },
+    "required": ["lat", "lon"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "hours": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "at": { "type": "string", "format": "date-time", "description": "The start of this step." },
+            "temperature": { "type": "number", "description": "Air temperature in degrees Celsius." },
+            "windSpeed": { "type": "number", "description": "Wind speed in metres per second." },
+            "symbol": { "type": ["string", "null"], "description": "MET Norway's symbol for the step, such as rain." },
+            "rain": { "type": ["number", "null"], "description": "Rain in the step's next hour (or six hours, further ahead), in millimetres." }
+          },
+          "required": ["at", "temperature", "windSpeed", "symbol", "rain"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["hours"],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/weatherapi/locationforecast/2.0/compact",
+      "query": { "lat": { "value": "{input.lat}", "decimals": 4 }, "lon": { "value": "{input.lon}", "decimals": 4 } },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "hours": {
+          "path": "properties.timeseries",
+          "each": {
+            "at": { "path": "time", "type": "date" },
+            "temperature": { "path": "data.instant.details.air_temperature", "type": "number" },
+            "windSpeed": { "path": "data.instant.details.wind_speed", "type": "number" },
+            "symbol": [
+              { "path": "data.next_1_hours.summary.symbol_code", "type": "text" },
+              { "path": "data.next_6_hours.summary.symbol_code", "type": "text", "default": null }
+            ],
+            "rain": [
+              { "path": "data.next_1_hours.details.precipitation_amount", "type": "number" },
+              { "path": "data.next_6_hours.details.precipitation_amount", "type": "number", "default": null }
+            ]
+          }
+        }
+      },
+      "as": "forecast"
+    }
+  ],
+  "returns": "forecast",
+  "limit": "{input.hours}",
+  "test": { "input": { "lat": 52.37, "lon": 4.9, "hours": 6 } }
+}

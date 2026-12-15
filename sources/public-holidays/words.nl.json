@@ -1,0 +1,15 @@
+{
+  "name": "Feestdagen",
+  "about": "De feestdagen van ruim 200 landen, zodat je je vrije dagen vooruit kunt plannen.",
+  "via": "Nager.Holidays",
+  "operations": {
+    "holidays.next": {
+      "title": "Komende feestdagen in een land",
+      "sends": "Het land dat je kiest gaat naar Nager.Holidays (nagerholidays.com), dat het samen met je internetadres ziet."
+    },
+    "holidays.year": {
+      "title": "Feestdagen van een jaar in een land",
+      "sends": "Het land en het jaar dat je kiest gaan naar Nager.Holidays (nagerholidays.com), dat ze samen met je internetadres ziet."
+    }
+  }
+}

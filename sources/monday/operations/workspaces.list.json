@@ -1,0 +1,70 @@
+{
+  "id": "workspaces.list",
+  "title": "Your workspaces",
+  "description": "Lists all monday.com workspaces available to your account.",
+  "effect": "read",
+  "tool": "list_workspaces",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 100,
+        "description": "Number of workspaces to return. Default is (100), lower for a smaller response size"
+      },
+      "page": {
+        "type": "number",
+        "minimum": 1,
+        "default": 1,
+        "description": "Page number to return. Default is 1."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

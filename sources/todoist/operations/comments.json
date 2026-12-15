@@ -1,0 +1,108 @@
+{
+  "id": "comments",
+  "title": "Comments",
+  "description": "Lists comments on a task or project, or gets one comment by ID.",
+  "effect": "read",
+  "tool": "find-comments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "taskId": {
+        "description": "Find comments for a specific task.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "projectId": {
+        "description": "Find comments for a specific project. Project ID should be an ID string, or the text \"inbox\", for inbox tasks.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "commentId": {
+        "description": "Get a specific comment by ID.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "cursor": {
+        "description": "Pagination cursor for retrieving more results.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "description": "Maximum number of comments to return",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "comments": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "taskId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "content": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "postedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "postedUid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "searchType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "searchId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "comments"
+    ]
+  },
+  "extract": "structured"
+}

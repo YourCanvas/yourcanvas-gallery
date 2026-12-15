@@ -1,0 +1,163 @@
+{
+  "format": 6,
+  "id": "xkcd",
+  "version": 2,
+  "group": "follow",
+  "wall": "misty-forest",
+  "name": "xkcd",
+  "line": "The newest xkcd comic by Randall Munroe. Open it for the hover text. Every three hours.",
+  "taskName": "xkcd",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "steps": [
+    {
+      "id": "comic",
+      "source": "xkcd",
+      "operation": "comic.latest"
+    }
+  ],
+  "tile": {
+    "label": "xkcd",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "title",
+          "lines": 2,
+          "value": {
+            "$from": "comic",
+            "path": "title"
+          },
+          "key": "text",
+          "slot": "Title"
+        },
+        {
+          "type": "image",
+          "picture": {
+            "$from": "comic",
+            "path": "image",
+            "as": "picture"
+          },
+          "fit": "fill",
+          "grow": true,
+          "when": {
+            "on": {
+              "$from": "comic",
+              "path": "image"
+            },
+            "is": {
+              "matches": "\\S"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "body",
+          "lines": 6,
+          "value": {
+            "$from": "comic",
+            "path": "alt"
+          },
+          "when": {
+            "on": {
+              "$from": "comic",
+              "path": "image"
+            },
+            "is": {
+              "not": {
+                "matches": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "text",
+            "role": "head",
+            "lines": 2,
+            "value": {
+              "$from": "comic",
+              "path": "title"
+            }
+          },
+          {
+            "type": "image",
+            "picture": {
+              "$from": "comic",
+              "path": "image",
+              "as": "picture"
+            },
+            "fit": "fill"
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "value": {
+              "$from": "comic",
+              "path": "alt"
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "parts": [
+              "Comic ",
+              {
+                "$from": "comic",
+                "path": "number"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 3,
+      "h": 3
+    },
+    "medium": {
+      "w": 4,
+      "h": 4
+    },
+    "narrow": {
+      "w": 8,
+      "h": 6
+    }
+  },
+  "sample": {
+    "comic": {
+      "number": 3335,
+      "title": "Restrictions",
+      "alt": "Making them do age verification is silly enough, but the real insult is giving them a CAPTCHA full of Earth objects that they barely remember.",
+      "image": null,
+      "year": 2026,
+      "month": 12,
+      "day": 9
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "xkcd",
+      "line": "De nieuwste xkcd-strip van Randall Munroe. Open hem voor de tekst onder de muis. Elke drie uur.",
+      "taskName": "xkcd",
+      "tile": {
+        "label": "xkcd",
+        "texts": {
+          "detail.view.children.3.parts.0": "Strip "
+        }
+      }
+    }
+  }
+}

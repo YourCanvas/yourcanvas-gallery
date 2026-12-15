@@ -1,0 +1,102 @@
+{
+  "id": "track.unsave",
+  "title": "Remove a song from Liked Songs",
+  "description": "Removes one song from your Liked Songs. Its playlists keep it. It waits for your approval first. The engine opens the track's page and checks its title. It opens Spotify's own list of where the song is saved, unticks Liked Songs and clicks Done. When the song is among your newest 100 Liked Songs, it then confirms it is gone from them. A song not in your Liked Songs is left as it is, and the action fails.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "track": {
+        "type": "string",
+        "pattern": "^[0-9A-Za-z]{22}$",
+        "description": "The track's Spotify id, as the song lists give it."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^[^\\r\\n]+$",
+        "description": "The track's title exactly as the song lists give it. The engine checks it on the track's page."
+      }
+    },
+    "required": [
+      "track",
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/track/{input.track}"
+    },
+    {
+      "wait": "[data-testid='track-page'] [data-testid='action-bar-row-actions'] > button[aria-checked]"
+    },
+    {
+      "wait": "[data-testid='track-page'] [data-testid='entity-header'] [data-testid='entityTitle']"
+    },
+    {
+      "click": "[data-testid='track-page'] [data-testid='action-bar-row-actions'] > button[aria-checked][aria-checked='true']"
+    },
+    {
+      "wait": "[data-testid='context-menu'] [role='menuitemcheckbox']:has(img[src*='/liked-songs/'])[aria-checked='true']"
+    },
+    {
+      "click": "[data-testid='context-menu'] [role='menuitemcheckbox']:has(img[src*='/liked-songs/'])[aria-checked='true']"
+    },
+    {
+      "wait": "[data-testid='context-menu'] [role='menuitemcheckbox']:has(img[src*='/liked-songs/'])[aria-checked='false']"
+    },
+    {
+      "wait": "[data-testid='context-menu'] button[type='submit'][data-encore-id='buttonPrimary']"
+    },
+    {
+      "click": "[data-testid='context-menu'] button[type='submit'][data-encore-id='buttonPrimary']",
+      "acts": true
+    },
+    {
+      "wait": "body:not(:has([data-testid='context-menu']))"
+    },
+    {
+      "extract": {
+        "title": {
+          "page": "[data-testid='track-page'] [data-testid='entity-header'] [data-testid='entityTitle']"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "[data-testid='track-page'] [data-testid='entity-header'] [data-testid='entityTitle']",
+      "input": "title"
+    }
+  ],
+  "confirm": {
+    "operation": "liked.list",
+    "input": {
+      "limit": 100
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "input": "track"
+      }
+    ],
+    "absent": "first"
+  }
+}

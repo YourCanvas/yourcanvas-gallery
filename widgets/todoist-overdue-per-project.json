@@ -1,0 +1,563 @@
+{
+  "format": 9,
+  "id": "todoist-overdue-per-project",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Overdue per Todoist project",
+  "line": "How many Todoist tasks slipped past their due date across the projects you pick, one bar per project, worst first. Every hour.",
+  "taskName": "Overdue Todoist tasks per project",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "projects": {
+      "kind": "list",
+      "label": "Projects, as Todoist filters",
+      "pick": "Type a project like #Website relaunch",
+      "max": 5,
+      "sample": [
+        "#Web",
+        "#Admin",
+        "#Hiring"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "projects",
+      "source": "todoist",
+      "operation": "tasks",
+      "input": {
+        "filter": {
+          "$item": "value"
+        },
+        "limit": 50
+      },
+      "each": {
+        "$setting": "projects",
+        "limit": 5
+      }
+    },
+    {
+      "id": "overdue",
+      "list": {
+        "from": [
+          {
+            "$from": "projects",
+            "items": "output.tasks",
+            "carry": [
+              {
+                "field": "item",
+                "as": "project"
+              }
+            ]
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "dueDate",
+              "equals": null
+            }
+          },
+          {
+            "field": "dueDate",
+            "before": "now"
+          },
+          {
+            "not": {
+              "field": "dueDate",
+              "day": "today"
+            }
+          }
+        ],
+        "totals": {
+          "overdue": {
+            "count": true
+          }
+        },
+        "orderBy": {
+          "field": "dueDate",
+          "dir": "asc"
+        },
+        "limit": 50
+      }
+    },
+    {
+      "id": "by-project",
+      "list": {
+        "from": [
+          {
+            "$from": "projects",
+            "items": "output.tasks",
+            "carry": [
+              {
+                "field": "item",
+                "as": "project"
+              }
+            ]
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "dueDate",
+              "equals": null
+            }
+          },
+          {
+            "field": "dueDate",
+            "before": "now"
+          },
+          {
+            "not": {
+              "field": "dueDate",
+              "day": "today"
+            }
+          }
+        ],
+        "group": {
+          "by": "project"
+        },
+        "totals": {
+          "overdue": {
+            "count": true
+          }
+        },
+        "orderBy": {
+          "field": "overdue",
+          "dir": "desc"
+        },
+        "limit": 8
+      }
+    }
+  ],
+  "tile": {
+    "label": "Overdue",
+    "sub": "per project",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "overdue",
+                "path": "totals.overdue",
+                "as": "number"
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "tasks overdue",
+              "lines": 1,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "by-project",
+            "path": "items"
+          },
+          "value": {
+            "$item": "overdue",
+            "as": "number"
+          },
+          "label": {
+            "$item": "key"
+          },
+          "labels": true,
+          "highlight": "max",
+          "grow": true,
+          "slot": "Per project"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "overdue",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing overdue",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "content"
+              },
+              "lines": 2,
+              "key": "text"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$item": "dueDate",
+                  "as": "time"
+                },
+                " · ",
+                {
+                  "$item": "project"
+                }
+              ],
+              "lines": 1,
+              "tone": "bad"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "projects": [
+      {
+        "item": "#Web",
+        "output": {
+          "tasks": [
+            {
+              "id": "td-1",
+              "content": "Approve homepage wireframe",
+              "dueDate": "2026-12-03",
+              "priority": "p1",
+              "projectId": "p-web"
+            },
+            {
+              "id": "td-2",
+              "content": "Fix mobile header contrast",
+              "dueDate": "2026-12-04",
+              "priority": "p2",
+              "projectId": "p-web"
+            },
+            {
+              "id": "td-3",
+              "content": "Publish pricing copy",
+              "dueDate": "2026-12-05",
+              "priority": "p2",
+              "projectId": "p-web"
+            },
+            {
+              "id": "td-4",
+              "content": "Update meta tags",
+              "dueDate": "2026-12-10",
+              "priority": "p4",
+              "projectId": "p-web"
+            }
+          ],
+          "hasMore": false
+        }
+      },
+      {
+        "item": "#Admin",
+        "output": {
+          "tasks": [
+            {
+              "id": "td-5",
+              "content": "Send December retainer invoices",
+              "dueDate": "2026-12-02",
+              "priority": "p1",
+              "projectId": "p-admin"
+            },
+            {
+              "id": "td-6",
+              "content": "Approve contractor timesheets",
+              "dueDate": "2026-12-05",
+              "priority": "p2",
+              "projectId": "p-admin"
+            }
+          ],
+          "hasMore": false
+        }
+      },
+      {
+        "item": "#Hiring",
+        "output": {
+          "tasks": [
+            {
+              "id": "td-7",
+              "content": "Reply to frontend candidate",
+              "dueDate": "2026-12-06",
+              "priority": "p2",
+              "projectId": "p-hire"
+            }
+          ],
+          "hasMore": false
+        }
+      }
+    ],
+    "overdue": {
+      "items": [
+        {
+          "project": "#Admin",
+          "id": "td-5",
+          "content": "Send December retainer invoices",
+          "dueDate": "2026-12-02",
+          "priority": "p1",
+          "projectId": "p-admin"
+        },
+        {
+          "project": "#Web",
+          "id": "td-1",
+          "content": "Approve homepage wireframe",
+          "dueDate": "2026-12-03",
+          "priority": "p1",
+          "projectId": "p-web"
+        },
+        {
+          "project": "#Web",
+          "id": "td-2",
+          "content": "Fix mobile header contrast",
+          "dueDate": "2026-12-04",
+          "priority": "p2",
+          "projectId": "p-web"
+        },
+        {
+          "project": "#Web",
+          "id": "td-3",
+          "content": "Publish pricing copy",
+          "dueDate": "2026-12-05",
+          "priority": "p2",
+          "projectId": "p-web"
+        },
+        {
+          "project": "#Admin",
+          "id": "td-6",
+          "content": "Approve contractor timesheets",
+          "dueDate": "2026-12-05",
+          "priority": "p2",
+          "projectId": "p-admin"
+        },
+        {
+          "project": "#Hiring",
+          "id": "td-7",
+          "content": "Reply to frontend candidate",
+          "dueDate": "2026-12-06",
+          "priority": "p2",
+          "projectId": "p-hire"
+        }
+      ],
+      "totals": {
+        "overdue": 6
+      }
+    },
+    "by-project": {
+      "items": [
+        {
+          "key": "#Web",
+          "overdue": 3
+        },
+        {
+          "key": "#Admin",
+          "overdue": 2
+        },
+        {
+          "key": "#Hiring",
+          "overdue": 1
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Te laat per Todoist-project",
+      "line": "Hoeveel Todoist-taken over hun deadline zijn in de projecten die je kiest, een staaf per project, hoogste eerst. Elk uur.",
+      "taskName": "Te late Todoist-taken per project",
+      "settings": {
+        "projects": {
+          "label": "Projecten, als Todoist-filters",
+          "pick": "Typ een project, zoals #Website"
+        }
+      },
+      "tile": {
+        "label": "Te laat",
+        "sub": "per project",
+        "texts": {
+          "view.children.0.children.1.value": "taken te laat",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets te laat"
+        }
+      },
+      "sample": {
+        "projects": [
+          {
+            "item": "#Web",
+            "output": {
+              "tasks": [
+                {
+                  "id": "td-1",
+                  "content": "Wireframe startpagina goedkeuren",
+                  "dueDate": "2026-12-03",
+                  "priority": "p1",
+                  "projectId": "p-web"
+                },
+                {
+                  "id": "td-2",
+                  "content": "Contrast mobiele koptekst verbeteren",
+                  "dueDate": "2026-12-04",
+                  "priority": "p2",
+                  "projectId": "p-web"
+                },
+                {
+                  "id": "td-3",
+                  "content": "Teksten prijzenpagina plaatsen",
+                  "dueDate": "2026-12-05",
+                  "priority": "p2",
+                  "projectId": "p-web"
+                },
+                {
+                  "id": "td-4",
+                  "content": "Metatags bijwerken",
+                  "dueDate": "2026-12-10",
+                  "priority": "p4",
+                  "projectId": "p-web"
+                }
+              ],
+              "hasMore": false
+            }
+          },
+          {
+            "item": "#Admin",
+            "output": {
+              "tasks": [
+                {
+                  "id": "td-5",
+                  "content": "Maandfacturen december versturen",
+                  "dueDate": "2026-12-02",
+                  "priority": "p1",
+                  "projectId": "p-admin"
+                },
+                {
+                  "id": "td-6",
+                  "content": "Urenstaten goedkeuren",
+                  "dueDate": "2026-12-05",
+                  "priority": "p2",
+                  "projectId": "p-admin"
+                }
+              ],
+              "hasMore": false
+            }
+          },
+          {
+            "item": "#Hiring",
+            "output": {
+              "tasks": [
+                {
+                  "id": "td-7",
+                  "content": "Kandidaat frontend antwoorden",
+                  "dueDate": "2026-12-06",
+                  "priority": "p2",
+                  "projectId": "p-hire"
+                }
+              ],
+              "hasMore": false
+            }
+          }
+        ],
+        "overdue": {
+          "items": [
+            {
+              "project": "#Admin",
+              "id": "td-5",
+              "content": "Maandfacturen december versturen",
+              "dueDate": "2026-12-02",
+              "priority": "p1",
+              "projectId": "p-admin"
+            },
+            {
+              "project": "#Web",
+              "id": "td-1",
+              "content": "Wireframe startpagina goedkeuren",
+              "dueDate": "2026-12-03",
+              "priority": "p1",
+              "projectId": "p-web"
+            },
+            {
+              "project": "#Web",
+              "id": "td-2",
+              "content": "Contrast mobiele koptekst verbeteren",
+              "dueDate": "2026-12-04",
+              "priority": "p2",
+              "projectId": "p-web"
+            },
+            {
+              "project": "#Web",
+              "id": "td-3",
+              "content": "Teksten prijzenpagina plaatsen",
+              "dueDate": "2026-12-05",
+              "priority": "p2",
+              "projectId": "p-web"
+            },
+            {
+              "project": "#Admin",
+              "id": "td-6",
+              "content": "Urenstaten goedkeuren",
+              "dueDate": "2026-12-05",
+              "priority": "p2",
+              "projectId": "p-admin"
+            },
+            {
+              "project": "#Hiring",
+              "id": "td-7",
+              "content": "Kandidaat frontend antwoorden",
+              "dueDate": "2026-12-06",
+              "priority": "p2",
+              "projectId": "p-hire"
+            }
+          ],
+          "totals": {
+            "overdue": 6
+          }
+        },
+        "by-project": {
+          "items": [
+            {
+              "key": "#Web",
+              "overdue": 3
+            },
+            {
+              "key": "#Admin",
+              "overdue": 2
+            },
+            {
+              "key": "#Hiring",
+              "overdue": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

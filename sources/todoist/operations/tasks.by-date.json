@@ -1,0 +1,181 @@
+{
+  "id": "tasks.by-date",
+  "title": "Tasks by date",
+  "description": "Lists active tasks due on a date range or overdue.",
+  "effect": "read",
+  "tool": "find-tasks-by-date",
+  "input": {
+    "type": "object",
+    "properties": {
+      "startDate": {
+        "description": "The start date to get the tasks for. Format: YYYY-MM-DD, or 'today', which by default also includes overdue tasks. Defaults to 'today' when omitted, except with overdueOption='overdue-only'.",
+        "type": "string",
+        "pattern": "^(\\d{4}-\\d{2}-\\d{2}|today)$"
+      },
+      "overdueOption": {
+        "description": "How to handle overdue tasks. 'overdue-only' to get only overdue tasks, 'include-overdue' to include overdue tasks along with tasks for the specified date(s), and 'exclude-overdue' to exclude overdue tasks. Default is 'include-overdue'.",
+        "type": "string",
+        "enum": [
+          "overdue-only",
+          "include-overdue",
+          "exclude-overdue"
+        ]
+      },
+      "daysCount": {
+        "default": 1,
+        "description": "The number of days to get the tasks for, starting from the start date. Default is 1 which means only tasks for the start date.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+      },
+      "limit": {
+        "default": 10,
+        "description": "The maximum number of tasks to return. Default is 10.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "cursor": {
+        "description": "The cursor to get the next page of tasks (cursor is obtained from the previous call to this tool, with the same parameters).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "responsibleUser": {
+        "description": "Filter tasks assigned to this user. User ID, name, or email. The current user also includes unassigned tasks.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "responsibleUserFiltering": {
+        "description": "Filter when responsibleUser is omitted. 'assigned'=assigned to others; 'unassignedOrMe'=unassigned+mine; 'all'=everyone. Default: 'unassignedOrMe'.",
+        "type": "string",
+        "enum": [
+          "assigned",
+          "unassignedOrMe",
+          "all"
+        ]
+      },
+      "labels": {
+        "description": "The labels to filter the tasks by",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "labelsOperator": {
+        "description": "The operator to use when filtering by labels. This will dictate whether a task has all labels, or some of them. Default is \"or\".",
+        "type": "string",
+        "enum": [
+          "and",
+          "or"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "content": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dueDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "priority": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "projectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sectionId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "appliedFilters": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "startDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "daysCount": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "tasks"
+    ]
+  },
+  "extract": "structured"
+}

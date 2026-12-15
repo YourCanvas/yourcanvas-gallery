@@ -1,0 +1,36 @@
+{
+  "id": "doc.page.attachment",
+  "title": "A doc page attachment",
+  "description": "Retrieves download details for an attachment on a document page.",
+  "effect": "read",
+  "tool": "clickup_download_document_page_attachment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "description": "ID of the doc page (e.g. 'ad-2675877'). In ClickUp doc URLs, the page_id is the second ID after /docs/ or /v/dc/. Use list_document_pages to discover page IDs.",
+        "maxLength": 16384
+      },
+      "attachment_id": {
+        "type": "string",
+        "description": "Attachment ID — the id field returned by clickup_list_document_page_attachments for the page.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "page_id",
+      "attachment_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

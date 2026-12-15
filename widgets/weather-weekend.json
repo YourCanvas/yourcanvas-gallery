@@ -1,0 +1,320 @@
+{
+  "format": 11,
+  "id": "weather-weekend",
+  "version": 1,
+  "group": "day",
+  "wall": "sea-of-cloud",
+  "name": "Weekend weather",
+  "line": "The upcoming Saturday and Sunday side by side for your place, with high and low temperature, total rain and top wind, dry days highlighted. Every three hours.",
+  "taskName": "Weekend weather",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place",
+      "pick": "Pick your place",
+      "sample": {
+        "name": "Zandvoort",
+        "region": "North Holland",
+        "country": "Netherlands",
+        "latitude": 52.37,
+        "longitude": 4.53
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "forecast",
+      "source": "weather",
+      "operation": "forecast.hours",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        }
+      }
+    },
+    {
+      "id": "weekend",
+      "list": {
+        "from": [
+          {
+            "$from": "forecast",
+            "items": "hours"
+          }
+        ],
+        "where": [
+          {
+            "field": "at",
+            "weekday": [
+              "sat",
+              "sun"
+            ]
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "field": "at",
+                  "weekday": [
+                    "sun"
+                  ]
+                },
+                {
+                  "field": "at",
+                  "day": "today"
+                }
+              ]
+            }
+          }
+        ],
+        "group": {
+          "by": "at",
+          "per": "day"
+        },
+        "totals": {
+          "low": {
+            "min": "temperature"
+          },
+          "high": {
+            "max": "temperature"
+          },
+          "rain": {
+            "sum": "rain"
+          },
+          "wind": {
+            "max": "windSpeed"
+          }
+        },
+        "orderBy": {
+          "field": "key",
+          "dir": "asc"
+        },
+        "limit": 2
+      }
+    }
+  ],
+  "tile": {
+    "label": "{place.name}",
+    "sub": "next weekend",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "weekend",
+        "path": "items"
+      },
+      "columns": 2,
+      "gap": "md",
+      "limit": 2,
+      "empty": "Weekend forecast not ready yet",
+      "item": {
+        "type": "col",
+        "gap": "xs",
+        "tap": "open",
+        "children": [
+          {
+            "type": "text",
+            "role": "kicker",
+            "lines": 1,
+            "value": {
+              "$item": "key",
+              "as": "time"
+            }
+          },
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$item": "high",
+                  "as": "number",
+                  "unit": "celsius",
+                  "decimals": 0
+                },
+                "tone": {
+                  "hi": {
+                    "field": "rain",
+                    "below": 1
+                  }
+                },
+                "key": "value"
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "low",
+                  "as": "number",
+                  "unit": "celsius",
+                  "decimals": 0
+                },
+                "slot": "Low"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "slot": "Rain and wind",
+            "priority": "low",
+            "parts": [
+              "Rain ",
+              {
+                "$item": "rain",
+                "as": "number",
+                "unit": "millimeter",
+                "decimals": 1
+              },
+              " · wind ",
+              {
+                "$item": "wind",
+                "as": "number",
+                "unit": "meter-per-second",
+                "decimals": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "weekend",
+          "path": "items"
+        },
+        "divide": true,
+        "empty": "Weekend forecast not ready yet",
+        "columns": [
+          {
+            "header": "Day",
+            "value": {
+              "$item": "key",
+              "as": "time"
+            }
+          },
+          {
+            "header": "High",
+            "value": {
+              "$item": "high",
+              "as": "number",
+              "unit": "celsius",
+              "decimals": 0
+            },
+            "tone": {
+              "hi": {
+                "field": "rain",
+                "below": 1
+              }
+            }
+          },
+          {
+            "header": "Low",
+            "value": {
+              "$item": "low",
+              "as": "number",
+              "unit": "celsius",
+              "decimals": 0
+            }
+          },
+          {
+            "header": "Rain",
+            "value": {
+              "$item": "rain",
+              "as": "number",
+              "unit": "millimeter",
+              "decimals": 1
+            },
+            "tone": {
+              "hi": {
+                "field": "rain",
+                "above": 1
+              }
+            }
+          },
+          {
+            "header": "Wind",
+            "value": {
+              "$item": "wind",
+              "as": "number",
+              "unit": "meter-per-second",
+              "decimals": 0
+            },
+            "priority": "low"
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "forecast": {
+      "hours": [
+        { "at": "2026-12-12T06:00:00.000Z", "temperature": 4, "windSpeed": 4.2, "symbol": "partlycloudy_day", "rain": 0 },
+        { "at": "2026-12-12T12:00:00.000Z", "temperature": 9, "windSpeed": 5.1, "symbol": "fair_day", "rain": 0 },
+        { "at": "2026-12-12T18:00:00.000Z", "temperature": 6, "windSpeed": 4.8, "symbol": "cloudy", "rain": 0.2 },
+        { "at": "2026-12-13T06:00:00.000Z", "temperature": 6, "windSpeed": 6.4, "symbol": "lightrain", "rain": 1.1 },
+        { "at": "2026-12-13T12:00:00.000Z", "temperature": 8, "windSpeed": 7.2, "symbol": "rain", "rain": 1.4 },
+        { "at": "2026-12-13T18:00:00.000Z", "temperature": 5, "windSpeed": 5.9, "symbol": "cloudy", "rain": 0.3 }
+      ]
+    },
+    "weekend": {
+      "items": [
+        { "key": "2026-12-12", "low": 4, "high": 9, "rain": 0.2, "wind": 5.1 },
+        { "key": "2026-12-13", "low": 5, "high": 8, "rain": 2.8, "wind": 7.2 }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Weekendweer",
+      "line": "De eerstvolgende zaterdag en zondag naast elkaar voor jouw plek, met hoogste en laagste temperatuur, regen en wind, droge dagen uitgelicht. Elke drie uur.",
+      "taskName": "Weekendweer",
+      "settings": {
+        "place": {
+          "label": "Plek",
+          "pick": "Kies je plek"
+        }
+      },
+      "tile": {
+        "sub": "komend weekend",
+        "texts": {
+          "view.empty": "Weekendverwachting nog niet klaar",
+          "view.item.children.2.parts.0": "Regen ",
+          "view.item.children.2.parts.2": " · wind ",
+          "detail.view.empty": "Weekendverwachting nog niet klaar",
+          "detail.view.columns.0.header": "Dag",
+          "detail.view.columns.1.header": "Max",
+          "detail.view.columns.2.header": "Min",
+          "detail.view.columns.3.header": "Regen",
+          "detail.view.columns.4.header": "Wind"
+        }
+      }
+    }
+  }
+}

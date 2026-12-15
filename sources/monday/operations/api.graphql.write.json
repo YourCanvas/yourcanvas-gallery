@@ -1,0 +1,32 @@
+{
+  "id": "api.graphql.write",
+  "title": "Run a GraphQL mutation",
+  "description": "Executes a GraphQL mutation to create, update or delete monday.com data.",
+  "effect": "action",
+  "tool": "all_api_write",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Custom GraphQL query/mutation. you need to provide the full query / mutation",
+        "maxLength": 16384
+      },
+      "variables": {
+        "type": "string",
+        "default": "{}",
+        "description": "JSON string containing the variables for the GraphQL operation",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

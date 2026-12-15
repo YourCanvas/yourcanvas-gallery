@@ -1,0 +1,53 @@
+{
+  "id": "skill.upload",
+  "title": "Upload a skill",
+  "description": "Imports a skill archive into a Notion Skills database page.",
+  "effect": "action",
+  "tool": "notion-upload-skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "prepare",
+          "complete"
+        ],
+        "description": "Prepare an upload or complete a previously uploaded archive."
+      },
+      "page_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+        "description": "Target page in a Skills database. Create a new page first to import a new skill."
+      },
+      "content_length": {
+        "description": "Required for prepare. Exact compressed archive size in bytes (maximum 20 MiB).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20971520
+      },
+      "checksum_crc32": {
+        "description": "Required for prepare. Base64-encoded big-endian CRC32 of the tar.gz bytes; S3 verifies it on upload.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "upload_token": {
+        "description": "Required for complete. Opaque token from prepare. Bound to the integration, workspace, and page; expires after ten minutes.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "action",
+      "page_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

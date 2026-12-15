@@ -1,0 +1,352 @@
+{
+  "id": "calendar.events.update",
+  "title": "Update calendar events",
+  "description": "Updates timing, attendees or details of Notion Calendar events.",
+  "effect": "action",
+  "tool": "notion-calendar-update-events",
+  "input": {
+    "type": "object",
+    "properties": {
+      "timeZone": {
+        "type": "string",
+        "description": "Date-times of returned events will be expressed in this time-zone",
+        "maxLength": 16384
+      },
+      "updates": {
+        "description": "Event updates to apply.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "updateType": {
+                  "type": "string",
+                  "enum": [
+                    "RSVP"
+                  ],
+                  "description": "Must be set to the exact string \"RSVP\" in upper case."
+                },
+                "event": {
+                  "description": "Event to update.",
+                  "$ref": "#/$defs/Event"
+                },
+                "rsvp": {
+                  "type": "object",
+                  "properties": {
+                    "responseStatus": {
+                      "type": "string",
+                      "enum": [
+                        "needsAction",
+                        "accepted",
+                        "declined",
+                        "tentative"
+                      ],
+                      "description": "The calendar user's RSVP status"
+                    },
+                    "comment": {
+                      "description": "Optional comment accompanying the RSVP.",
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "responseStatus"
+                  ],
+                  "additionalProperties": false,
+                  "description": "RSVP update to apply to the event."
+                }
+              },
+              "required": [
+                "updateType",
+                "event",
+                "rsvp"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "updateType": {
+                  "type": "string",
+                  "enum": [
+                    "UPDATE"
+                  ],
+                  "description": "Must be set to the exact string \"UPDATE\" in upper case."
+                },
+                "event": {
+                  "description": "Event to update.",
+                  "$ref": "#/$defs/Event"
+                },
+                "update": {
+                  "type": "object",
+                  "properties": {
+                    "summary": {
+                      "description": "Updated title of the event.",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 16384
+                    },
+                    "description": {
+                      "description": "Updated description of the event.",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "location": {
+                      "description": "Physical location where the event takes place, or remote conference link/info.",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "recurrenceRules": {
+                      "description": "Recurrence rules in RRULE format (e.g., ['RRULE:FREQ=WEEKLY;COUNT=10']). Can also include EXDATE for exception dates (e.g., ['RRULE:FREQ=WEEKLY;COUNT=10', 'EXDATE:2026-03-24T13:00:00']).",
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "period": {
+                      "description": "When the event is happening",
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "DATE"
+                              ],
+                              "description": "Whether the updated event period uses all-day dates or date-times."
+                            },
+                            "start": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string",
+                                  "format": "date",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                  "description": "Date in ISO 8601 format (no time)"
+                                }
+                              },
+                              "required": [
+                                "date"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Updated start of the event."
+                            },
+                            "end": {
+                              "type": "object",
+                              "properties": {
+                                "date": {
+                                  "type": "string",
+                                  "format": "date",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                  "description": "Date in ISO 8601 format (no time)"
+                                }
+                              },
+                              "required": [
+                                "date"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Updated end of the event."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "start",
+                            "end"
+                          ],
+                          "additionalProperties": false,
+                          "description": "A date-only period, denoting an all-day event. Property type must be set to the exact string \"DATE\""
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "DATE_TIME"
+                              ],
+                              "description": "Whether the updated event period uses all-day dates or date-times."
+                            },
+                            "start": {
+                              "type": "object",
+                              "properties": {
+                                "dateTime": {
+                                  "type": "string",
+                                  "description": "Date-time in ISO 8601 format, in UTC (ending with Z), or with TZ offset, or without TZ offset if timeZone is specified in which case will be interpreted as local time in that timeZone",
+                                  "maxLength": 16384
+                                },
+                                "timeZone": {
+                                  "description": "IANA time zone for the updated event start date-time.",
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "dateTime"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Updated start of the event."
+                            },
+                            "end": {
+                              "type": "object",
+                              "properties": {
+                                "dateTime": {
+                                  "type": "string",
+                                  "description": "Date-time in ISO 8601 format, in UTC (ending with Z), or with TZ offset, or without TZ offset if timeZone is specified in which case will be interpreted as local time in that timeZone",
+                                  "maxLength": 16384
+                                },
+                                "timeZone": {
+                                  "description": "IANA time zone for the updated event end date-time.",
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "dateTime"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Updated end of the event."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "start",
+                            "end"
+                          ],
+                          "additionalProperties": false,
+                          "description": "A date-time period, denoting an time-bound event (can span multiple days). Property type must be set to the exact string \"DATE_TIME\""
+                        }
+                      ]
+                    },
+                    "attendees": {
+                      "description": "Updated list of attendees for the event",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "description": "Email address of the attendee.",
+                            "maxLength": 16384
+                          },
+                          "displayName": {
+                            "description": "Totally optional, provide only if you are sure of the attendee's name",
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "isOptional": {
+                            "description": "Set only if the user was explicit about an attendee not being required",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "email"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "resources": {
+                      "description": "Updated list of resources (such as rooms) for the event. Must be from the same account as event.calendar.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "description": "Email address of the resource.",
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "displayName": {
+                            "description": "Display name of the resource.",
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "isOptional": {
+                            "type": "boolean",
+                            "description": "Set only if the user was explicit about a resource not being required"
+                          }
+                        },
+                        "required": [
+                          "isOptional"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "addConferencing": {
+                      "description": "Whether to add conferencing to this event. Only adds conferencing if the event has attendees and doesn't already have conferencing.",
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Changes to apply to the event."
+                }
+              },
+              "required": [
+                "updateType",
+                "event",
+                "update"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "timeZone",
+      "updates"
+    ],
+    "$defs": {
+      "Event": {
+        "type": "object",
+        "properties": {
+          "calendar": {
+            "type": "object",
+            "properties": {
+              "accountId": {
+                "type": "string",
+                "description": "Account that owns the event calendar.",
+                "maxLength": 16384
+              },
+              "calendarId": {
+                "type": "string",
+                "description": "Event calendar identifier within the account.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "accountId",
+              "calendarId"
+            ],
+            "additionalProperties": false,
+            "description": "Calendar containing the event."
+          },
+          "eventId": {
+            "type": "string",
+            "description": "Identifier of the event to update.",
+            "maxLength": 16384
+          },
+          "eventSummary": {
+            "description": "Optional summary of the event, used by agent UI.",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "calendar",
+          "eventId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

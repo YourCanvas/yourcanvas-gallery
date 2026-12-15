@@ -1,0 +1,35 @@
+{
+  "id": "databases.delete",
+  "title": "Move databases to Trash",
+  "description": "Moves one or more Notion databases to Trash.",
+  "effect": "action",
+  "tool": "notion-delete-databases",
+  "input": {
+    "type": "object",
+    "properties": {
+      "database_ids": {
+        "description": "IDs of the databases to move to Trash, 1 to 20. Each must be a full-page or inline database that owns its data, not a linked view. Duplicate IDs are processed once.",
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "user_confirmed": {
+        "description": "Set to true only after the user explicitly asked to delete these exact databases, or confirmed after you showed them the list. If omitted or false, nothing is trashed and the error lists what would be moved to Trash so you can confirm with the user.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "database_ids"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

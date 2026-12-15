@@ -1,0 +1,23 @@
+{
+  "labels": [
+    {
+      "id": "2186853694",
+      "name": "client",
+      "color": "orange",
+      "order": 1,
+      "isFavorite": false
+    },
+    {
+      "id": "2186853695",
+      "name": "urgent",
+      "color": "red",
+      "order": 1,
+      "isFavorite": false
+    }
+  ],
+  "hasMore": false,
+  "sharedLabels": [
+    "client",
+    "urgent"
+  ]
+}

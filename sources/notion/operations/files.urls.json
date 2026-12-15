@@ -1,0 +1,30 @@
+{
+  "id": "files.urls",
+  "title": "File download links",
+  "description": "Gets signed download URLs for files referenced in a fetched page.",
+  "effect": "read",
+  "tool": "notion-get-file-download-urls",
+  "input": {
+    "type": "object",
+    "properties": {
+      "references": {
+        "description": "Stable notion-file-block:// file references, copied exactly from the Markdown returned by fetch. Up to 25 per call.",
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      }
+    },
+    "required": [
+      "references"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

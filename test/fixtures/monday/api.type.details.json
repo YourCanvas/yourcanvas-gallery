@@ -1,0 +1,891 @@
+{
+  "message": "Type details retrieved",
+  "data": {
+    "name": "Board",
+    "kind": "OBJECT",
+    "description": "A monday.com board.",
+    "fields": [
+      {
+        "name": "access_level",
+        "description": "The user's permission level for this board (view / edit).",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "BoardAccessLevel",
+            "kind": "ENUM",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "board_folder_id",
+        "description": "The board's folder unique identifier.",
+        "type": {
+          "name": "ID",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "board_kind",
+        "description": "The board's kind (public / private / share).",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "BoardKind",
+            "kind": "ENUM",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "columns_namespace",
+        "description": "The board's columns namespace.",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "communication",
+        "description": "Get the board communication value - typically meeting ID",
+        "type": {
+          "name": "JSON",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "created_at",
+        "description": "The time the board was created at.",
+        "type": {
+          "name": "ISO8601DateTime",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "created_from_board_id",
+        "description": "The board's source board unique identifier (the board from which this board was created)",
+        "type": {
+          "name": "ID",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "creator",
+        "description": "The creator of the board.",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "User",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "description",
+        "description": "The board's description.",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "folder",
+        "description": "The folder that contains this board, or null if it isn't in any folder.",
+        "type": {
+          "name": "Folder",
+          "kind": "OBJECT",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "groups",
+        "description": "The board's visible groups.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": "Group",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": [
+          {
+            "name": "ids",
+            "description": "A list of group unique identifiers.",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          }
+        ]
+      },
+      {
+        "name": "hierarchy_type",
+        "description": "The hierarchy type of the board",
+        "type": {
+          "name": "BoardHierarchy",
+          "kind": "ENUM",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "id",
+        "description": "The unique identifier of the board.",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "ID",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "item_terminology",
+        "description": "The Board's item nickname, one of a predefined set of values, or a custom user value",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "items_count",
+        "description": "The number of items on the board",
+        "type": {
+          "name": "Int",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "items_limit",
+        "description": "The maximum number of items this board can have",
+        "type": {
+          "name": "Int",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "items_page",
+        "description": "The board's items (rows).",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "ItemsResponse",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": [
+          {
+            "name": "cursor",
+            "description": "An opaque token representing the position in the result set from which to\n    resume fetching items. Use this to paginate through large result sets.",
+            "type": {
+              "name": "String",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "hierarchy_scope_config",
+            "description": "The hierarchy config to use for the query filters.",
+            "type": {
+              "name": "String",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "limit",
+            "description": "The maximum number of items to fetch in a single request. Use this to\n    control the size of the result set and manage pagination. Maximum: 500.",
+            "type": {
+              "name": null,
+              "kind": "NON_NULL",
+              "ofType": {
+                "name": "Int",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": "25"
+          },
+          {
+            "name": "query_params",
+            "description": "A set of parameters to filter, sort, and control the scope of the items\n    query. Use this to customize the results based on specific criteria.",
+            "type": {
+              "name": "ItemsQuery",
+              "kind": "INPUT_OBJECT",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "description": "The board's name.",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "String",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "object_type_unique_key",
+        "description": "The Board's object type unique key",
+        "type": {
+          "name": "String",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "owners",
+        "description": "List of user board owners",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": "User",
+              "kind": "OBJECT",
+              "ofType": null
+            }
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "permissions",
+        "description": "The board's permissions.",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "String",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "state",
+        "description": "The board's state (all / active / archived / deleted).",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "State",
+            "kind": "ENUM",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "subitem_columns",
+        "description": "The board's subitem columns.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": "Column",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "subscribers",
+        "description": "The board's subscribers.",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": null,
+            "kind": "LIST",
+            "ofType": {
+              "name": "User",
+              "kind": "OBJECT",
+              "ofType": null
+            }
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "tags",
+        "description": "The board's specific tags.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": "Tag",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "team_owners",
+        "description": "List of team board owners",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": null,
+            "kind": "NON_NULL",
+            "ofType": {
+              "name": "Team",
+              "kind": "OBJECT",
+              "ofType": null
+            }
+          }
+        },
+        "args": [
+          {
+            "name": "limit",
+            "description": "Number of items to get, the default is 25.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "25"
+          },
+          {
+            "name": "page",
+            "description": "Page number to get, starting at 1.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "1"
+          }
+        ]
+      },
+      {
+        "name": "team_subscribers",
+        "description": "The board's team subscribers.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": null,
+            "kind": "NON_NULL",
+            "ofType": {
+              "name": "Team",
+              "kind": "OBJECT",
+              "ofType": null
+            }
+          }
+        },
+        "args": [
+          {
+            "name": "limit",
+            "description": "Number of items to get, the default is 25.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "25"
+          },
+          {
+            "name": "page",
+            "description": "Page number to get, starting at 1.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "1"
+          }
+        ]
+      },
+      {
+        "name": "top_group",
+        "description": "The top group at this board.",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "Group",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "type",
+        "description": "The board object type.",
+        "type": {
+          "name": "BoardObjectType",
+          "kind": "ENUM",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "updated_at",
+        "description": "The last time the board was updated at.",
+        "type": {
+          "name": "ISO8601DateTime",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "url",
+        "description": "The Board's url",
+        "type": {
+          "name": null,
+          "kind": "NON_NULL",
+          "ofType": {
+            "name": "String",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        "args": []
+      },
+      {
+        "name": "views",
+        "description": "The board's views.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": "BoardView",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": [
+          {
+            "name": "ids",
+            "description": "A list of view unique identifiers.",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "ID",
+                  "kind": "SCALAR",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "type",
+            "description": "The view's type",
+            "type": {
+              "name": "String",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ]
+      },
+      {
+        "name": "workspace",
+        "description": "The workspace that contains this board (null for main workspace).",
+        "type": {
+          "name": "Workspace",
+          "kind": "OBJECT",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "workspace_id",
+        "description": "The board's workspace unique identifier (null for main workspace).",
+        "type": {
+          "name": "ID",
+          "kind": "SCALAR",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "columns",
+        "description": "The board's visible columns.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": "Column",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": [
+          {
+            "name": "ids",
+            "description": "A list of column unique identifiers.",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "types",
+            "description": "A list of column types.",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "ColumnType",
+                  "kind": "ENUM",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "capabilities",
+            "description": "A list of column capabilities to filter by. Returns columns that have any of the specified capabilities. Use null in the array to represent columns with no capabilities (e.g., [null] for only columns without capabilities, [null, CALCULATED] for columns without capabilities or with calculated).",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": "ColumnCapability",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          }
+        ]
+      },
+      {
+        "name": "inferred_metadata",
+        "description": "Inferred metadata associated with this board",
+        "type": {
+          "name": "BoardInferredMetadata",
+          "kind": "OBJECT",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "manual_metadata",
+        "description": "Manually set metadata associated with this board",
+        "type": {
+          "name": "BoardManualMetadata",
+          "kind": "OBJECT",
+          "ofType": null
+        },
+        "args": []
+      },
+      {
+        "name": "activity_logs",
+        "description": "The board log events.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": "ActivityLogType",
+            "kind": "OBJECT",
+            "ofType": null
+          }
+        },
+        "args": [
+          {
+            "name": "column_ids",
+            "description": "Column ids to filter",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "from",
+            "description": "From timestamp (ISO8601)",
+            "type": {
+              "name": "ISO8601DateTime",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "group_ids",
+            "description": "Group ids to filter",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "item_ids",
+            "description": "Item id to filter",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "ID",
+                  "kind": "SCALAR",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "limit",
+            "description": "Number of items to get. Default: 25, Max: 1000.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "25"
+          },
+          {
+            "name": "page",
+            "description": "Page number to get, starting at 1.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "1"
+          },
+          {
+            "name": "to",
+            "description": "To timestamp (ISO8601)",
+            "type": {
+              "name": "ISO8601DateTime",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "user_ids",
+            "description": "User ids to filter.",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "ID",
+                  "kind": "SCALAR",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          }
+        ]
+      },
+      {
+        "name": "updates_page",
+        "description": "The board's updates with cursor-based pagination.",
+        "type": {
+          "name": "UpdatesPage",
+          "kind": "OBJECT",
+          "ofType": null
+        },
+        "args": [
+          {
+            "name": "limit",
+            "description": "Number of items to get, the default is 25.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "25"
+          },
+          {
+            "name": "cursor",
+            "description": "Opaque cursor from a previous updates_page response.",
+            "type": {
+              "name": "String",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ]
+      },
+      {
+        "name": "updates",
+        "description": "The board's updates.",
+        "type": {
+          "name": null,
+          "kind": "LIST",
+          "ofType": {
+            "name": null,
+            "kind": "NON_NULL",
+            "ofType": {
+              "name": "Update",
+              "kind": "OBJECT",
+              "ofType": null
+            }
+          }
+        },
+        "args": [
+          {
+            "name": "limit",
+            "description": "Number of items to get, the default is 25.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "25"
+          },
+          {
+            "name": "page",
+            "description": "Page number to get, starting at 1.",
+            "type": {
+              "name": "Int",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": "1"
+          },
+          {
+            "name": "ids",
+            "description": "A list of items unique identifiers.",
+            "type": {
+              "name": null,
+              "kind": "LIST",
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "ID",
+                  "kind": "SCALAR",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "board_updates_only",
+            "description": "Should include only board-level updates.",
+            "type": {
+              "name": "Boolean",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "from_date",
+            "description": "",
+            "type": {
+              "name": "ISO8601DateTime",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "to_date",
+            "description": "",
+            "type": {
+              "name": "ISO8601DateTime",
+              "kind": "SCALAR",
+              "ofType": null
+            },
+            "defaultValue": null
+          }
+        ]
+      }
+    ],
+    "inputFields": [],
+    "interfaces": [],
+    "enumValues": [],
+    "possibleTypes": []
+  }
+}

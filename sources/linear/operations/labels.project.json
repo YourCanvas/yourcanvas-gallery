@@ -1,0 +1,72 @@
+{
+  "id": "labels.project",
+  "title": "Project labels",
+  "description": "Lists project labels in the workspace or a team.",
+  "effect": "read",
+  "tool": "list_project_labels",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "name": {
+        "description": "Filter by name",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "team": {
+        "description": "Team name or ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "includeArchived": {
+        "default": false,
+        "description": "Include archived items",
+        "type": "boolean"
+      },
+      "includeGroups": {
+        "default": false,
+        "description": "Include label groups in the results, marked with isGroup. A group cannot be applied directly; retiring or restoring one cascades to its child labels",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "labels": {
+        "type": "array",
+        "items": {}
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "labels"
+    ]
+  },
+  "extract": "text-json"
+}

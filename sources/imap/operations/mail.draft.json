@@ -1,0 +1,83 @@
+{
+  "id": "mail.draft",
+  "title": "Write a draft",
+  "description": "Keeps a new plain-text mail in your mailbox's Drafts folder and sends nothing. It stays there for you to read, change and send from your own mail app. It waits for your approval first.",
+  "effect": "action",
+  "command": "mail.draft",
+  "input": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "title": "To",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who it would go to. One to ten mail addresses, separated by commas. Leave it out for a draft without recipients."
+      },
+      "cc": {
+        "type": "string",
+        "title": "Cc",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a copy. Leave it out for none."
+      },
+      "bcc": {
+        "type": "string",
+        "title": "Bcc",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a blind copy. The draft keeps it for when you send it. Leave it out for none."
+      },
+      "subject": {
+        "type": "string",
+        "title": "Subject",
+        "maxLength": 1000,
+        "description": "The mail's subject line."
+      },
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "The mail's plain text with line breaks."
+      }
+    },
+    "required": [
+      "subject",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The draft's id, as drafts.list gives it, when the server says where it went."
+      },
+      "folder": {
+        "type": "string",
+        "description": "The folder the draft is in."
+      },
+      "messageId": {
+        "type": "string"
+      },
+      "notice": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "notice"
+    ],
+    "additionalProperties": false
+  }
+}

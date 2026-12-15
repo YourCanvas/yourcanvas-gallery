@@ -1,0 +1,165 @@
+{
+  "object": "search_result",
+  "data": [
+    {
+      "id": "ch_3UkuaGPbFSnioIPI11TxRvEC",
+      "object": "charge",
+      "amount": 900,
+      "amount_captured": 0,
+      "amount_refunded": 0,
+      "application": null,
+      "application_fee": null,
+      "application_fee_amount": null,
+      "balance_transaction": null,
+      "billing_details": {
+        "address": {
+          "city": null,
+          "country": null,
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "email": null,
+        "name": null,
+        "phone": null,
+        "tax_id": null
+      },
+      "calculated_statement_descriptor": "Plant Shop SANDB",
+      "captured": false,
+      "created": 1796860061,
+      "currency": "eur",
+      "customer": {
+        "id": "cus_VmTWUDde8hAl8k",
+        "object": "customer",
+        "address": null,
+        "balance": 0,
+        "cache_context_key": "acct_1PlantShopExample",
+        "created": 1796860037,
+        "currency": "eur",
+        "customer_account": null,
+        "default_source": null,
+        "delinquent": false,
+        "description": null,
+        "discount": null,
+        "email": "mei.tanaka@example.com",
+        "invoice_prefix": "6MIK8SVA",
+        "invoice_settings": {
+          "custom_fields": null,
+          "default_payment_method": "pm_1UkuZtPbFSnioIPISRlRXR2m",
+          "footer": null,
+          "rendering_options": null,
+          "supported_payment_methods": {}
+        },
+        "invoicing": {
+          "email_cc": [],
+          "email_to": []
+        },
+        "is_shared": false,
+        "livemode": false,
+        "metadata": {
+          "yc_test": "stripe"
+        },
+        "name": "Mei Tanaka",
+        "owning_merchant": "acct_1PlantShopExample",
+        "owning_merchant_info": "acct_1PlantShopExample",
+        "phone": null,
+        "preferred_locales": [],
+        "profiles": [],
+        "shipping": null,
+        "tax_exempt": "none",
+        "test_clock": null,
+        "usage_metadata": {
+          "last_saved_in_dashboard_at": null
+        }
+      },
+      "description": "Subscription creation",
+      "destination": null,
+      "dispute": null,
+      "disputed": false,
+      "failure_balance_transaction": null,
+      "failure_code": "card_declined",
+      "failure_message": "Your card was declined.",
+      "fraud_details": {},
+      "livemode": false,
+      "metadata": {},
+      "on_behalf_of": null,
+      "order": null,
+      "outcome": {
+        "advice_code": "try_again_later",
+        "network_advice_code": null,
+        "network_decline_code": "01",
+        "network_status": "declined_by_network",
+        "reason": "generic_decline",
+        "risk_level": "normal",
+        "risk_score": 59,
+        "seller_message": "The bank did not return any further details with this decline.",
+        "type": "issuer_declined"
+      },
+      "paid": false,
+      "payment_intent": "pi_3UkuaGPbFSnioIPI17PgII7F",
+      "payment_method": "pm_1UkuZtPbFSnioIPISRlRXR2m",
+      "payment_method_details": {
+        "card": {
+          "amount_authorized": null,
+          "authorization_code": "571454",
+          "brand": "visa",
+          "checks": {
+            "address_line1_check": null,
+            "address_postal_code_check": null,
+            "cvc_check": "pass"
+          },
+          "country": "US",
+          "electronic_commerce_indicator": "07",
+          "exp_month": 12,
+          "exp_year": 2027,
+          "extended_authorization": {
+            "status": "disabled"
+          },
+          "fingerprint": "Q6lGcAfJUNldtRdA",
+          "funding": "credit",
+          "incremental_authorization": {
+            "status": "unavailable"
+          },
+          "installments": null,
+          "last4": "0341",
+          "mandate": null,
+          "multicapture": {
+            "status": "unavailable"
+          },
+          "network": "visa",
+          "network_token": {
+            "used": false
+          },
+          "network_transaction_id": "815410871996510",
+          "overcapture": {
+            "maximum_amount_capturable": 900,
+            "status": "unavailable"
+          },
+          "regulated_status": "unregulated",
+          "three_d_secure": null,
+          "transaction_link_id": null,
+          "wallet": null
+        },
+        "type": "card"
+      },
+      "radar_options": {},
+      "receipt_email": null,
+      "receipt_number": null,
+      "receipt_url": null,
+      "refunded": false,
+      "review": null,
+      "shipping": null,
+      "source": null,
+      "source_transfer": null,
+      "statement_descriptor": null,
+      "statement_descriptor_suffix": null,
+      "status": "failed",
+      "transfer_data": null,
+      "transfer_group": null
+    }
+  ],
+  "has_more": false,
+  "next_page": null,
+  "url": "/v1/charges/search"
+}

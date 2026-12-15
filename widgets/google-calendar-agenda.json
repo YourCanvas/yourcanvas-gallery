@@ -1,0 +1,524 @@
+{
+  "format": 6,
+  "id": "google-calendar-agenda",
+  "version": 1,
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Today and tomorrow on Google Calendar",
+  "line": "Your Google Calendar events for today and tomorrow in one timeline, with the room or video call link. Every 15 minutes.",
+  "taskName": "Google Calendar agenda",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "steps": [
+    {
+      "id": "events",
+      "source": "google-calendar",
+      "operation": "events.list",
+      "input": {
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "soon",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "any": [
+              {
+                "field": "start",
+                "day": "today"
+              },
+              {
+                "field": "start",
+                "day": "tomorrow"
+              },
+              {
+                "field": "end",
+                "day": "today"
+              },
+              {
+                "all": [
+                  {
+                    "field": "start",
+                    "before": "now"
+                  },
+                  {
+                    "field": "end",
+                    "after": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "Agenda",
+    "sub": "Google Calendar",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "soon",
+        "path": "items"
+      },
+      "time": {
+        "$item": "start",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "Nothing planned today or tomorrow",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 2,
+                "grow": true,
+                "value": {
+                  "$item": "title"
+                },
+                "key": "text"
+              },
+              {
+                "type": "badge",
+                "value": "Maybe",
+                "priority": "low",
+                "slot": "Not yet sure",
+                "when": {
+                  "on": {
+                    "$item": "status"
+                  },
+                  "is": {
+                    "equals": "tentative"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "priority": "low",
+            "slot": "Where",
+            "value": {
+              "$item": "where"
+            },
+            "when": {
+              "on": {
+                "$item": "where"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "timeline",
+        "items": {
+          "$from": "soon",
+          "path": "items"
+        },
+        "time": {
+          "$item": "start",
+          "as": "time"
+        },
+        "more": "{n} more",
+        "empty": "Nothing planned today or tomorrow",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 2,
+                  "grow": true,
+                  "value": {
+                    "$item": "title"
+                  }
+                },
+                {
+                  "type": "badge",
+                  "value": "Cancelled",
+                  "tone": "bad",
+                  "when": {
+                    "on": {
+                      "$item": "status"
+                    },
+                    "is": {
+                      "equals": "cancelled"
+                    }
+                  }
+                },
+                {
+                  "type": "badge",
+                  "value": "Maybe",
+                  "when": {
+                    "on": {
+                      "$item": "status"
+                    },
+                    "is": {
+                      "equals": "tentative"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "value": {
+                "$item": "where"
+              },
+              "when": {
+                "on": {
+                  "$item": "where"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "parts": [
+                "Organised by ",
+                {
+                  "$item": "organizer"
+                }
+              ],
+              "when": {
+                "on": {
+                  "$item": "organizer"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "google-calendar",
+          "operation": "event.get",
+          "input": {
+            "eventId": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 3
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "start",
+                  "as": "time"
+                },
+                " to ",
+                {
+                  "$open": "end",
+                  "as": "time"
+                }
+              ],
+              "lines": 1
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$open": "where"
+              },
+              "lines": 2,
+              "when": {
+                "on": {
+                  "$open": "where"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "notes"
+              },
+              "lines": 8,
+              "when": {
+                "on": {
+                  "$open": "notes"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Join video call",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "meetLink"
+                }
+              },
+              "when": {
+                "on": {
+                  "$open": "meetLink"
+                },
+                "is": {
+                  "matches": "^https://"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Google Calendar",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "link"
+                }
+              },
+              "when": {
+                "on": {
+                  "$open": "link"
+                },
+                "is": {
+                  "matches": "^https://"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 6
+    },
+    "medium": {
+      "w": 6,
+      "h": 9
+    },
+    "narrow": {
+      "w": 8,
+      "h": 12
+    }
+  },
+  "sample": {
+    "events": {
+      "calendar": "Work",
+      "items": [
+        {
+          "id": "e1",
+          "title": "Morning stand-up",
+          "start": "2026-12-10T08:15:00Z",
+          "end": "2026-12-10T08:30:00Z",
+          "where": "Room 4.12",
+          "notes": "Quick check-in on today's priorities.",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": "https://meet.google.com/abc-defg-hij",
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": "series-1"
+        },
+        {
+          "id": "e2",
+          "title": "Nordhaven design review",
+          "start": "2026-12-10T09:30:00Z",
+          "end": "2026-12-10T10:30:00Z",
+          "where": "Zuidas, 4.12",
+          "notes": "Walk through final mockups.",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": "https://calendar.google.com/calendar/event?eid=2",
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "e3",
+          "title": "Lunch with Bas",
+          "start": "2026-12-10T12:00:00Z",
+          "end": "2026-12-10T13:00:00Z",
+          "where": "De Ceuvel",
+          "notes": "",
+          "status": "tentative",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Bas Vermeer",
+          "organizerEmail": "bas.vermeer@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "e4",
+          "title": "One-to-one with Sanne",
+          "start": "2026-12-11T10:00:00Z",
+          "end": "2026-12-11T10:30:00Z",
+          "where": "Google Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": "https://meet.google.com/klm-nopq-rst",
+          "organizer": "Sanne de Vries",
+          "organizerEmail": "sanne@example.com",
+          "recurringEventId": null
+        }
+      ]
+    },
+    "soon": {
+      "items": [
+        {
+          "id": "e1",
+          "title": "Morning stand-up",
+          "start": "2026-12-10T08:15:00Z",
+          "end": "2026-12-10T08:30:00Z",
+          "where": "Room 4.12",
+          "notes": "Quick check-in on today's priorities.",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": "https://meet.google.com/abc-defg-hij",
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": "series-1"
+        },
+        {
+          "id": "e2",
+          "title": "Nordhaven design review",
+          "start": "2026-12-10T09:30:00Z",
+          "end": "2026-12-10T10:30:00Z",
+          "where": "Zuidas, 4.12",
+          "notes": "Walk through final mockups.",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": "https://calendar.google.com/calendar/event?eid=2",
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "e3",
+          "title": "Lunch with Bas",
+          "start": "2026-12-10T12:00:00Z",
+          "end": "2026-12-10T13:00:00Z",
+          "where": "De Ceuvel",
+          "notes": "",
+          "status": "tentative",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Bas Vermeer",
+          "organizerEmail": "bas.vermeer@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "e4",
+          "title": "One-to-one with Sanne",
+          "start": "2026-12-11T10:00:00Z",
+          "end": "2026-12-11T10:30:00Z",
+          "where": "Google Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": "https://meet.google.com/klm-nopq-rst",
+          "organizer": "Sanne de Vries",
+          "organizerEmail": "sanne@example.com",
+          "recurringEventId": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Vandaag en morgen in Google Calendar",
+      "line": "Je afspraken van vandaag en morgen uit Google Calendar op één tijdlijn, met de ruimte of videolink. Elk kwartier.",
+      "taskName": "Agenda uit Google Calendar",
+      "tile": {
+        "label": "Agenda",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Niets gepland vandaag of morgen",
+          "view.item.children.0.children.1.value": "Misschien",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets gepland vandaag of morgen",
+          "detail.view.item.children.0.children.1.value": "Afgezegd",
+          "detail.view.item.children.0.children.2.value": "Misschien",
+          "detail.view.item.children.2.parts.0": "Georganiseerd door ",
+          "detail.open.view.children.1.parts.1": " tot ",
+          "detail.open.view.children.4.value": "Deelnemen aan videogesprek",
+          "detail.open.view.children.5.value": "Openen in Google Calendar"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "code.execute",
+  "title": "Run code in monday sandbox",
+  "description": "Runs Python, JavaScript, TypeScript or Bash code in a monday-authenticated sandbox.",
+  "effect": "action",
+  "tool": "execute_code",
+  "input": {
+    "type": "object",
+    "properties": {
+      "description": {
+        "type": "string",
+        "description": "Required. Short summary of what this code does - the data it accesses (specific boards/items by name or ID, or scope if broad), the processing it performs, and how the result is returned.",
+        "maxLength": 16384
+      },
+      "code": {
+        "type": "string",
+        "description": "Source code to execute. Max 1 MB. Access vars via os.environ (Python), process.env (JS/TS) or \"$VAR\" (bash).",
+        "maxLength": 16384
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "javascript",
+          "typescript",
+          "python",
+          "bash"
+        ],
+        "description": "Programming language — one of - javascript, typescript, python, bash"
+      },
+      "vars": {
+        "description": "Variables injected as environment variables into the sandbox (access via os.environ / process.env)",
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "files": {
+        "description": "Input files to write into the sandbox before execution (max 128 files). Each must have content (base64, small files only) or url (presigned S3 or monday files CDN URL). Inline content is capped at 512 KB per file and 1 MB across all files, so pass anything larger by url rather than inline content — urls are fetched by the sandbox directly and don't count...",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Absolute path where the file will be written in the sandbox",
+              "maxLength": 16384
+            },
+            "content": {
+              "description": "Base64-encoded inline file content for small files only (max 512 KB). For larger files, use \"url\" instead.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "url": {
+              "description": "Presigned S3 or monday files CDN URL to fetch the file from (preferred for anything but tiny files)",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "output_files": {
+        "description": "Absolute file paths to retrieve from the sandbox after execution. Returned as presigned S3 download URLs.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "return_outputs": {
+        "description": "When true, auto-collect every file the code writes under /outputs (instead of naming each path in output_files) and return them as presigned download URLs. Up to 20 files, 25 MB each, 100 MB total. outputs_truncated is set in the response if a limit is hit.",
+        "type": "boolean"
+      },
+      "timeout_sec": {
+        "description": "User-code execution budget, 1-300 seconds (default 300). Queueing, setup, input downloads and output collection are outside this timer, so leave headroom inside your own deadline. When it elapses the process is killed and the response has timed_out - true plus whatever the code printed first.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300
+      }
+    },
+    "required": [
+      "description",
+      "code",
+      "language"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

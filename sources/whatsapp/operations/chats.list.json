@@ -1,0 +1,145 @@
+{
+  "id": "chats.list",
+  "title": "List chats",
+  "description": "Your chats as WhatsApp lists them, pinned ones first, then the latest. For each it gives the name, the start of its last message and who sent it in a group, when, how many messages are unread, and whether it is muted or pinned. Nothing is opened or marked read. Two chats with the same name show once.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300,
+        "default": 30,
+        "description": "At most this many chats, from the top. 30 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The chat's name as WhatsApp shows it: the contact's or the group's."
+            },
+            "lastMessage": {
+              "type": "string",
+              "description": "The start of the last message, as the list shows it; for a photo or video WhatsApp's own word for it, or its caption."
+            },
+            "lastSender": {
+              "type": "string",
+              "description": "In a group, who sent the last message; empty in a chat with one person and for your own."
+            },
+            "lastAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When the last message came: a moment today, else a date."
+            },
+            "unread": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "How many messages are unread; 0 when none."
+            },
+            "muted": {
+              "type": "boolean"
+            },
+            "pinned": {
+              "type": "boolean"
+            },
+            "picture": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The chat's picture as WhatsApp shows it; null without one."
+            }
+          },
+          "required": [
+            "name",
+            "lastMessage",
+            "lastSender",
+            "lastAt",
+            "unread",
+            "muted",
+            "pinned",
+            "picture"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/"
+    },
+    {
+      "wait": "#pane-side [role='row'] [data-testid='cell-frame-title']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "#pane-side [role='row']:has([data-testid='cell-frame-title'])",
+          "each": {
+            "name": {
+              "css": "[data-testid='cell-frame-title'] span[title]",
+              "get": "@title"
+            },
+            "lastMessage": {
+              "css": "[data-testid='last-msg-status'] > span[dir]",
+              "default": ""
+            },
+            "lastSender": {
+              "css": "[data-testid='last-msg-status'] > div span[dir]",
+              "default": ""
+            },
+            "lastAt": {
+              "css": "[data-testid='chat-list-timestamp']",
+              "type": "date",
+              "default": null
+            },
+            "unread": {
+              "css": "[data-testid='icon-unread-count']",
+              "type": "number",
+              "default": 0
+            },
+            "muted": {
+              "css": "[data-testid='mute-notifications-refreshed']",
+              "get": "exists"
+            },
+            "pinned": {
+              "css": "[aria-label='Pinned chat'], [aria-label='Vastgezette chat'], svg path[d^='M16 5v7l1.7 1.7']",
+              "get": "exists"
+            },
+            "picture": {
+              "css": "[data-testid='cell-frame-container'] img:not(.emoji):not([data-testid='cell-frame-title'] *):not([data-testid='cell-frame-secondary'] *)",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "chats"
+    }
+  ],
+  "returns": "chats",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "#pane-side",
+    "key": "name"
+  }
+}

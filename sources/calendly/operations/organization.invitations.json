@@ -1,0 +1,98 @@
+{
+  "id": "organization.invitations",
+  "title": "Organization invitations",
+  "description": "Lists pending member invitations for a Calendly organization.",
+  "effect": "read",
+  "tool": "organizations-list_organization_invitations",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "description": "Organization URI. not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "count": {
+        "default": null,
+        "description": "The number of rows to return",
+        "maximum": 100,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "page_token": {
+        "default": null,
+        "description": "The token to pass to get the next or previous portion of the collection",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "sort": {
+        "default": null,
+        "description": "Order results by the field name and direction specified (ascending or descending). Returns multiple sets of results in a comma-separated list.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "email": {
+        "default": null,
+        "description": "Indicates if the results should be filtered by email address",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "status": {
+        "default": null,
+        "description": "Indicates if the results should be filtered by status (\"pending\", \"accepted\", or \"declined\")",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collection": {
+        "type": "array",
+        "items": {}
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "next_page": {},
+          "previous_page": {},
+          "next_page_token": {},
+          "previous_page_token": {}
+        }
+      }
+    },
+    "required": [
+      "collection"
+    ]
+  },
+  "extract": "structured"
+}

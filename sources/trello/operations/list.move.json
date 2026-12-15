@@ -1,0 +1,74 @@
+{
+  "id": "list.move",
+  "title": "Move a list",
+  "description": "Moves a list on its board, or to another board.",
+  "effect": "action",
+  "tool": "trelloWriteList",
+  "call": {
+    "action": "move"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "listId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "pos": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "const": "top",
+            "type": "string"
+          },
+          {
+            "const": "bottom",
+            "type": "string"
+          }
+        ]
+      },
+      "boardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Only to move it to another board: that board's ARI."
+      }
+    },
+    "required": [
+      "listId",
+      "pos"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "boardId": {},
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

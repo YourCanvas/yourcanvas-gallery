@@ -1,0 +1,58 @@
+{
+  "id": "planner.event.create",
+  "title": "Add a calendar event",
+  "description": "Adds an event to your planner's calendar, linked to a card when one is given.",
+  "effect": "action",
+  "tool": "trelloWritePlanner",
+  "call": {
+    "action": "create_event"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "start": {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string",
+        "description": "UTC, ISO 8601."
+      },
+      "end": {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string",
+        "description": "UTC, ISO 8601."
+      },
+      "cardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "calendarId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "providerAccountId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "start",
+      "end"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

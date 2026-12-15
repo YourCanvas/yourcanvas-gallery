@@ -1,0 +1,41 @@
+{
+  "id": "reminder.create",
+  "title": "Create a reminder",
+  "description": "Creates a personal reminder in your ClickUp workspace.",
+  "effect": "action",
+  "tool": "clickup_create_reminder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "Title for the reminder. Ask the user what they want to be reminded about.",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Optional description with additional details for the reminder.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "due_date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$",
+        "description": "Due date in YYYY-MM-DD format or date-time in YYYY-MM-DD HH:MM format (e.g., '2025-12-31' or '2025-12-31 14:30'). Uses your user timezone. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock."
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "title",
+      "due_date"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

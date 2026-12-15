@@ -1,0 +1,263 @@
+{
+  "id": "task.get",
+  "title": "Open a task",
+  "description": "Reads one Google Tasks task in full, with its notes, dates, list and attached Drive files. Completed and deleted tasks are returned too.",
+  "effect": "read",
+  "tool": "get_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "taskId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The task's ID, as tasks.list gives it."
+      }
+    },
+    "required": [
+      "taskId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "string"
+      },
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The ID of the task list it is in."
+      },
+      "due": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date",
+        "description": "The day the task is scheduled for, else its deadline. Null when it has neither."
+      },
+      "scheduledDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date",
+        "description": "The day the task is scheduled for (YYYY-MM-DD)."
+      },
+      "scheduledTime": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The time it is scheduled for (HH:MM:SS), when it has one."
+      },
+      "deadlineDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date",
+        "description": "The day it must be done by (YYYY-MM-DD)."
+      },
+      "completed": {
+        "type": "boolean"
+      },
+      "deleted": {
+        "type": "boolean"
+      },
+      "parentId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The parent task's ID for a subtask."
+      },
+      "position": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Its 0-based place among its siblings in the list's own order."
+      },
+      "link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The task in Google Tasks on the web."
+      },
+      "updated": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "sharedFrom": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "DOCUMENT or SPACE when the task is shared from a document or a Chat space, where others see changes to it."
+      },
+      "attachments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "url",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Google Drive files attached to the task."
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "notes",
+      "listId",
+      "due",
+      "scheduledDate",
+      "scheduledTime",
+      "deadlineDate",
+      "completed",
+      "deleted",
+      "parentId",
+      "position",
+      "link",
+      "updated",
+      "sharedFrom",
+      "attachments"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": {
+      "path": "id",
+      "type": "text"
+    },
+    "title": {
+      "path": "title",
+      "type": "text",
+      "default": ""
+    },
+    "notes": {
+      "path": "description",
+      "type": "text",
+      "default": ""
+    },
+    "listId": {
+      "path": "taskListId",
+      "type": "text",
+      "default": null
+    },
+    "due": [
+      {
+        "path": "scheduledDate",
+        "type": "date"
+      },
+      {
+        "path": "deadlineDate",
+        "type": "date",
+        "default": null
+      }
+    ],
+    "scheduledDate": {
+      "path": "scheduledDate",
+      "type": "date",
+      "default": null
+    },
+    "scheduledTime": {
+      "path": "scheduledTime",
+      "type": "text",
+      "default": null
+    },
+    "deadlineDate": {
+      "path": "deadlineDate",
+      "type": "date",
+      "default": null
+    },
+    "completed": {
+      "path": "completed",
+      "default": false
+    },
+    "deleted": {
+      "path": "deleted",
+      "default": false
+    },
+    "parentId": {
+      "path": "parentTaskId",
+      "type": "text",
+      "default": null
+    },
+    "position": {
+      "path": "position",
+      "default": null
+    },
+    "link": {
+      "path": "link",
+      "type": "url",
+      "default": null
+    },
+    "updated": {
+      "path": "lastModified",
+      "type": "date",
+      "default": null
+    },
+    "sharedFrom": {
+      "path": "assignmentInfo.surfaceType",
+      "type": "text",
+      "default": null
+    },
+    "attachments": {
+      "path": "attachments",
+      "default": [],
+      "each": {
+        "id": {
+          "path": "attachmentId",
+          "type": "text",
+          "default": ""
+        },
+        "url": {
+          "path": "driveAttachment.fileUrl",
+          "type": "url",
+          "default": null
+        },
+        "type": {
+          "path": "driveAttachment.mimeType",
+          "type": "text",
+          "default": ""
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "file.update",
+  "title": "Update a file",
+  "description": "Changes a Google Drive file's title, description, parent folder, star, lock state, folder colour or sharing restrictions. Waits for your approval of exactly this input. Collaborators see metadata changes, and moving a file into a shared folder shares it there.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "update_file",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the file to update."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "description": "The new title."
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 8192,
+        "description": "The new description. Empty clears it."
+      },
+      "parentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Destination folder ID to move the file to."
+      },
+      "starred": {
+        "type": "boolean",
+        "description": "Star or unstar the file."
+      },
+      "readOnly": {
+        "type": "boolean",
+        "description": "Lock or unlock the file content."
+      },
+      "readOnlyReason": {
+        "type": "string",
+        "maxLength": 1024,
+        "description": "Reason for locking the file, only when readOnly is true."
+      },
+      "writersCanShare": {
+        "type": "boolean",
+        "description": "Whether editors can change permissions and share the file."
+      },
+      "folderColorRgb": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "description": "Folder colour as a hex value such as #4986e7. Folders only."
+      },
+      "inheritedPermissionsDisabled": {
+        "type": "boolean",
+        "description": "Disable or re-enable inherited permissions on a folder."
+      },
+      "etag": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Exact etag from a prior read to guard against concurrent edits."
+      },
+      "downloadRestriction": {
+        "type": "object",
+        "properties": {
+          "restrictedReader": {
+            "type": "boolean",
+            "description": "Block download, print and copy for viewers and commenters."
+          },
+          "restrictedWriter": {
+            "type": "boolean",
+            "description": "Block download, print and copy for editors as well."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Restrictions on downloading, printing and copying the file."
+      }
+    },
+    "required": ["fileId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "title": { "type": "string" },
+      "mimeType": { "type": "string" },
+      "url": { "type": ["string", "null"] },
+      "parentId": { "type": ["string", "null"] },
+      "starred": { "type": "boolean" },
+      "readOnly": { "type": "boolean" },
+      "modifiedTime": { "type": ["string", "null"], "format": "date-time" },
+      "etag": { "type": ["string", "null"] }
+    },
+    "required": ["id", "title", "mimeType", "url", "parentId", "starred", "readOnly", "modifiedTime", "etag"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text" },
+    "title": { "path": "title", "type": "text", "default": "" },
+    "mimeType": { "path": "mimeType", "type": "text", "default": "" },
+    "url": { "path": "viewUrl", "type": "url", "default": null },
+    "parentId": { "path": "parentId", "type": "text", "default": null },
+    "starred": { "path": "starred", "default": false },
+    "readOnly": { "path": "readOnly", "default": false },
+    "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null },
+    "etag": { "path": "etag", "type": "text", "default": null }
+  }
+}

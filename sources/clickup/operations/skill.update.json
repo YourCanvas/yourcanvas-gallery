@@ -1,0 +1,61 @@
+{
+  "id": "skill.update",
+  "title": "Update an AI Skill",
+  "description": "Updates a ClickUp AI Skill or sub-skill.",
+  "effect": "action",
+  "tool": "clickup_update_skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "skill_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "AI Skill or sub-skill ID.",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "instructions": {
+        "description": "Replaces the whole instructions Markdown.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 1024
+      },
+      "category": {
+        "description": "Workspace category name without its leading emoji. Pass \"\" to clear. Rejected on a sub-skill.",
+        "type": "string",
+        "maxLength": 255
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "active",
+          "disabled"
+        ],
+        "description": "draft: visible only to its creator. active: loadable by everyone who can read it. disabled: kept but never loaded."
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "skill_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

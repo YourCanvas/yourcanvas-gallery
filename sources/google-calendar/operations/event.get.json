@@ -1,0 +1,81 @@
+{
+  "id": "event.get",
+  "title": "Open an event",
+  "description": "Reads one Google Calendar event in full, including its notes, video call link, attendees and their responses.",
+  "effect": "read",
+  "tool": "get_event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "eventId": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "The event's ID." },
+      "calendarId": { "type": "string", "minLength": 1, "maxLength": 320, "description": "Calendar ID (email address). Primary calendar when left out." }
+    },
+    "required": ["eventId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "title": { "type": "string" },
+      "start": { "type": "string", "format": "date-time", "minLength": 1 },
+      "end": { "type": "string", "format": "date-time", "minLength": 1 },
+      "where": { "type": "string" },
+      "notes": { "type": "string" },
+      "status": { "type": "string" },
+      "eventType": { "type": "string" },
+      "availability": { "type": "string" },
+      "link": { "type": ["string", "null"] },
+      "meetLink": { "type": ["string", "null"] },
+      "organizer": { "type": ["string", "null"] },
+      "organizerEmail": { "type": ["string", "null"] },
+      "attendees": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" },
+            "response": { "type": "string" },
+            "optional": { "type": "boolean" }
+          },
+          "required": ["name", "email", "response", "optional"],
+          "additionalProperties": false
+        }
+      },
+      "updated": { "type": ["string", "null"], "format": "date-time" }
+    },
+    "required": ["id", "title", "start", "end", "where", "notes", "status", "eventType", "availability", "link", "meetLink", "organizer", "organizerEmail", "attendees", "updated"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text" },
+    "title": { "path": "summary", "type": "text", "default": "" },
+    "start": [{ "path": "start.dateTime", "type": "date" }, { "path": "start.date", "type": "date" }],
+    "end": [{ "path": "end.dateTime", "type": "date" }, { "path": "end.date", "type": "date" }],
+    "where": { "path": "location", "type": "text", "default": "" },
+    "notes": { "path": "description", "type": "markup", "default": "" },
+    "status": { "path": "status", "type": "text", "default": "confirmed" },
+    "eventType": { "path": "eventType", "type": "text", "default": "DEFAULT" },
+    "availability": { "path": "availability", "type": "text", "default": "AVAILABILITY_BUSY" },
+    "link": { "path": "htmlLink", "type": "url", "default": null },
+    "meetLink": { "path": "conferenceData.videoEntryPoint.uri", "type": "url", "default": null },
+    "organizer": [
+      { "path": "organizer.displayName", "type": "text" },
+      { "path": "organizer.email", "type": "text", "default": null }
+    ],
+    "organizerEmail": { "path": "organizer.email", "type": "text", "default": null },
+    "attendees": {
+      "path": "attendees",
+      "default": [],
+      "each": {
+        "name": [{ "path": "displayName", "type": "text" }, { "path": "email", "type": "text", "default": "" }],
+        "email": { "path": "email", "type": "text", "default": "" },
+        "response": { "path": "responseStatus", "type": "text", "default": "needsAction" },
+        "optional": { "path": "optionalAttendee", "default": false }
+      }
+    },
+    "updated": { "path": "updated", "type": "date", "default": null }
+  }
+}

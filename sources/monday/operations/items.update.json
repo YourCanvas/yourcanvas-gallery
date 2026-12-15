@@ -1,0 +1,55 @@
+{
+  "id": "items.update",
+  "title": "Update multiple items",
+  "description": "Updates column values across up to forty monday.com board items.",
+  "effect": "action",
+  "tool": "update_items",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "Required unless every update sets its own boardId. The id of the board that contains the items, used for every update that does not set its own boardId. For a subitem, this is the subitems board, not the parent item's board - get it from the parent board's subitems column via get_board_info."
+      },
+      "updates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "itemId": {
+              "type": "number",
+              "description": "Required. The id of the item to update."
+            },
+            "columnValues": {
+              "type": "string",
+              "default": "{}",
+              "description": "The new column values for this item, keyed by column id. Defaults to \"{}\" (no column values). To change the item name include a \"name\" key. Pass a JSON object serialized once as a string, keyed by column id — not a JSON string of a JSON string. Column ids and labels must come from get_board_info for this board, people ids from list_users_and_teams, never...",
+              "maxLength": 16384
+            },
+            "boardId": {
+              "type": "number",
+              "description": "Required unless the batch-level boardId is set. The id of the board that contains this item. Set it to target a different board than the batch boardId. For a subitem, this is the subitems board, not the parent item's board - get it from the parent board's subitems column via get_board_info."
+            },
+            "createLabelsIfMissing": {
+              "type": "boolean",
+              "description": "When true, missing status or dropdown labels referenced in this update columnValues are auto-created on the board instead of erroring with ColumnValueException. Requires permission to change board structure."
+            }
+          },
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 40,
+        "description": "The item updates to apply, up to 40 per call. Each entry updates one item and returns its own result on success or a raw error message on failure. Each entry independently chooses its boardId, columnValues, and createLabelsIfMissing."
+      }
+    },
+    "required": [
+      "updates"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,204 @@
+{
+  "id": "agenda.list",
+  "title": "What is on the agenda",
+  "description": "The Tweede Kamer's activities from now on, soonest first, such as debates, committee meetings, working visits and deadlines. Each has its subject, when, where, its state (such as Gepland, Verplaatst or Geannuleerd) and the committee in charge. Activities still going on are included. From the Tweede Kamer's open data.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks the Tweede Kamer's open data service (gegevensmagazijn.tweedekamer.nl), which sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "description": "At most this many activities. Fifty unless given."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The kind of activity, such as Plenair debat or Commissiedebat."
+            },
+            "subject": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Its subject."
+            },
+            "day": {
+              "type": "string",
+              "format": "date-time",
+              "description": "The day (and time, when set) it is planned for."
+            },
+            "start": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "When it starts, if set."
+            },
+            "end": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "When it ends, if set."
+            },
+            "place": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Where it takes place."
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Its state, such as Gepland, Verplaatst or Geannuleerd."
+            },
+            "chamber": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Tweede Kamer, or both chambers."
+            },
+            "committee": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The committee in charge, or TK for the plenary."
+            },
+            "closed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "True when it is not open to the public."
+            },
+            "number": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The Kamer's number for it."
+            }
+          },
+          "required": [
+            "kind",
+            "subject",
+            "day",
+            "start",
+            "end",
+            "place",
+            "status",
+            "chamber",
+            "committee",
+            "closed",
+            "number"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "activities"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/OData/v4/2.0/Activiteit",
+      "query": {
+        "$filter": "Verwijderd eq false and (Datum ge now() or Eindtijd ge now())",
+        "$orderby": "Datum asc,Aanvangstijd asc",
+        "$top": "50",
+        "$select": "Soort,Nummer,Onderwerp,Datum,Aanvangstijd,Eindtijd,Locatie,Status,Kamer,Voortouwnaam,Besloten"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "activities": {
+          "path": "value",
+          "each": {
+            "kind": {
+              "path": "Soort",
+              "type": "text",
+              "default": null
+            },
+            "subject": {
+              "path": "Onderwerp",
+              "type": "text",
+              "default": null
+            },
+            "day": {
+              "path": "Datum",
+              "type": "date"
+            },
+            "start": {
+              "path": "Aanvangstijd",
+              "type": "date",
+              "default": null
+            },
+            "end": {
+              "path": "Eindtijd",
+              "type": "date",
+              "default": null
+            },
+            "place": {
+              "path": "Locatie",
+              "type": "text",
+              "default": null
+            },
+            "status": {
+              "path": "Status",
+              "type": "text",
+              "default": null
+            },
+            "chamber": {
+              "path": "Kamer",
+              "type": "text",
+              "default": null
+            },
+            "committee": {
+              "path": "Voortouwnaam",
+              "type": "text",
+              "default": null
+            },
+            "closed": {
+              "path": "Besloten",
+              "default": null
+            },
+            "number": {
+              "path": "Nummer",
+              "type": "text",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "agenda"
+    }
+  ],
+  "returns": "agenda",
+  "limit": "{input.limit}"
+}

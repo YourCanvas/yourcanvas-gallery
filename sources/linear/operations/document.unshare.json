@@ -1,0 +1,36 @@
+{
+  "id": "document.unshare",
+  "title": "Unshare a document",
+  "description": "Removes workspace members from a shared document.",
+  "effect": "action",
+  "tool": "unshare_document",
+  "input": {
+    "type": "object",
+    "properties": {
+      "document": {
+        "type": "string",
+        "description": "Document ID or slug",
+        "maxLength": 16384
+      },
+      "users": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Users to remove. Each is an email address, a UUID, or \"me\"."
+      }
+    },
+    "required": [
+      "document",
+      "users"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "scheduling-link.create",
+  "title": "Create a single-use booking link",
+  "description": "Creates a private single-use Calendly scheduling link for one booking page.",
+  "effect": "action",
+  "tool": "scheduling_links-create_single_use_scheduling_link",
+  "inputAt": "create_scheduling_link_request",
+  "input": {
+    "description": "(required)",
+    "properties": {
+      "max_event_count": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          }
+        ],
+        "description": "The max number of events that can be scheduled using this scheduling link."
+      },
+      "owner": {
+        "description": "A link to the resource that owns this Scheduling Link (currently, this is always an Event Type)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "owner_type": {
+        "description": "Resource type (currently, this is always EventType)",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "max_event_count",
+      "owner",
+      "owner_type"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

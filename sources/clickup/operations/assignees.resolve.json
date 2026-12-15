@@ -1,0 +1,44 @@
+{
+  "id": "assignees.resolve",
+  "title": "Resolve assignees",
+  "description": "Resolves emails, usernames or names into ClickUp user IDs.",
+  "effect": "read",
+  "tool": "clickup_resolve_assignees",
+  "input": {
+    "type": "object",
+    "properties": {
+      "assignees": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Array of \"me\", emails, usernames, display names, user IDs, or AI agent names or IDs to resolve. Use \"me\" to refer to the currently authenticated user."
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "assignees"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "userIds": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

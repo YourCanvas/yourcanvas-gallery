@@ -1,0 +1,46 @@
+{
+  "activity": [
+    {
+      "id": "ari:cloud:trello::action/f35a440184dc79ef7a2d6045",
+      "type": "updateCheckItemStateOnCard",
+      "displayKey": "action_completed_checkitem",
+      "date": "2026-12-09T20:23:10.777Z",
+      "creator": {
+        "id": "ari:cloud:trello::user/7f4ee38169681f60871985bb",
+        "fullName": "Lena Brooks",
+        "avatarUrl": "https://trello-members.s3.amazonaws.com/339fc4e259f46f50d98efad9/avatar"
+      },
+      "checkItem": {
+        "id": "af242a1c715d2f25049c5cfb",
+        "name": "Fix the contact form on mobile",
+        "state": "complete"
+      }
+    },
+    {
+      "id": "ari:cloud:trello::action/7ee8971a5f703b8dc3a94b4a",
+      "type": "addChecklistToCard",
+      "displayKey": "action_add_checklist_to_card",
+      "date": "2026-12-09T20:23:05.554Z",
+      "creator": {
+        "id": "ari:cloud:trello::user/7f4ee38169681f60871985bb",
+        "fullName": "Lena Brooks",
+        "avatarUrl": "https://trello-members.s3.amazonaws.com/339fc4e259f46f50d98efad9/avatar"
+      }
+    },
+    {
+      "id": "ari:cloud:trello::action/c7096fe8af868e69d067db4d",
+      "type": "createCard",
+      "displayKey": "action_create_card",
+      "date": "2026-12-09T20:20:51.759Z",
+      "creator": {
+        "id": "ari:cloud:trello::user/7f4ee38169681f60871985bb",
+        "fullName": "Lena Brooks",
+        "avatarUrl": "https://trello-members.s3.amazonaws.com/339fc4e259f46f50d98efad9/avatar"
+      }
+    }
+  ],
+  "pageInfo": {
+    "endCursor": "eyJwYWdlIjoxfQ",
+    "hasNextPage": false
+  }
+}

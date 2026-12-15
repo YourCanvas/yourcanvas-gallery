@@ -1,0 +1,345 @@
+{
+  "about": "Verbindt je assistent met je monday.com-borden, -items, -documenten, -werkruimtes en -automatiseringen.",
+  "note": "Bij het koppelen van monday.com kan Your Canvas de borden, items en documenten in je account lezen en beheren.",
+  "operations": {
+    "activity.logs": {
+      "title": "Activiteitenlogboek"
+    },
+    "agent.create": {
+      "title": "Een platformagent maken"
+    },
+    "agent.external.connect": {
+      "title": "Een externe agent koppelen"
+    },
+    "agent.jobs.manage": {
+      "title": "Agenttaken beheren"
+    },
+    "agent.knowledge.manage": {
+      "title": "Agentkennis beheren"
+    },
+    "agent.manage": {
+      "title": "Een platformagent beheren"
+    },
+    "agent.skills.manage": {
+      "title": "Agentvaardigheden beheren"
+    },
+    "agent.tools.manage": {
+      "title": "Agenttools beheren"
+    },
+    "agent.triggers.manage": {
+      "title": "Agenttriggers beheren"
+    },
+    "agents.catalog": {
+      "title": "Catalogus van agentvaardigheden"
+    },
+    "agents.list": {
+      "title": "Platformagenten in account"
+    },
+    "api.graphql.read": {
+      "title": "Een GraphQL-query uitvoeren"
+    },
+    "api.graphql.run": {
+      "title": "Een GraphQL-verzoek uitvoeren"
+    },
+    "api.graphql.write": {
+      "title": "Een GraphQL-mutatie uitvoeren"
+    },
+    "api.schema.get": {
+      "title": "GraphQL-schemaoverzicht"
+    },
+    "api.type.details": {
+      "title": "GraphQL-typegegevens"
+    },
+    "asset.upload.finalize": {
+      "title": "Geüpload bestand koppelen"
+    },
+    "asset.upload.prepare": {
+      "title": "Bestandsupload voorbereiden"
+    },
+    "assets.get": {
+      "title": "Bestanden en bijlagen"
+    },
+    "automation.create": {
+      "title": "Een automatisering maken"
+    },
+    "automations.list": {
+      "title": "Bordautomatiseringen"
+    },
+    "automations.manage": {
+      "title": "Een automatisering beheren"
+    },
+    "automations.runs": {
+      "title": "Uitvoeringen van automatiseringen"
+    },
+    "automations.statistics": {
+      "title": "Statistieken van automatiseringen"
+    },
+    "board.activity": {
+      "title": "Bordactiviteit"
+    },
+    "board.create": {
+      "title": "Een bord maken"
+    },
+    "board.info": {
+      "title": "Bordgegevens"
+    },
+    "board.insights": {
+      "title": "Bordinzichten"
+    },
+    "board.items": {
+      "title": "Items op een bord"
+    },
+    "brains.list": {
+      "title": "Gekoppelde kennisbanken"
+    },
+    "code.execute": {
+      "title": "Code uitvoeren in monday-sandbox"
+    },
+    "column.create": {
+      "title": "Een kolom maken"
+    },
+    "column.type.info": {
+      "title": "Kolomtype-gegevens"
+    },
+    "column.update": {
+      "title": "Een kolom wijzigen"
+    },
+    "dashboard.create": {
+      "title": "Een dashboard maken"
+    },
+    "dashboard.widget.create": {
+      "title": "Een dashboardwidget maken"
+    },
+    "dashboard.widgets.schema": {
+      "title": "Schema's van dashboardwidgets"
+    },
+    "display.app": {
+      "title": "Link naar monday.com-app"
+    },
+    "display.assign": {
+      "title": "Toewijzingsweergave"
+    },
+    "display.battery": {
+      "title": "Statusoverzicht"
+    },
+    "display.chart": {
+      "title": "Grafiekweergave"
+    },
+    "display.table": {
+      "title": "Tabelweergave van bord"
+    },
+    "display.table-preview": {
+      "title": "Voorbeeld van nieuw bord"
+    },
+    "doc.create": {
+      "title": "Een document maken"
+    },
+    "doc.update": {
+      "title": "Een document wijzigen"
+    },
+    "docs.read": {
+      "title": "Documenten lezen"
+    },
+    "feedback.submit": {
+      "title": "Feedback versturen"
+    },
+    "folder.create": {
+      "title": "Een map maken"
+    },
+    "folder.update": {
+      "title": "Een map wijzigen"
+    },
+    "form.create": {
+      "title": "Een formulier maken"
+    },
+    "form.get": {
+      "title": "Een formulier"
+    },
+    "form.questions.edit": {
+      "title": "Formuliervragen bewerken"
+    },
+    "form.submit": {
+      "title": "Een formulierreactie indienen"
+    },
+    "form.update": {
+      "title": "Een formulier wijzigen"
+    },
+    "group.create": {
+      "title": "Een groep maken"
+    },
+    "integration.connect.show": {
+      "title": "Integratie-aanmelding tonen"
+    },
+    "integration.status.check": {
+      "title": "Integratiekoppeling afronden"
+    },
+    "item.columns.update": {
+      "title": "Kolommen van een item wijzigen"
+    },
+    "item.create": {
+      "title": "Een item maken"
+    },
+    "items.create": {
+      "title": "Meerdere items maken"
+    },
+    "items.update": {
+      "title": "Meerdere items wijzigen"
+    },
+    "knowledge.ask": {
+      "title": "Vraag aan monday.com-help"
+    },
+    "notetaker.meeting.record": {
+      "title": "Een vergadering opnemen met Notetaker"
+    },
+    "notetaker.meeting.skip": {
+      "title": "Opname van vergadering overslaan"
+    },
+    "notetaker.settings.update": {
+      "title": "Notetaker-instellingen wijzigen"
+    },
+    "notification.send": {
+      "title": "Een melding sturen"
+    },
+    "object.move": {
+      "title": "Een bord of map verplaatsen"
+    },
+    "saved-action.create": {
+      "title": "Een herbruikbaar script opslaan"
+    },
+    "saved-action.delete": {
+      "title": "Een opgeslagen script verwijderen"
+    },
+    "saved-action.get": {
+      "title": "Een opgeslagen script"
+    },
+    "saved-action.run": {
+      "title": "Een opgeslagen script uitvoeren"
+    },
+    "saved-action.update": {
+      "title": "Een opgeslagen script wijzigen"
+    },
+    "saved-actions.list": {
+      "title": "Je opgeslagen scripts"
+    },
+    "sprints.boards": {
+      "title": "Sprintborden"
+    },
+    "sprints.metadata": {
+      "title": "Sprintgegevens"
+    },
+    "sprints.summary": {
+      "title": "Sprintsamenvatting"
+    },
+    "update.create": {
+      "title": "Een update plaatsen"
+    },
+    "updates.create": {
+      "title": "Meerdere updates plaatsen"
+    },
+    "updates.list": {
+      "title": "Updates van items of bord"
+    },
+    "user.context": {
+      "title": "Je accountoverzicht"
+    },
+    "users.invite": {
+      "title": "Gebruikers per e-mail uitnodigen"
+    },
+    "users.teams.list": {
+      "title": "Gebruikers en teams"
+    },
+    "vibe.ask": {
+      "title": "Vraag over een Vibe-app"
+    },
+    "vibe.collaborators.manage": {
+      "title": "Medewerkers van Vibe-app beheren"
+    },
+    "vibe.create": {
+      "title": "Een Vibe-app maken"
+    },
+    "vibe.delete": {
+      "title": "Een Vibe-app verwijderen"
+    },
+    "vibe.duplicate": {
+      "title": "Een Vibe-app dupliceren"
+    },
+    "vibe.get": {
+      "title": "Een Vibe-app"
+    },
+    "vibe.list": {
+      "title": "Je Vibe-apps"
+    },
+    "vibe.publication.manage": {
+      "title": "Een Vibe-app publiceren of terugtrekken"
+    },
+    "vibe.rename": {
+      "title": "Een Vibe-app hernoemen"
+    },
+    "vibe.update": {
+      "title": "Een Vibe-app wijzigen"
+    },
+    "view.create": {
+      "title": "Een bordweergave maken"
+    },
+    "view.delete": {
+      "title": "Een bordweergave verwijderen"
+    },
+    "view.table.create": {
+      "title": "Een tabelweergave maken"
+    },
+    "view.table.update": {
+      "title": "Een tabelweergave wijzigen"
+    },
+    "view.update": {
+      "title": "Een bordweergave wijzigen"
+    },
+    "workflow.create": {
+      "title": "Een werkstroom maken"
+    },
+    "workflow.delete": {
+      "title": "Een werkstroom verwijderen"
+    },
+    "workflow.editor-link.create": {
+      "title": "Link naar werkstroomeditor maken"
+    },
+    "workflow.permissions.manage": {
+      "title": "Toegang tot werkstroom beheren"
+    },
+    "workflow.read": {
+      "title": "Een werkstroom bekijken"
+    },
+    "workflow.run-once": {
+      "title": "Een werkstroom eenmalig uitvoeren"
+    },
+    "workflow.run-once.status": {
+      "title": "Status van een werkstroomuitvoering"
+    },
+    "workflow.run-once.stop": {
+      "title": "Een werkstroomuitvoering stoppen"
+    },
+    "workflow.trigger-entities": {
+      "title": "Trigger-items voor een werkstroom"
+    },
+    "workflow.update": {
+      "title": "Een conceptwerkstroom wijzigen"
+    },
+    "workflow.validate": {
+      "title": "Een werkstroom controleren"
+    },
+    "workspace.create": {
+      "title": "Een werkruimte maken"
+    },
+    "workspace.info": {
+      "title": "Werkruimtegegevens"
+    },
+    "workspace.search": {
+      "title": "Zoeken in monday.com"
+    },
+    "workspace.update": {
+      "title": "Een werkruimte wijzigen"
+    },
+    "workspaces.list": {
+      "title": "Je werkruimtes"
+    }
+  }
+}

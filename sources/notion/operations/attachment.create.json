@@ -1,0 +1,46 @@
+{
+  "id": "attachment.create",
+  "title": "Create an attachment",
+  "description": "Uploads an attachment to Notion for attaching to a page.",
+  "effect": "action",
+  "tool": "notion-create-attachment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "filename": {
+        "description": "The filename to create in Notion, including a supported extension such as .html, .md, .pdf, or .png. Required with content and source_url. Omit it with source_file_id; the stored upload already carries a filename.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "content_type": {
+        "description": "Optional MIME type, such as text/html or application/pdf. It must match the filename extension; omit it to infer the type from the filename. Omit it with source_file_id; the stored upload already carries a content type.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "content": {
+        "description": "The complete UTF-8 text content of the file. Maximum 200 KiB after UTF-8 encoding. Requires filename. Examples: <example><!doctype html><html><body><h1>Report</h1></body></html></example> or <example># Notes Hello</example>.",
+        "type": "string",
+        "maxLength": 204800
+      },
+      "source_url": {
+        "description": "A direct, publicly reachable HTTPS URL from which Notion can download the file within one minute. Notion makes a metadata-only HEAD request when supported, then a GET. Redirects, private network addresses, custom request headers, and cookies are not supported. Downloads are limited to 5 MiB for free workspaces and 50 MiB for paid workspaces. Requires filename. Example: <example>https://storage....",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192
+      },
+      "source_file_id": {
+        "description": "The ID of a file upload this exact integration already created. Use create_file_upload when available; otherwise run ntn files create or use the Notion File Upload API with this integration's token. Its status must be uploaded. An upload created with a different token is not visible. Example: <example>1e2f3a4b-5c6d-7e8f-9a0b-1c2d3e4f5a6b</example>.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 36
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

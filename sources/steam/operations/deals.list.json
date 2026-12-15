@@ -1,0 +1,155 @@
+{
+  "effect": "read",
+  "id": "deals.list",
+  "title": "Deals now",
+  "description": "The games Steam's store puts under its specials now, as the store orders them (about ten). Each has its number, name, wide cover, price now and before in the currency of the country's store (cents made whole, as in 19.59), that currency's code, and the discount in percent. From the store's featured categories, without a key. Without a country, Steam picks the store by your internet address.",
+  "sends": "The country, when given, goes to Steam (store.steampowered.com), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "The country whose store and prices to read, in two capital letters (ISO 3166-1), such as NL, DE or US.",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "At most this many games."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "description": "The game's number on Steam, as app.details takes it.",
+              "pattern": "^[0-9]{1,10}$"
+            },
+            "name": {
+              "type": "string",
+              "description": "The game's name."
+            },
+            "cover": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The game's wide cover (460 by 215), from Steam's picture servers. As a picture's id the app shows; null when there is none."
+            },
+            "price": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The price now, in the currency's whole units: 19.59."
+            },
+            "before": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The price before the discount, in the currency's whole units."
+            },
+            "currency": {
+              "type": "string",
+              "description": "The currency's code: EUR, USD."
+            },
+            "discount": {
+              "type": "number",
+              "description": "The discount in percent: 20."
+            }
+          },
+          "required": [
+            "app",
+            "name",
+            "cover",
+            "price",
+            "before",
+            "currency",
+            "discount"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/featuredcategories",
+      "query": {
+        "cc": "{input.country}",
+        "l": "english"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "path": "specials.items",
+          "each": {
+            "app": {
+              "path": "id",
+              "type": "text"
+            },
+            "name": {
+              "path": "name",
+              "type": "text"
+            },
+            "cover": {
+              "path": "header_image",
+              "type": "picture",
+              "default": null
+            },
+            "price": {
+              "path": "final_price",
+              "type": "number",
+              "divide": 100,
+              "decimals": 2,
+              "default": null
+            },
+            "before": {
+              "path": "original_price",
+              "type": "number",
+              "divide": 100,
+              "decimals": 2,
+              "default": null
+            },
+            "currency": {
+              "path": "currency",
+              "type": "text",
+              "default": ""
+            },
+            "discount": {
+              "path": "discount_percent",
+              "type": "number",
+              "default": 0
+            }
+          }
+        }
+      },
+      "as": "deals"
+    }
+  ],
+  "returns": "deals",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "country": "NL",
+      "limit": 5
+    }
+  }
+}

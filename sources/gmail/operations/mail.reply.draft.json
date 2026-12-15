@@ -1,0 +1,151 @@
+{
+  "id": "mail.reply.draft",
+  "title": "Reply as a draft",
+  "description": "Writes a reply to the latest mail of one conversation as a draft and sends nothing. The draft is addressed to the address you give, which is whom Gmail's Reply sends it to (the last person who wrote, not you), and stays in the conversation and in your drafts for you to read, change and send yourself. It waits for your approval first. Via browser the engine checks who the reply would go to and your text on the page, your text stands above the quoted mail, and opening the conversation marks it read.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{6,32}$",
+        "description": "The conversation's id, as inbox.list, search.list or sent.list gives it."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The conversation's subject, exactly as the list gives it."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "description": "The sender's address, the fromAddress of inbox.list or search.list."
+      },
+      "to": {
+        "type": "string",
+        "minLength": 3,
+        "pattern": "^[^\\s,<>]+@[^\\s,<>]+$",
+        "description": "The address Gmail's Reply goes to, the last person in the conversation who is not you."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "The mail's text, plain text with line breaks. Your Gmail signature stays below it."
+      }
+    },
+    "required": [
+      "id",
+      "subject",
+      "fromAddress",
+      "to",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#all/{input.id}"
+    },
+    {
+      "wait": "div[role='main'] span.ams.bkH"
+    },
+    {
+      "click": "div[role='main'] span.ams.bkH"
+    },
+    {
+      "wait": "div[role='main'] div[role='textbox'][contenteditable='true']"
+    },
+    {
+      "fill": "div[role='main'] div[role='textbox'][contenteditable='true'] > div:first-child, div[role='main'] div[role='textbox'][contenteditable='true']:not(:has(> div))",
+      "value": "{input.text}"
+    },
+    {
+      "click": "div[role='main'] .Ha",
+      "acts": true
+    },
+    {
+      "wait": "div[role='main'] h2.hP[data-legacy-thread-id='{input.id}']"
+    },
+    {
+      "extract": {
+        "id": {
+          "page": "div[role='main'] h2.hP[data-legacy-thread-id='{input.id}']",
+          "get": "@data-legacy-thread-id"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "div[role='main'] h2.hP[data-legacy-thread-id='{input.id}']",
+      "input": "subject"
+    },
+    {
+      "selector": "div[role='main'] div[role='list'] > div[role='listitem']:first-child span.gD",
+      "get": "@email",
+      "input": "fromAddress"
+    },
+    {
+      "selector": "div[role='main'] div.oL.aDm",
+      "entries": "span[email]",
+      "get": "@email",
+      "input": "to"
+    },
+    {
+      "selector": "div[role='main'] div[role='textbox'][contenteditable='true']",
+      "without": ".gmail_signature, .gmail_signature_prefix, .gmail_quote",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "search.list",
+    "input": {
+      "query": "in:drafts subject:\"{input.subject}\"",
+      "limit": 100
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "receipt": "id"
+      },
+      {
+        "row": "snippet",
+        "input": "text"
+      }
+    ]
+  },
+  "mcp": {
+    "before": {
+      "tool": "get_thread",
+      "args": { "threadId": "{input.id}", "messageFormat": "MINIMAL" },
+      "extract": "structured",
+      "map": { "latest": { "path": "messages.-1.id" } }
+    },
+    "tool": "create_draft",
+    "args": {
+      "replyToMessageId": "{before.latest}",
+      "to": ["{input.to}"],
+      "subject": "{input.subject}",
+      "body": "{input.text}",
+      "includeSignature": true
+    },
+    "extract": "structured",
+    "map": { "id": { "path": "threadId" } }
+  }
+}

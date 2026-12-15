@@ -1,0 +1,110 @@
+{
+  "id": "votes.agenda",
+  "title": "What the Kamer votes on, today and this week",
+  "description": "What the Tweede Kamer has on its voting agenda from today to a week on, soonest first. Each item (a bill, or the motions of a debate) comes with when the votes start and their state (Gepland, Uitgevoerd, Verplaatst). The items are as the agenda names them, before the votes. How each party voted comes later with the decisions. From the Tweede Kamer's open data.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks the Tweede Kamer's open data service (gegevensmagazijn.tweedekamer.nl), which sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 50,
+        "description": "At most this many items. Fifty unless given."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "type": "string",
+              "description": "What is voted on, as the agenda names it."
+            },
+            "order": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Its place on that day's voting list, from 1."
+            },
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the votes start."
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The state of the votes, as the Kamer writes it: Gepland, Uitgevoerd, Verplaatst or Geannuleerd."
+            }
+          },
+          "required": [
+            "subject",
+            "order",
+            "start",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/OData/v4/2.0/Agendapunt",
+      "query": {
+        "$filter": "Verwijderd eq false and Activiteit/Verwijderd eq false and Activiteit/Soort eq 'Stemmingen' and Activiteit/Aanvangstijd ge {days.0.start} and Activiteit/Aanvangstijd le {days.7.end}",
+        "$orderby": "Activiteit/Aanvangstijd asc,Volgorde asc",
+        "$top": "50",
+        "$select": "Onderwerp,Volgorde",
+        "$expand": "Activiteit($select=Aanvangstijd,Status)"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "path": "value",
+          "each": {
+            "subject": {
+              "path": "Onderwerp",
+              "type": "text"
+            },
+            "order": {
+              "path": "Volgorde",
+              "type": "number",
+              "default": null
+            },
+            "start": {
+              "path": "Activiteit.Aanvangstijd",
+              "type": "date"
+            },
+            "status": {
+              "path": "Activiteit.Status",
+              "type": "text",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "votes"
+    }
+  ],
+  "returns": "votes",
+  "limit": "{input.limit}"
+}

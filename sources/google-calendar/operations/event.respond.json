@@ -1,0 +1,36 @@
+{
+  "id": "event.respond",
+  "title": "Respond to an invitation",
+  "description": "Updates your RSVP status on a Google Calendar invitation and notifies the organizer.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "respond_to_event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "eventId": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "The event's ID." },
+      "responseStatus": { "enum": ["accepted", "tentative", "declined"], "description": "Your answer to the invitation." },
+      "calendarId": { "type": "string", "minLength": 1, "maxLength": 320, "description": "Calendar ID (email address). Primary calendar when left out." },
+      "responseComment": { "type": "string", "maxLength": 500, "description": "Optional note sent with your answer." },
+      "notificationLevel": { "enum": ["NONE", "EXTERNAL_ONLY", "ALL"] }
+    },
+    "required": ["eventId", "responseStatus"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": ["string", "null"] },
+      "title": { "type": ["string", "null"] },
+      "status": { "type": ["string", "null"] }
+    },
+    "required": ["id", "title", "status"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text", "default": null },
+    "title": { "path": "summary", "type": "text", "default": null },
+    "status": { "path": "status", "type": "text", "default": null }
+  }
+}

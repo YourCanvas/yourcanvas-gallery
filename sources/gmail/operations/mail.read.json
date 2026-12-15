@@ -1,0 +1,119 @@
+{
+  "id": "mail.read",
+  "title": "Mark a mail as read",
+  "description": "Marks one conversation as read. Via browser only an unread conversation can be marked as read, and for a read one the action fails. It waits for your approval first. Via browser the engine finds the mail with Gmail's search and checks its subject and sender on the page before it clicks, and a mail whose subject holds a double quote is not found.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{6,32}$",
+        "description": "The conversation's id, as inbox.list or search.list gives it."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The conversation's subject, exactly as inbox.list or search.list gives it."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "The sender's address, exactly as inbox.list or search.list gives it (fromAddress)."
+      }
+    },
+    "required": [
+      "id",
+      "subject",
+      "fromAddress"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "unread": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "unread"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#search/in%3Aanywhere%20from%3A{input.fromAddress}%20subject%3A%22{input.subject}%22"
+    },
+    {
+      "wait": "div[role='main'] tr.zA:has(span[data-legacy-thread-id='{input.id}'])"
+    },
+    {
+      "click": "div[role='main'] tr.zA:has(span[data-legacy-thread-id='{input.id}']) td.oZ-x3 div[role='checkbox']"
+    },
+    {
+      "click": "div[role='main'] div[gh='mtb'] div[act='1'][role='button']",
+      "acts": true
+    },
+    {
+      "wait": "div[role='main'] tr.zA.yO:has(span[data-legacy-thread-id='{input.id}'])"
+    },
+    {
+      "extract": {
+        "id": {
+          "page": "div[role='main'] tr.zA:has(span[data-legacy-thread-id='{input.id}']) span.bog [data-legacy-thread-id]",
+          "get": "@data-legacy-thread-id"
+        },
+        "unread": {
+          "page": "div[role='main'] tr.zA.zE:has(span[data-legacy-thread-id='{input.id}'])",
+          "get": "exists"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "div[role='main'] tr.zA.x7:has(span[data-legacy-thread-id='{input.id}']):has(span[email='{input.fromAddress}']) span.bog",
+      "input": "subject"
+    },
+    {
+      "selector": "div[role='main'] tr.zA.x7 span.bog",
+      "input": "subject"
+    }
+  ],
+  "confirm": {
+    "operation": "search.list",
+    "input": {
+      "query": "in:anywhere from:{input.fromAddress} subject:\"{input.subject}\"",
+      "limit": 100
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "receipt": "id"
+      },
+      {
+        "row": "unread",
+        "receipt": "unread"
+      }
+    ]
+  },
+  "mcp": {
+    "tool": "unlabel_thread",
+    "args": { "threadId": "{input.id}", "labelIds": ["UNREAD"] },
+    "extract": "answer",
+    "map": { "id": { "default": null }, "unread": { "default": false } }
+  }
+}

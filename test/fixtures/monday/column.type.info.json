@@ -1,0 +1,210 @@
+{
+  "message": "Column type schema for status",
+  "data": {
+    "schema": {
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "object",
+            "description": "Column specific settings",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "The type of managed column (status)"
+              },
+              "labels": {
+                "type": "array",
+                "maxItems": 40,
+                "description": "Array of status labels",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        101,
+                        102,
+                        103,
+                        104,
+                        105,
+                        106,
+                        107,
+                        108,
+                        109,
+                        110,
+                        151,
+                        152,
+                        153,
+                        154,
+                        155,
+                        156,
+                        157,
+                        158,
+                        159,
+                        160
+                      ],
+                      "description": "The unique identifier for the label (must be a valid StatusColumnColors numeric value)"
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 30,
+                      "description": "The display text for the label"
+                    },
+                    "color": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "working_orange",
+                            "done_green",
+                            "stuck_red",
+                            "dark_blue",
+                            "purple",
+                            "explosive",
+                            "grass_green",
+                            "bright_blue",
+                            "saladish",
+                            "egg_yolk",
+                            "blackish",
+                            "dark_red",
+                            "sofia_pink",
+                            "lipstick",
+                            "dark_purple",
+                            "bright_green",
+                            "chili_blue",
+                            "american_gray",
+                            "brown",
+                            "dark_orange",
+                            "sunset",
+                            "bubble",
+                            "peach",
+                            "berry",
+                            "winter",
+                            "river",
+                            "navy",
+                            "aquamarine",
+                            "indigo",
+                            "dark_indigo",
+                            "pecan",
+                            "lavender",
+                            "royal",
+                            "steel",
+                            "orchid",
+                            "lilac",
+                            "tan",
+                            "sky",
+                            "coffee",
+                            "teal"
+                          ],
+                          "description": "The color name from StatusColumnColors enum"
+                        },
+                        {
+                          "type": "integer",
+                          "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            101,
+                            102,
+                            103,
+                            104,
+                            105,
+                            106,
+                            107,
+                            108,
+                            109,
+                            110,
+                            151,
+                            152,
+                            153,
+                            154,
+                            155,
+                            156,
+                            157,
+                            158,
+                            159,
+                            160
+                          ],
+                          "description": "The color value from StatusColumnColors enum"
+                        }
+                      ],
+                      "description": "The color name or value from StatusColumnColors enum"
+                    },
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 39,
+                      "description": "The display order of the label"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Optional description of the label"
+                    },
+                    "is_deactivated": {
+                      "type": "boolean",
+                      "description": "Whether the label is deactivated"
+                    },
+                    "is_done": {
+                      "type": "boolean",
+                      "description": "Whether the label represents a done state"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "color",
+                    "index"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "labels"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "url": "https://developer.monday.com/api-reference"
+}

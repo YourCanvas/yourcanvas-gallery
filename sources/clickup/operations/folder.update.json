@@ -1,0 +1,36 @@
+{
+  "id": "folder.update",
+  "title": "Rename a folder",
+  "description": "Renames an existing ClickUp folder.",
+  "effect": "action",
+  "tool": "clickup_update_folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "folder_id": {
+        "type": "string",
+        "description": "ID of the folder to update.",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "New name for the folder.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "folder_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

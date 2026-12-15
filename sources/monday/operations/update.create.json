@@ -1,0 +1,40 @@
+{
+  "id": "update.create",
+  "title": "Post an update",
+  "description": "Posts a comment or reply on a monday.com item.",
+  "effect": "action",
+  "tool": "create_update",
+  "input": {
+    "type": "object",
+    "properties": {
+      "itemId": {
+        "type": "number",
+        "description": "The id of the item to which the update will be added"
+      },
+      "body": {
+        "type": "string",
+        "description": "The update text to be created. Do not use @ to mention users, use the mentionsList field instead. use html tags to format the text, dont use markdown.",
+        "maxLength": 16384
+      },
+      "mentionsList": {
+        "type": "string",
+        "description": "Optional JSON array of mentions in the format - [{\"id\" - \"123\", \"type\" - \"User\"}, {\"id\" - \"456\", \"type\" - \"Team\"}]. Valid types are - User, Team, Board, Project. To mention an AI agent, use type User with the agent's user id from list_users_and_teams. Type Agent adds no mention",
+        "maxLength": 16384
+      },
+      "parentId": {
+        "type": "number",
+        "description": "The ID of the update to reply to. Use this parameter when you want to reply on an existing update leave it empty if you want to create a new update. Replies cannot be nested - if this is the ID of a reply, the reply is posted on its parent update instead."
+      }
+    },
+    "required": [
+      "itemId",
+      "body"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,78 @@
+{
+  "id": "milestones",
+  "title": "Project milestones",
+  "description": "Lists milestones in a Linear project.",
+  "effect": "read",
+  "tool": "list_milestones",
+  "input": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string",
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "project"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "milestones": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "progress": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sortOrder": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "targetDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "milestones"
+    ]
+  },
+  "extract": "text-json"
+}

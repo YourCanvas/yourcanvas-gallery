@@ -1,0 +1,27 @@
+{
+  "id": "profile.get",
+  "title": "See your own name and email",
+  "description": "Your own Google account's name and email address.",
+  "effect": "read",
+  "tool": "get_user_profile",
+  "args": {},
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string" },
+      "email": { "type": "string" }
+    },
+    "required": ["name", "email"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "name": { "path": "name", "type": "text", "default": "" },
+    "email": { "path": "emailAddress", "type": "text", "default": "" }
+  }
+}

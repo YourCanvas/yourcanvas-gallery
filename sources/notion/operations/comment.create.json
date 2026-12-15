@@ -1,0 +1,468 @@
+{
+  "id": "comment.create",
+  "title": "Add a comment",
+  "description": "Adds a comment or reply on a Notion page.",
+  "effect": "action",
+  "tool": "notion-create-comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "description": "The page ID, with or without dashes, or a Notion page URL.",
+        "maxLength": 16384
+      },
+      "reply_to_comment_id": {
+        "description": "The ID of the comment to reply to.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "discussion_id": {
+        "description": "The ID or URL of an existing discussion to reply to (e.g., discussion://pageId/blockId/discussionId).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "selection_with_ellipsis": {
+        "description": "Unique content snippet: ~10 characters from each end, joined by \"...\". A match within one block's text gets an inline comment on that text; otherwise, comment on the block where the match starts. No match returns an error.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "rich_text": {
+        "description": "An array of rich text objects that represent the content of the comment. Provide exactly one of rich_text or markdown.",
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "allOf": [
+            {
+              "type": "object",
+              "properties": {
+                "annotations": {
+                  "description": "All rich text objects contain an annotations object that sets the styling for the rich text.",
+                  "type": "object",
+                  "properties": {
+                    "bold": {
+                      "description": "Whether the text is formatted as bold.",
+                      "type": "boolean"
+                    },
+                    "italic": {
+                      "description": "Whether the text is formatted as italic.",
+                      "type": "boolean"
+                    },
+                    "strikethrough": {
+                      "description": "Whether the text is formatted with a strikethrough.",
+                      "type": "boolean"
+                    },
+                    "underline": {
+                      "description": "Whether the text is formatted with an underline.",
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "description": "Whether the text is formatted as code.",
+                      "type": "boolean"
+                    },
+                    "color": {
+                      "description": "The color of the text.",
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "additionalProperties": {}
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "description": "Always text",
+                      "type": "string",
+                      "enum": [
+                        "text"
+                      ]
+                    },
+                    "text": {
+                      "type": "object",
+                      "properties": {
+                        "content": {
+                          "type": "string",
+                          "maxLength": 2000,
+                          "description": "The actual text content of the text."
+                        },
+                        "link": {
+                          "description": "An object with information about any inline link in this text, if included.",
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "description": "The URL of the link.",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "url"
+                              ],
+                              "additionalProperties": {}
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "content"
+                      ],
+                      "additionalProperties": false,
+                      "description": "If a rich text object's type value is text, then the corresponding text field contains an object including the text content and any inline link."
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "description": "Always mention",
+                      "type": "string",
+                      "enum": [
+                        "mention"
+                      ]
+                    },
+                    "mention": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "description": "Always user",
+                              "type": "string",
+                              "enum": [
+                                "user"
+                              ]
+                            },
+                            "user": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the user.",
+                                  "maxLength": 16384
+                                },
+                                "object": {
+                                  "description": "The user object type name.",
+                                  "type": "string",
+                                  "enum": [
+                                    "user"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": {},
+                              "description": "Details of the user mention."
+                            }
+                          },
+                          "required": [
+                            "user"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "description": "Always date",
+                              "type": "string",
+                              "enum": [
+                                "date"
+                              ]
+                            },
+                            "date": {
+                              "type": "object",
+                              "properties": {
+                                "start": {
+                                  "type": "string",
+                                  "format": "date",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                  "description": "The start date of the date object."
+                                },
+                                "end": {
+                                  "description": "The end date of the date object, if any.",
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "format": "date",
+                                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "time_zone": {
+                                  "description": "The time zone of the date object, if any. E.g. America/Los_Angeles, Europe/London, etc.",
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 16384
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "start"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Details of the date mention."
+                            }
+                          },
+                          "required": [
+                            "date"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "description": "Always page",
+                              "type": "string",
+                              "enum": [
+                                "page"
+                              ]
+                            },
+                            "page": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the page in the mention.",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": {},
+                              "description": "Details of the page mention."
+                            }
+                          },
+                          "required": [
+                            "page"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "description": "Always database",
+                              "type": "string",
+                              "enum": [
+                                "database"
+                              ]
+                            },
+                            "database": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the database in the mention.",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": {},
+                              "description": "Details of the database mention."
+                            }
+                          },
+                          "required": [
+                            "database"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "description": "Always template_mention",
+                              "type": "string",
+                              "enum": [
+                                "template_mention"
+                              ]
+                            },
+                            "template_mention": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "description": "Always template_mention_date",
+                                      "type": "string",
+                                      "enum": [
+                                        "template_mention_date"
+                                      ]
+                                    },
+                                    "template_mention_date": {
+                                      "type": "string",
+                                      "enum": [
+                                        "today",
+                                        "now"
+                                      ],
+                                      "description": "The date of the template mention."
+                                    }
+                                  },
+                                  "required": [
+                                    "template_mention_date"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "description": "Always template_mention_user",
+                                      "type": "string",
+                                      "enum": [
+                                        "template_mention_user"
+                                      ]
+                                    },
+                                    "template_mention_user": {
+                                      "type": "string",
+                                      "enum": [
+                                        "me"
+                                      ],
+                                      "description": "The user of the template mention."
+                                    }
+                                  },
+                                  "required": [
+                                    "template_mention_user"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ],
+                              "description": "Details of the template mention."
+                            }
+                          },
+                          "required": [
+                            "template_mention"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "description": "Always custom_emoji",
+                              "type": "string",
+                              "enum": [
+                                "custom_emoji"
+                              ]
+                            },
+                            "custom_emoji": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "The ID of the custom emoji.",
+                                  "maxLength": 16384
+                                },
+                                "name": {
+                                  "description": "The name of the custom emoji.",
+                                  "type": "string",
+                                  "maxLength": 16384
+                                },
+                                "url": {
+                                  "description": "The URL of the custom emoji.",
+                                  "type": "string",
+                                  "maxLength": 16384
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": {},
+                              "description": "Details of the custom emoji mention."
+                            }
+                          },
+                          "required": [
+                            "custom_emoji"
+                          ],
+                          "additionalProperties": {}
+                        }
+                      ],
+                      "description": "Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types @ followed by the name of the reference."
+                    }
+                  },
+                  "required": [
+                    "mention"
+                  ],
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "description": "Always equation",
+                      "type": "string",
+                      "enum": [
+                        "equation"
+                      ]
+                    },
+                    "equation": {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string",
+                          "description": "A KaTeX compatible string.",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "expression"
+                      ],
+                      "additionalProperties": {},
+                      "description": "Notion supports inline LaTeX equations as rich text objects with a type value of equation."
+                    }
+                  },
+                  "required": [
+                    "equation"
+                  ],
+                  "additionalProperties": {}
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "markdown": {
+        "description": "The content of the comment as a Markdown string. Provide exactly one of markdown or rich_text. For exact syntax, read the MCP resource notion://docs/notion-flavored-markdown-spec through your MCP client's resource-reading interface, or call the Notion \"fetch\" tool with this URI if your client does not support reading MCP resources. Only Notion can read this URI. Use only the Rich text types and...",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "page_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

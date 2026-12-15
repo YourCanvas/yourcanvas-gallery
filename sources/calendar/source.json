@@ -1,0 +1,23 @@
+{
+  "id": "calendar",
+  "name": "Calendar",
+  "about": "Events from a calendar you share by link, from Google, Outlook or iCloud.",
+  "via": "iCal",
+  "category": "tools",
+  "kind": "open",
+  "settings": {
+    "type": "object",
+    "properties": {
+      "calendar": {
+        "type": "string",
+        "format": "address",
+        "writeOnly": true,
+        "description": "The calendar's private address in iCal format, as Outlook, Google Calendar or iCloud gives it, or a school's or a club's. Anyone with it can read the calendar, so it stays on your machine."
+      }
+    },
+    "required": ["calendar"],
+    "additionalProperties": false
+  },
+  "operationOrigins": ["{settings.calendar}"],
+  "pacing": { "minRefetchMs": 900000 }
+}

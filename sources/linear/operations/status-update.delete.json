@@ -1,0 +1,35 @@
+{
+  "id": "status-update.delete",
+  "title": "Delete a status update",
+  "description": "Archives a project or initiative status update.",
+  "effect": "action",
+  "tool": "delete_status_update",
+  "input": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "project",
+          "initiative"
+        ],
+        "description": "Type of status update"
+      },
+      "id": {
+        "type": "string",
+        "description": "Update ID from get_status_updates results (statusUpdates[].id) or save_status_update's id; type must match the update",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "type",
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

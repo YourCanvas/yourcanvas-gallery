@@ -1,0 +1,106 @@
+{
+  "id": "releases",
+  "title": "Releases",
+  "description": "Lists releases in your workspace.",
+  "effect": "read",
+  "tool": "list_releases",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "query": {
+        "description": "Search release name or version",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "pipeline": {
+        "description": "Release pipeline ID, slug, or exact name",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "stage": {
+        "description": "Release stage ID or exact name",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "stageType": {
+        "description": "Filter by stage lifecycle type",
+        "type": "string",
+        "enum": [
+          "planned",
+          "started",
+          "completed",
+          "canceled"
+        ]
+      },
+      "version": {
+        "description": "Exact version match",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "hasReleaseNotes": {
+        "description": "Filter to releases that do (true) or do not (false) have release notes",
+        "type": "boolean"
+      },
+      "includeReleaseNotes": {
+        "default": false,
+        "description": "Include associated release notes",
+        "type": "boolean"
+      },
+      "createdAt": {
+        "description": "Created after: ISO-8601 date/duration (e.g., -P1D)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "updatedAt": {
+        "description": "Updated after: ISO-8601 date/duration (e.g., -P1D)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "includeArchived": {
+        "default": false,
+        "description": "Include archived items",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "releases": {
+        "type": "array",
+        "items": {}
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "releases"
+    ]
+  },
+  "extract": "text-json"
+}

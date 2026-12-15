@@ -1,0 +1,64 @@
+{
+  "id": "display.chart",
+  "title": "Chart display data",
+  "description": "Prepares chart display data from monday.com numbers.",
+  "effect": "read",
+  "tool": "show-chart",
+  "input": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name/label of the data point. Displayed in legend for pie charts, on axis for bar charts.",
+              "maxLength": 16384
+            },
+            "y": {
+              "type": "number",
+              "description": "The numeric value of the data point."
+            },
+            "color": {
+              "type": "string",
+              "description": "Optional color for the data point. Accepts any valid CSS color value (hex, rgb, color name). If not provided, chart will use default color scheme.",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "name",
+            "y"
+          ],
+          "additionalProperties": false,
+          "description": "A single data point representing a named value. MUST include both name and y properties. Optionally include color property. Used for all chart types."
+        },
+        "minItems": 1,
+        "description": "Array of data points. Each point must have 'name' (label) and 'y' (value) properties, with optional 'color' property."
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "pie",
+          "bar"
+        ],
+        "description": "Chart type to render - \"pie\" (circular chart with segments) or \"bar\" (horizontal bars)."
+      },
+      "title": {
+        "type": "string",
+        "description": "Optional title text to display above the chart. Leave empty or omit for no title.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "data",
+      "type"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

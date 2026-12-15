@@ -1,0 +1,11 @@
+{
+  "name": "Luchtkwaliteit",
+  "about": "Hoe schoon de lucht is waar je bent in Nederland, uur voor uur.",
+  "via": "open data van Luchtmeetnet",
+  "operations": {
+    "index.hours": {
+      "title": "Luchtkwaliteit bij jou in de buurt, per uur",
+      "sends": "Je coördinaten, afgekapt op drie decimalen (zo'n honderd meter), gaan naar Luchtmeetnet (api.luchtmeetnet.nl), dat ze samen met je internetadres ziet."
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "about": "Verbindt je assistent met je Trello-borden, -lijsten en -kaarten.",
+  "note": "Bij het koppelen van Trello kies je welke werkruimte het mag zien.",
+  "operations": {
+    "board": {
+      "title": "Een bord"
+    },
+    "board.activity": {
+      "title": "Wat er op een bord gebeurde"
+    },
+    "board.create": {
+      "title": "Een bord toevoegen"
+    },
+    "board.fields": {
+      "title": "De eigen velden van een bord"
+    },
+    "board.labels": {
+      "title": "De labels van een bord"
+    },
+    "board.members": {
+      "title": "De leden van een bord"
+    },
+    "boards": {
+      "title": "Je borden"
+    },
+    "boards.workspace": {
+      "title": "De borden van een werkruimte"
+    },
+    "card": {
+      "title": "Een kaart"
+    },
+    "card.activity": {
+      "title": "Wat er met een kaart gebeurde"
+    },
+    "card.archive": {
+      "title": "Een kaart archiveren"
+    },
+    "card.attachments": {
+      "title": "De bijlagen van een kaart"
+    },
+    "card.checklists": {
+      "title": "De checklists van een kaart"
+    },
+    "card.comment": {
+      "title": "Een reactie"
+    },
+    "card.comment.add": {
+      "title": "Reageren op een kaart"
+    },
+    "card.comment.edit": {
+      "title": "Een reactie wijzigen"
+    },
+    "card.comments": {
+      "title": "De reacties op een kaart"
+    },
+    "card.create": {
+      "title": "Een kaart toevoegen"
+    },
+    "card.done": {
+      "title": "Een kaart afvinken"
+    },
+    "card.fields": {
+      "title": "De eigen velden van een kaart"
+    },
+    "card.label.add": {
+      "title": "Een label op een kaart zetten"
+    },
+    "card.label.remove": {
+      "title": "Een label van een kaart halen"
+    },
+    "card.members": {
+      "title": "De leden op een kaart"
+    },
+    "card.move": {
+      "title": "Een kaart verplaatsen"
+    },
+    "card.update": {
+      "title": "Een kaart wijzigen"
+    },
+    "cards.board": {
+      "title": "De kaarten van een bord"
+    },
+    "cards.list": {
+      "title": "De kaarten van een lijst"
+    },
+    "checklist": {
+      "title": "Een checklist"
+    },
+    "checklist.create": {
+      "title": "Een checklist toevoegen"
+    },
+    "checklist.item.add": {
+      "title": "Een checklistitem toevoegen"
+    },
+    "checklist.item.update": {
+      "title": "Een checklistitem afvinken of wijzigen"
+    },
+    "checklist.update": {
+      "title": "Een checklist wijzigen"
+    },
+    "inbox": {
+      "title": "Je Inbox"
+    },
+    "inbox.card.archive": {
+      "title": "Een Inbox-kaart archiveren"
+    },
+    "inbox.card.create": {
+      "title": "Een Inbox-kaart toevoegen"
+    },
+    "inbox.card.move": {
+      "title": "Een Inbox-kaart naar een bord verplaatsen"
+    },
+    "inbox.card.update": {
+      "title": "Een Inbox-kaart wijzigen"
+    },
+    "inbox.cards": {
+      "title": "De kaarten in je Inbox"
+    },
+    "list": {
+      "title": "Een lijst"
+    },
+    "list.activity": {
+      "title": "Wat er in een lijst gebeurde"
+    },
+    "list.archive": {
+      "title": "Een lijst archiveren"
+    },
+    "list.create": {
+      "title": "Een lijst toevoegen"
+    },
+    "list.move": {
+      "title": "Een lijst verplaatsen"
+    },
+    "list.rename": {
+      "title": "Een lijst hernoemen"
+    },
+    "lists": {
+      "title": "De lijsten van een bord"
+    },
+    "me": {
+      "title": "Jij op Trello"
+    },
+    "member": {
+      "title": "Een Trello-lid"
+    },
+    "planner": {
+      "title": "Je planner"
+    },
+    "planner.card.link": {
+      "title": "Een kaart aan een afspraak koppelen"
+    },
+    "planner.card.unlink": {
+      "title": "Een kaart van een afspraak loskoppelen"
+    },
+    "planner.event": {
+      "title": "Een afspraak"
+    },
+    "planner.event.create": {
+      "title": "Een afspraak toevoegen"
+    },
+    "planner.events": {
+      "title": "Afspraken in je agenda"
+    },
+    "search.boards": {
+      "title": "Borden zoeken"
+    },
+    "search.cards": {
+      "title": "Kaarten zoeken"
+    },
+    "workspace": {
+      "title": "Een werkruimte"
+    },
+    "workspace.members": {
+      "title": "De leden van een werkruimte"
+    },
+    "workspaces": {
+      "title": "Je werkruimtes"
+    }
+  }
+}

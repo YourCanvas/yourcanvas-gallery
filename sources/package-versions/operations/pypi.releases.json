@@ -1,0 +1,111 @@
+{
+  "id": "pypi.releases",
+  "title": "A PyPI project's releases",
+  "description": "A Python project's releases on PyPI, newest first, each with its version, when it came out and its page. Pre-releases (such as 2.0rc1) are included. PyPI's feed holds the last 40 or so.",
+  "effect": "read",
+  "sends": "The project name you pick goes to PyPI (pypi.org), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string",
+        "maxLength": 100,
+        "pattern": "^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$",
+        "description": "The project's name as on PyPI, such as requests or django."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 20,
+        "description": "How many releases at most, newest first. 1 gives the newest alone."
+      }
+    },
+    "required": [
+      "project"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "releases": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "description": "The version, such as 2.34.2."
+            },
+            "published": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When it came out.",
+              "format": "date-time"
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Its page on PyPI.",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "version",
+            "published",
+            "link"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The releases, newest first."
+      }
+    },
+    "required": [
+      "releases"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "https://pypi.org/rss/project/{input.project}/releases.xml",
+      "body": "feed"
+    },
+    {
+      "extract": {
+        "releases": {
+          "path": "items",
+          "each": {
+            "version": {
+              "path": "title",
+              "type": "text"
+            },
+            "published": {
+              "path": "published",
+              "type": "date",
+              "default": null
+            },
+            "link": {
+              "path": "link",
+              "type": "url",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "project"
+    }
+  ],
+  "returns": "project",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "project": "requests",
+      "limit": 5
+    }
+  }
+}

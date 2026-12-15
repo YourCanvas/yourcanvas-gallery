@@ -1,0 +1,35 @@
+{
+  "id": "stripe",
+  "name": "Stripe",
+  "kind": "mcp",
+  "category": "money",
+  "site": "https://stripe.com",
+  "about": "Connects your assistant to your Stripe payments, invoices and subscriptions.",
+  "note": "Choose one account or one sandbox when you connect. Stripe asks you to connect again every 14 days.",
+  "mcp": {
+    "url": "https://mcp.stripe.com",
+    "tools": {
+      "list_available_accounts_or_orgs": "read",
+      "manage_stripe_accounts": "write",
+      "search_stripe_documentation": "read",
+      "stripe_api_details": "read",
+      "stripe_api_read": "read",
+      "stripe_api_search": "read",
+      "stripe_implementation_planner": "read",
+      "stripe_search": "read",
+      "atlas_company_formation": "write",
+      "send_stripe_feedback": "write",
+      "stripe_analytics": "write",
+      "stripe_api_write": "write"
+    },
+    "context": {
+      "tool": "list_available_accounts_or_orgs",
+      "extract": "structured",
+      "list": "accounts",
+      "take": [
+        "stripe_context",
+        "livemode"
+      ]
+    }
+  }
+}

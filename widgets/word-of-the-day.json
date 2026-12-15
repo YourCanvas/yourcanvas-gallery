@@ -1,0 +1,252 @@
+{
+  "format": 6,
+  "id": "word-of-the-day",
+  "version": 1,
+  "group": "follow",
+  "wall": "lake-mcdonald",
+  "name": "Word of the day",
+  "line": "Today's word and its meaning from any word-of-the-day RSS feed, such as Merriam-Webster. Open it to read recent words. Every morning.",
+  "taskName": "Word of the day from {feed.host}",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "Word of the day feed (RSS)",
+      "sample": {
+        "value": "https://www.merriam-webster.com/wotd/feed/rss2"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "words",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 20
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Word of the day",
+    "sub": "{feed.host}",
+    "view": {
+      "type": "col",
+      "gap": "xs",
+      "tap": "open",
+      "children": [
+        {
+          "type": "text",
+          "role": "body",
+          "tone": "off",
+          "value": "No word in the feed yet",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "words",
+                "path": "items"
+              }
+            },
+            "is": {
+              "equals": 0
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "kicker",
+          "lines": 1,
+          "value": {
+            "$from": "words",
+            "path": "items",
+            "first": "published",
+            "as": "time"
+          },
+          "slot": "Date",
+          "priority": "low",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "words",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "head",
+          "lines": 1,
+          "tone": "hi",
+          "key": "text",
+          "value": {
+            "$from": "words",
+            "path": "items",
+            "first": "title"
+          },
+          "when": {
+            "on": {
+              "count": {
+                "$from": "words",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "body",
+          "lines": 4,
+          "grow": true,
+          "slot": "Meaning",
+          "value": {
+            "$from": "words",
+            "path": "items",
+            "first": "summary"
+          },
+          "when": {
+            "on": {
+              "count": {
+                "$from": "words",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "words",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No word in the feed yet",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "head",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "$item": "title"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "published",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 5,
+              "value": {
+                "$item": "summary"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "words": {
+      "items": [
+        {
+          "title": "beguile",
+          "published": "2026-12-07T05:00:00.000Z",
+          "link": "https://www.merriam-webster.com/word-of-the-day/beguile",
+          "summary": "To attract or interest someone deeply, or to charm in a way that draws their attention.",
+          "feed": "Word of the Day",
+          "host": "merriam-webster.com",
+          "author": null,
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "sonder",
+          "published": "2026-12-06T05:00:00.000Z",
+          "link": "https://www.merriam-webster.com/word-of-the-day/sonder",
+          "summary": "The realization that each random passerby is living a life as vivid and complex as your own.",
+          "feed": "Word of the Day",
+          "host": "merriam-webster.com",
+          "author": null,
+          "image": null,
+          "comments": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Woord van de dag",
+      "line": "Het woord van vandaag en de betekenis uit elke woord-van-de-dag-feed via RSS, zoals Merriam-Webster. Open hem voor recente woorden. Elke ochtend.",
+      "taskName": "Woord van de dag van {feed.host}",
+      "asks": {
+        "feed": {
+          "label": "Feed voor het woord van de dag (RSS)"
+        }
+      },
+      "tile": {
+        "label": "Woord van de dag",
+        "texts": {
+          "view.children.0.value": "Nog geen woord in de feed",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Nog geen woord in de feed"
+        }
+      }
+    }
+  }
+}

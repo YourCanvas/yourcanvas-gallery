@@ -1,0 +1,15 @@
+{
+  "id": "crypto-prices",
+  "name": "Crypto prices",
+  "about": "What Bitcoin and other coins cost now, and how they moved, without an account.",
+  "via": "Bitstamp's public prices",
+  "category": "money",
+  "kind": "open",
+  "operationOrigins": [
+    "https://www.bitstamp.net"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "pacing": {
+    "minRefetchMs": 300000
+  }
+}

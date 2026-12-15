@@ -1,0 +1,101 @@
+{
+  "id": "comic.latest",
+  "title": "The newest comic",
+  "description": "The newest xkcd comic by Randall Munroe, with its number, title, picture, hover text and the day it was posted. A new one comes out on Monday, Wednesday and Friday.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks xkcd.com for the newest comic and takes its picture from imgs.xkcd.com. Both see your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "number": {
+        "type": "integer",
+        "description": "The comic's number; its page is https://xkcd.com/<number>/."
+      },
+      "title": {
+        "type": "string",
+        "description": "The comic's title."
+      },
+      "alt": {
+        "type": "string",
+        "description": "The comic's hover text, the joke under the joke; empty when it has none."
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The comic itself, as a picture's id the app shows; null for an interactive comic without one picture."
+      },
+      "year": {
+        "type": "integer",
+        "description": "The year it was posted."
+      },
+      "month": {
+        "type": "integer",
+        "description": "The month it was posted, 1 to 12."
+      },
+      "day": {
+        "type": "integer",
+        "description": "The day of the month it was posted."
+      }
+    },
+    "required": [
+      "number",
+      "title",
+      "alt",
+      "image",
+      "year",
+      "month",
+      "day"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/info.0.json",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "number": {
+          "path": "num",
+          "type": "number"
+        },
+        "title": {
+          "path": "safe_title",
+          "type": "text"
+        },
+        "alt": {
+          "path": "alt",
+          "type": "text",
+          "default": ""
+        },
+        "image": {
+          "path": "img",
+          "type": "picture",
+          "default": null
+        },
+        "year": {
+          "path": "year",
+          "type": "number"
+        },
+        "month": {
+          "path": "month",
+          "type": "number"
+        },
+        "day": {
+          "path": "day",
+          "type": "number"
+        }
+      },
+      "as": "comic"
+    }
+  ],
+  "returns": "comic"
+}

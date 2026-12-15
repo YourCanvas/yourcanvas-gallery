@@ -1,0 +1,73 @@
+{
+  "id": "agent.tools.manage",
+  "title": "Manage agent tools",
+  "description": "Adds or removes integration tools on a monday.com platform agent.",
+  "effect": "action",
+  "tool": "manage_agent_tools",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "search",
+          "add"
+        ],
+        "description": "\"search\" — find integration tools by app name and/or keyword, plus the built-in capabilities (no agent_id needed). \"add\" — attach tools to an agent by block_ids and/or built_in keys."
+      },
+      "agent_id": {
+        "description": "Required for action:\"add\".",
+        "type": "string",
+        "pattern": "^\\d+$",
+        "maxLength": 16384
+      },
+      "app_name": {
+        "description": "Used with action:\"search\". Case-insensitive substring of the app name, e.g. \"gmail\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "query": {
+        "description": "Used with action:\"search\". Case-insensitive keyword matched against tool names and descriptions, e.g. \"sms\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "block_ids": {
+        "description": "Used with action:\"add\". block_id values returned by action:\"search\". Never guess or invent an id.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "built_in": {
+        "description": "Used with action:\"add\". Keys of built-in capabilities, listed under built_in_capabilities in action:\"search\".",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "notetaker",
+            "web_search",
+            "browser_agent",
+            "image_generation",
+            "kremer",
+            "bigbrain"
+          ]
+        }
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

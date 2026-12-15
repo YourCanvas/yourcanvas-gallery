@@ -1,0 +1,346 @@
+{
+  "id": "projects",
+  "title": "Projects",
+  "description": "Lists projects in your Linear workspace.",
+  "effect": "read",
+  "tool": "list_projects",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Max results (default 50, max 50)",
+        "type": "number",
+        "maximum": 50
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "customView": {
+        "description": "Saved view ID, URL, slug, or exact name. Use list_custom_views to discover views. Applies saved filters and scope; other filters narrow the results. Uses list ordering, not saved display settings",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "query": {
+        "description": "Search project name",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "state": {
+        "description": "State type, name, or ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "initiative": {
+        "description": "Initiative name, ID, identifier (e.g., I-123), or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "team": {
+        "description": "Team name or ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "includeSubTeams": {
+        "default": false,
+        "description": "Include results from the selected team and all descendants when team is set. Team ID filters already include descendants; this also expands name and key filters",
+        "type": "boolean"
+      },
+      "member": {
+        "description": "User ID, name, email, or \"me\"",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "label": {
+        "description": "Label name or ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "createdAt": {
+        "description": "Created after: ISO-8601 date/duration (e.g., -P1D)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "updatedAt": {
+        "description": "Updated after: ISO-8601 date/duration (e.g., -P1D)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "includeMilestones": {
+        "default": false,
+        "description": "Include milestones",
+        "type": "boolean"
+      },
+      "includeMembers": {
+        "default": false,
+        "description": "Include project members",
+        "type": "boolean"
+      },
+      "includeArchived": {
+        "default": false,
+        "description": "Include archived items",
+        "type": "boolean"
+      },
+      "fields": {
+        "description": "Fields to include in each result. Explicitly requested fields with no value return null. id is always included. Omit or pass an empty array for the default response.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "id",
+            "uuid",
+            "name",
+            "summary",
+            "description",
+            "url",
+            "trashed",
+            "createdAt",
+            "updatedAt",
+            "startedAt",
+            "completedAt",
+            "canceledAt",
+            "startDate",
+            "startDateResolution",
+            "targetDate",
+            "targetDateResolution",
+            "priority",
+            "sortOrder",
+            "labels",
+            "initiatives",
+            "lead",
+            "leadTeam",
+            "status",
+            "teams",
+            "members",
+            "milestones"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "uuid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "icon": {},
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "summary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "startedAt": {},
+            "completedAt": {},
+            "canceledAt": {},
+            "startDate": {},
+            "startDateResolution": {},
+            "targetDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "targetDateResolution": {},
+            "priority": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "labels": {
+              "type": "array",
+              "items": {}
+            },
+            "initiatives": {
+              "type": "array",
+              "items": {}
+            },
+            "lead": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {}
+            },
+            "leadTeam": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "key": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "status": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "teams": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "key": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "projects"
+    ]
+  },
+  "extract": "text-json"
+}

@@ -1,0 +1,68 @@
+{
+  "boards": [
+    {
+      "id": "ari:cloud:trello::board/workspace/d2935e5b7ec843b14f9db1f3/6a9e27c731255601244a2420",
+      "objectId": "6a9e27c731255601244a2420",
+      "name": "Sign-off on the price page",
+      "closed": false,
+      "shortLink": "1f5ce064",
+      "lastActivityAt": "2026-11-18T08:43:18.778Z",
+      "url": "https://trello.com/b/f063a7e1/item",
+      "visibility": "workspace",
+      "description": "",
+      "creator": {
+        "id": "ari:cloud:trello::user/37341a576cb862c58b7e8f99",
+        "fullName": "Sam Rivera",
+        "avatarUrl": "https://trello-members.s3.amazonaws.com/d27ccd0caac0da4f26fb2338/avatar"
+      },
+      "workspace": {
+        "id": "ari:cloud:trello::workspace/d2935e5b7ec843b14f9db1f3",
+        "displayName": "Homepage hero copy"
+      }
+    },
+    {
+      "id": "ari:cloud:trello::board/workspace/d2935e5b7ec843b14f9db1f3/4b665fb1140bd66fa1d328db",
+      "objectId": "4b665fb1140bd66fa1d328db",
+      "name": "Send Q4 invoices",
+      "closed": false,
+      "shortLink": "d300baf1",
+      "lastActivityAt": "2026-12-01T15:44:47.093Z",
+      "url": "https://trello.com/b/2c0a6500/item",
+      "visibility": "workspace",
+      "description": "",
+      "creator": {
+        "id": "ari:cloud:trello::user/37341a576cb862c58b7e8f99",
+        "fullName": "Sam Rivera",
+        "avatarUrl": "https://trello-members.s3.amazonaws.com/d27ccd0caac0da4f26fb2338/avatar"
+      },
+      "workspace": {
+        "id": "ari:cloud:trello::workspace/d2935e5b7ec843b14f9db1f3",
+        "displayName": "Approve the new logo"
+      }
+    },
+    {
+      "id": "ari:cloud:trello::board/workspace/d2935e5b7ec843b14f9db1f3/5750a572725acbb1be19da00",
+      "objectId": "5750a572725acbb1be19da00",
+      "name": "Pick photos for the team page",
+      "closed": false,
+      "shortLink": "506d2552",
+      "lastActivityAt": "2026-12-09T17:21:47.939Z",
+      "url": "https://trello.com/b/0b35c2c8/item",
+      "visibility": "workspace",
+      "description": "",
+      "creator": {
+        "id": "ari:cloud:trello::user/37341a576cb862c58b7e8f99",
+        "fullName": "Sam Rivera",
+        "avatarUrl": "https://trello-members.s3.amazonaws.com/d27ccd0caac0da4f26fb2338/avatar"
+      },
+      "workspace": {
+        "id": "ari:cloud:trello::workspace/d2935e5b7ec843b14f9db1f3",
+        "displayName": "Fix the contact form on mobile"
+      }
+    }
+  ],
+  "pageInfo": {
+    "hasNextPage": false,
+    "endCursor": "eyJwYWdlIjoxfQ"
+  }
+}

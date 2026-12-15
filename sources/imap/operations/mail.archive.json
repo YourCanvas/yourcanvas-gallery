@@ -1,0 +1,42 @@
+{
+  "id": "mail.archive",
+  "title": "Archive a mail",
+  "description": "Moves one mail to your mailbox's Archive folder after checking its sender and subject on the server. It waits for your approval first.",
+  "effect": "action",
+  "command": "mail.archive",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400,
+        "description": "The message's id."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The message's subject."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "The sender's address."
+      }
+    },
+    "required": ["id", "subject", "fromAddress"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": ["string", "null"] },
+      "folder": { "type": "string" },
+      "notice": { "type": ["string", "null"] }
+    },
+    "required": ["id", "notice"],
+    "additionalProperties": false
+  }
+}

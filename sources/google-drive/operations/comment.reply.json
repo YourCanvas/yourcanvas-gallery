@@ -1,0 +1,51 @@
+{
+  "id": "comment.reply",
+  "title": "Reply to a comment",
+  "description": "Posts a plain-text reply to a comment thread in a Google Drive file. Waits for your approval of exactly this input. Collaborators on the file see the reply.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "add_comment_reply",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the file holding the comment thread."
+      },
+      "commentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the comment thread to reply to."
+      },
+      "replyContent": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192,
+        "description": "The plain-text reply."
+      }
+    },
+    "required": ["fileId", "commentId", "replyContent"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "postId": { "type": "string", "minLength": 1 },
+      "author": { "type": "string" },
+      "content": { "type": "string" },
+      "modifiedTime": { "type": ["string", "null"], "format": "date-time" }
+    },
+    "required": ["postId", "author", "content", "modifiedTime"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "postId": { "path": "postId", "type": "text" },
+    "author": { "path": "authorName", "type": "text", "default": "" },
+    "content": { "path": "content", "type": "text", "default": "" },
+    "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null }
+  }
+}

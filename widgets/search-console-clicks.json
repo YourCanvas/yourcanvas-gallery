@@ -1,0 +1,545 @@
+{
+  "format": 6,
+  "id": "search-console-clicks",
+  "version": 3,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Clicks from Google",
+  "line": "How many people came to your site from Google Search in the last 28 days, with a line of the clicks per day, the impressions, your average position and CTR, from Search Console, every morning.",
+  "taskName": "Google clicks",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "settings": {
+    "property": {
+      "kind": "text",
+      "label": "Your property, as Search Console names it",
+      "pick": "Pick your property",
+      "sample": "https://www.rosiesbakery.com/"
+    }
+  },
+  "steps": [
+    {
+      "id": "perf",
+      "source": "search-console",
+      "operation": "performance.get",
+      "input": {
+        "property": {
+          "$setting": "property"
+        },
+        "days": 28
+      }
+    },
+    {
+      "id": "trend",
+      "list": {
+        "from": [
+          {
+            "$from": "perf",
+            "items": "days"
+          }
+        ],
+        "orderBy": {
+          "field": "date",
+          "dir": "asc"
+        },
+        "limit": 28
+      }
+    }
+  ],
+  "tile": {
+    "label": "Google clicks",
+    "sub": "{property}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "wrap": true,
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "perf",
+                "path": "clicks",
+                "as": "number"
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                "clicks · ",
+                {
+                  "$from": "perf",
+                  "path": "impressions",
+                  "as": "number"
+                },
+                " impressions"
+              ],
+              "lines": 1,
+              "grow": true,
+              "priority": "low",
+              "slot": "Impressions"
+            }
+          ]
+        },
+        {
+          "type": "spark",
+          "items": {
+            "$from": "trend",
+            "path": "items"
+          },
+          "value": {
+            "$item": "clicks",
+            "as": "number"
+          },
+          "grow": true,
+          "slot": "Trend"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+            "Position ",
+            {
+              "$from": "perf",
+              "path": "position",
+              "as": "number"
+            },
+            " · CTR ",
+            {
+              "$from": "perf",
+              "path": "ctr",
+              "as": "number",
+              "unit": "percent"
+            }
+          ],
+          "lines": 1,
+          "priority": "low",
+          "slot": "Position and CTR"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "wrap": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$from": "perf",
+                  "path": "clicks",
+                  "as": "number"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "parts": [
+                  "clicks · ",
+                  {
+                    "$from": "perf",
+                    "path": "impressions",
+                    "as": "number"
+                  },
+                  " impressions"
+                ],
+                "lines": 1,
+                "grow": true,
+                "priority": "low",
+                "slot": "Impressions"
+              }
+            ]
+          },
+          {
+            "type": "bars",
+            "items": {
+              "$from": "trend",
+              "path": "items"
+            },
+            "value": {
+              "$item": "clicks",
+              "as": "number"
+            },
+            "label": {
+              "$item": "date",
+              "as": "time"
+            },
+            "labels": true,
+            "highlight": "max",
+            "grow": true
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              "Position ",
+              {
+                "$from": "perf",
+                "path": "position",
+                "as": "number"
+              },
+              " · CTR ",
+              {
+                "$from": "perf",
+                "path": "ctr",
+                "as": "number",
+                "unit": "percent"
+              }
+            ],
+            "lines": 1,
+            "priority": "low",
+            "slot": "Position and CTR"
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "perf": {
+      "clicks": 439,
+      "impressions": 18484,
+      "ctr": 2.4,
+      "position": 10.1,
+      "days": [
+        {
+          "date": "2026-12-05",
+          "clicks": 12,
+          "impressions": 480,
+          "ctr": 2.5,
+          "position": 9.0
+        },
+        {
+          "date": "2026-12-04",
+          "clicks": 21,
+          "impressions": 851,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-12-03",
+          "clicks": 22,
+          "impressions": 902,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-12-02",
+          "clicks": 20,
+          "impressions": 833,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-12-01",
+          "clicks": 21,
+          "impressions": 884,
+          "ctr": 2.5,
+          "position": 11.0
+        },
+        {
+          "date": "2026-11-30",
+          "clicks": 22,
+          "impressions": 935,
+          "ctr": 2.5,
+          "position": 9.0
+        },
+        {
+          "date": "2026-11-29",
+          "clicks": 12,
+          "impressions": 546,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-11-28",
+          "clicks": 13,
+          "impressions": 520,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-11-27",
+          "clicks": 22,
+          "impressions": 891,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-11-26",
+          "clicks": 20,
+          "impressions": 822,
+          "ctr": 2.5,
+          "position": 11.0
+        },
+        {
+          "date": "2026-11-25",
+          "clicks": 21,
+          "impressions": 873,
+          "ctr": 2.5,
+          "position": 9.0
+        },
+        {
+          "date": "2026-11-24",
+          "clicks": 22,
+          "impressions": 924,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-11-23",
+          "clicks": 20,
+          "impressions": 855,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-11-22",
+          "clicks": 13,
+          "impressions": 586,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-11-21",
+          "clicks": 8,
+          "impressions": 320,
+          "ctr": 2.5,
+          "position": 11.0
+        },
+        {
+          "date": "2026-11-20",
+          "clicks": 14,
+          "impressions": 571,
+          "ctr": 2.5,
+          "position": 9.0
+        },
+        {
+          "date": "2026-11-19",
+          "clicks": 15,
+          "impressions": 622,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-11-18",
+          "clicks": 16,
+          "impressions": 673,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-11-17",
+          "clicks": 14,
+          "impressions": 604,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-11-16",
+          "clicks": 15,
+          "impressions": 655,
+          "ctr": 2.5,
+          "position": 11.0
+        }
+      ]
+    },
+    "trend": {
+      "items": [
+        {
+          "date": "2026-11-16",
+          "clicks": 15,
+          "impressions": 655,
+          "ctr": 2.5,
+          "position": 11.0
+        },
+        {
+          "date": "2026-11-17",
+          "clicks": 14,
+          "impressions": 604,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-11-18",
+          "clicks": 16,
+          "impressions": 673,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-11-19",
+          "clicks": 15,
+          "impressions": 622,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-11-20",
+          "clicks": 14,
+          "impressions": 571,
+          "ctr": 2.5,
+          "position": 9.0
+        },
+        {
+          "date": "2026-11-21",
+          "clicks": 8,
+          "impressions": 320,
+          "ctr": 2.5,
+          "position": 11.0
+        },
+        {
+          "date": "2026-11-22",
+          "clicks": 13,
+          "impressions": 586,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-11-23",
+          "clicks": 20,
+          "impressions": 855,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-11-24",
+          "clicks": 22,
+          "impressions": 924,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-11-25",
+          "clicks": 21,
+          "impressions": 873,
+          "ctr": 2.5,
+          "position": 9.0
+        },
+        {
+          "date": "2026-11-26",
+          "clicks": 20,
+          "impressions": 822,
+          "ctr": 2.5,
+          "position": 11.0
+        },
+        {
+          "date": "2026-11-27",
+          "clicks": 22,
+          "impressions": 891,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-11-28",
+          "clicks": 13,
+          "impressions": 520,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-11-29",
+          "clicks": 12,
+          "impressions": 546,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-11-30",
+          "clicks": 22,
+          "impressions": 935,
+          "ctr": 2.5,
+          "position": 9.0
+        },
+        {
+          "date": "2026-12-01",
+          "clicks": 21,
+          "impressions": 884,
+          "ctr": 2.5,
+          "position": 11.0
+        },
+        {
+          "date": "2026-12-02",
+          "clicks": 20,
+          "impressions": 833,
+          "ctr": 2.5,
+          "position": 10.5
+        },
+        {
+          "date": "2026-12-03",
+          "clicks": 22,
+          "impressions": 902,
+          "ctr": 2.5,
+          "position": 10.0
+        },
+        {
+          "date": "2026-12-04",
+          "clicks": 21,
+          "impressions": 851,
+          "ctr": 2.5,
+          "position": 9.5
+        },
+        {
+          "date": "2026-12-05",
+          "clicks": 12,
+          "impressions": 480,
+          "ctr": 2.5,
+          "position": 9.0
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Klikken uit Google",
+      "line": "Hoeveel mensen de afgelopen 28 dagen via Google Zoeken op je site kwamen, met een lijn van de klikken per dag, de vertoningen, je gemiddelde positie en CTR, uit Search Console, elke ochtend.",
+      "taskName": "Klikken uit Google",
+      "settings": {
+        "property": {
+          "label": "Je property, zoals Search Console hem noemt",
+          "pick": "Kies je property"
+        }
+      },
+      "tile": {
+        "label": "Klikken uit Google",
+        "texts": {
+          "view.children.0.children.1.parts.0": "klikken · ",
+          "view.children.0.children.1.parts.2": " vertoningen",
+          "view.children.2.parts.0": "Positie ",
+          "view.children.2.parts.2": " · CTR ",
+          "detail.view.children.0.children.1.parts.0": "klikken · ",
+          "detail.view.children.0.children.1.parts.2": " vertoningen",
+          "detail.view.children.2.parts.0": "Positie ",
+          "detail.view.children.2.parts.2": " · CTR "
+        }
+      }
+    }
+  }
+}

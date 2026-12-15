@@ -1,0 +1,146 @@
+{
+  "id": "mail.open",
+  "title": "Open a mail",
+  "description": "Opens one mail and reads its sender, subject, time sent and text. When the mail is part of a conversation, it reads that mail if Gmail shows it opened, otherwise the first opened mail of the conversation (usually the latest). Via MCP it always reads the conversation's latest mail, and the mail stays unread.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{6,32}$",
+        "description": "The id of a row as inbox.list gives it. For a conversation with several mails, the conversation's."
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "from": {
+        "type": "string"
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 1
+      },
+      "subject": {
+        "type": "string"
+      },
+      "sentAt": {
+        "type": "string", "format": "date-time",
+        "minLength": 1
+      },
+      "text": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "from",
+      "fromAddress",
+      "subject",
+      "sentAt",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#all/{input.id}"
+    },
+    {
+      "wait": "div.adn.ads div.a3s"
+    },
+    {
+      "extract": {
+        "id": [
+          {
+            "page": "div.adn.ads[data-legacy-message-id='{input.id}']",
+            "get": "@data-legacy-message-id"
+          },
+          {
+            "page": "div.adn.ads",
+            "get": "@data-legacy-message-id"
+          }
+        ],
+        "from": [
+          {
+            "page": "div.adn.ads[data-legacy-message-id='{input.id}'] span.gD",
+            "get": "@name"
+          },
+          {
+            "page": "div.adn.ads span.gD",
+            "get": "@name",
+            "default": ""
+          }
+        ],
+        "fromAddress": [
+          {
+            "page": "div.adn.ads[data-legacy-message-id='{input.id}'] span.gD",
+            "get": "@email"
+          },
+          {
+            "page": "div.adn.ads span.gD",
+            "get": "@email"
+          }
+        ],
+        "subject": {
+          "page": "h2.hP",
+          "default": ""
+        },
+        "sentAt": [
+          {
+            "page": "div.adn.ads[data-legacy-message-id='{input.id}'] span.g3",
+            "get": "@title",
+            "type": "date"
+          },
+          {
+            "page": "div.adn.ads span.g3",
+            "get": "@title",
+            "type": "date"
+          }
+        ],
+        "text": [
+          {
+            "page": "div.adn.ads[data-legacy-message-id='{input.id}'] div.a3s"
+          },
+          {
+            "page": "div.adn.ads div.a3s",
+            "default": ""
+          }
+        ]
+      },
+      "as": "mail"
+    }
+  ],
+  "returns": "mail",
+  "test": { "input": { "id": { "$from": "inbox.list", "path": "items.0.id" } } },
+  "mcp": {
+    "tool": "get_thread",
+    "args": { "threadId": "{input.id}", "messageFormat": "PLAIN_TEXT" },
+    "extract": "structured",
+    "map": {
+      "id": { "path": "messages.-1.id" },
+      "from": [
+        {
+          "path": "messages.-1.addressDisplayNames",
+          "find": { "emailAddress": "messages.-1.sender" },
+          "get": "displayName"
+        },
+        { "path": "messages.-1.sender" }
+      ],
+      "fromAddress": { "path": "messages.-1.sender" },
+      "subject": { "path": "messages.-1.subject", "default": "" },
+      "sentAt": { "path": "messages.-1.date", "type": "date" },
+      "text": { "path": "messages.-1.plaintextBody", "default": "" }
+    }
+  }
+}

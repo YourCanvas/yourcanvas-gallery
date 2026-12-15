@@ -1,0 +1,155 @@
+{
+  "id": "values.get",
+  "title": "Read cells from a sheet",
+  "description": "Reads a range of cells from a Google Sheets spreadsheet, each cell as the sheet shows it (formatted text such as €1,234.50 or 12%). Each row gives every cell in cells, and its first six cells again as col1 to col6. Empty rows and cells at the end are left out. A range without a sheet name, such as A1:D20, reads the first sheet; name one as Sheet1!A1:D20.",
+  "effect": "read",
+  "tool": "get_values",
+  "input": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The spreadsheet's ID, the part of its address between /d/ and the next slash."
+      },
+      "range": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "description": "The cells to read in A1 notation, such as Sheet1!A1:D20, or a named range."
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "range"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "range": {
+        "type": "string",
+        "description": "The range the cells cover, in A1 notation with its sheet."
+      },
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "col1": {
+              "type": "string",
+              "description": "Cell 1 of the row in the range, empty when it has none."
+            },
+            "col2": {
+              "type": "string",
+              "description": "Cell 2 of the row in the range, empty when it has none."
+            },
+            "col3": {
+              "type": "string",
+              "description": "Cell 3 of the row in the range, empty when it has none."
+            },
+            "col4": {
+              "type": "string",
+              "description": "Cell 4 of the row in the range, empty when it has none."
+            },
+            "col5": {
+              "type": "string",
+              "description": "Cell 5 of the row in the range, empty when it has none."
+            },
+            "col6": {
+              "type": "string",
+              "description": "Cell 6 of the row in the range, empty when it has none."
+            },
+            "cells": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Every cell of the row in the range, in order."
+            }
+          },
+          "required": [
+            "col1",
+            "col2",
+            "col3",
+            "col4",
+            "col5",
+            "col6",
+            "cells"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "range",
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "range": {
+      "path": "range",
+      "type": "text",
+      "default": ""
+    },
+    "rows": {
+      "path": "values",
+      "default": [],
+      "each": {
+        "col1": {
+          "path": "0",
+          "type": "text",
+          "default": ""
+        },
+        "col2": {
+          "path": "1",
+          "type": "text",
+          "default": ""
+        },
+        "col3": {
+          "path": "2",
+          "type": "text",
+          "default": ""
+        },
+        "col4": {
+          "path": "3",
+          "type": "text",
+          "default": ""
+        },
+        "col5": {
+          "path": "4",
+          "type": "text",
+          "default": ""
+        },
+        "col6": {
+          "path": "5",
+          "type": "text",
+          "default": ""
+        },
+        "cells": {
+          "default": [],
+          "each": {
+            "value": {
+              "type": "text",
+              "default": ""
+            }
+          }
+        }
+      }
+    }
+  }
+}

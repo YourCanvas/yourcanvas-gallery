@@ -1,0 +1,83 @@
+{
+  "id": "notetaker.recaps",
+  "title": "Notetaker recaps",
+  "description": "Lists Calendly Notetaker meeting recaps for the connected account.",
+  "effect": "read",
+  "tool": "notetaker-list_recaps",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "event": {
+        "default": null,
+        "description": "Filter results to recaps associated with a specific event scheduled via Calendly. This field corresponds to the /scheduled_events endpoint.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "start_time": {
+        "default": null,
+        "description": "Return recaps for meetings that end after (or end at) this time (ISO 8601).",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "end_time": {
+        "default": null,
+        "description": "Return recaps for meetings that start before (or start at) this time (ISO 8601).",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "status": {
+        "default": null,
+        "description": "Filter by recap availability. When omitted, returns Available recaps only. - available — completed recaps with summary content - processing — recaps still being generated - unavailable — recaps that cannot be retrieved",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "attendee": {
+        "default": null,
+        "description": "Filter results to recaps that include a specific attendee email address.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "count": {
+        "default": null,
+        "description": "The number of rows to return",
+        "maximum": 100,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "page_token": {
+        "default": null,
+        "description": "The token to pass to get the next or previous portion of the collection",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      }
+    },
+    "type": "object"
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

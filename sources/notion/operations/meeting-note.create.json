@@ -1,0 +1,158 @@
+{
+  "id": "meeting-note.create",
+  "title": "Create a meeting note",
+  "description": "Creates a new Notion meeting note page.",
+  "effect": "action",
+  "tool": "notion-create-meeting-note",
+  "input": {
+    "type": "object",
+    "properties": {
+      "parent": {
+        "description": "Where to file the meeting note. Pass only when the user names a destination; omit it to use the user's default meeting notes database. Pass a page to append the meeting note to the page content.",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "user"
+                ],
+                "description": "Parent type."
+              },
+              "url": {
+                "type": "string",
+                "description": "URL of the user.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "page"
+                ],
+                "description": "Parent type."
+              },
+              "url": {
+                "type": "string",
+                "description": "URL of the page.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "dataSource"
+                ],
+                "description": "Parent type."
+              },
+              "url": {
+                "type": "string",
+                "description": "URL of the data source.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "teamspace"
+                ],
+                "description": "Parent type."
+              },
+              "url": {
+                "type": "string",
+                "description": "URL of the teamspace.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "title": {
+        "description": "Meeting note title.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "The meeting note's Notes, in Notion Markdown (tool-docs://notion/notion-markdown.md). Do not wrap them in <meeting-notes> tags.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "calendarEvent": {
+        "description": "The calendar event to link the meeting note to. Copy calendar and eventId from the event returned by calendar tools.",
+        "type": "object",
+        "properties": {
+          "calendar": {
+            "type": "object",
+            "properties": {
+              "accountId": {
+                "type": "string",
+                "description": "ID of the calendar account.",
+                "maxLength": 16384
+              },
+              "calendarId": {
+                "type": "string",
+                "description": "ID of the calendar.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "accountId",
+              "calendarId"
+            ],
+            "additionalProperties": false,
+            "description": "The calendar the event belongs to."
+          },
+          "eventId": {
+            "type": "string",
+            "description": "ID of the event.",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "calendar",
+          "eventId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

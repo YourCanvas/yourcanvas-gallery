@@ -1,0 +1,98 @@
+{
+  "id": "board.labels",
+  "title": "A board's labels",
+  "description": "The labels of a board, with their colour.",
+  "effect": "read",
+  "tool": "trelloReadBoard",
+  "call": {
+    "action": "list_labels"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "limit": {
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "uses": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "nextCursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "labels"
+    ]
+  },
+  "extract": "text-json"
+}

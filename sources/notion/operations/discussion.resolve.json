@@ -1,0 +1,31 @@
+{
+  "id": "discussion.resolve",
+  "title": "Resolve or reopen a discussion",
+  "description": "Resolves or reopens a comment discussion on a Notion page.",
+  "effect": "action",
+  "tool": "notion-set-discussion-resolved",
+  "input": {
+    "type": "object",
+    "properties": {
+      "discussion_id": {
+        "type": "string",
+        "description": "The discussion ID or URL, such as the id of a <discussion> from get_comments (discussion://pageId/blockId/discussionId) or the discussion_id returned by create_comment.",
+        "maxLength": 16384
+      },
+      "resolved": {
+        "type": "boolean",
+        "description": "True to resolve the discussion, false to reopen it."
+      }
+    },
+    "required": [
+      "discussion_id",
+      "resolved"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,81 @@
+{
+  "id": "workflow.editor-link.create",
+  "title": "Create workflow editor link",
+  "description": "Creates a link to the monday.com workflow editor and saves a conversation summary.",
+  "effect": "action",
+  "tool": "get_workflow_editor_link",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workflowObjectId": {
+        "type": "number",
+        "description": "The identifier of a workflow object, found in the workflow URL or returned by create_workflow. A workflow object is the entity that is retained across published versions. users can create draft versions related to this workflow object. This is NOT an automation id - the workflowId returned by create_automation identifies a board automation, which these..."
+      },
+      "summary": {
+        "type": "object",
+        "properties": {
+          "askedFor": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "description": "What the user asked for, in their terms."
+          },
+          "built": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "description": "What the whole workflow does now, not only what changed last. Say so if it has no steps yet."
+          },
+          "notDone": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "description": "What the user asked for that is not built yet. Empty if nothing."
+          },
+          "nextSteps": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "description": "What the user should do next in the editor, such as connecting an account or publishing. Empty if nothing."
+          }
+        },
+        "required": [
+          "askedFor",
+          "built",
+          "notDone",
+          "nextSteps"
+        ],
+        "additionalProperties": false,
+        "description": "A short handoff of this conversation."
+      }
+    },
+    "required": [
+      "workflowObjectId",
+      "summary"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

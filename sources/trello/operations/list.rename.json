@@ -1,0 +1,51 @@
+{
+  "id": "list.rename",
+  "title": "Rename a list",
+  "description": "Gives a list another name.",
+  "effect": "action",
+  "tool": "trelloWriteList",
+  "call": {
+    "action": "update"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "listId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "name": {
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "listId",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "boardId": {},
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

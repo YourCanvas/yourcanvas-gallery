@@ -1,0 +1,164 @@
+{
+  "id": "tasks",
+  "title": "Find tasks",
+  "description": "Finds active tasks by text, project, section, parent, assignee, label or saved filter.",
+  "effect": "read",
+  "tool": "find-tasks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "searchText": {
+        "description": "The text to search for in tasks.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "projectId": {
+        "description": "Find tasks in this project. Project ID should be an ID string, or the text \"inbox\", for inbox tasks.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "sectionId": {
+        "description": "Find tasks in this section.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "parentId": {
+        "description": "Find subtasks of this parent task.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "responsibleUser": {
+        "description": "Find tasks assigned to this user. Can be a user ID, name, or email address. The current user also includes unassigned tasks.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "responsibleUserFiltering": {
+        "description": "How to filter by responsible user when responsibleUser is not provided. \"assigned\" = only tasks assigned to others; \"unassignedOrMe\" = only unassigned tasks or tasks assigned to me; \"all\" = all tasks regardless of assignment. Default value will be unassignedOrMe.",
+        "type": "string",
+        "enum": [
+          "assigned",
+          "unassignedOrMe",
+          "all"
+        ]
+      },
+      "limit": {
+        "default": 10,
+        "description": "The maximum number of tasks to return.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "cursor": {
+        "description": "The cursor to get the next page of tasks (cursor is obtained from the previous call to this tool, with the same parameters).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "filter": {
+        "description": "A raw Todoist filter query string (e.g. \"today\", \"p1\", \"##Work\", \"(today | overdue) & p1\"). Combined with other filters using AND. Cannot be used with projectId, sectionId, parentId, or filterIdOrName.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "filterIdOrName": {
+        "description": "The ID or name of a saved Todoist filter. The filter's query will be fetched and used to find tasks. Cannot be used with the filter parameter, projectId, sectionId, or parentId.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "labels": {
+        "description": "The labels to filter the tasks by",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "labelsOperator": {
+        "description": "The operator to use when filtering by labels. This will dictate whether a task has all labels, or some of them. Default is \"or\".",
+        "type": "string",
+        "enum": [
+          "and",
+          "or"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "content": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dueDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "priority": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "projectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sectionId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "tasks"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,14 @@
+{
+  "about": "De verhalen op de voorpagina van Hacker News, met de reacties.",
+  "via": "HN Search van Algolia",
+  "operations": {
+    "front.list": {
+      "title": "De voorpagina",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de zoekdienst van Hacker News bij Algolia (hn.algolia.com) om de voorpagina, en die ziet je internetadres."
+    },
+    "item.open": {
+      "title": "Een verhaal openen",
+      "sends": "Het nummer van het verhaal gaat naar de zoekdienst van Hacker News bij Algolia (hn.algolia.com), die het samen met je internetadres ziet."
+    }
+  }
+}

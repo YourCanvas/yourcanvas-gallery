@@ -1,0 +1,20 @@
+{
+  "user": {
+    "id": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+    "name": "robin@harbor.test",
+    "email": "robin@harbor.test",
+    "displayName": "robin",
+    "isAdmin": true,
+    "isGuest": false,
+    "isActive": true
+  },
+  "workspace": {
+    "id": "6275e6cd-00b4-427f-b884-f60883feb747",
+    "name": "Harbor Studio",
+    "url": "https://linear.app/harbor-studio"
+  },
+  "connection": {
+    "client": "Your Canvas (source test)",
+    "access": "all"
+  }
+}

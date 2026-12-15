@@ -1,0 +1,12 @@
+{
+  "id": "places",
+  "name": "Places",
+  "about": "Finds addresses and places on the map.",
+  "via": "OpenStreetMap",
+  "category": "tools",
+  "kind": "open",
+  "operationOrigins": ["https://photon.komoot.io"],
+  "contact": "https://yourcanvas.ai",
+  "credit": { "text": "Places © OpenStreetMap contributors, found with Photon by komoot", "licence": "https://www.openstreetmap.org/copyright" },
+  "pacing": { "minRefetchMs": 86400000 }
+}

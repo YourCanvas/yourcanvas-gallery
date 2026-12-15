@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "id": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+      "name": "robin@harbor.test",
+      "email": "robin@harbor.test",
+      "displayName": "robin",
+      "isAdmin": true,
+      "isGuest": false,
+      "isActive": true,
+      "createdAt": "2026-12-10T16:29:58.691Z",
+      "updatedAt": "2026-12-10T16:30:00.730Z",
+      "status": "Offline (last seen 2026-12-10T16:29:58.827Z)"
+    },
+    {
+      "id": "02194364-7981-4a78-95ad-df62504b943e",
+      "name": "Linear",
+      "email": "linear-6275e6cd-00b4-427f-b884-f60883feb747@linear.linear.app",
+      "displayName": "linear",
+      "avatarUrl": "https://static.linear.app/assets/avatar/avatar_512.png",
+      "isAdmin": false,
+      "isGuest": false,
+      "isActive": true,
+      "createdAt": "2026-12-10T16:29:58.992Z",
+      "updatedAt": "2026-12-10T16:29:59.348Z",
+      "status": "Offline (last seen 2026-12-10T16:29:59.186Z)"
+    }
+  ],
+  "hasNextPage": false
+}

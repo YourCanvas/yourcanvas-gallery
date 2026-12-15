@@ -1,0 +1,544 @@
+{
+  "format": 6,
+  "id": "clickup-all-projects",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "All projects on ClickUp",
+  "line": "Every open ClickUp task across your lists in one table with its list, status and priority. Every 30 minutes.",
+  "taskName": "All ClickUp projects",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "hide": {
+      "kind": "list",
+      "label": "Statuses to leave out",
+      "max": 10,
+      "default": [],
+      "sample": [
+        "complete"
+      ]
+    },
+    "order": {
+      "kind": "choice",
+      "label": "Order by",
+      "options": [
+        {
+          "value": "updated",
+          "label": "Last updated"
+        },
+        {
+          "value": "due_date",
+          "label": "Due date"
+        }
+      ],
+      "default": "updated"
+    }
+  },
+  "steps": [
+    {
+      "id": "raw",
+      "source": "clickup",
+      "operation": "tasks",
+      "input": {
+        "include_closed": false,
+        "order_by": {
+          "$setting": "order"
+        }
+      }
+    },
+    {
+      "id": "items",
+      "list": {
+        "from": [
+          {
+            "$from": "raw",
+            "items": "tasks"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "in": {
+                "$setting": "hide"
+              }
+            }
+          }
+        ],
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "All projects",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "items",
+                "path": "items"
+              }
+            },
+            " open tasks"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "table",
+          "items": {
+            "$from": "items",
+            "path": "items"
+          },
+          "grow": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No open tasks",
+          "tap": "open",
+          "columns": [
+            {
+              "header": "Task",
+              "value": {
+                "$item": "name"
+              }
+            },
+            {
+              "header": "Status",
+              "value": {
+                "$item": "status"
+              }
+            },
+            {
+              "header": "List",
+              "value": {
+                "$item": "list.name"
+              },
+              "priority": "low"
+            },
+            {
+              "header": "Priority",
+              "value": {
+                "$item": "priority"
+              },
+              "tone": {
+                "bad": {
+                  "field": "priority",
+                  "equals": "urgent"
+                },
+                "hi": {
+                  "field": "priority",
+                  "equals": "high"
+                }
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "items",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No open tasks",
+        "tap": "open",
+        "columns": [
+          {
+            "header": "Task",
+            "value": {
+              "$item": "name"
+            }
+          },
+          {
+            "header": "List",
+            "value": {
+              "$item": "list.name"
+            }
+          },
+          {
+            "header": "Status",
+            "value": {
+              "$item": "status"
+            }
+          },
+          {
+            "header": "Priority",
+            "value": {
+              "$item": "priority"
+            },
+            "tone": {
+              "bad": {
+                "field": "priority",
+                "equals": "urgent"
+              },
+              "hi": {
+                "field": "priority",
+                "equals": "high"
+              }
+            }
+          }
+        ]
+      },
+      "open": {
+        "read": {
+          "source": "clickup",
+          "operation": "task",
+          "input": {
+            "task_id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "list.name"
+                },
+                " · ",
+                {
+                  "$open": "status"
+                }
+              ],
+              "lines": 1
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "name"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "markdown_description"
+              },
+              "when": {
+                "on": {
+                  "$open": "markdown_description"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in ClickUp",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "raw": {
+      "tasks": [
+        {
+          "id": "cu-1",
+          "name": "Spring campaign",
+          "status": "briefing",
+          "priority": "high",
+          "list": {
+            "id": "l-1",
+            "name": "Velo Bikes"
+          },
+          "url": "https://app.clickup.com/t/cu-1"
+        },
+        {
+          "id": "cu-2",
+          "name": "Homepage redesign",
+          "status": "in progress",
+          "priority": "urgent",
+          "list": {
+            "id": "l-2",
+            "name": "Fjord Studio"
+          },
+          "url": "https://app.clickup.com/t/cu-2"
+        },
+        {
+          "id": "cu-3",
+          "name": "December social posts",
+          "status": "with client",
+          "priority": "normal",
+          "list": {
+            "id": "l-3",
+            "name": "Bakery Vos"
+          },
+          "url": "https://app.clickup.com/t/cu-3"
+        },
+        {
+          "id": "cu-4",
+          "name": "Q1 menu boards",
+          "status": "briefing",
+          "priority": "normal",
+          "list": {
+            "id": "l-4",
+            "name": "Harbour Coffee"
+          },
+          "url": "https://app.clickup.com/t/cu-4"
+        },
+        {
+          "id": "cu-5",
+          "name": "Webshop launch",
+          "status": "complete",
+          "priority": "normal",
+          "list": {
+            "id": "l-3",
+            "name": "Bakery Vos"
+          },
+          "url": "https://app.clickup.com/t/cu-5"
+        }
+      ],
+      "has_more": false
+    },
+    "items": {
+      "items": [
+        {
+          "id": "cu-1",
+          "name": "Spring campaign",
+          "status": "briefing",
+          "priority": "high",
+          "list": {
+            "id": "l-1",
+            "name": "Velo Bikes"
+          },
+          "url": "https://app.clickup.com/t/cu-1"
+        },
+        {
+          "id": "cu-2",
+          "name": "Homepage redesign",
+          "status": "in progress",
+          "priority": "urgent",
+          "list": {
+            "id": "l-2",
+            "name": "Fjord Studio"
+          },
+          "url": "https://app.clickup.com/t/cu-2"
+        },
+        {
+          "id": "cu-3",
+          "name": "December social posts",
+          "status": "with client",
+          "priority": "normal",
+          "list": {
+            "id": "l-3",
+            "name": "Bakery Vos"
+          },
+          "url": "https://app.clickup.com/t/cu-3"
+        },
+        {
+          "id": "cu-4",
+          "name": "Q1 menu boards",
+          "status": "briefing",
+          "priority": "normal",
+          "list": {
+            "id": "l-4",
+            "name": "Harbour Coffee"
+          },
+          "url": "https://app.clickup.com/t/cu-4"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Alle projecten op ClickUp",
+      "line": "Alle open ClickUp-taken over je lijsten in een tabel met lijst, status en prioriteit. Elk halfuur.",
+      "taskName": "Alle ClickUp-projecten",
+      "settings": {
+        "hide": {
+          "label": "Statussen weglaten"
+        },
+        "order": {
+          "label": "Sorteren op",
+          "options": {
+            "updated": {
+              "label": "Laatst bijgewerkt"
+            },
+            "due_date": {
+              "label": "Deadline"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Alle projecten",
+        "texts": {
+          "view.children.0.parts.1": " open taken",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen open taken",
+          "view.children.1.columns.0.header": "Taak",
+          "view.children.1.columns.1.header": "Status",
+          "view.children.1.columns.2.header": "Lijst",
+          "view.children.1.columns.3.header": "Prioriteit",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen open taken",
+          "detail.view.columns.0.header": "Taak",
+          "detail.view.columns.1.header": "Lijst",
+          "detail.view.columns.2.header": "Status",
+          "detail.view.columns.3.header": "Prioriteit",
+          "detail.open.view.children.3.value": "Open in ClickUp"
+        }
+      },
+      "sample": {
+        "raw": {
+          "tasks": [
+            {
+              "id": "cu-1",
+              "name": "Voorjaarscampagne",
+              "status": "briefing",
+              "priority": "high",
+              "list": {
+                "id": "l-1",
+                "name": "Velo Bikes"
+              },
+              "url": "https://app.clickup.com/t/cu-1"
+            },
+            {
+              "id": "cu-2",
+              "name": "Herontwerp startpagina",
+              "status": "in progress",
+              "priority": "urgent",
+              "list": {
+                "id": "l-2",
+                "name": "Fjord Studio"
+              },
+              "url": "https://app.clickup.com/t/cu-2"
+            },
+            {
+              "id": "cu-3",
+              "name": "Social posts december",
+              "status": "with client",
+              "priority": "normal",
+              "list": {
+                "id": "l-3",
+                "name": "Bakkerij Vos"
+              },
+              "url": "https://app.clickup.com/t/cu-3"
+            },
+            {
+              "id": "cu-4",
+              "name": "Menuborden Q1",
+              "status": "briefing",
+              "priority": "normal",
+              "list": {
+                "id": "l-4",
+                "name": "Harbour Coffee"
+              },
+              "url": "https://app.clickup.com/t/cu-4"
+            },
+            {
+              "id": "cu-5",
+              "name": "Lancering webshop",
+              "status": "complete",
+              "priority": "normal",
+              "list": {
+                "id": "l-3",
+                "name": "Bakkerij Vos"
+              },
+              "url": "https://app.clickup.com/t/cu-5"
+            }
+          ],
+          "has_more": false
+        },
+        "items": {
+          "items": [
+            {
+              "id": "cu-1",
+              "name": "Voorjaarscampagne",
+              "status": "briefing",
+              "priority": "high",
+              "list": {
+                "id": "l-1",
+                "name": "Velo Bikes"
+              },
+              "url": "https://app.clickup.com/t/cu-1"
+            },
+            {
+              "id": "cu-2",
+              "name": "Herontwerp startpagina",
+              "status": "in progress",
+              "priority": "urgent",
+              "list": {
+                "id": "l-2",
+                "name": "Fjord Studio"
+              },
+              "url": "https://app.clickup.com/t/cu-2"
+            },
+            {
+              "id": "cu-3",
+              "name": "Social posts december",
+              "status": "with client",
+              "priority": "normal",
+              "list": {
+                "id": "l-3",
+                "name": "Bakkerij Vos"
+              },
+              "url": "https://app.clickup.com/t/cu-3"
+            },
+            {
+              "id": "cu-4",
+              "name": "Menuborden Q1",
+              "status": "briefing",
+              "priority": "normal",
+              "list": {
+                "id": "l-4",
+                "name": "Harbour Coffee"
+              },
+              "url": "https://app.clickup.com/t/cu-4"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

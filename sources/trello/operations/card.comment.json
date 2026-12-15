@@ -1,0 +1,96 @@
+{
+  "id": "card.comment",
+  "title": "A comment",
+  "description": "One comment on a card.",
+  "effect": "read",
+  "tool": "trelloReadCard",
+  "call": {
+    "action": "get_comment"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardIdOrUrl": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "The card's ARI."
+      },
+      "commentId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "The comment's ARI (ari:cloud:trello::action/…)."
+      }
+    },
+    "required": [
+      "cardIdOrUrl",
+      "commentId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "cardId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "creator": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fullName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastEditedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json"
+}

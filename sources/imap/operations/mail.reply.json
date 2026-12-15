@@ -1,0 +1,56 @@
+{
+  "id": "mail.reply",
+  "title": "Reply to a mail",
+  "description": "Sends a plain-text reply to a mail after checking its sender and subject on the server, and marks the original as answered. It always waits for your approval first.",
+  "effect": "action",
+  "sendsOut": true,
+  "command": "mail.reply",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400,
+        "description": "The message's id."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The original message's subject."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "The original sender's address."
+      },
+      "to": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+\\s*$",
+        "description": "The reply address, matching the original sender or Reply-To."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "The reply's plain text with line breaks."
+      }
+    },
+    "required": ["id", "subject", "fromAddress", "to", "text"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "messageId": { "type": "string" },
+      "notice": { "type": ["string", "null"] },
+      "warnings": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["notice"],
+    "additionalProperties": false
+  }
+}

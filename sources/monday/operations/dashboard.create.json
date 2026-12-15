@@ -1,0 +1,58 @@
+{
+  "id": "dashboard.create",
+  "title": "Create a dashboard",
+  "description": "Creates a new monday.com dashboard across one or more boards.",
+  "effect": "action",
+  "tool": "create_dashboard",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Human-readable dashboard title (UTF-8 chars)",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "type": "string",
+        "description": "ID of the workspace that will own the dashboard",
+        "maxLength": 16384
+      },
+      "board_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "minItems": 1,
+        "maxItems": 50,
+        "description": "List of board IDs as strings (min 1 element)"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "PRIVATE",
+          "PUBLIC"
+        ],
+        "default": "PUBLIC",
+        "description": "Visibility level - PUBLIC or PRIVATE"
+      },
+      "board_folder_id": {
+        "type": "string",
+        "description": "Optional folder ID within workspace to place this dashboard (if not provided, dashboard will be placed in workspace root)",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "name",
+      "workspace_id",
+      "board_ids"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

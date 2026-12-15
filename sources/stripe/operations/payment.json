@@ -1,0 +1,121 @@
+{
+  "id": "payment",
+  "title": "A payment",
+  "description": "One payment (charge) with its customer.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetChargesCharge",
+    "parameters": {
+      "expand": [
+        "customer"
+      ]
+    }
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(ch|py)_[A-Za-z0-9]{1,250}$",
+        "description": "The payment's id (ch_… or py_…)."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "charge"
+      },
+      "id": {
+        "type": "string"
+      },
+      "amount": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "amount_captured": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "amount_refunded": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Three letters, lower case: eur."
+      },
+      "created": {
+        "type": "integer",
+        "description": "Unix seconds."
+      },
+      "status": {
+        "type": "string"
+      },
+      "paid": {
+        "type": "boolean"
+      },
+      "refunded": {
+        "type": "boolean"
+      },
+      "disputed": {
+        "type": "boolean"
+      },
+      "customer": {
+        "type": [
+          "string",
+          "object",
+          "null"
+        ],
+        "description": "The customer's id, or the customer itself where the read expands it."
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "failure_message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "receipt_url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "billing_details": {
+        "type": "object"
+      },
+      "payment_intent": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "livemode": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "id",
+      "amount",
+      "currency",
+      "created",
+      "status",
+      "livemode"
+    ]
+  },
+  "extract": "structured"
+}

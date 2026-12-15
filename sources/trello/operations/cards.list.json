@@ -1,0 +1,295 @@
+{
+  "id": "cards.list",
+  "title": "A list's cards",
+  "description": "The cards of one list, with due date, done, labels and link.",
+  "effect": "read",
+  "tool": "trelloReadCard",
+  "call": {
+    "action": "list_by_list"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "listId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "limit": {
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      },
+      "filter": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string",
+        "enum": [
+          "open",
+          "archived",
+          "all"
+        ],
+        "description": "open (when left out), archived or all."
+      }
+    },
+    "required": [
+      "listId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "board": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "cards": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "board": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "boardId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "checklists": {
+              "type": "array",
+              "items": {}
+            },
+            "checklistsHasMore": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "closed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "comments": {
+              "type": "array",
+              "items": {}
+            },
+            "commentsHasMore": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "complete": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "due": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "complete": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                }
+              }
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "color": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "labelsHasMore": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "lastActivityAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "list": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "listId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "members": {
+              "type": "array",
+              "items": {}
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "position": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "shortUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "startedAt": {},
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "pageInfo": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "endCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hasNextPage": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "cards"
+    ]
+  },
+  "extract": "text-json"
+}

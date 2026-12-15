@@ -1,0 +1,236 @@
+{
+  "format": 6,
+  "id": "steam-players",
+  "version": 3,
+  "group": "follow",
+  "wall": "denali",
+  "name": "Players right now",
+  "line": "How many people play a game you pick on Steam right now, with its cover, every half hour.",
+  "taskName": "Players on Steam",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "app": {
+      "kind": "text",
+      "label": "The game's number in its Steam address",
+      "pick": "Pick a game",
+      "sample": "413150"
+    }
+  },
+  "steps": [
+    {
+      "id": "count",
+      "source": "steam",
+      "operation": "app.players",
+      "input": {
+        "app": {
+          "$setting": "app"
+        }
+      }
+    },
+    {
+      "id": "game",
+      "source": "steam",
+      "operation": "app.details",
+      "input": {
+        "app": {
+          "$setting": "app"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Playing now",
+    "view": {
+      "type": "col",
+      "gap": "xs",
+      "children": [
+        {
+          "type": "image",
+          "picture": {
+            "$from": "game",
+            "path": "items",
+            "first": "cover",
+            "as": "picture"
+          },
+          "fit": "wide",
+          "priority": "low",
+          "slot": "Covers"
+        },
+        {
+          "type": "text",
+          "role": "kicker",
+          "value": {
+            "$from": "game",
+            "path": "items",
+            "first": "name"
+          },
+          "lines": 1,
+          "key": "label"
+        },
+        {
+          "type": "text",
+          "role": "figure",
+          "value": {
+            "$from": "count",
+            "path": "players",
+            "as": "number"
+          },
+          "key": "value"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "value": "playing now",
+          "lines": 1
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "image",
+            "picture": {
+              "$from": "game",
+              "path": "items",
+              "first": "cover",
+              "as": "picture"
+            },
+            "fit": "wide"
+          },
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$from": "count",
+                  "path": "players",
+                  "as": "number"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": "playing now",
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "value": {
+              "$from": "game",
+              "path": "items",
+              "first": "about"
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              "Released ",
+              {
+                "$from": "game",
+                "path": "items",
+                "first": "released"
+              },
+              " · ",
+              {
+                "$from": "game",
+                "path": "items",
+                "first": "developer"
+              }
+            ],
+            "lines": 2
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "count": {
+      "players": 48213
+    },
+    "game": {
+      "items": [
+        {
+          "app": "413150",
+          "name": "Stardew Valley",
+          "cover": "3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f",
+          "price": "$14.99",
+          "before": "",
+          "discount": 0,
+          "about": "You've inherited your grandfather's old farm plot in Stardew Valley. Armed with hand-me-down tools and a few coins, you set out to begin your new life.",
+          "released": "26 Feb, 2016",
+          "developer": "ConcernedApe",
+          "recommendations": 812345
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Spelers nu",
+      "line": "Hoeveel mensen een game die je kiest op dit moment op Steam spelen, met zijn cover, elk halfuur.",
+      "taskName": "Spelers op Steam",
+      "settings": {
+        "app": {
+          "label": "Het nummer van de game in zijn Steam-adres",
+          "pick": "Kies een game"
+        }
+      },
+      "tile": {
+        "label": "Nu aan het spelen",
+        "texts": {
+          "view.children.3.value": "spelen nu",
+          "detail.view.children.1.children.1.value": "spelen nu",
+          "detail.view.children.3.parts.0": "Verschenen "
+        }
+      },
+      "sample": {
+        "count": {
+          "players": 48213
+        },
+        "game": {
+          "items": [
+            {
+              "app": "413150",
+              "name": "Stardew Valley",
+              "cover": "3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f",
+              "price": "13,99€",
+              "before": "",
+              "discount": 0,
+              "about": "Je erft de oude boerderij van je opa in Stardew Valley. Met wat afgedankt gereedschap en een paar munten begin je een nieuw leven.",
+              "released": "26 Feb, 2016",
+              "developer": "ConcernedApe",
+              "recommendations": 812345
+            }
+          ]
+        }
+      }
+    }
+  }
+}

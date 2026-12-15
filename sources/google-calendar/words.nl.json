@@ -1,0 +1,15 @@
+{
+  "about": "Lees, zoek en beheer je afspraken en uitnodigingen in Google Calendar.",
+  "note": "Werkt met je eigen Google-app, één keer ingesteld.",
+  "operations": {
+    "calendars.list": { "title": "Je agenda's bekijken" },
+    "event.create": { "title": "Een afspraak aanmaken" },
+    "event.delete": { "title": "Een afspraak verwijderen" },
+    "event.get": { "title": "Een afspraak openen" },
+    "event.respond": { "title": "Op een uitnodiging antwoorden" },
+    "event.update": { "title": "Een afspraak bijwerken" },
+    "events.list": { "title": "Je afspraken bekijken" },
+    "events.search": { "title": "In je afspraken zoeken" },
+    "time.suggest": { "title": "Vrije momenten voorstellen" }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "task.attachment",
+  "title": "A task attachment",
+  "description": "Retrieves download details for an attachment on a task.",
+  "effect": "read",
+  "tool": "clickup_download_task_attachment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "attachment_id": {
+        "type": "string",
+        "description": "Attachment ID. List a task's attachments with clickup_get_task using include: [\"attachments\"].",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "attachment_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "acct_1PlantShopExample",
+  "object": "account",
+  "country": "NL",
+  "default_currency": "eur",
+  "email": "owner@example.com",
+  "business_profile": {
+    "name": "Plant Shop sandbox"
+  },
+  "settings": {
+    "dashboard": {
+      "display_name": "Plant Shop sandbox",
+      "timezone": "Etc/UTC"
+    }
+  }
+}

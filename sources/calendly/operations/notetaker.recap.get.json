@@ -1,0 +1,25 @@
+{
+  "id": "notetaker.recap.get",
+  "title": "A Notetaker recap",
+  "description": "Reads summary, discussion notes and action items for one Notetaker recap.",
+  "effect": "read",
+  "tool": "notetaker-get_recap",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Recap URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

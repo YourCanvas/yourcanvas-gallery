@@ -1,0 +1,129 @@
+{
+  "id": "view.update",
+  "title": "Update a board view",
+  "description": "Changes name, filters or sorting on an existing monday.com board view.",
+  "effect": "action",
+  "tool": "update_view",
+  "input": {
+    "type": "object",
+    "properties": {
+      "viewId": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "The ID of the view to update",
+        "maxLength": 16384
+      },
+      "boardId": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "The board ID the view belongs to",
+        "maxLength": 16384
+      },
+      "type": {
+        "default": "TABLE",
+        "description": "The type of the board view being updated",
+        "type": "string",
+        "enum": [
+          "TABLE",
+          "DASHBOARD",
+          "FORM",
+          "APP"
+        ]
+      },
+      "name": {
+        "description": "New name for the view (omit to leave unchanged)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "filter": {
+        "description": "Filter configuration for the view",
+        "type": "object",
+        "properties": {
+          "rules": {
+            "description": "Filter rules",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column_id": {
+                  "type": "string",
+                  "description": "The column ID to filter by",
+                  "maxLength": 16384
+                },
+                "compare_value": {
+                  "default": [],
+                  "description": "The value(s) to compare against"
+                },
+                "operator": {
+                  "description": "Comparison operator (e.g. any_of, not_any_of, is_empty)",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "column_id",
+                "compare_value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "operator": {
+            "description": "Logical operator between rules (and / or)",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "additionalProperties": false
+      },
+      "sort": {
+        "description": "Sort configuration for the view",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "column_id": {
+              "type": "string",
+              "description": "The column ID to sort by",
+              "maxLength": 16384
+            },
+            "direction": {
+              "description": "Sort direction (asc or desc)",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "column_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "tags": {
+        "description": "Tags to apply to the view",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "settings": {
+        "description": "Type-specific view settings as a JSON object. Only TABLE views accept settings on update (column visibility, group_by). Prefer update_view_table, which types them. FORM, DASHBOARD and APP views accept no settings. Configure a form with update_form and form_questions_editor instead."
+      },
+      "isPinned": {
+        "description": "Pin (true) or unpin (false) this view for all board members. Requires board owner or admin. Omit to leave unchanged.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "viewId",
+      "boardId",
+      "type"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

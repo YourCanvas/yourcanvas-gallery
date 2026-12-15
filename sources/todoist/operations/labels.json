@@ -1,0 +1,95 @@
+{
+  "id": "labels",
+  "title": "Your labels",
+  "description": "Lists your personal labels and shared labels.",
+  "effect": "read",
+  "tool": "find-labels",
+  "input": {
+    "type": "object",
+    "properties": {
+      "searchText": {
+        "description": "Search for a label by name (partial and case insensitive match). Supports wildcards (e.g. \"work*\" for prefix match). Use \"\\*\" for a literal asterisk. If omitted, labels are listed a page at a time.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 30,
+        "description": "The maximum number of labels to return.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "cursor": {
+        "description": "The cursor to get the next page of labels (cursor is obtained from the previous call to this tool, with the same parameters). Ignored when searchText is provided.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "order": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "isFavorite": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "sharedLabels": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "required": [
+      "labels"
+    ]
+  },
+  "extract": "structured"
+}

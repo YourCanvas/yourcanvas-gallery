@@ -1,0 +1,90 @@
+{
+  "id": "column.create",
+  "title": "Create a column",
+  "description": "Adds a new column to a monday.com board.",
+  "effect": "action",
+  "tool": "create_column",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The id of the board to which the new column will be added"
+      },
+      "columnType": {
+        "type": "string",
+        "enum": [
+          "auto_number",
+          "board_relation",
+          "button",
+          "checkbox",
+          "color_picker",
+          "country",
+          "creation_log",
+          "date",
+          "dependency",
+          "direct_doc",
+          "doc",
+          "dropdown",
+          "email",
+          "file",
+          "formula",
+          "group",
+          "hour",
+          "integration",
+          "item_assignees",
+          "item_id",
+          "last_updated",
+          "link",
+          "location",
+          "long_text",
+          "mirror",
+          "name",
+          "numbers",
+          "people",
+          "phone",
+          "progress",
+          "rating",
+          "status",
+          "subtasks",
+          "tags",
+          "team",
+          "text",
+          "time_tracking",
+          "timeline",
+          "unsupported",
+          "vote",
+          "week",
+          "world_clock"
+        ],
+        "description": "The type of the column to be created"
+      },
+      "columnTitle": {
+        "type": "string",
+        "description": "The title of the column to be created",
+        "maxLength": 16384
+      },
+      "columnDescription": {
+        "type": "string",
+        "description": "The description of the column to be created",
+        "maxLength": 16384
+      },
+      "columnSettings": {
+        "type": "string",
+        "description": "Column-specific configuration settings as a JSON string. Shape depends on columnType — see tool description for how to obtain it.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "boardId",
+      "columnType",
+      "columnTitle"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

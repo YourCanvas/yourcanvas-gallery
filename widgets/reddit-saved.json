@@ -1,0 +1,448 @@
+{
+  "format": 6,
+  "id": "reddit-saved",
+  "version": 1,
+  "group": "follow",
+  "wall": "misty-forest",
+  "name": "Reddit saved",
+  "line": "Posts and comments you saved on Reddit, most recently saved first, optionally limited to the subreddits you pick. Open one to read the thread. Every hour.",
+  "taskName": "Saved on {account.reddit}",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "subreddits": {
+      "kind": "list",
+      "label": "Only these subreddits",
+      "default": []
+    }
+  },
+  "steps": [
+    {
+      "id": "saved",
+      "source": "reddit",
+      "operation": "saved.list",
+      "input": {
+        "limit": 25
+      }
+    },
+    {
+      "id": "kept",
+      "list": {
+        "from": [
+          {
+            "$from": "saved",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "subreddit",
+            "in": {
+              "$setting": "subreddits"
+            }
+          }
+        ],
+        "limit": 25
+      }
+    }
+  ],
+  "tile": {
+    "label": "Saved",
+    "sub": "Reddit",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "kept",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "Nothing saved on Reddit",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "grow": true,
+                "parts": [
+                  "r/",
+                  {
+                    "$item": "subreddit"
+                  },
+                  " · ",
+                  {
+                    "$item": "author"
+                  }
+                ]
+              },
+              {
+                "type": "badge",
+                "value": "Comment",
+                "when": {
+                  "on": {
+                    "$item": "type"
+                  },
+                  "is": {
+                    "equals": "comment"
+                  }
+                },
+                "slot": "Kind",
+                "priority": "low"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "key": "text",
+            "value": {
+              "$item": "title"
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 2,
+            "priority": "low",
+            "slot": "Comment text",
+            "value": {
+              "$item": "text"
+            },
+            "when": {
+              "on": {
+                "$item": "text"
+              },
+              "is": {
+                "not": {
+                  "equals": ""
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "kept",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing saved on Reddit",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "grow": true,
+                  "parts": [
+                    "r/",
+                    {
+                      "$item": "subreddit"
+                    },
+                    " · ",
+                    {
+                      "$item": "author"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "created",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 2,
+              "value": {
+                "$item": "title"
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 3,
+              "value": {
+                "$item": "text"
+              },
+              "when": {
+                "on": {
+                  "$item": "text"
+                },
+                "is": {
+                  "not": {
+                    "equals": ""
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "reddit",
+          "operation": "post.comments",
+          "input": {
+            "post": {
+              "$item": "post"
+            },
+            "limit": 50
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                "r/",
+                {
+                  "$open": "subreddit"
+                },
+                " · u/",
+                {
+                  "$open": "author"
+                },
+                " · ",
+                {
+                  "$open": "created",
+                  "as": "time"
+                }
+              ],
+              "lines": 2
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "link"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              },
+              "when": {
+                "on": {
+                  "$open": "text"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "repeat",
+              "items": {
+                "$open": "comments"
+              },
+              "divide": true,
+              "more": "{n} more",
+              "empty": "No comments yet",
+              "item": {
+                "type": "col",
+                "gap": "xs",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "author"
+                      },
+                      " · ",
+                      {
+                        "$item": "created",
+                        "as": "relative"
+                      }
+                    ],
+                    "lines": 2
+                  },
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "text"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "saved": {
+      "items": [
+        {
+          "id": "t3_1abc23",
+          "type": "link",
+          "post": "1abc23",
+          "comment": null,
+          "title": "A guide to baking crusty sourdough in a Dutch oven",
+          "author": "breadmaker",
+          "subreddit": "Sourdough",
+          "text": "",
+          "score": 842,
+          "created": "2026-12-06T18:20:00.000Z",
+          "permalink": "https://old.reddit.com/r/Sourdough/comments/1abc23/sourdough_guide/"
+        },
+        {
+          "id": "t1_m9n8p7",
+          "type": "comment",
+          "post": "1def45",
+          "comment": "m9n8p7",
+          "title": "Best bike routes around Utrecht?",
+          "author": "utrechtcyclist",
+          "subreddit": "Utrecht",
+          "text": "Follow the Vecht north to Breukelen and loop back past Maarsseveen for quiet paths.",
+          "score": 64,
+          "created": "2026-12-05T11:10:00.000Z",
+          "permalink": "https://old.reddit.com/r/Utrecht/comments/1def45/bike_routes/m9n8p7/"
+        },
+        {
+          "id": "t3_1ghi67",
+          "type": "link",
+          "post": "1ghi67",
+          "comment": null,
+          "title": "How we cut our Postgres backup time in half",
+          "author": "dbops",
+          "subreddit": "PostgreSQL",
+          "text": "",
+          "score": 310,
+          "created": "2026-12-04T09:40:00.000Z",
+          "permalink": "https://old.reddit.com/r/PostgreSQL/comments/1ghi67/backup_time/"
+        }
+      ]
+    },
+    "kept": {
+      "items": [
+        {
+          "id": "t3_1abc23",
+          "type": "link",
+          "post": "1abc23",
+          "comment": null,
+          "title": "A guide to baking crusty sourdough in a Dutch oven",
+          "author": "breadmaker",
+          "subreddit": "Sourdough",
+          "text": "",
+          "score": 842,
+          "created": "2026-12-06T18:20:00.000Z",
+          "permalink": "https://old.reddit.com/r/Sourdough/comments/1abc23/sourdough_guide/"
+        },
+        {
+          "id": "t1_m9n8p7",
+          "type": "comment",
+          "post": "1def45",
+          "comment": "m9n8p7",
+          "title": "Best bike routes around Utrecht?",
+          "author": "utrechtcyclist",
+          "subreddit": "Utrecht",
+          "text": "Follow the Vecht north to Breukelen and loop back past Maarsseveen for quiet paths.",
+          "score": 64,
+          "created": "2026-12-05T11:10:00.000Z",
+          "permalink": "https://old.reddit.com/r/Utrecht/comments/1def45/bike_routes/m9n8p7/"
+        },
+        {
+          "id": "t3_1ghi67",
+          "type": "link",
+          "post": "1ghi67",
+          "comment": null,
+          "title": "How we cut our Postgres backup time in half",
+          "author": "dbops",
+          "subreddit": "PostgreSQL",
+          "text": "",
+          "score": 310,
+          "created": "2026-12-04T09:40:00.000Z",
+          "permalink": "https://old.reddit.com/r/PostgreSQL/comments/1ghi67/backup_time/"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Opgeslagen op Reddit",
+      "line": "Berichten en reacties die je hebt opgeslagen op Reddit, nieuwste eerst, optioneel beperkt tot de subreddits die je kiest. Open er een om het gesprek te lezen. Elk uur.",
+      "taskName": "Opgeslagen op {account.reddit}",
+      "settings": {
+        "subreddits": {
+          "label": "Alleen deze subreddits"
+        }
+      },
+      "tile": {
+        "label": "Opgeslagen",
+        "sub": "Reddit",
+        "texts": {
+          "view.more": "Nog {n}",
+          "view.empty": "Niets opgeslagen op Reddit",
+          "view.item.children.0.children.0.parts.0": "r/",
+          "view.item.children.0.children.1.value": "Reactie",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Niets opgeslagen op Reddit",
+          "detail.view.item.children.0.children.0.parts.0": "r/",
+          "detail.open.view.children.0.parts.0": "r/",
+          "detail.open.view.children.0.parts.2": " · u/",
+          "detail.open.view.children.3.more": "Nog {n}",
+          "detail.open.view.children.3.empty": "Nog geen reacties"
+        }
+      }
+    }
+  }
+}

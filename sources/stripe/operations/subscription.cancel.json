@@ -1,0 +1,110 @@
+{
+  "id": "subscription.cancel",
+  "title": "Cancel a subscription now",
+  "description": "Cancels a subscription at once, after your approval. It ends now and is not renewed.",
+  "effect": "action",
+  "tool": "stripe_api_write",
+  "call": {
+    "stripe_api_operation_id": "DeleteSubscriptionsSubscriptionExposedId"
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(sub)_[A-Za-z0-9]{1,250}$",
+        "description": "The subscription's id (sub_…)."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "subscription"
+      },
+      "id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "customer": {
+        "type": [
+          "string",
+          "object",
+          "null"
+        ],
+        "description": "The customer's id, or the customer itself where the read expands it."
+      },
+      "created": {
+        "type": "integer",
+        "description": "Unix seconds."
+      },
+      "start_date": {
+        "type": "integer",
+        "description": "Unix seconds."
+      },
+      "cancel_at_period_end": {
+        "type": "boolean"
+      },
+      "cancel_at": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Unix seconds."
+      },
+      "canceled_at": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Unix seconds."
+      },
+      "livemode": {
+        "type": "boolean"
+      },
+      "items": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "current_period_end": {
+                  "type": "integer",
+                  "description": "Unix seconds."
+                },
+                "quantity": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "object",
+      "id",
+      "status",
+      "customer",
+      "livemode"
+    ]
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

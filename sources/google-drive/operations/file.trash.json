@@ -1,0 +1,32 @@
+{
+  "id": "file.trash",
+  "title": "Move a file to trash",
+  "description": "Moves a Google Drive file to your trash without permanently deleting it. Waits for your approval.",
+  "effect": "action",
+  "tool": "trash_file",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the file to move to trash."
+      }
+    },
+    "required": ["fileId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "trashed": { "type": "boolean" }
+    },
+    "required": ["trashed"],
+    "additionalProperties": false
+  },
+  "extract": "answer",
+  "map": {
+    "trashed": { "default": true }
+  }
+}

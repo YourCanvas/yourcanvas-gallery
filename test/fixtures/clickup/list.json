@@ -1,0 +1,51 @@
+{
+  "id": "1500590000078989",
+  "name": "Campaigns",
+  "space": {
+    "id": "1500590000063137",
+    "name": "Marketing"
+  },
+  "url": "https://app.clickup.com/1500590000010875/v/l/li/1500590000078989",
+  "statuses": [
+    {
+      "id": "sc1500590000078989_P0cU4KPC",
+      "status": "draft",
+      "color": "#87909e",
+      "orderindex": 0,
+      "type": "open",
+      "status_group": "subcat_1500590000078989"
+    },
+    {
+      "id": "sc1500590000078989_SmRxSmy6",
+      "status": "in planning",
+      "color": "#5f55ee",
+      "orderindex": 1,
+      "type": "custom",
+      "status_group": "subcat_1500590000078989"
+    },
+    {
+      "id": "sc1500590000078989_FNRH1PmZ",
+      "status": "live",
+      "color": "#f8ae00",
+      "orderindex": 2,
+      "type": "custom",
+      "status_group": "subcat_1500590000078989"
+    },
+    {
+      "id": "sc1500590000078989_3zxN8eTZ",
+      "status": "cancelled",
+      "color": "#e50000",
+      "orderindex": 3,
+      "type": "done",
+      "status_group": "subcat_1500590000078989"
+    },
+    {
+      "id": "sc1500590000078989_2x4kbNEd",
+      "status": "completed",
+      "color": "#22a06b",
+      "orderindex": 4,
+      "type": "closed",
+      "status_group": "subcat_1500590000078989"
+    }
+  ]
+}

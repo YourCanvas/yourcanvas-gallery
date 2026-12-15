@@ -1,0 +1,15 @@
+{
+  "reminders": [
+    {
+      "id": "3NI3asgBhaAdMSlwAyH2i7zX2Dq",
+      "userId": "314641518",
+      "title": "Review campaign metrics",
+      "dueDate": "2026-12-11T09:00:00.000+01:00",
+      "dueDateStatus": "LATER",
+      "createdAt": "2026-12-10T16:40:20.520Z"
+    }
+  ],
+  "total_count": 1,
+  "next_cursor": null,
+  "has_more": false
+}

@@ -1,0 +1,95 @@
+{
+  "id": "templates",
+  "title": "Project templates",
+  "description": "Searches Todoist gallery, personal and workspace project templates.",
+  "effect": "read",
+  "tool": "find-templates",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "description": "Words to search template names and descriptions for, e.g. \"launch\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "source": {
+        "description": "todoist for the Todoist gallery, user for the user's personal templates, workspace for templates saved to their workspaces. Defaults to \"all\".",
+        "type": "string",
+        "enum": [
+          "all",
+          "todoist",
+          "user",
+          "workspace"
+        ]
+      },
+      "locale": {
+        "description": "Language of gallery template content, e.g. \"de\". Defaults to \"en\".",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "description": "Defaults to 20.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "cursor": {
+        "description": "A previous result's nextCursor, for the next page.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "templates": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "templateId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "nextCursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "templates"
+    ]
+  },
+  "extract": "structured"
+}

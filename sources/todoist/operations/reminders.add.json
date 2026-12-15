@@ -1,0 +1,195 @@
+{
+  "id": "reminders.add",
+  "title": "Add reminders",
+  "description": "Adds reminders to tasks, optionally notifying another collaborator.",
+  "effect": "action",
+  "tool": "add-reminders",
+  "input": {
+    "type": "object",
+    "properties": {
+      "reminders": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "relative"
+                },
+                "taskId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the task to set a reminder for.",
+                  "maxLength": 16384
+                },
+                "minuteOffset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Minutes before the task due time to trigger the reminder. E.g., 30 for 30 minutes before, 60 for 1 hour before, 1440 for 1 day before."
+                },
+                "service": {
+                  "description": "Delivery method: \"email\" or \"push\" notification. Defaults to push.",
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "push"
+                  ]
+                },
+                "isUrgent": {
+                  "description": "Whether this is an urgent reminder. Applies to relative and absolute reminders.",
+                  "type": "boolean"
+                },
+                "notifyUser": {
+                  "description": "Who to remind: user ID, email, name, or \"me\". Must collaborate on the task's project. Defaults to the creator.",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "type",
+                "taskId",
+                "minuteOffset"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "absolute"
+                },
+                "taskId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the task to set a reminder for.",
+                  "maxLength": 16384
+                },
+                "due": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "description": "Due date in YYYY-MM-DD format.",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "string": {
+                      "description": "Natural language due string, e.g. \"tomorrow at 3pm\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "timezone": {
+                      "description": "Timezone for the reminder, e.g. \"America/New_York\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "lang": {
+                      "description": "Language for parsing the due string, e.g. \"en\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "description": "The specific date/time for the reminder."
+                },
+                "service": {
+                  "description": "Delivery method: \"email\" or \"push\" notification. Defaults to push.",
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "push"
+                  ]
+                },
+                "isUrgent": {
+                  "description": "Whether this is an urgent reminder. Applies to relative and absolute reminders.",
+                  "type": "boolean"
+                },
+                "notifyUser": {
+                  "description": "Who to remind: user ID, email, name, or \"me\". Must collaborate on the task's project. Defaults to the creator.",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "type",
+                "taskId",
+                "due"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "location"
+                },
+                "taskId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the task to set a reminder for.",
+                  "maxLength": 16384
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Name of the location, e.g. \"Office\", \"Home\".",
+                  "maxLength": 16384
+                },
+                "locLat": {
+                  "type": "string",
+                  "description": "Latitude of the location as a string, e.g. \"37.7749\".",
+                  "maxLength": 16384
+                },
+                "locLong": {
+                  "type": "string",
+                  "description": "Longitude of the location as a string, e.g. \"-122.4194\".",
+                  "maxLength": 16384
+                },
+                "locTrigger": {
+                  "type": "string",
+                  "enum": [
+                    "on_enter",
+                    "on_leave"
+                  ],
+                  "description": "When to trigger: \"on_enter\" (arriving) or \"on_leave\" (departing)."
+                },
+                "radius": {
+                  "description": "Radius in meters for the geofence. Defaults to server default.",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "notifyUser": {
+                  "description": "Who to remind: user ID, email, name, or \"me\". Must collaborate on the task's project. Defaults to the creator.",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "type",
+                "taskId",
+                "name",
+                "locLat",
+                "locLong",
+                "locTrigger"
+              ]
+            }
+          ]
+        },
+        "description": "Array of reminders to create (max 25). Each reminder must specify a type: \"relative\" (minutes before due), \"absolute\" (specific date/time), or \"location\" (geofence trigger)."
+      }
+    },
+    "required": [
+      "reminders"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

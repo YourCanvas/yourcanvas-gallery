@@ -1,0 +1,25 @@
+{
+  "id": "routing-form.submission.get",
+  "title": "A routing form submission",
+  "description": "Reads one response submitted to a Calendly routing form.",
+  "effect": "read",
+  "tool": "routing_forms-get_routing_form_submission",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Routing form submission URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

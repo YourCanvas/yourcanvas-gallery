@@ -1,0 +1,21 @@
+{
+  "id": "meeting-notes",
+  "title": "Meeting notes",
+  "description": "Queries your Notion meeting notes data source.",
+  "effect": "read",
+  "tool": "notion-query-meeting-notes",
+  "input": {
+    "type": "object",
+    "properties": {
+      "filter": {
+        "type": "object",
+        "description": "Meeting note filter reference. Title keyword searching uses a filter on property \"title\" (for example, string_contains). Returns up to 50 rows of matching meeting notes. Filterable properties: - \"title\" (text) — meeting title - \"attendees\" (person) — meeting attendees - \"created_time\" (date) — when the meeting note was created - \"created_by\" (person) — who created the meeting note - \"last_edite..."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

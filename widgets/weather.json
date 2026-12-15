@@ -1,0 +1,638 @@
+{
+  "format": 11,
+  "id": "weather",
+  "version": 5,
+  "group": "day",
+  "wall": "lake-mcdonald",
+  "name": "Weather",
+  "line": "The temperature and the sky where you are, when rain comes, and the coming hours, fresh every hour.",
+  "taskName": "Weather",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place",
+      "pick": "Pick your place",
+      "sample": {
+        "name": "Utrecht",
+        "region": "Utrecht",
+        "country": "Netherlands",
+        "latitude": 52.09,
+        "longitude": 5.12
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "now",
+      "source": "weather",
+      "operation": "forecast.now",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        }
+      }
+    },
+    {
+      "id": "hours",
+      "source": "weather",
+      "operation": "forecast.hours",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        },
+        "hours": 24
+      }
+    },
+    {
+      "id": "wet",
+      "list": {
+        "from": [
+          {
+            "$from": "hours",
+            "items": "hours"
+          }
+        ],
+        "where": [
+          {
+            "field": "rain",
+            "above": 0.1
+          }
+        ],
+        "orderBy": {
+          "field": "at",
+          "dir": "asc"
+        },
+        "limit": 1
+      }
+    }
+  ],
+  "tile": {
+    "label": "Weather",
+    "sub": "{place.name}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "md",
+          "align": "end",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "now",
+                "path": "temperature",
+                "as": "number",
+                "unit": "celsius"
+              },
+              "key": "value"
+            },
+            {
+              "type": "col",
+              "gap": "xs",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$from": "now",
+                        "path": "symbol"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "matches": "thunder"
+                          },
+                          "value": "Thunder"
+                        },
+                        {
+                          "is": {
+                            "matches": "sleet"
+                          },
+                          "value": "Sleet"
+                        },
+                        {
+                          "is": {
+                            "matches": "snow"
+                          },
+                          "value": "Snow"
+                        },
+                        {
+                          "is": {
+                            "matches": "rain"
+                          },
+                          "value": "Rain"
+                        },
+                        {
+                          "is": {
+                            "matches": "fog"
+                          },
+                          "value": "Fog"
+                        },
+                        {
+                          "is": {
+                            "matches": "partlycloudy"
+                          },
+                          "value": "Partly cloudy"
+                        },
+                        {
+                          "is": {
+                            "matches": "cloudy"
+                          },
+                          "value": "Cloudy"
+                        },
+                        {
+                          "is": {
+                            "matches": "fair"
+                          },
+                          "value": "Mostly clear"
+                        },
+                        {
+                          "is": {
+                            "matches": "clearsky"
+                          },
+                          "value": "Clear"
+                        }
+                      ],
+                      "otherwise": ""
+                    }
+                  },
+                  "lines": 1,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Rain from ",
+                    {
+                      "$from": "wet",
+                      "path": "items",
+                      "first": "at",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "count": {
+                        "$from": "wet",
+                        "path": "items"
+                      }
+                    },
+                    "is": {
+                      "above": 0
+                    }
+                  },
+                  "slot": "When rain comes"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": "Dry in the coming hours",
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "count": {
+                        "$from": "wet",
+                        "path": "items"
+                      }
+                    },
+                    "is": {
+                      "equals": 0
+                    }
+                  },
+                  "slot": "When rain comes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "hours",
+            "path": "hours"
+          },
+          "value": {
+            "$item": "rain",
+            "as": "number",
+            "unit": "millimeter"
+          },
+          "label": {
+            "$item": "at",
+            "as": "time"
+          },
+          "labels": true,
+          "limit": 12,
+          "tone": {
+            "hi": {
+              "field": "rain",
+              "above": 1
+            }
+          },
+          "grow": true,
+          "priority": "low",
+          "slot": "Rain per hour"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "md",
+            "align": "end",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$from": "now",
+                  "path": "temperature",
+                  "as": "number",
+                  "unit": "celsius"
+                }
+              },
+              {
+                "type": "col",
+                "gap": "xs",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "cases": {
+                        "on": {
+                          "$from": "now",
+                          "path": "symbol"
+                        },
+                        "when": [
+                          {
+                            "is": {
+                              "matches": "thunder"
+                            },
+                            "value": "Thunder"
+                          },
+                          {
+                            "is": {
+                              "matches": "sleet"
+                            },
+                            "value": "Sleet"
+                          },
+                          {
+                            "is": {
+                              "matches": "snow"
+                            },
+                            "value": "Snow"
+                          },
+                          {
+                            "is": {
+                              "matches": "rain"
+                            },
+                            "value": "Rain"
+                          },
+                          {
+                            "is": {
+                              "matches": "fog"
+                            },
+                            "value": "Fog"
+                          },
+                          {
+                            "is": {
+                              "matches": "partlycloudy"
+                            },
+                            "value": "Partly cloudy"
+                          },
+                          {
+                            "is": {
+                              "matches": "cloudy"
+                            },
+                            "value": "Cloudy"
+                          },
+                          {
+                            "is": {
+                              "matches": "fair"
+                            },
+                            "value": "Mostly clear"
+                          },
+                          {
+                            "is": {
+                              "matches": "clearsky"
+                            },
+                            "value": "Clear"
+                          }
+                        ],
+                        "otherwise": ""
+                      }
+                    },
+                    "lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      "Wind ",
+                      {
+                        "$from": "now",
+                        "path": "windSpeed",
+                        "as": "number",
+                        "unit": "meter-per-second"
+                      },
+                      " · humidity ",
+                      {
+                        "$from": "now",
+                        "path": "humidity",
+                        "as": "number",
+                        "unit": "percent"
+                      }
+                    ],
+                    "lines": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "parts": [
+              "Rain from ",
+              {
+                "$from": "wet",
+                "path": "items",
+                "first": "at",
+                "as": "time"
+              }
+            ],
+            "lines": 1,
+            "when": {
+              "on": {
+                "count": {
+                  "$from": "wet",
+                  "path": "items"
+                }
+              },
+              "is": {
+                "above": 0
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "value": "Dry in the coming hours",
+            "lines": 1,
+            "when": {
+              "on": {
+                "count": {
+                  "$from": "wet",
+                  "path": "items"
+                }
+              },
+              "is": {
+                "equals": 0
+              }
+            }
+          },
+          {
+            "type": "table",
+            "items": {
+              "$from": "hours",
+              "path": "hours"
+            },
+            "limit": 24,
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No forecast yet",
+            "columns": [
+              {
+                "header": "Time",
+                "value": {
+                  "$item": "at",
+                  "as": "time"
+                }
+              },
+              {
+                "header": "Temp.",
+                "value": {
+                  "$item": "temperature",
+                  "as": "number",
+                  "unit": "celsius"
+                }
+              },
+              {
+                "header": "Rain",
+                "value": {
+                  "$item": "rain",
+                  "as": "number",
+                  "unit": "millimeter"
+                },
+                "tone": {
+                  "hi": {
+                    "field": "rain",
+                    "above": 1
+                  }
+                }
+              },
+              {
+                "header": "Wind",
+                "value": {
+                  "$item": "windSpeed",
+                  "as": "number",
+                  "unit": "meter-per-second"
+                },
+                "priority": "low"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "now": {
+      "at": "2026-12-05T07:00:00Z",
+      "updated": "2026-12-05T06:48:00Z",
+      "temperature": 6,
+      "windSpeed": 3.8,
+      "windFrom": 220,
+      "humidity": 87,
+      "cloud": 92,
+      "symbol": "cloudy",
+      "rain": 0
+    },
+    "hours": {
+      "hours": [
+        {
+          "at": "2026-12-05T08:00:00Z",
+          "temperature": 6,
+          "windSpeed": 3.2,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T09:00:00Z",
+          "temperature": 6,
+          "windSpeed": 3.8,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T10:00:00Z",
+          "temperature": 7,
+          "windSpeed": 4.1,
+          "symbol": "partlycloudy_day",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T11:00:00Z",
+          "temperature": 7,
+          "windSpeed": 4.6,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T12:00:00Z",
+          "temperature": 8,
+          "windSpeed": 5.2,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T13:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.4,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T14:00:00Z",
+          "temperature": 9,
+          "windSpeed": 3.2,
+          "symbol": "lightrain",
+          "rain": 0.3
+        },
+        {
+          "at": "2026-12-05T15:00:00Z",
+          "temperature": 9,
+          "windSpeed": 3.8,
+          "symbol": "rain",
+          "rain": 0.9
+        },
+        {
+          "at": "2026-12-05T16:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.1,
+          "symbol": "heavyrain",
+          "rain": 1.6
+        },
+        {
+          "at": "2026-12-05T17:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.6,
+          "symbol": "rain",
+          "rain": 1.2
+        },
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "temperature": 7,
+          "windSpeed": 5.2,
+          "symbol": "lightrain",
+          "rain": 0.6
+        },
+        {
+          "at": "2026-12-05T19:00:00Z",
+          "temperature": 6,
+          "windSpeed": 4.4,
+          "symbol": "lightrain",
+          "rain": 0.2
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Weer",
+      "line": "De temperatuur en de lucht waar je bent, wanneer de regen komt, en de komende uren, elk uur vers.",
+      "taskName": "Weer",
+      "settings": {
+        "place": {
+          "label": "Plaats",
+          "pick": "Kies je plaats"
+        }
+      },
+      "tile": {
+        "label": "Weer",
+        "texts": {
+          "view.children.0.children.1.children.0.value.cases.when.0.value": "Onweer",
+          "view.children.0.children.1.children.0.value.cases.when.1.value": "Natte sneeuw",
+          "view.children.0.children.1.children.0.value.cases.when.2.value": "Sneeuw",
+          "view.children.0.children.1.children.0.value.cases.when.3.value": "Regen",
+          "view.children.0.children.1.children.0.value.cases.when.4.value": "Mist",
+          "view.children.0.children.1.children.0.value.cases.when.5.value": "Half bewolkt",
+          "view.children.0.children.1.children.0.value.cases.when.6.value": "Bewolkt",
+          "view.children.0.children.1.children.0.value.cases.when.7.value": "Licht bewolkt",
+          "view.children.0.children.1.children.0.value.cases.when.8.value": "Helder",
+          "view.children.0.children.1.children.1.parts.0": "Regen vanaf ",
+          "view.children.0.children.1.children.2.value": "Droog de komende uren",
+          "detail.view.children.0.children.1.children.0.value.cases.when.0.value": "Onweer",
+          "detail.view.children.0.children.1.children.0.value.cases.when.1.value": "Natte sneeuw",
+          "detail.view.children.0.children.1.children.0.value.cases.when.2.value": "Sneeuw",
+          "detail.view.children.0.children.1.children.0.value.cases.when.3.value": "Regen",
+          "detail.view.children.0.children.1.children.0.value.cases.when.4.value": "Mist",
+          "detail.view.children.0.children.1.children.0.value.cases.when.5.value": "Half bewolkt",
+          "detail.view.children.0.children.1.children.0.value.cases.when.6.value": "Bewolkt",
+          "detail.view.children.0.children.1.children.0.value.cases.when.7.value": "Licht bewolkt",
+          "detail.view.children.0.children.1.children.0.value.cases.when.8.value": "Helder",
+          "detail.view.children.0.children.1.children.1.parts.0": "Wind ",
+          "detail.view.children.0.children.1.children.1.parts.2": " · vochtigheid ",
+          "detail.view.children.1.parts.0": "Regen vanaf ",
+          "detail.view.children.2.value": "Droog de komende uren",
+          "detail.view.children.3.columns.0.header": "Tijd",
+          "detail.view.children.3.columns.1.header": "Temp.",
+          "detail.view.children.3.columns.2.header": "Regen",
+          "detail.view.children.3.columns.3.header": "Wind",
+          "detail.view.children.3.more": "nog {n}",
+          "detail.view.children.3.empty": "Nog geen verwachting"
+        }
+      }
+    }
+  }
+}

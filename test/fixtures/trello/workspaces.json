@@ -1,0 +1,12 @@
+{
+  "workspaces": [
+    {
+      "id": "ari:cloud:trello::workspace/d2935e5b7ec843b14f9db1f3",
+      "name": "Send Q4 invoices",
+      "displayName": "Approve the new logo",
+      "url": "https://trello.com/w/4a67d169/item"
+    }
+  ],
+  "nextCursor": "eyJwYWdlIjoxfQ",
+  "hasMore": false
+}

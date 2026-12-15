@@ -1,0 +1,480 @@
+{
+  "format": 6,
+  "id": "gmail-waiting",
+  "version": 1,
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Waiting on reply",
+  "line": "Inbox threads waiting for your answer, longest waiting first, optionally limited to the people or domains you pick. Open one to read the mail. Every 15 minutes.",
+  "taskName": "Waiting on reply in {account.gmail}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "senders": {
+      "kind": "list",
+      "label": "People or domains",
+      "default": [],
+      "sample": [
+        "nordhaven.example",
+        "kadelogistics.example"
+      ]
+    },
+    "leave-out": {
+      "kind": "list",
+      "label": "Leave out mails with",
+      "default": [
+        "noreply",
+        "no-reply",
+        "unsubscribe"
+      ]
+    },
+    "days": {
+      "kind": "number",
+      "label": "Days back",
+      "min": 1,
+      "max": 60,
+      "default": 14
+    }
+  },
+  "steps": [
+    {
+      "id": "mails",
+      "source": "gmail",
+      "operation": "search.list",
+      "input": {
+        "query": {
+          "$query": [
+            "in:inbox -from:me",
+            {
+              "setting": "senders",
+              "prefix": " from:(",
+              "join": " OR ",
+              "suffix": ")",
+              "quote": true
+            },
+            {
+              "setting": "days",
+              "prefix": " newer_than:",
+              "suffix": "d"
+            },
+            {
+              "setting": "leave-out",
+              "prefix": " -",
+              "join": " -",
+              "quote": true
+            }
+          ]
+        },
+        "limit": 25
+      }
+    },
+    {
+      "id": "waiting",
+      "list": {
+        "from": [
+          {
+            "$from": "mails",
+            "items": "items"
+          }
+        ],
+        "orderBy": {
+          "field": "receivedAt",
+          "dir": "asc"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "tile": {
+    "label": "Waiting on you",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "waiting",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more waiting",
+      "empty": "Nobody waits on your reply",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "center",
+        "tap": "open",
+        "children": [
+          {
+            "type": "avatar",
+            "name": {
+              "$item": "from"
+            },
+            "size": "sm",
+            "priority": "low",
+            "slot": "Initials"
+          },
+          {
+            "type": "col",
+            "gap": "none",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 1,
+                "key": "text",
+                "value": {
+                  "$item": "from"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "value": {
+                  "$item": "subject"
+                }
+              }
+            ]
+          },
+          {
+            "type": "badge",
+            "value": {
+              "$item": "receivedAt",
+              "as": "relative"
+            },
+            "tone": {
+              "hi": {
+                "field": "receivedAt",
+                "before": "now",
+                "days": -2
+              }
+            },
+            "slot": "Time waiting"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "waiting",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more waiting",
+        "empty": "Nobody waits on your reply",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "$item": "from"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "receivedAt",
+                    "as": "relative"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 1,
+              "value": {
+                "$item": "subject"
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 2,
+              "value": {
+                "$item": "snippet"
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "gmail",
+          "operation": "mail.open",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "subject"
+              },
+              "lines": 3
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$open": "from"
+                  },
+                  "lines": 1,
+                  "grow": true
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$open": "sentAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "mails": {
+      "items": [
+        {
+          "id": "19b0c4e2a7d35f18",
+          "from": "Eva Lindqvist",
+          "fromAddress": "eva@nordhaven.example",
+          "subject": "Rollout plan for Berlin pilot",
+          "snippet": "Could you confirm the dates for the Berlin pilot before we brief the store managers?",
+          "receivedAt": "2026-12-03T10:15:00.000Z",
+          "unread": true,
+          "starred": false,
+          "messages": 3,
+          "labels": null
+        },
+        {
+          "id": "19b0a1d03c5e7f42",
+          "from": "Daan Verhoef",
+          "fromAddress": "daan@kadelogistics.example",
+          "subject": "Kick-off agenda",
+          "snippet": "Here is the draft agenda for Thursday. Let me know if anything is missing.",
+          "receivedAt": "2026-12-05T14:30:00.000Z",
+          "unread": true,
+          "starred": false,
+          "messages": 2,
+          "labels": null
+        },
+        {
+          "id": "19af93b6d2e10c58",
+          "from": "Claire Dubois",
+          "fromAddress": "claire@ateliernord.example",
+          "subject": "Audit report notes",
+          "snippet": "Two quick questions on page four before we sign off.",
+          "receivedAt": "2026-12-06T09:05:00.000Z",
+          "unread": false,
+          "starred": false,
+          "messages": 1,
+          "labels": null
+        }
+      ]
+    },
+    "waiting": {
+      "items": [
+        {
+          "id": "19b0c4e2a7d35f18",
+          "from": "Eva Lindqvist",
+          "fromAddress": "eva@nordhaven.example",
+          "subject": "Rollout plan for Berlin pilot",
+          "snippet": "Could you confirm the dates for the Berlin pilot before we brief the store managers?",
+          "receivedAt": "2026-12-03T10:15:00.000Z",
+          "unread": true,
+          "starred": false,
+          "messages": 3,
+          "labels": null
+        },
+        {
+          "id": "19b0a1d03c5e7f42",
+          "from": "Daan Verhoef",
+          "fromAddress": "daan@kadelogistics.example",
+          "subject": "Kick-off agenda",
+          "snippet": "Here is the draft agenda for Thursday. Let me know if anything is missing.",
+          "receivedAt": "2026-12-05T14:30:00.000Z",
+          "unread": true,
+          "starred": false,
+          "messages": 2,
+          "labels": null
+        },
+        {
+          "id": "19af93b6d2e10c58",
+          "from": "Claire Dubois",
+          "fromAddress": "claire@ateliernord.example",
+          "subject": "Audit report notes",
+          "snippet": "Two quick questions on page four before we sign off.",
+          "receivedAt": "2026-12-06T09:05:00.000Z",
+          "unread": false,
+          "starred": false,
+          "messages": 1,
+          "labels": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Wachten op jouw antwoord",
+      "line": "Berichten in je inbox die wachten op een reactie, langst wachtend eerst, optioneel beperkt tot de afzenders of domeinen die je kiest. Open er een om de mail te lezen. Elk kwartier.",
+      "taskName": "Wachten op antwoord in {account.gmail}",
+      "settings": {
+        "senders": {
+          "label": "Mensen of domeinen"
+        },
+        "leave-out": {
+          "label": "Laat mails weg met"
+        },
+        "days": {
+          "label": "Dagen terug"
+        }
+      },
+      "tile": {
+        "label": "Wachten op jou",
+        "texts": {
+          "view.more": "Nog {n} wachtend",
+          "view.empty": "Niemand wacht op jouw antwoord",
+          "detail.view.more": "Nog {n} wachtend",
+          "detail.view.empty": "Niemand wacht op jouw antwoord"
+        }
+      },
+      "sample": {
+        "mails": {
+          "items": [
+            {
+              "id": "19b0c4e2a7d35f18",
+              "from": "Eva Lindqvist",
+              "fromAddress": "eva@nordhaven.example",
+              "subject": "Uitrolplan voor pilot Berlijn",
+              "snippet": "Kun je de data voor de pilot in Berlijn bevestigen voordat we de winkels inlichten?",
+              "receivedAt": "2026-12-03T10:15:00.000Z",
+              "unread": true,
+              "starred": false,
+              "messages": 3,
+              "labels": null
+            },
+            {
+              "id": "19b0a1d03c5e7f42",
+              "from": "Daan Verhoef",
+              "fromAddress": "daan@kadelogistics.example",
+              "subject": "Agenda voor de aftrap",
+              "snippet": "Hierbij de conceptagenda voor donderdag. Laat weten of er iets ontbreekt.",
+              "receivedAt": "2026-12-05T14:30:00.000Z",
+              "unread": true,
+              "starred": false,
+              "messages": 2,
+              "labels": null
+            },
+            {
+              "id": "19af93b6d2e10c58",
+              "from": "Claire Dubois",
+              "fromAddress": "claire@ateliernord.example",
+              "subject": "Opmerkingen bij auditrapport",
+              "snippet": "Twee korte vragen bij pagina vier voordat we akkoord geven.",
+              "receivedAt": "2026-12-06T09:05:00.000Z",
+              "unread": false,
+              "starred": false,
+              "messages": 1,
+              "labels": null
+            }
+          ]
+        },
+        "waiting": {
+          "items": [
+            {
+              "id": "19b0c4e2a7d35f18",
+              "from": "Eva Lindqvist",
+              "fromAddress": "eva@nordhaven.example",
+              "subject": "Uitrolplan voor pilot Berlijn",
+              "snippet": "Kun je de data voor de pilot in Berlijn bevestigen voordat we de winkels inlichten?",
+              "receivedAt": "2026-12-03T10:15:00.000Z",
+              "unread": true,
+              "starred": false,
+              "messages": 3,
+              "labels": null
+            },
+            {
+              "id": "19b0a1d03c5e7f42",
+              "from": "Daan Verhoef",
+              "fromAddress": "daan@kadelogistics.example",
+              "subject": "Agenda voor de aftrap",
+              "snippet": "Hierbij de conceptagenda voor donderdag. Laat weten of er iets ontbreekt.",
+              "receivedAt": "2026-12-05T14:30:00.000Z",
+              "unread": true,
+              "starred": false,
+              "messages": 2,
+              "labels": null
+            },
+            {
+              "id": "19af93b6d2e10c58",
+              "from": "Claire Dubois",
+              "fromAddress": "claire@ateliernord.example",
+              "subject": "Opmerkingen bij auditrapport",
+              "snippet": "Twee korte vragen bij pagina vier voordat we akkoord geven.",
+              "receivedAt": "2026-12-06T09:05:00.000Z",
+              "unread": false,
+              "starred": false,
+              "messages": 1,
+              "labels": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

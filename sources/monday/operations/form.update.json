@@ -1,0 +1,420 @@
+{
+  "id": "form.update",
+  "title": "Update a form",
+  "description": "Updates settings, layout or title of a monday.com WorkForm.",
+  "effect": "action",
+  "tool": "update_form",
+  "input": {
+    "type": "object",
+    "properties": {
+      "formToken": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The bare WorkForm token (e.g. \"abc123\"), as returned by create_form or get_form. Not a URL.",
+        "maxLength": 16384
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "activate",
+          "deactivate",
+          "shortenFormUrl",
+          "createTag",
+          "deleteTag",
+          "updateAppearance",
+          "updateAccessibility",
+          "updateFeatures",
+          "updateQuestionOrder",
+          "updateFormHeader"
+        ],
+        "description": "Action to execute on the form. Each action requires different fields — check field descriptions to know what to include."
+      },
+      "tag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Required for delete. Auto-generated.",
+            "maxLength": 16384
+          },
+          "name": {
+            "type": "string",
+            "description": "Required for create. Cannot be updated.",
+            "maxLength": 16384
+          },
+          "columnId": {
+            "type": "string",
+            "description": "Auto-generated. Cannot be updated.",
+            "maxLength": 16384
+          }
+        },
+        "additionalProperties": false,
+        "description": "Tag to create/delete. Delete - id only. Create - name (id/columnId auto-generated)."
+      },
+      "form": {
+        "type": "object",
+        "properties": {
+          "appearance": {
+            "type": "object",
+            "properties": {
+              "background": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "Image",
+                      "Color",
+                      "None"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Hex color or image URL (depends on type).",
+                    "maxLength": 16384
+                  }
+                },
+                "additionalProperties": false
+              },
+              "hideBranding": {
+                "type": "boolean"
+              },
+              "layout": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "CARD",
+                      "FLAT"
+                    ]
+                  },
+                  "alignment": {
+                    "type": "string",
+                    "enum": [
+                      "FullLeft",
+                      "Left",
+                      "Center",
+                      "Right",
+                      "FullRight"
+                    ]
+                  },
+                  "direction": {
+                    "type": "string",
+                    "enum": [
+                      "LtR",
+                      "Rtl"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "logo": {
+                "type": "object",
+                "properties": {
+                  "position": {
+                    "type": "string",
+                    "enum": [
+                      "Auto",
+                      "Left",
+                      "Center",
+                      "Right"
+                    ]
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "Small",
+                      "Medium",
+                      "Large",
+                      "ExtraLarge"
+                    ],
+                    "description": "Logo size for the form header."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "primaryColor": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "showProgressBar": {
+                "type": "boolean"
+              },
+              "submitButton": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "font": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "color": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "Small",
+                      "Medium",
+                      "Large"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Patch. Required for updateAppearance."
+          },
+          "accessibility": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string",
+                "description": "Form locale, e.g. 'en', 'es', 'fr'.",
+                "maxLength": 16384
+              },
+              "logoAltText": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "additionalProperties": false,
+            "description": "Patch. Required for updateAccessibility."
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "afterSubmissionView": {
+                "type": "object",
+                "properties": {
+                  "allowEditSubmission": {
+                    "type": "boolean"
+                  },
+                  "allowResubmit": {
+                    "type": "boolean"
+                  },
+                  "allowViewSubmission": {
+                    "type": "boolean"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "redirectAfterSubmission": {
+                    "type": "object",
+                    "properties": {
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "redirectUrl": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https:\\/\\/\\S+$",
+                        "description": "Absolute URL to send respondents to after they submit. Must start with https:// (http:, javascript - and data - URLs are rejected).",
+                        "maxLength": 16384
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "showSuccessImage": {
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ai_translate": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "closeDate": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "ISO timestamp.",
+                    "maxLength": 16384
+                  }
+                },
+                "additionalProperties": false
+              },
+              "draftSubmission": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "monday": {
+                "type": "object",
+                "properties": {
+                  "itemGroupId": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "includeNameQuestion": {
+                    "type": "boolean",
+                    "description": "Adds name column as a form question."
+                  },
+                  "includeUpdateQuestion": {
+                    "type": "boolean",
+                    "description": "Adds updates/comments field linked to the board item."
+                  },
+                  "syncQuestionAndColumnsTitles": {
+                    "type": "boolean",
+                    "description": "Syncs question titles with board column names."
+                  },
+                  "allow_create_item": {
+                    "type": "boolean",
+                    "description": "Shows 'Create Item' button on the board to open this form."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "password": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "description": "Can only be set to false. A password is set in the WorkForms UI."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "preSubmissionView": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "startButton": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              },
+              "reCaptchaChallenge": {
+                "type": "boolean"
+              },
+              "requireLogin": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "redirectToLogin": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "responseLimit": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "limit": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "is_anonymous": {
+                "type": "boolean",
+                "description": "Hides submitter identity."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Patch. Required for updateFeatures."
+          },
+          "title": {
+            "type": "string",
+            "description": "Required for updateFormHeader.",
+            "maxLength": 16384
+          },
+          "description": {
+            "type": "string",
+            "description": "Required for updateFormHeader.",
+            "maxLength": 16384
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Question ID. Required for update/delete.",
+                  "maxLength": 16384
+                },
+                "page_block_id": {
+                  "type": "string",
+                  "description": "Page block ID to group this question within. Set to null to remove from page block. Omit to leave unchanged.",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "All question IDs in order. Must include every existing ID. Required for updateQuestionOrder."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Form data to update (patch semantics)."
+      }
+    },
+    "required": [
+      "formToken",
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

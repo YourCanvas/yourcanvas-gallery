@@ -1,0 +1,70 @@
+{
+  "id": "group.create",
+  "title": "Create a group",
+  "description": "Adds a new group section to a monday.com board.",
+  "effect": "action",
+  "tool": "create_group",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "string",
+        "description": "The ID of the board to create the group in",
+        "maxLength": 16384
+      },
+      "groupName": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "The name of the new group (maximum 255 characters)"
+      },
+      "groupColor": {
+        "type": "string",
+        "enum": [
+          "#037f4c",
+          "#00c875",
+          "#9cd326",
+          "#cab641",
+          "#ffcb00",
+          "#784bd1",
+          "#9d50dd",
+          "#007eb5",
+          "#579bfc",
+          "#66ccff",
+          "#bb3354",
+          "#df2f4a",
+          "#ff007f",
+          "#ff5ac4",
+          "#ff642e",
+          "#fdab3d",
+          "#7f5347",
+          "#c4c4c4",
+          "#757575"
+        ],
+        "description": "The color for the group. Must be one of the predefined Monday.com group colors - #037f4c, #00c875, #9cd326, #cab641, #ffcb00, #784bd1, #9d50dd, #007eb5, #579bfc, #66ccff, #bb3354, #df2f4a, #ff007f, #ff5ac4, #ff642e, #fdab3d, #7f5347, #c4c4c4, #757575"
+      },
+      "relativeTo": {
+        "type": "string",
+        "description": "The ID of the group to position this new group relative to",
+        "maxLength": 16384
+      },
+      "positionRelativeMethod": {
+        "type": "string",
+        "enum": [
+          "after_at",
+          "before_at"
+        ],
+        "description": "Whether to position the new group before or after the relativeTo group"
+      }
+    },
+    "required": [
+      "boardId",
+      "groupName"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

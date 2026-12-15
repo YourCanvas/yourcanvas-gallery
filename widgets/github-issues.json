@@ -1,0 +1,359 @@
+{
+  "format": 8,
+  "id": "github-issues",
+  "version": 3,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Your open issues",
+  "line": "The open issues on GitHub assigned to you, last updated first, with their repository and when they last moved, every 30 minutes.",
+  "taskName": "Issues of {account.github}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "narrow": {
+      "kind": "text",
+      "label": "Narrow it down, in GitHub's search words",
+      "default": ""
+    }
+  },
+  "steps": [
+    {
+      "id": "issues",
+      "source": "github",
+      "operation": "issues.list",
+      "input": {
+        "limit": 25,
+        "query": {
+          "$query": [
+            "assignee:@me",
+            {
+              "setting": "narrow",
+              "prefix": " "
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Issues",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "issues",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No open issues for you",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": {
+          "link": {
+            "$item": "link"
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "value": {
+              "$item": "title"
+            },
+            "lines": 2,
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              {
+                "$item": "repo"
+              },
+              " #",
+              {
+                "$item": "number"
+              },
+              " · ",
+              {
+                "$item": "updated",
+                "as": "relative"
+              }
+            ],
+            "lines": 1,
+            "priority": "low",
+            "slot": "Repository and update"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "issues",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No open issues for you",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 2,
+              "key": "text"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$item": "repo"
+                },
+                " #",
+                {
+                  "$item": "number"
+                },
+                " · ",
+                {
+                  "$item": "updated",
+                  "as": "relative"
+                }
+              ],
+              "lines": 1,
+              "priority": "low",
+              "slot": "Repository and update"
+            }
+          ]
+        }
+      }
+    },
+    "aside": {
+      "verb": "Close issue",
+      "act": {
+        "source": "github",
+        "operation": "issue.close",
+        "input": {
+          "owner": {
+            "$item": "owner"
+          },
+          "name": {
+            "$item": "name"
+          },
+          "number": {
+            "$item": "number"
+          },
+          "title": {
+            "$item": "title"
+          }
+        }
+      },
+      "back": [
+        "updated"
+      ]
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "issues": {
+      "items": [
+        {
+          "id": "https://github.com/northwind/shop/issues/1176",
+          "repo": "northwind/shop",
+          "number": 1176,
+          "title": "VAT on shipping costs is wrong",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "prio:high"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 4,
+          "link": "https://github.com/northwind/shop/issues/1176"
+        },
+        {
+          "id": "https://github.com/northwind/api/issues/2290",
+          "repo": "northwind/api",
+          "number": 2290,
+          "title": "Move orders to UUIDs",
+          "labels": [],
+          "author": "annakowalski",
+          "updated": "2026-12-06T09:00:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/api/issues/2290"
+        },
+        {
+          "id": "https://github.com/northwind/app/issues/312",
+          "repo": "northwind/app",
+          "number": 312,
+          "title": "Receipt printer drops its connection after sleep",
+          "labels": [
+            {
+              "name": "bug"
+            }
+          ],
+          "author": "sofiarossi",
+          "updated": "2026-12-05T16:00:00.000Z",
+          "comments": 2,
+          "link": "https://github.com/northwind/app/issues/312"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1160",
+          "repo": "northwind/shop",
+          "number": 1160,
+          "title": "Christmas menu as its own category",
+          "labels": [
+            {
+              "name": "enhancement"
+            }
+          ],
+          "author": "liam-j",
+          "updated": "2026-12-03T10:00:00.000Z",
+          "comments": 6,
+          "link": "https://github.com/northwind/shop/issues/1160"
+        },
+        {
+          "id": "https://github.com/northwind/api/issues/2271",
+          "repo": "northwind/api",
+          "number": 2271,
+          "title": "Clean up the order log",
+          "labels": [],
+          "author": "annakowalski",
+          "updated": "2026-11-28T09:30:00.000Z",
+          "comments": 1,
+          "link": "https://github.com/northwind/api/issues/2271"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Je open issues",
+      "line": "De open issues op GitHub die aan jou zijn toegewezen, de laatst bijgewerkte eerst, met hun repository en wanneer er iets gebeurde, elk halfuur.",
+      "taskName": "Issues van {account.github}",
+      "settings": {
+        "narrow": {
+          "label": "Beperk het, in de zoekwoorden van GitHub"
+        }
+      },
+      "tile": {
+        "label": "Issues",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen open issues voor jou",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen open issues voor jou"
+        },
+        "aside": "Issue sluiten"
+      },
+      "sample": {
+        "issues": {
+          "items": [
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1176",
+              "repo": "bakkerij/webshop",
+              "number": 1176,
+              "title": "Btw op verzendkosten klopt niet",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "prio:hoog"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 4,
+              "link": "https://github.com/bakkerij/webshop/issues/1176"
+            },
+            {
+              "id": "https://github.com/bakkerij/api/issues/2290",
+              "repo": "bakkerij/api",
+              "number": 2290,
+              "title": "Bestellingen naar UUID's",
+              "labels": [],
+              "author": "annadewit",
+              "updated": "2026-12-06T09:00:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/api/issues/2290"
+            },
+            {
+              "id": "https://github.com/bakkerij/app/issues/312",
+              "repo": "bakkerij/app",
+              "number": 312,
+              "title": "Bonprinter verliest verbinding na slaapstand",
+              "labels": [
+                {
+                  "name": "bug"
+                }
+              ],
+              "author": "sannevos",
+              "updated": "2026-12-05T16:00:00.000Z",
+              "comments": 2,
+              "link": "https://github.com/bakkerij/app/issues/312"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1160",
+              "repo": "bakkerij/webshop",
+              "number": 1160,
+              "title": "Kerstmenu als aparte categorie",
+              "labels": [
+                {
+                  "name": "enhancement"
+                }
+              ],
+              "author": "lotte-j",
+              "updated": "2026-12-03T10:00:00.000Z",
+              "comments": 6,
+              "link": "https://github.com/bakkerij/webshop/issues/1160"
+            },
+            {
+              "id": "https://github.com/bakkerij/api/issues/2271",
+              "repo": "bakkerij/api",
+              "number": 2271,
+              "title": "Logboek van bestellingen opschonen",
+              "labels": [],
+              "author": "annadewit",
+              "updated": "2026-11-28T09:30:00.000Z",
+              "comments": 1,
+              "link": "https://github.com/bakkerij/api/issues/2271"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

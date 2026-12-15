@@ -1,0 +1,124 @@
+{
+  "id": "pages.move",
+  "title": "Move pages",
+  "description": "Moves one or more Notion pages or databases under a new parent.",
+  "effect": "action",
+  "tool": "notion-move-pages",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_or_database_ids": {
+        "description": "An array of up to 100 page or database IDs to move. IDs are v4 UUIDs and can be supplied with or without dashes (e.g. extracted from a <page> or <database> URL given by the \"search\" or \"fetch\" tool). Data Sources under Databases can't be moved individually.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "new_parent": {
+        "description": "The new parent under which the pages will be moved. This can be a page, the workspace, a database, or a specific data source under a database when there are multiple. Moving pages to the workspace level adds them as private pages and should rarely be used.",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "page_id": {
+                "type": "string",
+                "description": "The ID of the parent page (with or without dashes), for example, 195de9221179449fab8075a27c979105",
+                "maxLength": 16384
+              },
+              "type": {
+                "description": "Always page_id",
+                "type": "string",
+                "enum": [
+                  "page_id"
+                ]
+              }
+            },
+            "required": [
+              "page_id"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "database_id": {
+                "type": "string",
+                "description": "The ID of the parent database (with or without dashes), for example, 195de9221179449fab8075a27c979105",
+                "maxLength": 16384
+              },
+              "type": {
+                "description": "Always database_id",
+                "type": "string",
+                "enum": [
+                  "database_id"
+                ]
+              }
+            },
+            "required": [
+              "database_id"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data_source_id": {
+                "type": "string",
+                "description": "The ID of the parent data source (collection), with or without dashes. For example, f336d0bc-b841-465b-8045-024475c079dd",
+                "maxLength": 16384
+              },
+              "type": {
+                "description": "Always data_source_id",
+                "type": "string",
+                "enum": [
+                  "data_source_id"
+                ]
+              }
+            },
+            "required": [
+              "data_source_id"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "workspace"
+                ],
+                "description": "The parent type."
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": {}
+          }
+        ]
+      },
+      "missing_properties": {
+        "description": "Applies to moves into a data source. add (default) adds supported properties with values when you can edit the destination schema. omit skips adding properties, as does add without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verif...",
+        "type": "string",
+        "enum": [
+          "add",
+          "omit"
+        ]
+      }
+    },
+    "required": [
+      "page_or_database_ids",
+      "new_parent"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

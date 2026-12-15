@@ -1,0 +1,425 @@
+{
+  "format": 16,
+  "id": "discord-unread",
+  "version": 3,
+  "group": "follow",
+  "wall": "city-blue-hour",
+  "name": "Unread on a Discord server",
+  "line": "The channels with unread messages on one Discord server you choose. Opening one shows its messages and marks it read. Every 30 minutes.",
+  "taskName": "Unread Discord channels of {account.discord}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "server": {
+      "kind": "choice",
+      "label": "Server",
+      "pick": "Which server should it follow?",
+      "from": {
+        "source": "discord",
+        "operation": "servers.list",
+        "items": "items",
+        "value": "id",
+        "label": "name"
+      },
+      "sample": "1183940029384756012"
+    }
+  },
+  "steps": [
+    {
+      "id": "channels",
+      "source": "discord",
+      "operation": "channels.list",
+      "input": {
+        "server": {
+          "$setting": "server"
+        },
+        "limit": 300
+      }
+    },
+    {
+      "id": "unread",
+      "list": {
+        "from": [
+          {
+            "$from": "channels",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "unread",
+            "equals": true
+          },
+          {
+            "field": "text",
+            "equals": true
+          }
+        ],
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Discord",
+    "sub": "{server}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "unread",
+                "path": "items"
+              }
+            },
+            " unread channels"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "Unread count"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "unread",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "All caught up",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "dot",
+                "tone": "hi"
+              },
+              {
+                "type": "text",
+                "role": "title",
+                "parts": [
+                  "#",
+                  {
+                    "$item": "name"
+                  }
+                ],
+                "lines": 1,
+                "grow": true
+              }
+            ],
+            "tap": "open"
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "unread",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "All caught up",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "children": [
+            {
+              "type": "dot",
+              "tone": "hi"
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "parts": [
+                "#",
+                {
+                  "$item": "name"
+                }
+              ],
+              "lines": 1,
+              "grow": true
+            }
+          ],
+          "tap": "open"
+        }
+      },
+      "open": {
+        "read": {
+          "source": "discord",
+          "operation": "channel.messages",
+          "input": {
+            "server": {
+              "$item": "server"
+            },
+            "channel": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "parts": [
+                "#",
+                {
+                  "$item": "name"
+                }
+              ],
+              "lines": 2
+            },
+            {
+              "type": "thread",
+              "items": {
+                "$open": "items"
+              },
+              "text": {
+                "$item": "text"
+              },
+              "media": "Attachment",
+              "at": {
+                "$item": "at",
+                "as": "time"
+              },
+              "sender": {
+                "$item": "author"
+              },
+              "avatar": {
+                "$item": "avatar",
+                "as": "picture"
+              },
+              "picture": {
+                "$item": "picture",
+                "as": "picture"
+              },
+              "pictures": {
+                "items": {
+                  "$item": "photos"
+                },
+                "picture": {
+                  "$item": "picture",
+                  "as": "picture"
+                }
+              },
+              "clip": {
+                "$item": "clip",
+                "as": "picture"
+              },
+              "motion": {
+                "cases": {
+                  "on": {
+                    "$item": "gif"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "equals": true
+                      },
+                      "value": "gif"
+                    }
+                  ],
+                  "otherwise": {
+                    "$item": "video"
+                  }
+                }
+              },
+              "link": {
+                "$item": "link"
+              },
+              "more": "{n} older",
+              "empty": "No messages to show"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "channels": {
+      "items": [
+        {
+          "id": "1183940029384756015",
+          "name": "general",
+          "text": true,
+          "unread": true,
+          "server": "1183940029384756012"
+        },
+        {
+          "id": "1183940029384756016",
+          "name": "this-weeks-games",
+          "text": true,
+          "unread": true,
+          "server": "1183940029384756012"
+        },
+        {
+          "id": "1183940029384756017",
+          "name": "rules-questions",
+          "text": true,
+          "unread": false,
+          "server": "1183940029384756012"
+        },
+        {
+          "id": "1183940029384756018",
+          "name": "Lounge",
+          "text": false,
+          "unread": false,
+          "server": "1183940029384756012"
+        },
+        {
+          "id": "1183940029384756019",
+          "name": "photos",
+          "text": true,
+          "unread": true,
+          "server": "1183940029384756012"
+        }
+      ]
+    },
+    "unread": {
+      "items": [
+        {
+          "id": "1183940029384756015",
+          "name": "general",
+          "text": true,
+          "unread": true,
+          "server": "1183940029384756012"
+        },
+        {
+          "id": "1183940029384756016",
+          "name": "this-weeks-games",
+          "text": true,
+          "unread": true,
+          "server": "1183940029384756012"
+        },
+        {
+          "id": "1183940029384756019",
+          "name": "photos",
+          "text": true,
+          "unread": true,
+          "server": "1183940029384756012"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Ongelezen op een Discord-server",
+      "line": "De kanalen met ongelezen berichten op één Discord-server die je kiest. Open je er een, dan zie je de berichten en staat het kanaal als gelezen. Elk halfuur.",
+      "taskName": "Ongelezen Discord-kanalen van {account.discord}",
+      "settings": {
+        "server": {
+          "label": "Server",
+          "pick": "Welke server moet hij volgen?"
+        }
+      },
+      "tile": {
+        "label": "Discord",
+        "texts": {
+          "view.children.0.parts.1": " ongelezen kanalen",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Helemaal bij",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Helemaal bij",
+          "detail.open.view.children.1.media": "Bijlage",
+          "detail.open.view.children.1.more": "{n} eerdere",
+          "detail.open.view.children.1.empty": "Geen berichten om te tonen",
+          "detail.open.view.children.1.motion.cases.when.0.value": "gif"
+        }
+      },
+      "sample": {
+        "channels": {
+          "items": [
+            {
+              "id": "1183940029384756015",
+              "name": "algemeen",
+              "text": true,
+              "unread": true,
+              "server": "1183940029384756012"
+            },
+            {
+              "id": "1183940029384756016",
+              "name": "spellen-deze-week",
+              "text": true,
+              "unread": true,
+              "server": "1183940029384756012"
+            },
+            {
+              "id": "1183940029384756017",
+              "name": "vragen-over-regels",
+              "text": true,
+              "unread": false,
+              "server": "1183940029384756012"
+            },
+            {
+              "id": "1183940029384756018",
+              "name": "Lounge",
+              "text": false,
+              "unread": false,
+              "server": "1183940029384756012"
+            },
+            {
+              "id": "1183940029384756019",
+              "name": "fotos",
+              "text": true,
+              "unread": true,
+              "server": "1183940029384756012"
+            }
+          ]
+        },
+        "unread": {
+          "items": [
+            {
+              "id": "1183940029384756015",
+              "name": "algemeen",
+              "text": true,
+              "unread": true,
+              "server": "1183940029384756012"
+            },
+            {
+              "id": "1183940029384756016",
+              "name": "spellen-deze-week",
+              "text": true,
+              "unread": true,
+              "server": "1183940029384756012"
+            },
+            {
+              "id": "1183940029384756019",
+              "name": "fotos",
+              "text": true,
+              "unread": true,
+              "server": "1183940029384756012"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

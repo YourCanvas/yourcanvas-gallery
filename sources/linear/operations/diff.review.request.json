@@ -1,0 +1,27 @@
+{
+  "id": "diff.review.request",
+  "title": "Request Linear Review",
+  "description": "Requests Linear Review on an open diff.",
+  "effect": "action",
+  "tool": "request_linear_review",
+  "input": {
+    "type": "object",
+    "properties": {
+      "urlOrId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Linear review URL, diff slug, pull request ID, Linear full identifier, or GitHub PR URL",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "urlOrId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,156 @@
+{
+  "id": "search.list",
+  "title": "Search chats and messages",
+  "description": "Searches as WhatsApp's own search box does. It gives the chats, contacts and groups whose name matches, then the messages that hold the words, the newest first. Each has the chat's name, and for a message who sent it, its text and when. Nothing is opened or marked read.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[^\\r\\n]+$",
+        "description": "What to search for, one line, as you would type it in WhatsApp's search box."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 30,
+        "description": "At most this many results, from the top. 30 when left out."
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A message's id, or for a chat its name."
+            },
+            "message": {
+              "type": "boolean",
+              "description": "true for a message found, false for a chat, contact or group whose name matches."
+            },
+            "chat": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The chat's name: of the chat found, or the chat the message is in."
+            },
+            "sender": {
+              "type": "string",
+              "description": "In a group, who sent the message; else empty."
+            },
+            "text": {
+              "type": "string",
+              "description": "The message found, or a chat's last message, as the list shows it."
+            },
+            "at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When, as the list shows it."
+            }
+          },
+          "required": [
+            "id",
+            "message",
+            "chat",
+            "sender",
+            "text",
+            "at"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/"
+    },
+    {
+      "wait": "#side input[role='textbox']"
+    },
+    {
+      "fill": "#side input[role='textbox']",
+      "value": "{input.query}"
+    },
+    {
+      "wait": "#pane-side [role='row'] h2, [data-testid='search-no-chats-or-contacts-container']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "#pane-side [role='row']:has([data-testid='cell-frame-title'])",
+          "each": {
+            "id": [
+              {
+                "css": "[data-testid^='chatlist-message-']",
+                "get": "@data-testid",
+                "after": "chatlist-message-"
+              },
+              {
+                "css": "[data-testid='cell-frame-title'] span[title]",
+                "get": "@title"
+              }
+            ],
+            "message": {
+              "css": "[data-testid^='chatlist-message-']",
+              "get": "exists"
+            },
+            "chat": {
+              "css": "[data-testid='cell-frame-title'] span[title]",
+              "get": "@title"
+            },
+            "sender": {
+              "css": "[data-testid='last-msg-status'] > div span[dir]",
+              "default": ""
+            },
+            "text": {
+              "css": "[data-testid='last-msg-status'] > span[dir]",
+              "default": ""
+            },
+            "at": {
+              "css": "[data-testid='cell-frame-primary-detail']",
+              "type": "date",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "found"
+    }
+  ],
+  "returns": "found",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "#pane-side",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "[data-testid='search-no-chats-or-contacts-container']"
+  },
+  "test": {
+    "input": {
+      "query": "a",
+      "limit": 5
+    }
+  }
+}

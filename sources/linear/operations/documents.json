@@ -1,0 +1,266 @@
+{
+  "id": "documents",
+  "title": "Documents",
+  "description": "Lists or searches documents in your Linear workspace.",
+  "effect": "read",
+  "tool": "list_documents",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "description": "Timestamp to sort results by: creation time or last update time. Defaults to relevance with a query, otherwise updatedAt",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "query": {
+        "description": "Search document titles and content. Accepts keywords or a natural-language description; results are ordered by relevance unless orderBy is set",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "projectId": {
+        "description": "Filter by project ID, identifier (e.g., 'P-ENG-123'), or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "initiativeId": {
+        "description": "Filter by initiative ID, identifier (e.g., 'I-123'), or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "teamId": {
+        "description": "Filter by team ID, unless cycle is also passed, in which case it disambiguates the cycle",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "cycle": {
+        "description": "Filter by cycle. Cycle name, number, or ID. When passing a name or number, also pass teamId",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "creatorId": {
+        "description": "Filter by creator ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "private": {
+        "description": "true lists only your private documents, false leaves them out. Omit to list both",
+        "type": "boolean"
+      },
+      "parentDocument": {
+        "description": "List the pages (sub-documents) directly under this document. Document ID or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace": {
+        "description": "true lists only workspace-level documents, false leaves them out. Omit to list both",
+        "type": "boolean"
+      },
+      "createdAt": {
+        "description": "Created after: ISO-8601 date/duration (e.g., -P1D)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "updatedAt": {
+        "description": "Updated after: ISO-8601 date/duration (e.g., -P1D)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "includeArchived": {
+        "default": false,
+        "description": "Include archived items",
+        "type": "boolean"
+      },
+      "fields": {
+        "description": "Fields to include in each result. Explicitly requested fields with no value return null. id is always included. Omit or pass an empty array for the default response.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "id",
+            "title",
+            "content",
+            "url",
+            "createdAt",
+            "updatedAt",
+            "archivedAt",
+            "creator",
+            "updatedBy",
+            "project",
+            "initiative",
+            "team",
+            "issue",
+            "cycle",
+            "parentDocument",
+            "private",
+            "workspace"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "documents": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "content": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "icon": {},
+            "color": {},
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "slugId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "archivedAt": {},
+            "creator": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "updatedBy": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "project": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "initiative": {},
+            "team": {},
+            "issue": {},
+            "cycle": {},
+            "private": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "workspace": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "parentDocument": {}
+          }
+        }
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "documents"
+    ]
+  },
+  "extract": "text-json"
+}

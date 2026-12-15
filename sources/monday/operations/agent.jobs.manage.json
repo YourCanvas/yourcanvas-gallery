@@ -1,0 +1,156 @@
+{
+  "id": "agent.jobs.manage",
+  "title": "Manage agent jobs",
+  "description": "Lists, creates, updates or deletes jobs on a monday.com platform agent.",
+  "effect": "action",
+  "tool": "manage_agent_jobs",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "list",
+          "create",
+          "update",
+          "delete",
+          "run"
+        ],
+        "description": "\"list\" — inspect jobs and nested triggers. \"create\" — create a job. \"update\" — patch a job and its triggers. \"delete\" — remove a job and all nested triggers. \"run\" — run a job once now."
+      },
+      "agent_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "job_id": {
+        "description": "Required for update/delete/run. Stable job UUID returned by list/create.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "Used with create/update. Display name of the job.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "instructions": {
+        "description": "Used with create/update. Job-specific instructions followed whenever this job runs.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "enabled": {
+        "description": "Used with create/update. Whether this job is enabled.",
+        "type": "boolean"
+      },
+      "triggers": {
+        "description": "Triggers to create or update. Omitted existing triggers remain unchanged.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "trigger_id": {
+              "description": "Stable trigger UUID from action:\"list\".",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "block_reference_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Trigger type from agent_catalog action:\"list_triggers\".",
+              "maxLength": 16384
+            },
+            "field_values": {
+              "description": "Trigger configuration matching field_schemas from agent_catalog.",
+              "type": "object",
+              "additionalProperties": {}
+            },
+            "node_id": {
+              "description": "Workflow node position from action:\"list\".",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "enabled": {
+              "description": "Whether this trigger is enabled.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "block_reference_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "remove_trigger_ids": {
+        "description": "Used with update. Stable trigger UUIDs to remove from this job.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "model": {
+        "description": "Used with create/update. Omit unless the user asks for a model for this job - the job then runs on the agent's model. A catalog model id pins one, \"auto\" lets the platform choose, and \"agent_default\" removes the job's own model on update.",
+        "type": "string",
+        "enum": [
+          "auto",
+          "agent_default",
+          "claude-sonnet",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5",
+          "claude-opus",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-haiku-5-5",
+          "claude-fable-5-2",
+          "claude-fable-5",
+          "gpt-6.2-astra",
+          "gpt-6-astra",
+          "gpt-6.2-sol",
+          "gpt-6.1-sol",
+          "gpt-6.1-terra",
+          "gpt-6-sol",
+          "gpt-6-luna",
+          "gpt-5.6-sol",
+          "gpt-5.6-terra",
+          "gpt-5.6-luna",
+          "gpt-5.2",
+          "gemini-4-neon",
+          "gemini-4-hydrogen",
+          "gemini-4-carbon",
+          "gemini-4-argon",
+          "gemini-3.8-flash",
+          "gemini-3.7-flash",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash",
+          "grok-4.7",
+          "nemotron-3-nano"
+        ]
+      },
+      "thinking_level": {
+        "description": "Used with create/update. Thinking level for the job's own model. The job never inherits the agent's level - omit it and the job's model runs at that model's own default. Without model, changes the level of the job's existing model. a job that follows the agent has none, so pass model too.",
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    },
+    "required": [
+      "action",
+      "agent_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

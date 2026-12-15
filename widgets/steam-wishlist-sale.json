@@ -1,0 +1,406 @@
+{
+  "format": 6,
+  "id": "steam-wishlist-sale",
+  "version": 2,
+  "group": "money",
+  "wall": "city-blue-hour",
+  "name": "Your Steam wishlist on sale",
+  "line": "The games on your public Steam wishlist that are on sale now, the biggest discount first, with the price now and before. Open one to read about it. Every six hours.",
+  "taskName": "Steam wishlist on sale",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=6"
+  },
+  "settings": {
+    "steamid": {
+      "kind": "text",
+      "label": "Your SteamID (17 digits)",
+      "pick": "Add your SteamID",
+      "sample": "76561198000000000"
+    },
+    "country": {
+      "kind": "text",
+      "label": "Your country, two letters (NL, US)",
+      "pick": "Pick your country",
+      "sample": "NL"
+    }
+  },
+  "steps": [
+    {
+      "id": "wishlist",
+      "source": "steam",
+      "operation": "wishlist.sale",
+      "input": {
+        "steamid": {
+          "$setting": "steamid"
+        },
+        "country": {
+          "$setting": "country"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "id": "sale",
+      "list": {
+        "from": [
+          {
+            "$from": "wishlist",
+            "items": "items"
+          }
+        ],
+        "orderBy": {
+          "field": "discount",
+          "dir": "desc"
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "On sale",
+    "sub": "your wishlist",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "sale",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "Nothing on your wishlist is on sale",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "center",
+        "tap": "open",
+        "children": [
+          {
+            "type": "col",
+            "gap": "none",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "$item": "name"
+                },
+                "lines": 2,
+                "key": "text"
+              },
+              {
+                "type": "row",
+                "gap": "sm",
+                "align": "base",
+                "wrap": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "price"
+                    },
+                    "lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      "was ",
+                      {
+                        "$item": "before"
+                      }
+                    ],
+                    "lines": 1,
+                    "priority": "low",
+                    "slot": "Old price"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "badge",
+            "value": {
+              "$item": "discount",
+              "as": "number",
+              "unit": "percent"
+            },
+            "tone": {
+              "hi": {
+                "field": "discount",
+                "above": 49
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "sale",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing on your wishlist is on sale",
+        "columns": [
+          {
+            "header": "Game",
+            "value": {
+              "$item": "name"
+            }
+          },
+          {
+            "header": "Price",
+            "value": {
+              "$item": "price"
+            }
+          },
+          {
+            "header": "Before",
+            "value": {
+              "$item": "before"
+            },
+            "priority": "low"
+          },
+          {
+            "header": "Discount",
+            "value": {
+              "$item": "discount",
+              "as": "number",
+              "unit": "percent"
+            },
+            "tone": {
+              "hi": {
+                "field": "discount",
+                "above": 49
+              }
+            }
+          }
+        ],
+        "tap": "open"
+      },
+      "open": {
+        "read": {
+          "source": "steam",
+          "operation": "app.details",
+          "input": {
+            "app": {
+              "$item": "app"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "image",
+              "picture": {
+                "$open": "items",
+                "first": "cover",
+                "as": "picture"
+              },
+              "fit": "wide",
+              "when": {
+                "on": {
+                  "$open": "items",
+                  "first": "cover"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "items",
+                "first": "name"
+              },
+              "lines": 2
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "price"
+                  },
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "was ",
+                    {
+                      "$item": "before"
+                    }
+                  ],
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "items",
+                "first": "about"
+              },
+              "when": {
+                "on": {
+                  "$open": "items",
+                  "first": "about"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "items",
+                  "first": "released"
+                },
+                " · ",
+                {
+                  "$open": "items",
+                  "first": "developer"
+                }
+              ],
+              "lines": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "wishlist": {
+      "items": [
+        {
+          "app": "632470",
+          "name": "Disco Elysium - The Final Cut",
+          "price": "9,99€",
+          "before": "39,99€",
+          "discount": 75
+        },
+        {
+          "app": "1145350",
+          "name": "Hades II",
+          "price": "23,44€",
+          "before": "29,30€",
+          "discount": 20
+        },
+        {
+          "app": "1091500",
+          "name": "Cyberpunk 2077",
+          "price": "17,99€",
+          "before": "59,99€",
+          "discount": 70
+        },
+        {
+          "app": "367520",
+          "name": "Hollow Knight",
+          "price": "7,37€",
+          "before": "14,79€",
+          "discount": 50
+        }
+      ]
+    },
+    "sale": {
+      "items": [
+        {
+          "app": "632470",
+          "name": "Disco Elysium - The Final Cut",
+          "price": "9,99€",
+          "before": "39,99€",
+          "discount": 75
+        },
+        {
+          "app": "1091500",
+          "name": "Cyberpunk 2077",
+          "price": "17,99€",
+          "before": "59,99€",
+          "discount": 70
+        },
+        {
+          "app": "367520",
+          "name": "Hollow Knight",
+          "price": "7,37€",
+          "before": "14,79€",
+          "discount": 50
+        },
+        {
+          "app": "1145350",
+          "name": "Hades II",
+          "price": "23,44€",
+          "before": "29,30€",
+          "discount": 20
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Je Steam-verlanglijst in de aanbieding",
+      "line": "De games op je openbare verlanglijst op Steam die nu in de aanbieding zijn, de grootste korting eerst, met de prijs nu en ervoor. Open er een om erover te lezen. Elke zes uur.",
+      "taskName": "Steam-verlanglijst in de aanbieding",
+      "settings": {
+        "steamid": {
+          "label": "Je SteamID (17 cijfers)",
+          "pick": "Geef je SteamID"
+        },
+        "country": {
+          "label": "Je land, twee letters (NL, BE)",
+          "pick": "Kies je land"
+        }
+      },
+      "tile": {
+        "label": "In de aanbieding",
+        "sub": "je verlanglijst",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Niets op je verlanglijst is in de aanbieding",
+          "view.item.children.0.children.1.children.1.parts.0": "eerst ",
+          "detail.view.columns.0.header": "Game",
+          "detail.view.columns.1.header": "Prijs",
+          "detail.view.columns.2.header": "Eerst",
+          "detail.view.columns.3.header": "Korting",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets op je verlanglijst is in de aanbieding",
+          "detail.open.view.children.2.children.1.parts.0": "eerst "
+        }
+      }
+    }
+  }
+}

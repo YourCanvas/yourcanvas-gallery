@@ -1,0 +1,191 @@
+{
+  "id": "version.changes",
+  "title": "Page change history",
+  "description": "Lists what changed on a Notion page or database between two times.",
+  "effect": "read",
+  "tool": "notion-get-version-changes",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "string",
+        "description": "The page or database to read: a page URL, database URL, data source (collection://) URL, or ID.",
+        "maxLength": 16384
+      },
+      "start_time": {
+        "description": "Start of the time range, not included, as an ISO 8601 time with a time zone, such as \"2026-10-10T18:05:02Z\". Leave it out unless the user names a time; it defaults to 24 hours before end_time.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "end_time": {
+        "description": "End of the time range, included, as an ISO 8601 time with a time zone, such as \"2026-10-10T18:05:02Z\". Must be after start_time. Leave it out unless the user names a time; it defaults to now.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "authors": {
+        "description": "Only return records that these people or agents changed: user:// URLs or agent URLs. Each record's before and after still include everyone's edits in the range, and contributors lists everyone who edited it.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "sources": {
+        "description": "Only return records changed through these, such as [\"notion_ai\", \"custom_agent\", \"mcp\"] for changes made by AI. Each record's before and after still include every edit in the range, and contributors lists everyone who edited it.",
+        "minItems": 1,
+        "maxItems": 4,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "notion_ai",
+            "custom_agent",
+            "mcp",
+            "database_automation"
+          ],
+          "description": "One of: notion_ai, custom_agent, mcp, database_automation"
+        }
+      }
+    },
+    "required": [
+      "page"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "start_time": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "end_time": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "authors": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "contributors": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "author": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "source_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "first_edit_time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "last_edit_time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "action": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "after": {}
+          }
+        }
+      },
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

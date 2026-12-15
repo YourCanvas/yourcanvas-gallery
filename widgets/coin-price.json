@@ -1,0 +1,689 @@
+{
+  "format": 11,
+  "id": "coin-price",
+  "version": 1,
+  "group": "money",
+  "wall": "city-blue-hour",
+  "name": "Coin price",
+  "line": "What the coin you pick costs now, how it moved in 24 hours and its line over 30 days. Every half hour.",
+  "taskName": "Coin price",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "coin": {
+      "kind": "choice",
+      "label": "Coin",
+      "pick": "Pick a coin",
+      "options": [
+        {
+          "value": "btc",
+          "label": "Bitcoin"
+        },
+        {
+          "value": "eth",
+          "label": "Ethereum"
+        },
+        {
+          "value": "sol",
+          "label": "Solana"
+        },
+        {
+          "value": "xrp",
+          "label": "XRP"
+        },
+        {
+          "value": "ada",
+          "label": "Cardano"
+        },
+        {
+          "value": "doge",
+          "label": "Dogecoin"
+        },
+        {
+          "value": "dot",
+          "label": "Polkadot"
+        },
+        {
+          "value": "avax",
+          "label": "Avalanche"
+        },
+        {
+          "value": "link",
+          "label": "Chainlink"
+        },
+        {
+          "value": "ltc",
+          "label": "Litecoin"
+        },
+        {
+          "value": "bch",
+          "label": "Bitcoin Cash"
+        },
+        {
+          "value": "xlm",
+          "label": "Stellar"
+        },
+        {
+          "value": "trx",
+          "label": "TRON"
+        },
+        {
+          "value": "bnb",
+          "label": "BNB"
+        },
+        {
+          "value": "sui",
+          "label": "Sui"
+        },
+        {
+          "value": "hbar",
+          "label": "Hedera"
+        },
+        {
+          "value": "uni",
+          "label": "Uniswap"
+        },
+        {
+          "value": "near",
+          "label": "NEAR"
+        },
+        {
+          "value": "atom",
+          "label": "Cosmos"
+        },
+        {
+          "value": "apt",
+          "label": "Aptos"
+        },
+        {
+          "value": "tao",
+          "label": "Bittensor"
+        },
+        {
+          "value": "icp",
+          "label": "Internet Computer"
+        },
+        {
+          "value": "etc",
+          "label": "Ethereum Classic"
+        },
+        {
+          "value": "aave",
+          "label": "Aave"
+        }
+      ],
+      "sample": "btc"
+    },
+    "currency": {
+      "kind": "choice",
+      "label": "Currency",
+      "options": [
+        {
+          "value": "eur",
+          "label": "Euro"
+        },
+        {
+          "value": "usd",
+          "label": "US dollar"
+        }
+      ],
+      "default": "eur"
+    }
+  },
+  "steps": [
+    {
+      "id": "price",
+      "source": "crypto-prices",
+      "operation": "price.pair",
+      "input": {
+        "base": {
+          "$setting": "coin"
+        },
+        "quote": {
+          "$setting": "currency"
+        }
+      }
+    },
+    {
+      "id": "history",
+      "source": "crypto-prices",
+      "operation": "history.days",
+      "input": {
+        "base": {
+          "$setting": "coin"
+        },
+        "quote": {
+          "$setting": "currency"
+        },
+        "days": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "{coin.label}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "wrap": true,
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "cases": {
+                  "on": {
+                    "$from": "history",
+                    "path": "pair"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "matches": "/EUR$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "last",
+                        "as": "amount",
+                        "currency": "EUR"
+                      }
+                    },
+                    {
+                      "is": {
+                        "matches": "/USD$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "last",
+                        "as": "amount",
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "is": {
+                        "matches": "/GBP$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "last",
+                        "as": "amount",
+                        "currency": "GBP"
+                      }
+                    }
+                  ],
+                  "otherwise": {
+                    "$from": "price",
+                    "path": "last",
+                    "as": "number"
+                  }
+                }
+              },
+              "key": "value"
+            },
+            {
+              "type": "delta",
+              "value": {
+                "$from": "price",
+                "path": "change",
+                "as": "number",
+                "unit": "percent"
+              },
+              "than": "in 24 hours",
+              "priority": "low",
+              "slot": "Change"
+            }
+          ]
+        },
+        {
+          "type": "spark",
+          "items": {
+            "$from": "history",
+            "path": "days"
+          },
+          "value": {
+            "$item": "close",
+            "as": "number"
+          },
+          "grow": true,
+          "priority": "low",
+          "slot": "Line"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "wrap": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$from": "history",
+                      "path": "pair"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "matches": "/EUR$"
+                        },
+                        "value": {
+                          "$from": "price",
+                          "path": "last",
+                          "as": "amount",
+                          "currency": "EUR"
+                        }
+                      },
+                      {
+                        "is": {
+                          "matches": "/USD$"
+                        },
+                        "value": {
+                          "$from": "price",
+                          "path": "last",
+                          "as": "amount",
+                          "currency": "USD"
+                        }
+                      },
+                      {
+                        "is": {
+                          "matches": "/GBP$"
+                        },
+                        "value": {
+                          "$from": "price",
+                          "path": "last",
+                          "as": "amount",
+                          "currency": "GBP"
+                        }
+                      }
+                    ],
+                    "otherwise": {
+                      "$from": "price",
+                      "path": "last",
+                      "as": "number"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "delta",
+                "value": {
+                  "$from": "price",
+                  "path": "change",
+                  "as": "number",
+                  "unit": "percent"
+                },
+                "than": "in 24 hours"
+              }
+            ]
+          },
+          {
+            "type": "spark",
+            "items": {
+              "$from": "history",
+              "path": "days"
+            },
+            "value": {
+              "$item": "close",
+              "as": "number"
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "parts": [
+              "24 hours high ",
+              {
+                "cases": {
+                  "on": {
+                    "$from": "history",
+                    "path": "pair"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "matches": "/EUR$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "high",
+                        "as": "amount",
+                        "currency": "EUR"
+                      }
+                    },
+                    {
+                      "is": {
+                        "matches": "/USD$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "high",
+                        "as": "amount",
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "is": {
+                        "matches": "/GBP$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "high",
+                        "as": "amount",
+                        "currency": "GBP"
+                      }
+                    }
+                  ],
+                  "otherwise": {
+                    "$from": "price",
+                    "path": "high",
+                    "as": "number"
+                  }
+                }
+              },
+              " · low ",
+              {
+                "cases": {
+                  "on": {
+                    "$from": "history",
+                    "path": "pair"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "matches": "/EUR$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "low",
+                        "as": "amount",
+                        "currency": "EUR"
+                      }
+                    },
+                    {
+                      "is": {
+                        "matches": "/USD$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "low",
+                        "as": "amount",
+                        "currency": "USD"
+                      }
+                    },
+                    {
+                      "is": {
+                        "matches": "/GBP$"
+                      },
+                      "value": {
+                        "$from": "price",
+                        "path": "low",
+                        "as": "amount",
+                        "currency": "GBP"
+                      }
+                    }
+                  ],
+                  "otherwise": {
+                    "$from": "price",
+                    "path": "low",
+                    "as": "number"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "parts": [
+              {
+                "$from": "history",
+                "path": "pair"
+              },
+              " on Bitstamp"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "price": {
+      "last": 44043.57,
+      "change": -5.34,
+      "open": 46525.94,
+      "high": 47070.7,
+      "low": 43757.71,
+      "volume": 436.95,
+      "time": 1796917693
+    },
+    "history": {
+      "pair": "BTC/EUR",
+      "days": [
+        {
+          "time": 1797120000,
+          "open": 47950.6,
+          "high": 48909.612,
+          "low": 46991.587999999996,
+          "close": 47950.6,
+          "volume": 512.4
+        },
+        {
+          "time": 1797206400,
+          "open": 47210.3,
+          "high": 48154.506,
+          "low": 46266.094000000005,
+          "close": 47210.3,
+          "volume": 512.4
+        },
+        {
+          "time": 1797292800,
+          "open": 46988.9,
+          "high": 47928.678,
+          "low": 46049.122,
+          "close": 46988.9,
+          "volume": 512.4
+        },
+        {
+          "time": 1797379200,
+          "open": 47530.2,
+          "high": 48480.804,
+          "low": 46579.596,
+          "close": 47530.2,
+          "volume": 512.4
+        },
+        {
+          "time": 1797465600,
+          "open": 48102.8,
+          "high": 49064.85600000001,
+          "low": 47140.744,
+          "close": 48102.8,
+          "volume": 512.4
+        },
+        {
+          "time": 1797552000,
+          "open": 48640.0,
+          "high": 49612.8,
+          "low": 47667.2,
+          "close": 48640.0,
+          "volume": 512.4
+        },
+        {
+          "time": 1797638400,
+          "open": 49280.5,
+          "high": 50266.11,
+          "low": 48294.89,
+          "close": 49280.5,
+          "volume": 512.4
+        },
+        {
+          "time": 1797724800,
+          "open": 48810.2,
+          "high": 49786.403999999995,
+          "low": 47833.996,
+          "close": 48810.2,
+          "volume": 512.4
+        },
+        {
+          "time": 1797811200,
+          "open": 47920.6,
+          "high": 48879.012,
+          "low": 46962.187999999995,
+          "close": 47920.6,
+          "volume": 512.4
+        },
+        {
+          "time": 1797897600,
+          "open": 47300.1,
+          "high": 48246.102,
+          "low": 46354.098,
+          "close": 47300.1,
+          "volume": 512.4
+        },
+        {
+          "time": 1797984000,
+          "open": 46810.4,
+          "high": 47746.608,
+          "low": 45874.192,
+          "close": 46810.4,
+          "volume": 512.4
+        },
+        {
+          "time": 1798070400,
+          "open": 46420.9,
+          "high": 47349.318,
+          "low": 45492.482,
+          "close": 46420.9,
+          "volume": 512.4
+        },
+        {
+          "time": 1798156800,
+          "open": 46980.3,
+          "high": 47919.906,
+          "low": 46040.694,
+          "close": 46980.3,
+          "volume": 512.4
+        },
+        {
+          "time": 1798243200,
+          "open": 47450.2,
+          "high": 48399.204,
+          "low": 46501.195999999996,
+          "close": 47450.2,
+          "volume": 512.4
+        },
+        {
+          "time": 1798329600,
+          "open": 46990.8,
+          "high": 47930.616,
+          "low": 46050.984000000004,
+          "close": 46990.8,
+          "volume": 512.4
+        },
+        {
+          "time": 1798416000,
+          "open": 46530.6,
+          "high": 47461.212,
+          "low": 45599.988,
+          "close": 46530.6,
+          "volume": 512.4
+        },
+        {
+          "time": 1798502400,
+          "open": 46610.1,
+          "high": 47542.301999999996,
+          "low": 45677.898,
+          "close": 46610.1,
+          "volume": 512.4
+        },
+        {
+          "time": 1798588800,
+          "open": 46890.4,
+          "high": 47828.208,
+          "low": 45952.592000000004,
+          "close": 46890.4,
+          "volume": 512.4
+        },
+        {
+          "time": 1798675200,
+          "open": 46303.5,
+          "high": 47229.57,
+          "low": 45377.43,
+          "close": 46303.5,
+          "volume": 512.4
+        },
+        {
+          "time": 1798761600,
+          "open": 44043.6,
+          "high": 44924.472,
+          "low": 43162.727999999996,
+          "close": 44043.6,
+          "volume": 512.4
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Muntkoers",
+      "line": "Wat de munt die je kiest nu kost, hoe hij in 24 uur bewoog en zijn lijn over 30 dagen. Elk half uur.",
+      "taskName": "Muntkoers",
+      "settings": {
+        "coin": {
+          "label": "Munt",
+          "pick": "Kies een munt"
+        },
+        "currency": {
+          "label": "Valuta",
+          "options": {
+            "eur": {
+              "label": "Euro"
+            },
+            "usd": {
+              "label": "Amerikaanse dollar"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "{coin.label}",
+        "texts": {
+          "view.children.0.children.1.than": "in 24 uur",
+          "detail.view.children.0.children.1.than": "in 24 uur",
+          "detail.view.children.2.parts.0": "24 uur hoog ",
+          "detail.view.children.2.parts.2": " · laag ",
+          "detail.view.children.3.parts.1": " op Bitstamp"
+        }
+      }
+    }
+  }
+}

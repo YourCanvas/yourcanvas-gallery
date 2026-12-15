@@ -1,0 +1,203 @@
+{
+  "id": "inbox.list",
+  "title": "List your inbox",
+  "description": "Your Reddit inbox, newest first, through old.reddit.com. It holds replies to your posts and comments, mentions of your name, and private messages from before Reddit moved them to chat. For each what it is, the post it is on, who wrote it, where, its text, when, whether it was unread, and its link. It asks Reddit not to mark them read. It reads on, page by page, until it has as many as you asked for.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      }
+    },
+    "required": [
+      "limit"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^t[14]_[a-z0-9]+$",
+              "description": "Its full id: t1_ for a reply or a mention, t4_ for a message."
+            },
+            "type": {
+              "enum": [
+                "comment",
+                "message"
+              ],
+              "description": "comment for a reply to you or a mention, message for a private message."
+            },
+            "subject": {
+              "type": "string",
+              "description": "What it is, in Reddit's words and language: a reply to your post or comment, a mention, or a message's subject."
+            },
+            "title": {
+              "type": "string",
+              "description": "The title of the post it is on; empty for a message."
+            },
+            "author": {
+              "type": "string",
+              "description": "Who wrote it, without u/; empty when Reddit shows none."
+            },
+            "subreddit": {
+              "type": "string",
+              "description": "The subreddit it is in; empty for a message."
+            },
+            "text": {
+              "type": "string",
+              "description": "Its text, as plain text in paragraphs."
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            },
+            "unread": {
+              "type": "boolean",
+              "description": "Whether it was still unread when the inbox was read."
+            },
+            "post": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-z0-9]{4,12}$",
+              "description": "For a reply or a mention, the post's id without t3_, as post.comments takes it; null for a message."
+            },
+            "comment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-z0-9]{4,12}$",
+              "description": "For a reply or a mention, its id without t1_; null for a message."
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Where it is on Reddit, with its context; null for a message."
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "subject",
+            "title",
+            "author",
+            "subreddit",
+            "text",
+            "created",
+            "unread",
+            "post",
+            "comment",
+            "link"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/message/inbox/",
+      "query": {
+        "mark": "false"
+      }
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "#siteTable > div.thing.message",
+          "each": {
+            "id": {
+              "get": "@data-fullname"
+            },
+            "type": {
+              "get": "@data-type"
+            },
+            "subject": {
+              "css": ":scope > p.subject",
+              "without": "a.title",
+              "default": ""
+            },
+            "title": {
+              "css": ":scope > p.subject a.title",
+              "default": ""
+            },
+            "author": {
+              "get": "@data-author",
+              "default": ""
+            },
+            "subreddit": {
+              "get": "@data-subreddit",
+              "default": ""
+            },
+            "text": {
+              "css": ":scope > div.entry div.md",
+              "default": ""
+            },
+            "created": {
+              "css": ":scope > div.entry p.tagline time",
+              "get": "@datetime",
+              "type": "date"
+            },
+            "unread": {
+              "self": ".new",
+              "get": "exists"
+            },
+            "post": {
+              "css": ":scope > div.entry a[data-event-action='context']",
+              "get": "@href",
+              "after": "/comments/",
+              "before": "/",
+              "default": null
+            },
+            "comment": {
+              "self": "[data-fullname^='t1_']",
+              "get": "@data-fullname",
+              "after": "t1_",
+              "default": null
+            },
+            "link": {
+              "css": ":scope > div.entry a[data-event-action='context']",
+              "get": "@href",
+              "type": "url",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "inbox"
+    }
+  ],
+  "returns": "inbox",
+  "limit": "{input.limit}",
+  "more": {
+    "next": "#siteTable span.next-button > a",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "#noresults"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

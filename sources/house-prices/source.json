@@ -1,0 +1,20 @@
+{
+  "id": "house-prices",
+  "name": "House prices",
+  "about": "How house prices in the Netherlands change, month by month.",
+  "via": "CBS open data",
+  "category": "money",
+  "site": "https://www.cbs.nl",
+  "kind": "open",
+  "countries": ["NL"],
+  "operationOrigins": [
+    "https://datasets.cbs.nl"
+  ],
+  "credit": {
+    "text": "House prices from CBS (Statistics Netherlands)",
+    "licence": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "pacing": {
+    "minRefetchMs": 86400000
+  }
+}

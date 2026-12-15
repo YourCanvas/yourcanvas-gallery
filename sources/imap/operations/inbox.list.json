@@ -1,0 +1,47 @@
+{
+  "id": "inbox.list",
+  "title": "List inbox",
+  "description": "Your inbox, newest first, up to the number you ask for, or 50 when you ask for none. For each mail it gives the sender, subject, the start of the text, time received and whether it is unread.",
+  "effect": "read",
+  "command": "inbox.list",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 50,
+        "description": "At most this many messages, newest first."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "from": { "type": "string" },
+            "fromAddress": { "type": "string" },
+            "subject": { "type": "string" },
+            "snippet": { "type": "string" },
+            "receivedAt": { "type": "string", "format": "date-time", "minLength": 1 },
+            "unread": { "type": "boolean" },
+            "messages": { "type": "integer", "minimum": 1 },
+            "lastFromMe": { "type": "boolean" },
+            "picture": { "type": ["string", "null"] }
+          },
+          "required": ["id", "from", "fromAddress", "subject", "snippet", "receivedAt", "unread", "messages", "lastFromMe", "picture"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  }
+}

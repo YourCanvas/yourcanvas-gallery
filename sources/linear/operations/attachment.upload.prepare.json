@@ -1,0 +1,54 @@
+{
+  "id": "attachment.upload.prepare",
+  "title": "Prepare an attachment upload",
+  "description": "Prepares a direct file upload URL for an existing Linear issue.",
+  "effect": "action",
+  "tool": "prepare_attachment_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "issue": {
+        "type": "string",
+        "description": "Issue ID or identifier (e.g., LIN-123). P-prefixed identifiers (e.g., P-ENG-123) are projects, not issues",
+        "maxLength": 16384
+      },
+      "filename": {
+        "type": "string",
+        "description": "Filename for the upload, e.g. screenshot.png",
+        "maxLength": 16384
+      },
+      "contentType": {
+        "type": "string",
+        "description": "MIME type, e.g. image/png or application/pdf",
+        "maxLength": 16384
+      },
+      "size": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "description": "Exact file size in bytes. Must be smaller than 2 GB."
+      },
+      "title": {
+        "description": "Suggested attachment title for the finalize step",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "subtitle": {
+        "description": "Suggested attachment subtitle for the finalize step",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "issue",
+      "filename",
+      "contentType",
+      "size"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

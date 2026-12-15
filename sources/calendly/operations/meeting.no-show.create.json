@@ -1,0 +1,28 @@
+{
+  "id": "meeting.no-show.create",
+  "title": "Mark an invitee as no-show",
+  "description": "Marks an invitee as a no-show on a past Calendly meeting.",
+  "effect": "action",
+  "tool": "meetings-create_invitee_no_show",
+  "inputAt": "create_invitee_no_show_request",
+  "input": {
+    "description": "(required)",
+    "properties": {
+      "invitee": {
+        "default": null,
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      }
+    },
+    "type": "object",
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

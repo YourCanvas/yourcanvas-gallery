@@ -1,0 +1,9 @@
+{
+  "labels": [
+    { "labelId": "INBOX", "name": "INBOX", "labelType": "SYSTEM", "messagesTotal": 214, "messagesUnread": 3, "threadsTotal": 188, "threadsUnread": 3 },
+    { "labelId": "STARRED", "name": "STARRED", "labelType": "SYSTEM" },
+    { "labelId": "Label_4", "name": "Garden", "labelType": "USER", "colorPreset": "LABEL_COLOR_PRESET_GREEN", "labelListVisibility": "LABEL_SHOW", "messageListVisibility": "MESSAGE_LIST_VISIBILITY_SHOW" },
+    { "labelId": "Label_7", "name": "Garden/Plans", "labelType": "USER", "labelListVisibility": "LABEL_SHOW" },
+    { "labelId": "Label_12", "name": "Receipts", "labelType": "USER" }
+  ]
+}

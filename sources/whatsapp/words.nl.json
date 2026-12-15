@@ -1,0 +1,18 @@
+{
+  "about": "Lees, doorzoek en beantwoord je WhatsApp-chats.",
+  "via": "WhatsApp Web",
+  "operations": {
+    "chats.list": {
+      "title": "Je chats bekijken"
+    },
+    "chat.messages": {
+      "title": "Een chat lezen"
+    },
+    "search.list": {
+      "title": "Chats en berichten zoeken"
+    },
+    "message.send": {
+      "title": "Een WhatsApp-bericht sturen"
+    }
+  }
+}

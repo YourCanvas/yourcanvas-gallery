@@ -1,0 +1,375 @@
+{
+  "format": 8,
+  "id": "github-failed-builds",
+  "version": 2,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Did the build fail?",
+  "line": "The GitHub Actions runs that failed across your repositories, as GitHub tells you of them. First whether any failed since yesterday, then each with its branch, workflow and when. Every 30 minutes.",
+  "taskName": "Failed builds for {account.github}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "steps": [
+    {
+      "id": "runs",
+      "source": "github",
+      "operation": "runs.failed",
+      "input": {
+        "limit": 25
+      }
+    }
+  ],
+  "tile": {
+    "label": "Builds",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "runs",
+                "path": "items",
+                "where": {
+                  "field": "at",
+                  "after": "now",
+                  "days": -1
+                }
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          },
+          "children": [
+            {
+              "type": "dot",
+              "tone": "bad"
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "parts": [
+                {
+                  "count": {
+                    "$from": "runs",
+                    "path": "items",
+                    "where": {
+                      "field": "at",
+                      "after": "now",
+                      "days": -1
+                    }
+                  }
+                },
+                " failed since yesterday"
+              ],
+              "lines": 2,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "runs",
+                "path": "items",
+                "where": {
+                  "field": "at",
+                  "after": "now",
+                  "days": -1
+                }
+              }
+            },
+            "is": {
+              "equals": 0
+            }
+          },
+          "children": [
+            {
+              "type": "dot",
+              "tone": "good"
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": "Nothing failed since yesterday",
+              "lines": 2,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "runs",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No failed runs",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "start",
+            "tap": {
+              "link": {
+                "$item": "link"
+              }
+            },
+            "children": [
+              {
+                "type": "dot",
+                "tone": {
+                  "bad": {
+                    "field": "at",
+                    "after": "now",
+                    "days": -1
+                  }
+                }
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "branch"
+                    },
+                    "lines": 1,
+                    "key": "text"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "workflow"
+                      },
+                      " · ",
+                      {
+                        "$item": "repo"
+                      }
+                    ],
+                    "lines": 1,
+                    "priority": "low",
+                    "slot": "Workflow and repository"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "at",
+                  "as": "time"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "runs",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No failed runs",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "dot",
+              "tone": {
+                "bad": {
+                  "field": "at",
+                  "after": "now",
+                  "days": -1
+                }
+              }
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "branch"
+                  },
+                  "lines": 1,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "workflow"
+                    },
+                    " · ",
+                    {
+                      "$item": "repo"
+                    }
+                  ],
+                  "lines": 1,
+                  "priority": "low",
+                  "slot": "Workflow and repository"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$item": "at",
+                "as": "time"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "aside": {
+      "verb": "Done",
+      "act": {
+        "source": "github",
+        "operation": "notification.done",
+        "input": {
+          "id": {
+            "$item": "id"
+          },
+          "repo": {
+            "$item": "repo"
+          },
+          "title": {
+            "$item": "title"
+          }
+        }
+      },
+      "back": [
+        "at"
+      ]
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "runs": {
+      "items": [
+        {
+          "id": "NT_1",
+          "repo": "bakkerij/webshop",
+          "workflow": "e2e",
+          "run": 812,
+          "branch": "main",
+          "title": "e2e workflow run failed for main branch",
+          "at": "2026-12-07T02:14:00.000Z",
+          "unread": true,
+          "link": "https://github.com/bakkerij/webshop/actions/runs/47839998491"
+        },
+        {
+          "id": "NT_2",
+          "repo": "bakkerij/api",
+          "workflow": "ci",
+          "run": 2301,
+          "branch": "release/3.13",
+          "title": "ci workflow run failed for release/3.13 branch",
+          "at": "2026-12-06T23:40:00.000Z",
+          "unread": true,
+          "link": "https://github.com/bakkerij/api/actions/runs/47839998300"
+        },
+        {
+          "id": "NT_3",
+          "repo": "bakkerij/app",
+          "workflow": "ci",
+          "run": 91,
+          "branch": "dark-mode",
+          "title": "ci workflow run failed for dark-mode branch",
+          "at": "2026-12-05T08:30:00.000Z",
+          "unread": false,
+          "link": "https://github.com/bakkerij/app/actions/runs/47839998200"
+        },
+        {
+          "id": "NT_4",
+          "repo": "bakkerij/api",
+          "workflow": "deploy",
+          "run": 77,
+          "branch": "main",
+          "title": "deploy workflow run failed for main branch",
+          "at": "2026-12-04T16:02:00.000Z",
+          "unread": false,
+          "link": "https://github.com/bakkerij/api/actions/runs/47839998100"
+        },
+        {
+          "id": "NT_5",
+          "repo": "bakkerij/webshop",
+          "workflow": "ci",
+          "run": 799,
+          "branch": "sqlc-upgrade",
+          "title": "ci workflow run failed for sqlc-upgrade branch",
+          "at": "2026-12-03T11:20:00.000Z",
+          "unread": false,
+          "link": "https://github.com/bakkerij/webshop/actions/runs/47839998000"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Is de build mislukt?",
+      "line": "De GitHub Actions-runs die mislukten in je repository's, zoals GitHub ze je meldt. Eerst of er sinds gisteren een mislukte, dan elk met zijn branch, workflow en wanneer. Elk halfuur.",
+      "taskName": "Mislukte builds voor {account.github}",
+      "tile": {
+        "label": "Builds",
+        "texts": {
+          "view.children.0.children.1.parts.1": " mislukt sinds gisteren",
+          "view.children.1.children.1.value": "Niets mislukt sinds gisteren",
+          "view.children.2.more": "nog {n}",
+          "view.children.2.empty": "Geen mislukte runs",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen mislukte runs"
+        },
+        "aside": "Klaar"
+      }
+    }
+  }
+}

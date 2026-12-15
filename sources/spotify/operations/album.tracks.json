@@ -1,0 +1,131 @@
+{
+  "id": "album.tracks",
+  "title": "Songs on an album",
+  "description": "Opens one album by its Spotify id and gives its songs in order. For each it gives the track's id, title, artists, how long it is and whether it is explicit. Nothing is played.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "album": {
+        "type": "string",
+        "pattern": "^[0-9A-Za-z]{22}$",
+        "description": "The album's Spotify id, as library.list gives it, or the part after /album/ in its link."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 50,
+        "description": "At most this many songs. 50 when left out."
+      }
+    },
+    "required": [
+      "album"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The track's Spotify id, as track.save takes it."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artists": {
+              "type": "string",
+              "description": "The artists as Spotify lists them, comma-separated."
+            },
+            "duration": {
+              "type": "string",
+              "description": "How long it is, as Spotify shows it (3:20)."
+            },
+            "explicit": {
+              "type": "boolean"
+            },
+            "saved": {
+              "type": "boolean",
+              "description": "Whether it is saved, in your Liked Songs or in one of your playlists."
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "artists",
+            "duration",
+            "explicit",
+            "saved"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/album/{input.album}"
+    },
+    {
+      "wait": "[data-testid='album-page'] [data-testid='tracklist-row'] a[href^='/track/']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "[data-testid='album-page'] [data-testid='track-list'] [data-testid='tracklist-row']",
+          "each": {
+            "id": {
+              "css": "a[href^='/track/']",
+              "get": "@href",
+              "after": "/track/"
+            },
+            "title": {
+              "css": "a[href^='/track/']"
+            },
+            "artists": {
+              "css": "div:has(> a[href^='/artist/']), span:has(> a[href^='/artist/'])",
+              "default": ""
+            },
+            "duration": {
+              "css": "[role='gridcell']:last-child div[data-encore-id]",
+              "default": ""
+            },
+            "explicit": {
+              "css": "[role='gridcell'] span[role='img'][title]",
+              "get": "exists"
+            },
+            "saved": {
+              "css": "[role='gridcell']:last-child button[aria-checked='true']",
+              "get": "exists"
+            }
+          }
+        }
+      },
+      "as": "album"
+    }
+  ],
+  "returns": "album",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": ".main-view-container [data-overlayscrollbars-viewport]",
+    "key": "id"
+  },
+  "test": {
+    "input": {
+      "album": "4yP0hdKOZPNshxUOjY0cZj",
+      "limit": 5
+    }
+  }
+}

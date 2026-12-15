@@ -1,0 +1,25 @@
+{
+  "id": "skills",
+  "title": "Enabled Notion skills",
+  "description": "Lists the Notion skills enabled for external tools.",
+  "effect": "read",
+  "tool": "notion-get-enabled-skills",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "skills": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "skills"
+    ]
+  },
+  "extract": "structured"
+}

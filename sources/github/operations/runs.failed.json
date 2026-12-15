@@ -1,0 +1,161 @@
+{
+  "id": "runs.failed",
+  "title": "Failed workflow runs",
+  "description": "The GitHub Actions runs that failed, across your repositories, as GitHub notifies you of them in your notifications (by default the runs you started), newest first. Each gives the repository, the workflow, the run's number, the branch or tag it ran for, GitHub's line about it (\"ci workflow run failed for main branch\"), when, whether the notification is unread, and the run's address. Reading them marks nothing read. Page by page up to the number you ask for, or GitHub's first page of 25 when you ask for none.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 25,
+        "description": "At most this many notifications, read page by page from the top. GitHub's first page of 25 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Newest first.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "repo": {
+              "type": "string"
+            },
+            "workflow": {
+              "type": "string"
+            },
+            "run": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "branch": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            },
+            "unread": {
+              "type": "boolean"
+            },
+            "link": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "id",
+            "repo",
+            "workflow",
+            "run",
+            "branch",
+            "title",
+            "at",
+            "unread",
+            "link"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/notifications",
+      "query": {
+        "query": "reason:ci-activity"
+      }
+    },
+    {
+      "wait": "li.notifications-list-item, .js-notifications-blankslate"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "li.notifications-list-item",
+          "only": "li:has(a.notification-list-item-link svg.octicon-x)",
+          "each": {
+            "id": {
+              "get": "@data-notification-id"
+            },
+            "repo": {
+              "css": "a.notification-list-item-link p.f6",
+              "without": "span"
+            },
+            "workflow": {
+              "css": "a.notification-list-item-link p.f6 span",
+              "after": "– ",
+              "before": " #",
+              "default": ""
+            },
+            "run": {
+              "css": "a.notification-list-item-link p.f6 span",
+              "after": "#",
+              "type": "number",
+              "default": null
+            },
+            "branch": {
+              "css": "a.notification-list-item-link p.markdown-title",
+              "after": " run failed for ",
+              "before": " branch",
+              "default": ""
+            },
+            "title": {
+              "css": "a.notification-list-item-link p.markdown-title"
+            },
+            "at": {
+              "css": "relative-time",
+              "get": "@datetime",
+              "type": "date"
+            },
+            "unread": {
+              "self": ".notification-unread",
+              "get": "exists"
+            },
+            "link": {
+              "css": "a.notification-list-item-link",
+              "get": "@href",
+              "type": "url"
+            }
+          }
+        }
+      },
+      "as": "found"
+    }
+  ],
+  "returns": "found",
+  "limit": "{input.limit}",
+  "more": {
+    "next": "a[aria-label='Next']",
+    "key": "id"
+  },
+  "empty": {
+    "selector": ".js-notifications-blankslate, .js-notifications-list:not(:has(li.notifications-list-item a.notification-list-item-link svg.octicon-x))"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

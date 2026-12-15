@@ -1,0 +1,97 @@
+{
+  "id": "card.comment.edit",
+  "title": "Change a comment",
+  "description": "Replaces a comment's text. commentId is the comment's ARI, ari:cloud:trello::action/<id>, not the bare id Comment on a card answers.",
+  "effect": "action",
+  "tool": "trelloWriteCard",
+  "call": {
+    "action": "update_comment"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "commentId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "The comment's ARI, ari:cloud:trello::action/<id>."
+      },
+      "text": {
+        "maxLength": 16384,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "cardId",
+      "commentId",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "cardId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "creator": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fullName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastEditedAt": {},
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

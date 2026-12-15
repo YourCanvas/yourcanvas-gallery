@@ -1,0 +1,51 @@
+{
+  "id": "task.file.attach",
+  "title": "Attach a file to a task",
+  "description": "Attaches a file to a ClickUp task.",
+  "effect": "action",
+  "tool": "clickup_attach_task_file",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "file_name": {
+        "type": "string",
+        "description": "Name of the file to be attached (include the extension). Required when using file_data.",
+        "maxLength": 16384
+      },
+      "file_data": {
+        "type": "string",
+        "description": "Base64-encoded content of the file (without the data URL prefix).",
+        "maxLength": 16384
+      },
+      "file_url": {
+        "type": "string",
+        "description": "URL to download the file from (must start with http:// or https://).",
+        "maxLength": 16384
+      },
+      "auth_header": {
+        "type": "string",
+        "description": "Authorization header to use when downloading from the web URL.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

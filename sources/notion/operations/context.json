@@ -1,0 +1,32 @@
+{
+  "id": "context",
+  "title": "Workspace context",
+  "description": "Gathers relevant Notion workspace context for a topic.",
+  "effect": "read",
+  "tool": "notion-get-context",
+  "input": {
+    "type": "object",
+    "properties": {
+      "intent": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "description": "One or two sentences describing what you are about to do and what you want to know, such as \"Draft a launch plan for the Q3 pricing change; need the latest decisions, owners, and open questions.\""
+      },
+      "context": {
+        "description": "Notion search hints: project names, page titles, or Notion links.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      }
+    },
+    "required": [
+      "intent"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,48 @@
+{
+  "tasks": [
+    {
+      "id": "dGFza18wMQ",
+      "title": "Send the Q4 invoice to Northwind",
+      "description": "Attach the hours from the timesheet.",
+      "taskListId": "~default",
+      "scheduledDate": "2026-12-09",
+      "timeZone": "Europe/Amsterdam",
+      "completed": false,
+      "deleted": false,
+      "position": 0,
+      "link": "https://tasks.google.com/task/dGFza18wMQ",
+      "lastModified": "2026-12-08T09:30:00Z"
+    },
+    {
+      "id": "dGFza18wMg",
+      "title": "Book the plumber",
+      "taskListId": "MTA4NTk2ODQ0MDQ2NTc2NzU2Mzc6Mjox",
+      "scheduledDate": "2026-12-11",
+      "scheduledTime": "09:00:00",
+      "deadlineDate": "2026-12-12",
+      "timeZone": "Europe/Amsterdam",
+      "position": 1,
+      "link": "https://tasks.google.com/task/dGFza18wMg",
+      "lastModified": "2026-12-10T20:00:00Z"
+    },
+    {
+      "id": "dGFza18wMw",
+      "title": "Renew the passport",
+      "taskListId": "~default",
+      "deadlineDate": "2026-12-11",
+      "position": 2,
+      "link": "https://tasks.google.com/task/dGFza18wMw",
+      "lastModified": "2026-11-30T12:00:00Z"
+    },
+    {
+      "id": "dGFza18wNA",
+      "title": "Review the launch brief",
+      "taskListId": "~default",
+      "assignmentInfo": { "surfaceType": "DOCUMENT" },
+      "parentTaskId": "dGFza18wMQ",
+      "position": 0,
+      "lastModified": "2026-12-10T15:00:00Z"
+    }
+  ],
+  "nextPageToken": "page_2_token"
+}

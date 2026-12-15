@@ -1,0 +1,82 @@
+{
+  "id": "organization.get",
+  "title": "An organization",
+  "description": "Reads details of a Calendly organization.",
+  "effect": "read",
+  "tool": "organizations-get_organization",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "description": "Organization URI. not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plan": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "required": [
+      "resource"
+    ]
+  },
+  "extract": "structured"
+}

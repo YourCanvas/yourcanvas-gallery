@@ -1,0 +1,155 @@
+{
+  "id": "imap",
+  "name": "Mail (IMAP)",
+  "kind": "imap",
+  "about": "Read, search, send and sort your mail on any IMAP and SMTP mailbox.",
+  "via": "IMAP and SMTP",
+  "category": "mail",
+  "implements": ["mail"],
+  "settings": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["imapHost", "imapPort", "smtpHost", "smtpPort"],
+    "properties": {
+      "imapHost": {
+        "type": "string",
+        "title": "IMAP server",
+        "description": "The mail server hostname for reading mail.",
+        "minLength": 1,
+        "maxLength": 253
+      },
+      "imapPort": {
+        "type": "integer",
+        "title": "IMAP port",
+        "description": "Encrypted IMAP port 993.",
+        "const": 993
+      },
+      "smtpHost": {
+        "type": "string",
+        "title": "SMTP server",
+        "description": "The mail server hostname for sending mail.",
+        "minLength": 1,
+        "maxLength": 253
+      },
+      "smtpPort": {
+        "type": "integer",
+        "title": "SMTP port",
+        "description": "Encrypted SMTP submission port, 465 or 587.",
+        "enum": [465, 587]
+      },
+      "username": {
+        "type": "string",
+        "title": "Username",
+        "description": "Leave empty when your mail server uses your email address as the login name.",
+        "maxLength": 320
+      },
+      "archiveFolder": {
+        "type": "string",
+        "title": "Archive folder",
+        "description": "Optional folder name to use when archiving if your server does not advertise an Archive folder.",
+        "maxLength": 256
+      },
+      "sentFolder": {
+        "type": "string",
+        "title": "Sent folder",
+        "description": "Optional folder name for sent mail when your server does not advertise one.",
+        "maxLength": 256
+      },
+      "draftsFolder": {
+        "type": "string",
+        "title": "Drafts folder",
+        "description": "Optional folder name for drafts when your server does not advertise one.",
+        "maxLength": 256
+      },
+      "preset": {
+        "type": "string",
+        "title": "Provider preset",
+        "description": "Optional provider preset used to fill the server details.",
+        "maxLength": 64
+      }
+    }
+  },
+  "presets": [
+    {
+      "id": "yahoo",
+      "name": "Yahoo Mail",
+      "domains": ["yahoo.com", "yahoo.nl", "yahoo.co.uk", "yahoo.de", "yahoo.fr", "ymail.com", "rocketmail.com"],
+      "imap": { "host": "imap.mail.yahoo.com", "port": 993 },
+      "smtp": { "host": "smtp.mail.yahoo.com", "port": 465 },
+      "auth": {
+        "kind": "password",
+        "appPassword": true,
+        "help": "https://help.yahoo.com/kb/generate-manage-third-party-passwords-sln15241.html"
+      },
+      "autoSavesSent": true
+    },
+    {
+      "id": "aol",
+      "name": "AOL Mail",
+      "domains": ["aol.com", "aol.co.uk", "aol.de", "aol.fr"],
+      "imap": { "host": "imap.aol.com", "port": 993 },
+      "smtp": { "host": "smtp.aol.com", "port": 465 },
+      "auth": {
+        "kind": "password",
+        "appPassword": true,
+        "help": "https://help.aol.com/articles/Create-and-manage-app-password"
+      },
+      "autoSavesSent": true
+    },
+    {
+      "id": "icloud",
+      "name": "iCloud Mail",
+      "domains": ["icloud.com", "me.com", "mac.com"],
+      "imap": { "host": "imap.mail.me.com", "port": 993 },
+      "smtp": { "host": "smtp.mail.me.com", "port": 587 },
+      "auth": {
+        "kind": "password",
+        "appPassword": true,
+        "help": "https://support.apple.com/102654"
+      },
+      "autoSavesSent": false
+    },
+    {
+      "id": "fastmail",
+      "name": "Fastmail",
+      "domains": ["fastmail.com", "fastmail.fm", "fastmail.nl", "fastmail.org", "fastmail.net"],
+      "imap": { "host": "imap.fastmail.com", "port": 993 },
+      "smtp": { "host": "smtp.fastmail.com", "port": 465 },
+      "auth": {
+        "kind": "password",
+        "appPassword": true,
+        "help": "https://www.fastmail.help/hc/en-us/articles/360058752854"
+      },
+      "autoSavesSent": true
+    },
+    {
+      "id": "gmx",
+      "name": "GMX",
+      "domains": ["gmx.com", "gmx.net", "gmx.de", "gmx.at", "gmx.ch", "gmx.us"],
+      "imap": { "host": "imap.gmx.com", "port": 993 },
+      "smtp": { "host": "mail.gmx.com", "port": 587 },
+      "auth": {
+        "kind": "password",
+        "appPassword": false,
+        "help": "https://support.gmx.com/pop-imap/imap/index.html"
+      },
+      "autoSavesSent": false
+    },
+    {
+      "id": "outlook",
+      "name": "Outlook.com",
+      "domains": ["outlook.com", "hotmail.com", "live.com", "msn.com", "hotmail.nl", "live.nl", "hotmail.co.uk", "live.co.uk", "hotmail.de", "outlook.de", "hotmail.fr", "outlook.fr"],
+      "imap": { "host": "outlook.office365.com", "port": 993 },
+      "smtp": { "host": "smtp-mail.outlook.com", "port": 587 },
+      "auth": {
+        "kind": "oauth",
+        "authorize": "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize",
+        "token": "https://login.microsoftonline.com/consumers/oauth2/v2.0/token",
+        "clientId": "06da6681-d5fc-49d6-97dd-0a7bda591ac6",
+        "scopes": ["https://outlook.office.com/IMAP.AccessAsUser.All", "https://outlook.office.com/SMTP.Send", "offline_access", "openid", "email"],
+        "help": "https://support.microsoft.com/office/pop-imap-and-smtp-settings-for-outlook-com-d088b986-291d-42b8-9564-9c414e2aa040"
+      },
+      "autoSavesSent": true
+    }
+  ]
+}

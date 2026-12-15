@@ -1,0 +1,66 @@
+{
+  "id": "ari:cloud:trello::card/workspace/d2935e5b7ec843b14f9db1f3/4ec0d60560a7eae96615f5ea",
+  "name": "Homepage hero copy",
+  "description": "Send Q4 invoices",
+  "url": "https://trello.com/c/bdc17914/item",
+  "shortUrl": "https://trello.com/c/c02b7be4/item",
+  "closed": false,
+  "complete": false,
+  "position": 1,
+  "lastActivityAt": "2026-12-09T20:23:10.824Z",
+  "startedAt": null,
+  "due": {
+    "date": "2026-12-14T16:00:00.000Z",
+    "complete": false
+  },
+  "listId": "ari:cloud:trello::list/workspace/d2935e5b7ec843b14f9db1f3/84854aa04915237438c98076",
+  "boardId": "ari:cloud:trello::board/workspace/d2935e5b7ec843b14f9db1f3/6ddc92d20876249ff527e1f8",
+  "labels": [],
+  "labelsHasMore": false,
+  "checklists": [
+    {
+      "id": "ari:cloud:trello::checklist/workspace/d2935e5b7ec843b14f9db1f3/5ab408d16951d94e5c8afcc6",
+      "name": "Approve the new logo",
+      "position": 140737488355328,
+      "checkItems": [
+        {
+          "id": "ari:cloud:trello::check-item/workspace/d2935e5b7ec843b14f9db1f3/af242a1c715d2f25049c5cfb",
+          "name": "Pick photos for the team page",
+          "state": "COMPLETE",
+          "position": 140737488355328,
+          "due": null,
+          "member": null
+        },
+        {
+          "id": "ari:cloud:trello::check-item/workspace/d2935e5b7ec843b14f9db1f3/cb63274e23a90fdb5e8ff867",
+          "name": "Fix the contact form on mobile",
+          "state": "INCOMPLETE",
+          "position": 140737488371712,
+          "due": null,
+          "member": null
+        },
+        {
+          "id": "ari:cloud:trello::check-item/workspace/d2935e5b7ec843b14f9db1f3/e453ffa127355509752ac1d4",
+          "name": "Sign-off on the price page",
+          "state": "INCOMPLETE",
+          "position": 140737488388096,
+          "due": null,
+          "member": null
+        }
+      ],
+      "checkItemsHasMore": false
+    }
+  ],
+  "checklistsHasMore": false,
+  "members": [],
+  "comments": [],
+  "commentsHasMore": false,
+  "list": {
+    "id": "ari:cloud:trello::list/workspace/d2935e5b7ec843b14f9db1f3/84854aa04915237438c98076",
+    "name": "Homepage hero copy"
+  },
+  "board": {
+    "id": "ari:cloud:trello::board/workspace/d2935e5b7ec843b14f9db1f3/6ddc92d20876249ff527e1f8",
+    "name": "Send Q4 invoices"
+  }
+}

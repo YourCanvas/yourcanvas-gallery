@@ -1,0 +1,30 @@
+{
+  "id": "planner",
+  "title": "Your planner",
+  "description": "Your Trello Planner and its main calendar, with its time zone.",
+  "effect": "read",
+  "tool": "trelloReadPlanner",
+  "call": {
+    "action": "get"
+  },
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "primaryAccountId": {},
+      "primaryCalendar": {},
+      "primaryCalendarId": {}
+    }
+  },
+  "extract": "text-json"
+}

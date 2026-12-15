@@ -1,0 +1,145 @@
+{
+  "id": "holidays.list",
+  "title": "School holidays per school year",
+  "description": "The school holidays in the Netherlands for each school year the government has set, oldest first. Each holiday has its name, whether its dates are compulsory, and per region (noord, midden, zuid, or heel Nederland) when it starts and ends. From Rijksoverheid.nl.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks Rijksoverheid.nl (opendata.rijksoverheid.nl) for the national list, and it sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "years": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "schoolyear": {
+              "type": "string",
+              "description": "The school year, such as 2026-2027."
+            },
+            "holidays": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The holiday's name, such as Herfstvakantie."
+                  },
+                  "compulsory": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ],
+                    "description": "Whether its dates are compulsory for schools, as text: true or false."
+                  },
+                  "regions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "region": {
+                          "type": "string",
+                          "description": "noord, midden, zuid, or heel Nederland."
+                        },
+                        "start": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When it starts."
+                        },
+                        "end": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When it ends."
+                        }
+                      },
+                      "required": [
+                        "region",
+                        "start",
+                        "end"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "compulsory",
+                  "regions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "schoolyear",
+            "holidays"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "years"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/v1/infotypes/schoolholidays",
+      "query": {
+        "output": "json"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "years": {
+          "each": {
+            "schoolyear": {
+              "path": "content.0.schoolyear",
+              "type": "text"
+            },
+            "holidays": {
+              "path": "content.0.vacations",
+              "each": {
+                "name": {
+                  "path": "type",
+                  "type": "text"
+                },
+                "compulsory": {
+                  "path": "compulsorydates",
+                  "type": "text"
+                },
+                "regions": {
+                  "path": "regions",
+                  "each": {
+                    "region": {
+                      "path": "region",
+                      "type": "text"
+                    },
+                    "start": {
+                      "path": "startdate",
+                      "type": "date"
+                    },
+                    "end": {
+                      "path": "enddate",
+                      "type": "date"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "as": "holidays"
+    }
+  ],
+  "returns": "holidays"
+}

@@ -1,0 +1,58 @@
+{
+  "effect": "read",
+  "id": "app.players",
+  "title": "Players now",
+  "description": "How many people play one game on Steam right now, by its number, from Steam's public player count (ISteamUserStats/GetNumberOfCurrentPlayers), without a key. Steam keeps no history here.",
+  "sends": "The game's number goes to Steam (api.steampowered.com), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app": {
+        "type": "string",
+        "description": "The game's number on Steam, as in its store page's address after /app/, such as 413150.",
+        "pattern": "^[0-9]{1,10}$"
+      }
+    },
+    "required": [
+      "app"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "players": {
+        "type": "number",
+        "description": "How many play it now."
+      }
+    },
+    "required": [
+      "players"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/",
+      "query": {
+        "appid": "{input.app}"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "players": {
+          "path": "response.player_count",
+          "type": "number"
+        }
+      },
+      "as": "now"
+    }
+  ],
+  "returns": "now",
+  "test": {
+    "input": {
+      "app": "413150"
+    }
+  }
+}

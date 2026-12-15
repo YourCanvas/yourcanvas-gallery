@@ -1,0 +1,31 @@
+{
+  "id": "pages.restore",
+  "title": "Restore pages from Trash",
+  "description": "Restores Notion pages or databases from Trash.",
+  "effect": "action",
+  "tool": "notion-restore-pages",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_ids": {
+        "description": "IDs of 1 to 20 pages or databases in Trash. Database rows are pages. Duplicate IDs are restored once.",
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      }
+    },
+    "required": [
+      "page_ids"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

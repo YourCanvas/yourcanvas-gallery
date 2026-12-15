@@ -1,0 +1,53 @@
+{
+  "id": "card.fields",
+  "title": "A card's custom fields",
+  "description": "The values of a card's custom fields.",
+  "effect": "read",
+  "tool": "trelloReadCard",
+  "call": {
+    "action": "list_custom_field_items"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardIdOrUrl": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "The card's ARI, or its link (https://trello.com/c/…)."
+      }
+    },
+    "required": [
+      "cardIdOrUrl"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "customFieldItems": {
+        "type": "array",
+        "items": {}
+      },
+      "pageInfo": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "endCursor": {},
+          "hasNextPage": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "customFieldItems"
+    ]
+  },
+  "extract": "text-json"
+}

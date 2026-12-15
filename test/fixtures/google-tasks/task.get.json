@@ -1,0 +1,18 @@
+{
+  "id": "dGFza18wMQ",
+  "title": "Send the Q4 invoice to Northwind",
+  "description": "Attach the hours from the timesheet.",
+  "taskListId": "~default",
+  "scheduledDate": "2026-12-09",
+  "timeZone": "Europe/Amsterdam",
+  "completed": false,
+  "deleted": false,
+  "link": "https://tasks.google.com/task/dGFza18wMQ",
+  "lastModified": "2026-12-08T09:30:00Z",
+  "attachments": [
+    {
+      "attachmentId": "att_01",
+      "driveAttachment": { "fileUrl": "https://docs.google.com/spreadsheets/d/1sample-timesheet/edit", "mimeType": "application/vnd.google-apps.spreadsheet" }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "overview",
+  "title": "Account or project overview",
+  "description": "An overview of your projects and sections, or the tasks inside one project.",
+  "effect": "read",
+  "tool": "get-overview",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "description": "Optional project ID. Use \"inbox\" for the Inbox. If provided, returns that project's sections and tasks, each task naming its section by sectionId. If omitted, returns the project and section structure for the whole account with no tasks.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "totalProjects": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "totalSections": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "hasNestedProjects": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "inbox": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "childOrder": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sections": {
+              "type": "array",
+              "items": {}
+            },
+            "children": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

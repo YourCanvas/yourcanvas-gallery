@@ -1,0 +1,124 @@
+{
+  "id": "asset.upload.finalize",
+  "title": "Attach an uploaded file",
+  "description": "Attaches a completed file upload to a monday.com item, update or workspace.",
+  "effect": "action",
+  "tool": "finalize_asset_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uploadId": {
+        "description": "The upload_id returned by get_asset_upload_url",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "etag": {
+        "description": "The ETag header value from the PUT response when uploading to the presigned URL",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "boardId": {
+        "description": "The board's unique identifier. Optional. when omitted, the board is resolved from the item.",
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "maxLength": 16384
+          },
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        ]
+      },
+      "itemId": {
+        "description": "The item's unique identifier. Required unless updateId or workspaceId is passed.",
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "maxLength": 16384
+          },
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        ]
+      },
+      "columnId": {
+        "description": "The id of the item's file column to attach the uploaded asset to. Read it from the board's columns - a column of type file, e.g. \"files\" or \"file_mkx...\". It is the column id, not the column title. Required unless updateId or workspaceId is passed.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "updateId": {
+        "description": "Id of an update you created. the file is shown in the update's files, not inline in its text.",
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "maxLength": 16384
+          },
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        ]
+      },
+      "workspaceId": {
+        "description": "Id of a workspace to add the file to as a new object in its left pane, instead of an item or update.",
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "maxLength": 16384
+          },
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        ]
+      },
+      "folderId": {
+        "description": "Only with workspaceId - id of the workspace folder to put the new object in. Wins over folderName.",
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "maxLength": 16384
+          },
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        ]
+      },
+      "folderName": {
+        "description": "Only with workspaceId - name of the folder to put the new object in. created when missing.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "name": {
+        "description": "Only with workspaceId - name of the new object. Defaults to a name derived from the file name.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      }
+    },
+    "required": [
+      "uploadId",
+      "etag"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

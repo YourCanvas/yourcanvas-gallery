@@ -1,0 +1,279 @@
+{
+  "format": 6,
+  "id": "letterboxd-diary",
+  "version": 2,
+  "group": "follow",
+  "wall": "city-blue-hour",
+  "name": "Your Letterboxd diary",
+  "line": "The films you logged on Letterboxd, newest first, with your stars as Letterboxd writes them and how many you watched this past month, every three hours.",
+  "taskName": "Letterboxd diary",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "Your Letterboxd feed (ends in /rss/)",
+      "sample": {
+        "value": "https://letterboxd.com/annavdv/rss/"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "diary",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 50
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Films",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "slot": "Count",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "count": {
+                  "$from": "diary",
+                  "path": "items",
+                  "where": {
+                    "field": "published",
+                    "after": "now",
+                    "days": -30
+                  }
+                }
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "films in the last 30 days",
+              "lines": 2,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "diary",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "Nothing watched yet",
+          "item": {
+            "type": "col",
+            "gap": "none",
+            "tap": {
+              "link": {
+                "$item": "link"
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "role": "body",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 2,
+                "key": "text",
+                "tone": {
+                  "hi": {
+                    "field": "title",
+                    "contains": "★★★★★"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "published",
+                  "as": "time"
+                },
+                "lines": 1,
+                "priority": "low",
+                "slot": "When"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "diary",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing watched yet",
+        "columns": [
+          {
+            "header": "What",
+            "value": {
+              "$item": "title"
+            },
+            "tone": {
+              "hi": {
+                "field": "title",
+                "contains": "★★★★★"
+              }
+            }
+          },
+          {
+            "header": "When",
+            "value": {
+              "$item": "published",
+              "as": "time"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "diary": {
+      "items": [
+        {
+          "title": "Perfect Days, 2023 - ★★★★½",
+          "published": "2026-12-06T21:30:00Z",
+          "link": "https://letterboxd.com/annavdv/film/perfect-days/",
+          "summary": "",
+          "feed": "Letterboxd - annavdv",
+          "host": "letterboxd.com",
+          "author": "annavdv",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "Anatomy of a Fall, 2023 - ★★★★",
+          "published": "2026-12-04T22:10:00Z",
+          "link": "https://letterboxd.com/annavdv/film/anatomy-of-a-fall/",
+          "summary": "",
+          "feed": "Letterboxd - annavdv",
+          "host": "letterboxd.com",
+          "author": "annavdv",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "Dune: Part Two, 2024 - ★★★★★",
+          "published": "2026-11-29T23:00:00Z",
+          "link": "https://letterboxd.com/annavdv/film/dune-part-two/",
+          "summary": "",
+          "feed": "Letterboxd - annavdv",
+          "host": "letterboxd.com",
+          "author": "annavdv",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "Battleship, 2012 - ★★",
+          "published": "2026-11-24T20:45:00Z",
+          "link": "https://letterboxd.com/annavdv/film/het-bombardement/",
+          "summary": "",
+          "feed": "Letterboxd - annavdv",
+          "host": "letterboxd.com",
+          "author": "annavdv",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "Past Lives, 2023",
+          "published": "2026-11-18T21:00:00Z",
+          "link": "https://letterboxd.com/annavdv/film/past-lives/",
+          "summary": "",
+          "feed": "Letterboxd - annavdv",
+          "host": "letterboxd.com",
+          "author": "annavdv",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "The Holdovers, 2023 - ★★★★",
+          "published": "2026-11-09T20:15:00Z",
+          "link": "https://letterboxd.com/annavdv/film/the-holdovers/",
+          "summary": "",
+          "feed": "Letterboxd - annavdv",
+          "host": "letterboxd.com",
+          "author": "annavdv",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "Kill Bill: Vol. 1, 2003 - ★★★½",
+          "published": "2026-10-30T22:00:00Z",
+          "link": "https://letterboxd.com/annavdv/film/kill-bill-vol-1/",
+          "summary": "",
+          "feed": "Letterboxd - annavdv",
+          "host": "letterboxd.com",
+          "author": "annavdv",
+          "image": null,
+          "comments": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Je Letterboxd-dagboek",
+      "line": "De films die je op Letterboxd bijhield, nieuwste eerst, met je sterren zoals Letterboxd ze schrijft en hoeveel je er de afgelopen maand keek, elke drie uur.",
+      "taskName": "Letterboxd-dagboek",
+      "asks": {
+        "feed": {
+          "label": "Je Letterboxd-feed (eindigt op /rss/)"
+        }
+      },
+      "tile": {
+        "label": "Films",
+        "texts": {
+          "view.children.0.children.1.value": "films de laatste 30 dagen",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Nog niets gekeken",
+          "detail.view.columns.0.header": "Wat",
+          "detail.view.columns.1.header": "Wanneer",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog niets gekeken"
+        }
+      }
+    }
+  }
+}

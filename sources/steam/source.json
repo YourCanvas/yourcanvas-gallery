@@ -1,0 +1,24 @@
+{
+  "id": "steam",
+  "name": "Steam",
+  "about": "News, player counts and deals on Steam, plus games on your wishlist on sale.",
+  "via": "Steam public data",
+  "category": "media",
+  "site": "https://store.steampowered.com",
+  "kind": "open",
+  "operationOrigins": [
+    "https://store.steampowered.com",
+    "https://api.steampowered.com"
+  ],
+  "pictureOrigins": [
+    "https://shared.akamai.steamstatic.com",
+    "https://shared.fastly.steamstatic.com",
+    "https://cdn.akamai.steamstatic.com",
+    "https://clan.akamai.steamstatic.com",
+    "https://clan.fastly.steamstatic.com"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "pacing": {
+    "minRefetchMs": 900000
+  }
+}

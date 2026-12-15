@@ -1,0 +1,41 @@
+{
+  "projects": [
+    {
+      "id": "6j8Vwx3FM3QRH9V8",
+      "name": "Inbox",
+      "description": "",
+      "color": "charcoal",
+      "isFavorite": false,
+      "isShared": false,
+      "inboxProject": true,
+      "viewStyle": "list",
+      "childOrder": 0,
+      "isArchived": false
+    },
+    {
+      "id": "6j8W33xv6mCjx4R9",
+      "name": "Website relaunch",
+      "description": "",
+      "color": "teal",
+      "isFavorite": false,
+      "isShared": false,
+      "inboxProject": false,
+      "viewStyle": "list",
+      "childOrder": 1,
+      "isArchived": false
+    },
+    {
+      "id": "6j8W3427cCpmX4Gj",
+      "name": "Studio admin",
+      "description": "",
+      "color": "blue",
+      "isFavorite": false,
+      "isShared": false,
+      "inboxProject": false,
+      "viewStyle": "list",
+      "childOrder": 1,
+      "isArchived": false
+    }
+  ],
+  "hasMore": false
+}

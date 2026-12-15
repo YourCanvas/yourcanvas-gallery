@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "id": "1docQ4BudgetNotes",
+      "title": "Q4 Launch Plan",
+      "mimeType": "application/vnd.google-apps.document",
+      "viewUrl": "https://docs.google.com/document/d/1docQ4BudgetNotes/edit",
+      "owner": "anna@northwind.example",
+      "modifiedTime": "2026-12-11T16:40:00Z",
+      "createdTime": "2026-11-12T09:15:00Z",
+      "viewedByMeTime": "2026-12-11T17:10:00Z",
+      "description": "Milestones, owners and launch checklist for Q4.",
+      "parentId": "0folderProjects",
+      "starred": true,
+      "trashed": false,
+      "readOnly": false,
+      "etag": "etag_q4_v9"
+    },
+    {
+      "id": "1sheetBudget2027",
+      "title": "2027 Team Budget",
+      "mimeType": "application/vnd.google-apps.spreadsheet",
+      "viewUrl": "https://docs.google.com/spreadsheets/d/1sheetBudget2027/edit",
+      "owner": "maya@northwind.example",
+      "modifiedTime": "2026-12-11T14:20:00Z",
+      "createdTime": "2026-10-01T08:00:00Z",
+      "viewedByMeTime": "2026-12-11T15:05:00Z",
+      "sharedWithMeTime": "2026-10-03T10:00:00Z",
+      "starred": false,
+      "trashed": false,
+      "readOnly": false,
+      "etag": "etag_budget_v4"
+    },
+    {
+      "id": "1pdfSignedLease",
+      "title": "Studio Lease 2027.pdf",
+      "mimeType": "application/pdf",
+      "fileExtension": "pdf",
+      "fileSize": "482910",
+      "viewUrl": "https://drive.google.com/file/d/1pdfSignedLease/view",
+      "owner": "anna@northwind.example",
+      "modifiedTime": "2026-12-10T11:30:00Z",
+      "createdTime": "2026-12-10T11:30:00Z",
+      "viewedByMeTime": "2026-12-10T12:00:00Z",
+      "starred": false,
+      "trashed": false,
+      "readOnly": true,
+      "etag": "etag_lease_v1"
+    }
+  ],
+  "nextPageToken": "recent_page_2"
+}

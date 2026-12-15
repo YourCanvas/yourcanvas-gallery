@@ -1,0 +1,63 @@
+{
+  "id": "price.now",
+  "title": "The gold price now",
+  "description": "The spot price of gold now in euros, per troy ounce and per gram, with when it was last updated. From Gold API (gold-api.com).",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks Gold API (api.gold-api.com) for the price in euros, and it sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "ounce": {
+        "type": "number",
+        "description": "The price of one troy ounce (31.1 grams) in euros."
+      },
+      "gram": {
+        "type": "number",
+        "description": "The price of one gram in euros."
+      },
+      "updated": {
+        "type": "string",
+        "format": "date-time",
+        "description": "When the price was last updated."
+      }
+    },
+    "required": [
+      "ounce",
+      "gram",
+      "updated"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/price/XAU/EUR",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "ounce": {
+          "path": "price",
+          "type": "number",
+          "decimals": 2
+        },
+        "gram": {
+          "path": "price",
+          "type": "number",
+          "divide": 31.1034768,
+          "decimals": 2
+        },
+        "updated": {
+          "path": "updatedAt",
+          "type": "date"
+        }
+      },
+      "as": "price"
+    }
+  ],
+  "returns": "price"
+}

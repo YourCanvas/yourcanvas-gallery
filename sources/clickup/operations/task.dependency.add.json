@@ -1,0 +1,46 @@
+{
+  "id": "task.dependency.add",
+  "title": "Add a task dependency",
+  "description": "Sets a blocking or waiting dependency between two tasks.",
+  "effect": "action",
+  "tool": "clickup_add_task_dependency",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "ID of the task to set the dependency on. Works with regular and custom IDs (like 'DEV-1234'). Use clickup_search to find task ID by name if needed.",
+        "maxLength": 16384
+      },
+      "depends_on": {
+        "type": "string",
+        "description": "ID of the task that task_id depends on or is blocking. Works with regular and custom IDs.",
+        "maxLength": 16384
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "waiting_on",
+          "blocking"
+        ],
+        "description": "Type of dependency to add: 'waiting_on' or 'blocking'."
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "depends_on",
+      "type"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

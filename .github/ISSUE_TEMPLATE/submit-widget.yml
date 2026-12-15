@@ -1,0 +1,40 @@
+name: Submit a widget
+description: Share a widget you made.
+title: "Widget: "
+labels: ["widget"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing. Open a pull request with your widget first, as the README says under [Proposing a widget](https://github.com/YourCanvas/yourcanvas-gallery#proposing-a-widget).
+        A person looks at every widget before it merges.
+  - type: input
+    id: pull-request
+    attributes:
+      label: Your pull request or fork
+      placeholder: https://github.com/YourCanvas/yourcanvas-gallery/pull/123
+    validations:
+      required: true
+  - type: textarea
+    id: shows
+    attributes:
+      label: What it shows
+      description: The source it reads, what it shows, and the settings a person can change.
+    validations:
+      required: true
+  - type: textarea
+    id: tested
+    attributes:
+      label: How you tested it
+      description: Whether `pnpm check` passes, and how it looked on a canvas, on which release.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Sharing it
+      options:
+        - label: I made it, or have the right to share it under MIT.
+          required: true
+        - label: Every commit is signed off with `git commit -s`.
+          required: true

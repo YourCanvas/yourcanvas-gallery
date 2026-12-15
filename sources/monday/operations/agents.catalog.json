@@ -1,0 +1,83 @@
+{
+  "id": "agents.catalog",
+  "title": "Agent skills and triggers catalog",
+  "description": "Lists available trigger types and skills for monday.com platform agents.",
+  "effect": "read",
+  "tool": "agent_catalog",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "list_triggers",
+          "list_skills"
+        ],
+        "description": "\"list_triggers\" — fetch available trigger types with block_reference_id, field_schemas, and required_fields. Call before adding triggers with manage_agent_jobs or manage_agent_triggers. \"list_skills\" — fetch available skills with id, name, description. Call before using manage_agent_skills action:\"add\"."
+      },
+      "block_reference_ids": {
+        "description": "Used with action:\"list_triggers\". Fetch specific trigger types by block_reference_id. Omit to return all trigger types.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "message"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,512 @@
+{
+  "format": 6,
+  "id": "bluesky-profile",
+  "version": 3,
+  "group": "follow",
+  "wall": "lake-mcdonald",
+  "name": "Someone on Bluesky",
+  "line": "One person you pick on Bluesky, with their face, how many follow them and their newest post. Every three hours.",
+  "taskName": "Bluesky profile",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "settings": {
+    "handle": {
+      "kind": "text",
+      "label": "Their handle",
+      "pick": "Pick someone to follow",
+      "sample": "saralindqvist.bsky.social"
+    }
+  },
+  "steps": [
+    {
+      "id": "profile",
+      "source": "bluesky",
+      "operation": "profile.about",
+      "input": {
+        "actor": {
+          "$setting": "handle"
+        }
+      }
+    },
+    {
+      "id": "posts",
+      "source": "bluesky",
+      "operation": "author.posts",
+      "input": {
+        "actor": {
+          "$setting": "handle"
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "Bluesky",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "md",
+          "align": "center",
+          "children": [
+            {
+              "type": "avatar",
+              "name": {
+                "$from": "profile",
+                "path": "name"
+              },
+              "picture": {
+                "$from": "profile",
+                "path": "avatar",
+                "as": "picture"
+              },
+              "size": "lg",
+              "slot": "Avatar"
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$from": "profile",
+                        "path": "name"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": ""
+                          },
+                          "value": {
+                            "$from": "profile",
+                            "path": "handle"
+                          }
+                        }
+                      ],
+                      "otherwise": {
+                        "$from": "profile",
+                        "path": "name"
+                      }
+                    }
+                  },
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "@",
+                    {
+                      "$from": "profile",
+                      "path": "handle"
+                    }
+                  ],
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "align": "end",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "figure",
+                  "value": {
+                    "$from": "profile",
+                    "path": "followers",
+                    "as": "number"
+                  },
+                  "key": "value"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": "followers",
+                  "lines": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "role": "body",
+          "value": {
+            "$from": "posts",
+            "path": "items",
+            "first": "text"
+          },
+          "lines": 3,
+          "key": "text",
+          "slot": "Newest post"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+            {
+              "$from": "posts",
+              "path": "items",
+              "first": "created",
+              "as": "relative"
+            },
+            " · ",
+            {
+              "$from": "posts",
+              "path": "items",
+              "first": "likes",
+              "as": "number"
+            },
+            " likes"
+          ],
+          "lines": 1,
+          "priority": "low",
+          "slot": "Likes and reposts"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "text",
+            "role": "body",
+            "value": {
+              "$from": "profile",
+              "path": "about"
+            },
+            "slot": "About"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              {
+                "$from": "profile",
+                "path": "follows",
+                "as": "number"
+              },
+              " following · ",
+              {
+                "$from": "profile",
+                "path": "posts",
+                "as": "number"
+              },
+              " posts"
+            ],
+            "lines": 1
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "posts",
+              "path": "items"
+            },
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No posts yet",
+            "item": {
+              "type": "row",
+              "gap": "sm",
+              "align": "start",
+              "tap": "open",
+              "children": [
+                {
+                  "type": "avatar",
+                  "name": {
+                    "$item": "name"
+                  },
+                  "picture": {
+                    "$item": "avatar",
+                    "as": "picture"
+                  },
+                  "size": "sm",
+                  "priority": "low",
+                  "slot": "Faces"
+                },
+                {
+                  "type": "col",
+                  "gap": "xs",
+                  "grow": true,
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "value": {
+                        "cases": {
+                          "on": {
+                            "$item": "name"
+                          },
+                          "when": [
+                            {
+                              "is": {
+                                "equals": ""
+                              },
+                              "value": {
+                                "$item": "handle"
+                              }
+                            }
+                          ],
+                          "otherwise": {
+                            "$item": "name"
+                          }
+                        }
+                      },
+                      "lines": 1
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "parts": [
+                        "Reposted by ",
+                        {
+                          "$item": "repostedBy"
+                        }
+                      ],
+                      "lines": 1,
+                      "priority": "low",
+                      "when": {
+                        "on": {
+                          "$item": "repostedBy"
+                        },
+                        "is": {
+                          "not": {
+                            "equals": null
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "body",
+                      "value": {
+                        "$item": "text"
+                      },
+                      "lines": 8,
+                      "key": "text"
+                    },
+                    {
+                      "type": "image",
+                      "picture": {
+                        "$item": "image",
+                        "as": "picture"
+                      },
+                      "fit": "wide",
+                      "when": {
+                        "on": {
+                          "$item": "image"
+                        },
+                        "is": {
+                          "matches": "\\S"
+                        }
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "gap": "sm",
+                      "wrap": true,
+                      "priority": "low",
+                      "slot": "Likes and reposts",
+                      "children": [
+                        {
+                          "type": "text",
+                          "role": "meta",
+                          "value": {
+                            "$item": "created",
+                            "as": "relative"
+                          },
+                          "lines": 1
+                        },
+                        {
+                          "type": "text",
+                          "role": "meta",
+                          "parts": [
+                            {
+                              "$item": "likes",
+                              "as": "number"
+                            },
+                            " likes"
+                          ],
+                          "lines": 1,
+                          "when": {
+                            "on": {
+                              "$item": "likes"
+                            },
+                            "is": {
+                              "not": {
+                                "equals": null
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "role": "meta",
+                          "parts": [
+                            {
+                              "$item": "replies",
+                              "as": "number"
+                            },
+                            " replies"
+                          ],
+                          "lines": 1,
+                          "when": {
+                            "on": {
+                              "$item": "replies"
+                            },
+                            "is": {
+                              "not": {
+                                "equals": null
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "profile": {
+      "name": "Sara Lindqvist",
+      "handle": "saralindqvist.bsky.social",
+      "avatar": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2",
+      "banner": null,
+      "about": "City guide. Writes about towers, canals and what lies beneath them.",
+      "followers": 12840,
+      "follows": 312,
+      "posts": 2209
+    },
+    "posts": {
+      "items": [
+        {
+          "uri": "at://did:plc:sannebexample0000000000/app.bsky.feed.post/3lx5abc",
+          "text": "The cathedral tower is free of scaffolding at last. Ten years of waiting, and it is more beautiful than ever.",
+          "created": "2026-12-06T15:45:00Z",
+          "name": "Sara Lindqvist",
+          "handle": "saralindqvist.bsky.social",
+          "avatar": null,
+          "image": "8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a",
+          "likes": 1342,
+          "reposts": 207,
+          "replies": 64,
+          "repostedBy": null
+        },
+        {
+          "uri": "at://did:plc:gemeenexample0000000000/app.bsky.feed.post/3lx6abc",
+          "text": "From Monday the bike park under the station is open 24 hours a day.",
+          "created": "2026-12-06T11:20:00Z",
+          "name": "City Cycling Club",
+          "handle": "citycycling.example",
+          "avatar": null,
+          "image": null,
+          "likes": 402,
+          "reposts": 96,
+          "replies": 28,
+          "repostedBy": "Sara Lindqvist"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Iemand op Bluesky",
+      "line": "Eén persoon die je kiest op Bluesky, met het gezicht, hoeveel mensen hem of haar volgen en de nieuwste post. Elke drie uur.",
+      "taskName": "Bluesky-profiel",
+      "settings": {
+        "handle": {
+          "label": "De handle",
+          "pick": "Kies iemand om te volgen"
+        }
+      },
+      "tile": {
+        "label": "Bluesky",
+        "texts": {
+          "view.children.0.children.2.children.1.value": "volgers",
+          "detail.view.children.1.parts.1": " volgend · ",
+          "detail.view.children.2.more": "nog {n}",
+          "detail.view.children.2.empty": "Nog geen posts",
+          "detail.view.children.2.item.children.1.children.1.parts.0": "Gerepost door ",
+          "detail.view.children.2.item.children.1.children.4.children.2.parts.1": " reacties",
+          "view.children.2.parts.3": " likes",
+          "detail.view.children.1.parts.3": " posts",
+          "detail.view.children.2.item.children.1.children.4.children.1.parts.1": " likes"
+        }
+      },
+      "sample": {
+        "profile": {
+          "name": "Sanne Bakker",
+          "handle": "sannebakker.bsky.social",
+          "avatar": "d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2",
+          "banner": null,
+          "about": "Stadsgids in Utrecht. Schrijft over torens, grachten en wat eronder zit.",
+          "followers": 12840,
+          "follows": 312,
+          "posts": 2209
+        },
+        "posts": {
+          "items": [
+            {
+              "uri": "at://did:plc:sannebexample0000000000/app.bsky.feed.post/3lx5abc",
+              "text": "De Domtoren is weer helemaal vrij van steigers. Tien jaar wachten, en hij is mooier dan ooit.",
+              "created": "2026-12-06T15:45:00Z",
+              "name": "Sanne Bakker",
+              "handle": "sannebakker.bsky.social",
+              "avatar": null,
+              "image": "8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a",
+              "likes": 1342,
+              "reposts": 207,
+              "replies": 64,
+              "repostedBy": null
+            },
+            {
+              "uri": "at://did:plc:gemeenexample0000000000/app.bsky.feed.post/3lx6abc",
+              "text": "Vanaf maandag is de fietsenstalling onder Vredenburg 24 uur per dag open.",
+              "created": "2026-12-06T11:20:00Z",
+              "name": "Fietsersbond Utrecht",
+              "handle": "gemeente-utrecht.example",
+              "avatar": null,
+              "image": null,
+              "likes": 402,
+              "reposts": 96,
+              "replies": 28,
+              "repostedBy": "Sanne Bakker"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

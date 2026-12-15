@@ -1,0 +1,60 @@
+{
+  "id": "agent.skills.manage",
+  "title": "Manage agent skills",
+  "description": "Creates, attaches or detaches skills on a monday.com platform agent.",
+  "effect": "action",
+  "tool": "manage_agent_skills",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "create",
+          "add",
+          "remove"
+        ],
+        "description": "\"create\" — author a new custom skill in the account-wide catalog (no agent_id needed). \"add\" — attach an existing skill to this agent by skill_id. \"remove\" — detach a skill from this agent."
+      },
+      "agent_id": {
+        "description": "Required for action:\"add\" and action:\"remove\". Not used for action:\"create\" (account-level operation).",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "Required for action:\"create\". Display name of the new skill.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "Required for action:\"create\". Markdown instructions defining what the skill does and how to execute it. Be specific and thorough — this is the skill's runtime behavior.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Used with action:\"create\". Short description shown in the catalog.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "skill_id": {
+        "description": "Required for action:\"add\" and action:\"remove\". The skill id from agent_catalog action:\"list_skills\", or the id returned by action:\"create\" in this tool. Never guess or invent a skill id.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

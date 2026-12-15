@@ -1,0 +1,728 @@
+{
+  "id": "stats.query",
+  "title": "Query site analytics",
+  "description": "Queries Plausible Analytics statistics for one website over a date range, optionally grouped by dimensions and filtered, returning every requested metric and dimension in order.",
+  "effect": "read",
+  "tool": "query_stats",
+  "input": {
+    "type": "object",
+    "properties": {
+      "site_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 253,
+        "description": "Domain of the site to query."
+      },
+      "metrics": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 14,
+        "items": {
+          "type": "string",
+          "enum": [
+            "visitors",
+            "visits",
+            "pageviews",
+            "views_per_visit",
+            "bounce_rate",
+            "visit_duration",
+            "events",
+            "percentage",
+            "conversion_rate",
+            "group_conversion_rate",
+            "time_on_page",
+            "total_revenue",
+            "average_revenue",
+            "scroll_depth"
+          ]
+        },
+        "description": "Metrics to query in order."
+      },
+      "date_range": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        ],
+        "description": "Date range shorthand such as day, 7d, 30d or month, or two ISO dates."
+      },
+      "dimensions": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "description": "Optional dimensions to group results by."
+      },
+      "filters": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "type": "array"
+        },
+        "description": "Optional filter expressions to narrow the results."
+      },
+      "order_by": {
+        "type": "array",
+        "maxItems": 10,
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "description": "Optional sort order pairs of a metric or dimension and asc or desc."
+      },
+      "include": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "imports": {
+            "type": "boolean"
+          },
+          "time_labels": {
+            "type": "boolean"
+          },
+          "total_rows": {
+            "type": "boolean"
+          },
+          "trim_relative_date_range": {
+            "type": "boolean"
+          }
+        },
+        "description": "Optional extra response flags."
+      },
+      "pagination": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "description": "Optional row limit and offset."
+      }
+    },
+    "required": [
+      "site_id",
+      "metrics",
+      "date_range"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "site_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "to": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "total_rows": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "metric_1": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "metric_1_currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "metric_2": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "metric_2_currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "metric_3": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "metric_3_currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "metric_4": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "metric_4_currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "metric_5": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "metric_5_currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "metric_6": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "metric_6_currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "summary_metrics": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "short": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "long": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ]
+        }
+      },
+      "rows": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "dimension": {
+              "type": "string"
+            },
+            "subdimension": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dimensions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            },
+            "metric_1": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "metric_1_currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metric_2": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "metric_2_currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metric_3": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "metric_3_currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metric_4": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "metric_4_currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metric_5": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "metric_5_currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metric_6": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "metric_6_currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metrics": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "currency": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "short": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "long": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          },
+          "required": [
+            "dimension",
+            "dimensions",
+            "metric_1",
+            "metrics"
+          ]
+        }
+      }
+    },
+    "required": [
+      "site_id",
+      "metric_1",
+      "summary_metrics",
+      "rows"
+    ]
+  },
+  "extract": "text-json",
+  "map": {
+    "site_id": {
+      "path": "query.site_id",
+      "type": "text",
+      "default": null
+    },
+    "from": {
+      "path": "query.date_range.0",
+      "type": "date",
+      "default": null
+    },
+    "to": {
+      "path": "query.date_range.1",
+      "type": "date",
+      "default": null
+    },
+    "total_rows": {
+      "path": "meta.total_rows",
+      "type": "number",
+      "default": null
+    },
+    "metric_1": [
+      {
+        "path": "results.0.metrics.0",
+        "type": "number"
+      },
+      {
+        "path": "results.0.metrics.0.value",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "metric_1_currency": {
+      "path": "results.0.metrics.0.currency",
+      "type": "text",
+      "default": null
+    },
+    "metric_2": [
+      {
+        "path": "results.0.metrics.1",
+        "type": "number"
+      },
+      {
+        "path": "results.0.metrics.1.value",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "metric_2_currency": {
+      "path": "results.0.metrics.1.currency",
+      "type": "text",
+      "default": null
+    },
+    "metric_3": [
+      {
+        "path": "results.0.metrics.2",
+        "type": "number"
+      },
+      {
+        "path": "results.0.metrics.2.value",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "metric_3_currency": {
+      "path": "results.0.metrics.2.currency",
+      "type": "text",
+      "default": null
+    },
+    "metric_4": [
+      {
+        "path": "results.0.metrics.3",
+        "type": "number"
+      },
+      {
+        "path": "results.0.metrics.3.value",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "metric_4_currency": {
+      "path": "results.0.metrics.3.currency",
+      "type": "text",
+      "default": null
+    },
+    "metric_5": [
+      {
+        "path": "results.0.metrics.4",
+        "type": "number"
+      },
+      {
+        "path": "results.0.metrics.4.value",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "metric_5_currency": {
+      "path": "results.0.metrics.4.currency",
+      "type": "text",
+      "default": null
+    },
+    "metric_6": [
+      {
+        "path": "results.0.metrics.5",
+        "type": "number"
+      },
+      {
+        "path": "results.0.metrics.5.value",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "metric_6_currency": {
+      "path": "results.0.metrics.5.currency",
+      "type": "text",
+      "default": null
+    },
+    "summary_metrics": {
+      "path": "results.0.metrics",
+      "default": [],
+      "each": {
+        "value": [
+          {
+            "type": "number"
+          },
+          {
+            "path": "value",
+            "type": "number",
+            "default": null
+          }
+        ],
+        "currency": {
+          "path": "currency",
+          "type": "text",
+          "default": null
+        },
+        "short": {
+          "path": "short",
+          "type": "text",
+          "default": null
+        },
+        "long": {
+          "path": "long",
+          "type": "text",
+          "default": null
+        }
+      }
+    },
+    "rows": {
+      "path": "results",
+      "default": [],
+      "each": {
+        "dimension": {
+          "path": "dimensions.0",
+          "type": "text",
+          "default": ""
+        },
+        "subdimension": {
+          "path": "dimensions.1",
+          "type": "text",
+          "default": null
+        },
+        "dimensions": {
+          "path": "dimensions",
+          "default": [],
+          "each": {
+            "value": {
+              "type": "text",
+              "default": ""
+            }
+          }
+        },
+        "metric_1": [
+          {
+            "path": "metrics.0",
+            "type": "number"
+          },
+          {
+            "path": "metrics.0.value",
+            "type": "number",
+            "default": null
+          }
+        ],
+        "metric_1_currency": {
+          "path": "metrics.0.currency",
+          "type": "text",
+          "default": null
+        },
+        "metric_2": [
+          {
+            "path": "metrics.1",
+            "type": "number"
+          },
+          {
+            "path": "metrics.1.value",
+            "type": "number",
+            "default": null
+          }
+        ],
+        "metric_2_currency": {
+          "path": "metrics.1.currency",
+          "type": "text",
+          "default": null
+        },
+        "metric_3": [
+          {
+            "path": "metrics.2",
+            "type": "number"
+          },
+          {
+            "path": "metrics.2.value",
+            "type": "number",
+            "default": null
+          }
+        ],
+        "metric_3_currency": {
+          "path": "metrics.2.currency",
+          "type": "text",
+          "default": null
+        },
+        "metric_4": [
+          {
+            "path": "metrics.3",
+            "type": "number"
+          },
+          {
+            "path": "metrics.3.value",
+            "type": "number",
+            "default": null
+          }
+        ],
+        "metric_4_currency": {
+          "path": "metrics.3.currency",
+          "type": "text",
+          "default": null
+        },
+        "metric_5": [
+          {
+            "path": "metrics.4",
+            "type": "number"
+          },
+          {
+            "path": "metrics.4.value",
+            "type": "number",
+            "default": null
+          }
+        ],
+        "metric_5_currency": {
+          "path": "metrics.4.currency",
+          "type": "text",
+          "default": null
+        },
+        "metric_6": [
+          {
+            "path": "metrics.5",
+            "type": "number"
+          },
+          {
+            "path": "metrics.5.value",
+            "type": "number",
+            "default": null
+          }
+        ],
+        "metric_6_currency": {
+          "path": "metrics.5.currency",
+          "type": "text",
+          "default": null
+        },
+        "metrics": {
+          "path": "metrics",
+          "default": [],
+          "each": {
+            "value": [
+              {
+                "type": "number"
+              },
+              {
+                "path": "value",
+                "type": "number",
+                "default": null
+              }
+            ],
+            "currency": {
+              "path": "currency",
+              "type": "text",
+              "default": null
+            },
+            "short": {
+              "path": "short",
+              "type": "text",
+              "default": null
+            },
+            "long": {
+              "path": "long",
+              "type": "text",
+              "default": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

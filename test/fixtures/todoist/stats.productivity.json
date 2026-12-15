@@ -1,0 +1,160 @@
+{
+  "completedCount": 1,
+  "daysItems": [
+    {
+      "date": "2026-12-10",
+      "totalCompleted": 1,
+      "items": [
+        {
+          "id": "6j8W3427cCpmX4Gj",
+          "completed": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "totalCompleted": 0,
+      "items": []
+    },
+    {
+      "date": "2026-12-08",
+      "totalCompleted": 0,
+      "items": []
+    },
+    {
+      "date": "2026-12-07",
+      "totalCompleted": 0,
+      "items": []
+    },
+    {
+      "date": "2026-12-06",
+      "totalCompleted": 0,
+      "items": []
+    },
+    {
+      "date": "2026-12-05",
+      "totalCompleted": 0,
+      "items": []
+    },
+    {
+      "date": "2026-12-04",
+      "totalCompleted": 0,
+      "items": []
+    }
+  ],
+  "weekItems": [
+    {
+      "from": "2026-12-07",
+      "to": "2026-12-13",
+      "totalCompleted": 1,
+      "items": [
+        {
+          "id": "6j8W3427cCpmX4Gj",
+          "completed": 1
+        }
+      ]
+    },
+    {
+      "from": "2026-11-30",
+      "to": "2026-12-06",
+      "totalCompleted": 0,
+      "items": []
+    },
+    {
+      "from": "2026-11-23",
+      "to": "2026-11-29",
+      "totalCompleted": 0,
+      "items": []
+    },
+    {
+      "from": "2026-11-16",
+      "to": "2026-11-22",
+      "totalCompleted": 0,
+      "items": []
+    }
+  ],
+  "goals": {
+    "dailyGoal": 5,
+    "weeklyGoal": 30,
+    "currentDailyStreak": {
+      "count": 0,
+      "start": "2026-12-10",
+      "end": "2026-12-09"
+    },
+    "currentWeeklyStreak": {
+      "count": 0,
+      "start": "2026-12-07",
+      "end": "2026-12-07"
+    },
+    "lastDailyStreak": {
+      "count": 0,
+      "start": "2026-12-10",
+      "end": "2026-12-09"
+    },
+    "lastWeeklyStreak": {
+      "count": 0,
+      "start": "2026-12-07",
+      "end": "2026-12-07"
+    },
+    "maxDailyStreak": {
+      "count": 0,
+      "start": "2026-12-10",
+      "end": "2026-12-09"
+    },
+    "maxWeeklyStreak": {
+      "count": 0,
+      "start": "2026-12-07",
+      "end": "2026-12-07"
+    },
+    "vacationMode": false,
+    "karmaDisabled": false
+  },
+  "karma": 100,
+  "karmaTrend": "up",
+  "karmaLastUpdate": 50,
+  "karmaGraphData": [
+    {
+      "date": "2026-12-04",
+      "karmaAvg": 100
+    },
+    {
+      "date": "2026-12-05",
+      "karmaAvg": 100
+    },
+    {
+      "date": "2026-12-06",
+      "karmaAvg": 100
+    },
+    {
+      "date": "2026-12-07",
+      "karmaAvg": 100
+    },
+    {
+      "date": "2026-12-08",
+      "karmaAvg": 100
+    },
+    {
+      "date": "2026-12-09",
+      "karmaAvg": 100
+    },
+    {
+      "date": "2026-12-10",
+      "karmaAvg": 100
+    }
+  ],
+  "karmaUpdateReasons": [
+    {
+      "time": "2026-12-10T16:27:07.000000Z",
+      "newKarma": 100,
+      "positiveKarma": 50,
+      "negativeKarma": 0,
+      "positiveKarmaReasons": [
+        4
+      ],
+      "negativeKarmaReasons": []
+    }
+  ],
+  "projectColors": {
+    "6j8W3427cCpmX4Gj": "blue"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "api.type.details",
+  "title": "GraphQL type details",
+  "description": "Reads fields, input fields and enum values of a monday.com GraphQL type.",
+  "effect": "read",
+  "tool": "get_type_details",
+  "input": {
+    "type": "object",
+    "properties": {
+      "typeName": {
+        "type": "string",
+        "description": "The name of the GraphQL type to get details for",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "typeName"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "name": {},
+                    "kind": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ofType": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "args": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "inputFields": {
+            "type": "array",
+            "items": {}
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {}
+          },
+          "enumValues": {
+            "type": "array",
+            "items": {}
+          },
+          "possibleTypes": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,233 @@
+{
+  "id": "channel.messages",
+  "title": "Read a channel",
+  "description": "Opens one Discord channel, or a direct message with server @me, and gives the messages Discord shows on opening it, the oldest first. For each it gives its id, who sent it, the text, when, and whether it carries an attachment. Each message's pictures, a video's still and its author's picture come as the channel already shows them. Nothing is downloaded. Opening a channel marks it read, as opening it in Discord does.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "server": {
+        "type": "string",
+        "pattern": "^(@me|[0-9]{15,22})$",
+        "description": "The server's id as servers.list gives it, or @me for a direct message."
+      },
+      "channel": {
+        "type": "string",
+        "pattern": "^[0-9]{15,22}$",
+        "description": "The channel's id, as channels.list or dms.list gives it."
+      }
+    },
+    "required": [
+      "server",
+      "channel"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "author": {
+              "type": "string",
+              "description": "Who sent it, as Discord shows the name. Empty for a message that follows one of the same author, which Discord shows without a name."
+            },
+            "text": {
+              "type": "string",
+              "description": "The message's text; empty for an attachment or embed alone."
+            },
+            "at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "attachment": {
+              "type": "boolean",
+              "description": "Whether it carries a picture, file or embed."
+            },
+            "avatar": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The author's picture beside the first of their messages; null for the ones that follow."
+            },
+            "photos": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "picture": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "picture"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Its pictures as the channel shows them; empty for none."
+            },
+            "video": {
+              "type": "boolean",
+              "description": "Whether it carries a video or a GIF."
+            },
+            "picture": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A video's still; null for none."
+            },
+            "clip": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A short video the page already holds; null for none."
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The message's address on Discord, where the page gives it; null otherwise."
+            },
+            "gif": {
+              "type": "boolean",
+              "description": "Whether its video is a GIF, which plays on a loop."
+            }
+          },
+          "required": [
+            "id",
+            "author",
+            "text",
+            "at",
+            "attachment",
+            "avatar",
+            "photos",
+            "video",
+            "picture",
+            "clip",
+            "link",
+            "gif"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/channels/{input.server}/{input.channel}"
+    },
+    {
+      "wait": "main[class*='chatContent_'] ol[data-list-id='chat-messages'] li[id^='chat-messages-'], main[class*='chatContent_'] ol[data-list-id='chat-messages'] [class*='emptyChannel'], main[class*='chatContent_'] [class*='container_'] h3"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "ol[data-list-id='chat-messages'] li[id^='chat-messages-']",
+          "each": {
+            "id": {
+              "css": "[id^='message-content-']:not([id^='message-reply-context-'] *)",
+              "get": "@id",
+              "after": "message-content-"
+            },
+            "author": {
+              "css": "[id^='message-username-'] [class*='username_']:not([id^='message-reply-context-'] *)",
+              "default": ""
+            },
+            "text": {
+              "css": "[id^='message-content-']:not([id^='message-reply-context-'] *)",
+              "without": "[class*='timestamp_'], [class*='edited_']",
+              "default": ""
+            },
+            "at": {
+              "css": "[id^='message-timestamp-'] time[datetime], time[id^='message-timestamp-']",
+              "get": "@datetime",
+              "type": "date",
+              "default": null
+            },
+            "attachment": {
+              "css": "[id^='message-accessories-'] [class*='imageWrapper_'], [id^='message-accessories-'] [class*='embed'], [id^='message-accessories-'] [class*='attachment'], [id^='message-accessories-'] video",
+              "get": "exists"
+            },
+            "avatar": {
+              "css": "img[class*='avatar_']:not([id^='message-reply-context-'] *)",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "photos": {
+              "css": "[id^='message-accessories-'] [class*='imageWrapper_'] img",
+              "each": {
+                "picture": {
+                  "get": "@src",
+                  "type": "picture",
+                  "default": null
+                }
+              }
+            },
+            "video": {
+              "css": "[id^='message-accessories-'] video",
+              "get": "exists"
+            },
+            "picture": {
+              "css": "[id^='message-accessories-'] video",
+              "type": "picture",
+              "default": null
+            },
+            "clip": {
+              "css": "[id^='message-accessories-'] video",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "link": {
+              "css": "a[href*='/channels/']:has(time[id^='message-timestamp-']):not([id^='message-reply-context-'] *)",
+              "get": "@href",
+              "type": "url",
+              "default": null
+            },
+            "gif": {
+              "css": "[id^='message-accessories-'] video[loop]",
+              "get": "exists"
+            }
+          }
+        }
+      },
+      "as": "messages"
+    }
+  ],
+  "returns": "messages",
+  "empty": {
+    "selector": "ol[data-list-id='chat-messages'] [class*='emptyChannel']"
+  },
+  "test": {
+    "input": {
+      "server": "@me",
+      "channel": {
+        "$from": "dms.list",
+        "path": "items.0.id"
+      }
+    }
+  }
+}

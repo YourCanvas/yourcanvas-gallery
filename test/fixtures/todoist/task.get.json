@@ -1,0 +1,13 @@
+{
+  "type": "task",
+  "id": "6j8W349hHXcPCRpC",
+  "object": {
+    "id": "6j8W349hHXcPCRpC",
+    "content": "Renew domain certificates",
+    "dueDate": "2026-12-10",
+    "priority": "p3",
+    "projectId": "6j8W3427cCpmX4Gj",
+    "addedAt": "2026-12-10T16:39:44.984Z",
+    "description": "Verify TLS renewal before expiry."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "automations.list",
+  "title": "Board automations",
+  "description": "Lists automations and workflows configured on a monday.com board.",
+  "effect": "read",
+  "tool": "list_automations",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The numeric board ID as a string.",
+        "maxLength": 16384
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Maximum number of automations to return. Default - 100."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor from a previous response. Pass to retrieve the next page of automations.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workflows": {
+        "type": "array",
+        "items": {}
+      },
+      "legacyAutomations": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "automations": {
+            "type": "array",
+            "items": {}
+          },
+          "recipes": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "recipes": {
+                "type": "array",
+                "items": {}
+              },
+              "dynamicRecipes": {
+                "type": "array",
+                "items": {}
+              },
+              "apps": {
+                "type": "array",
+                "items": {}
+              }
+            }
+          }
+        }
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "nextCursor": {},
+          "hasMore": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "workflows"
+    ]
+  },
+  "extract": "structured"
+}

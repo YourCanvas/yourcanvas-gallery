@@ -1,0 +1,40 @@
+{
+  "id": "project.export",
+  "title": "Export a project",
+  "description": "Exports a project as CSV text or as a shareable download link.",
+  "effect": "action",
+  "tool": "export-project",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the project to export as CSV.",
+        "maxLength": 16384
+      },
+      "format": {
+        "default": "file",
+        "description": "How to return the CSV. \"file\" returns the CSV content, ready to import into another project. \"url\" uploads it and returns a download link instead, so the CSV of a large project is not returned in full. The link is public, permanent and cannot be revoked: anyone holding it can open it, so only use it when the user asks for a link.",
+        "type": "string",
+        "enum": [
+          "file",
+          "url"
+        ]
+      },
+      "useRelativeDates": {
+        "description": "Export due dates relative to the import date (e.g. \"day 3\") instead of absolute dates. Defaults to false.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "projectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

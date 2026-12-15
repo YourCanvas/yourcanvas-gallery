@@ -1,0 +1,25 @@
+{
+  "id": "template",
+  "title": "A template",
+  "description": "Retrieves one Linear template by ID or name.",
+  "effect": "read",
+  "tool": "get_template",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Template ID or name",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

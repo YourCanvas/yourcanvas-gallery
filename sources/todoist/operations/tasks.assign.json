@@ -1,0 +1,56 @@
+{
+  "id": "tasks.assign",
+  "title": "Assign or unassign tasks",
+  "description": "Assigns, unassigns or reassigns tasks to collaborators.",
+  "effect": "action",
+  "tool": "manage-assignments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "assign",
+          "unassign",
+          "reassign"
+        ],
+        "description": "The assignment operation to perform."
+      },
+      "taskIds": {
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "The IDs of the tasks to operate on (max 50)."
+      },
+      "responsibleUser": {
+        "description": "The user to assign tasks to. Can be \"me\" (assigns to current user), a user ID, name, or email. Required for assign and reassign operations.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "fromAssigneeUser": {
+        "description": "For reassign operations: the current assignee to reassign from. Can be user ID, name, or email. Optional - if not provided, reassigns from any current assignee.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "dryRun": {
+        "default": false,
+        "description": "If true, validates operations without executing them.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "operation",
+      "taskIds"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

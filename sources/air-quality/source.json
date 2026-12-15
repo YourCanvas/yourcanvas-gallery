@@ -1,0 +1,12 @@
+{
+  "id": "air-quality",
+  "name": "Air quality",
+  "about": "How clean the air is where you are in the Netherlands, hour by hour.",
+  "via": "Luchtmeetnet open data",
+  "category": "weather",
+  "kind": "open",
+  "countries": ["NL"],
+  "operationOrigins": ["https://api.luchtmeetnet.nl"],
+  "credit": { "text": "Air quality from Luchtmeetnet (www.luchtmeetnet.nl)", "licence": "https://creativecommons.org/licenses/by-nd/4.0/" },
+  "pacing": { "minRefetchMs": 1800000 }
+}

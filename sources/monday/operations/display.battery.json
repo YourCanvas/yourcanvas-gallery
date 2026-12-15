@@ -1,0 +1,52 @@
+{
+  "id": "display.battery",
+  "title": "Status breakdown display",
+  "description": "Prepares a status progress breakdown display for monday.com.",
+  "effect": "read",
+  "tool": "show-battery",
+  "input": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name/label of the segment. Displayed in the legend (e.g., \"Done\", \"In Progress\", etc.)",
+              "maxLength": 16384
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The numeric value of the segment."
+            },
+            "color": {
+              "type": "string",
+              "description": "Color for the segment. Accepts any valid CSS color value (hex, rgb, color name). Required for battery segments.",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "name",
+            "y",
+            "color"
+          ],
+          "additionalProperties": false,
+          "description": "A single segment representing a named value. MUST include name, y, and color properties. Used for battery visualization."
+        },
+        "minItems": 1,
+        "description": "Array of segments. Each segment must have 'name' (label), 'y' (value), and 'color' properties."
+      }
+    },
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,307 @@
+{
+  "id": "board.items",
+  "title": "Board items",
+  "description": "Lists, filters, sorts and pages items on a monday.com board with their columns and groups.",
+  "effect": "read",
+  "tool": "get_board_items_page",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "integer",
+        "description": "The id of the board to get items from. Required, including when paging with cursor."
+      },
+      "itemIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "maxItems": 100,
+        "description": "The ids of the items to get. The count of items should be less than 100."
+      },
+      "searchTerm": {
+        "type": "string",
+        "description": "The search term to use for the search. Use this when the user provides a vague, incomplete, or approximate search term (e.g. \"marketing campaign\", \"John's task\", \"budget-related\") and there is no clear exact compare value for a specific column. Do not use this when the user specifies an exact value that maps directly to a column comparison (e.g. name...",
+        "maxLength": 16384
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2000,
+        "default": 25,
+        "description": "The number of items to get, up to 2000. Requests above 500 are served only by the items_page implementation. the few requests that fall back to the monday API return 500 items with a warning and a cursor for the rest."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The cursor to get the next page of items, use the nextCursor from the previous response. If nextCursor was null there is no next page to fetch (has_more says whether the result is complete). Filters, orderBy, itemIds and searchTerm are encoded in the cursor and ignored when a cursor is provided.",
+        "maxLength": 16384
+      },
+      "includeColumns": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to include column values in the response. PERFORMANCE OPTIMIZATION - only set this to true when you actually need the column data. Excluding columns significantly reduces token usage and improves response latency. If you only need to count items, get item ids/names, or check if items exist, keep this false."
+      },
+      "includeGroup": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether to include each item's board group (id and title) in the response. Set to false to reduce token usage when group membership is not needed."
+      },
+      "includeItemDescription": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to include the item's description in the response. The item description is the rich-text body content inside a monday.com item (similar to a task description or issue body). Set this to true when the user asks about an item's description, details, body, or notes. PERFORMANCE OPTIMIZATION - only set this to true when you actually need the..."
+      },
+      "includeSubItems": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to include sub items in the response. PERFORMANCE OPTIMIZATION - only set this to true when you actually need the sub items data."
+      },
+      "includeIsLeaf": {
+        "type": "boolean",
+        "default": false,
+        "description": "Multi-level boards - whether to return is_leaf on each item (true when it has no subitems). It is already returned with includeColumns, includeSubItems or hierarchyScope. set this to get it without them. PERFORMANCE OPTIMIZATION - only set this to true when you need it, since it reads the board with relations."
+      },
+      "subItemLimit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 25,
+        "description": "The number of sub items to get per item. Only used when includeSubItems is true."
+      },
+      "hierarchyScope": {
+        "type": "string",
+        "enum": [
+          "allItems",
+          "parentItems"
+        ],
+        "description": "Multi-level boards only. \"allItems\" - filters match items at every level and each match is returned as its own item. With includeColumns and no columnIds, parent_item_id may be missing when the parent is not in the same response (for example, it did not match the filter). \"parentItems\" (monday default) - matches are returned as their top-level item..."
+      },
+      "filters": {
+        "type": "array",
+        "description": "The configuration of filters to apply on the items. Use get_board_info with filters.columns.only for the column ids and types on the board. Before sending filters, call get_column_type_info with fetchMode \"guidelines\" for each column type and follow data.guidelines.filter (null if that type has no documented rules). Invalid rules are rejected with a...",
+        "items": {
+          "type": "object",
+          "properties": {
+            "columnId": {
+              "type": "string",
+              "description": "Ordinary column ids are board-specific. Use get_board_info with filters.columns.only to get them for the current board. Also accepts four virtual columns that get_board_info does not return - \"group\" (the group id goes in compareValue, e.g. \"group_mm6wsvcc\" - the columnId itself is always the literal \"group\"), \"__creation_log__\", \"__last_updated__\" and...",
+              "maxLength": 16384
+            },
+            "compareValue": {
+              "description": "The value to compare the attribute to. A string, number, boolean or an array of them, depending on the column type - status, dropdown, numbers and checkbox columns compare against their numeric index/value (e.g. 1, not \"Done\"). text and date columns compare against strings. The operators within_the_last and within_the_next are the exception - they take a..."
+            },
+            "compareAttribute": {
+              "type": "string",
+              "description": "The attribute to compare the value to (e.g. \"text\"). Optional.",
+              "maxLength": 16384
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "any_of",
+                "not_any_of",
+                "is_empty",
+                "is_not_empty",
+                "within_the_last",
+                "within_the_next",
+                "greater_than",
+                "greater_than_or_equals",
+                "lower_than",
+                "lower_than_or_equal",
+                "between",
+                "starts_with",
+                "ends_with",
+                "contains_text",
+                "contains_terms",
+                "not_contains_text"
+              ],
+              "default": "any_of",
+              "description": "The operator to use for the filter"
+            }
+          },
+          "required": [
+            "columnId"
+          ]
+        }
+      },
+      "filtersOperator": {
+        "type": "string",
+        "enum": [
+          "or",
+          "and"
+        ],
+        "default": "and",
+        "description": "The operator to use to combine the filters"
+      },
+      "columnIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "The ids of the item columns and subitem columns to get. Use it to reduce the response size when the user asks for specific columns. Only used when includeColumns is true. If not provided, all columns are returned."
+      },
+      "orderBy": {
+        "type": "array",
+        "description": "The columns to order by. controls the order of the items in the response.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "columnId": {
+              "type": "string",
+              "description": "Ordinary column ids are board-specific. Use get_board_info with filters.columns.only to get them for the current board. Also accepts four virtual columns that get_board_info does not return - \"group\", \"__creation_log__\", \"__last_updated__\" and \"__item_id__\".",
+              "maxLength": 16384
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc",
+              "description": "The direction to order by"
+            }
+          },
+          "required": [
+            "columnId"
+          ]
+        }
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "board": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hierarchy_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "column_values": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "group": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "has_more": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "nextCursor": {},
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "source": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "items"
+    ]
+  },
+  "extract": "structured"
+}

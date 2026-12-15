@@ -1,0 +1,120 @@
+{
+  "id": "labels.update",
+  "title": "Update labels",
+  "description": "Updates personal labels or renames shared labels.",
+  "effect": "action",
+  "tool": "update-labels",
+  "input": {
+    "type": "object",
+    "properties": {
+      "labels": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "labelType": {
+                  "type": "string",
+                  "const": "personal",
+                  "description": "Update a personal label, identified by its ID."
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the personal label to update.",
+                  "maxLength": 16384
+                },
+                "name": {
+                  "description": "The new name of the label.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "color": {
+                  "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe.",
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ]
+                },
+                "order": {
+                  "description": "The new position of the label in the label list.",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "isFavorite": {
+                  "description": "Whether to mark the label as a favorite.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "labelType",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "labelType": {
+                  "type": "string",
+                  "const": "shared",
+                  "description": "Rename a shared label across all tasks. Shared labels are identified by name; only renaming is supported (no color, order, or favorite)."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The current name of the shared label.",
+                  "maxLength": 16384
+                },
+                "newName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The new name for the shared label.",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "labelType",
+                "name",
+                "newName"
+              ]
+            }
+          ]
+        },
+        "description": "The labels to update (up to 25 per call). Use labelType=\"personal\" with an ID to update a personal label, or labelType=\"shared\" with name+newName to rename a shared label."
+      }
+    },
+    "required": [
+      "labels"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

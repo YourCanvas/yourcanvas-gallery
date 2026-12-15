@@ -1,0 +1,26 @@
+{
+  "id": "meeting.no-show.delete",
+  "title": "Remove a no-show mark",
+  "description": "Removes a no-show record from a Calendly meeting invitee.",
+  "effect": "action",
+  "tool": "meetings-delete_invitee_no_show",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Invitee no-show URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

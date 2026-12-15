@@ -1,0 +1,20 @@
+{
+  "id": "mortgage-rate",
+  "name": "Mortgage rate",
+  "about": "The latest average mortgage rate in a euro country.",
+  "via": "ECB open data",
+  "category": "money",
+  "site": "https://www.ecb.europa.eu",
+  "kind": "open",
+  "countries": ["AT", "BE", "BG", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"],
+  "operationOrigins": [
+    "https://data-api.ecb.europa.eu"
+  ],
+  "credit": {
+    "text": "Source: ECB Data Portal (European Central Bank)",
+    "licence": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html"
+  },
+  "pacing": {
+    "minRefetchMs": 21600000
+  }
+}

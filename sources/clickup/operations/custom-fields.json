@@ -1,0 +1,128 @@
+{
+  "id": "custom-fields",
+  "title": "Custom fields",
+  "description": "Lists custom field definitions on a list, folder, space or workspace.",
+  "effect": "read",
+  "tool": "clickup_get_custom_fields",
+  "input": {
+    "type": "object",
+    "properties": {
+      "list_id": {
+        "description": "List ID. Returns custom fields defined on this list.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "folder_id": {
+        "description": "Folder ID. Returns custom fields defined on this folder.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "space_id": {
+        "description": "Space ID. Returns custom fields defined on this space.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "include_workspace": {
+        "description": "If true, returns workspace-level custom fields.",
+        "type": "boolean"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "list_fields": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type_config": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "precision": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "currency_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {},
+                      "name": {},
+                      "color": {},
+                      "orderindex": {}
+                    }
+                  }
+                },
+                "end": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "start": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

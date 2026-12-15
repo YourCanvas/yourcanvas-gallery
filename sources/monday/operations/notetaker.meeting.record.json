@@ -1,0 +1,44 @@
+{
+  "id": "notetaker.meeting.record",
+  "title": "Record a meeting with Notetaker",
+  "description": "Sends the monday.com Notetaker bot to join and record a meeting.",
+  "effect": "action",
+  "tool": "record_meeting",
+  "input": {
+    "type": "object",
+    "properties": {
+      "provider": {
+        "type": "string",
+        "enum": [
+          "googleCalendar",
+          "outlookCalendar"
+        ],
+        "description": "The provider printed by list_upcoming_meetings."
+      },
+      "provider_event_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The provider_event_id printed by list_upcoming_meetings. Send it together with provider.",
+        "maxLength": 16384
+      },
+      "meeting_url": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The Zoom, Google Meet or Teams link the user gave you, exactly as given. The bot joins right away. Send it instead of provider and provider_event_id.",
+        "maxLength": 16384
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "description": "A name for the meeting, used only with meeting_url. Defaults to \"Manual meeting from <date>\"."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

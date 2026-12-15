@@ -1,0 +1,51 @@
+{
+  "id": "HAR-2",
+  "uuid": "26e54230-9110-4515-b9c9-d13d3999cc45",
+  "title": "Add Apple Pay fallback on web",
+  "description": "Show standard card entry when Apple Pay is unavailable.",
+  "priority": {
+    "value": 2,
+    "name": "High"
+  },
+  "estimate": {
+    "value": 3,
+    "name": "3 Points"
+  },
+  "url": "https://linear.app/harbor-studio/issue/HAR-2/add-apple-pay-fallback-on-web",
+  "gitBranchName": "robin/har-2-add-apple-pay-fallback-on-web",
+  "createdAt": "2026-12-10T16:39:58.465Z",
+  "updatedAt": "2026-12-10T16:39:58.465Z",
+  "archivedAt": null,
+  "completedAt": null,
+  "startedAt": "2026-12-10T16:39:58.498Z",
+  "canceledAt": null,
+  "dueDate": "2026-12-12",
+  "slaStartedAt": null,
+  "slaMediumRiskAt": null,
+  "slaHighRiskAt": null,
+  "slaBreachesAt": null,
+  "status": "In Progress",
+  "statusType": "started",
+  "labels": [],
+  "attachments": [],
+  "documents": [],
+  "stateHistory": [
+    {
+      "state": {
+        "id": "b90f7b75-d349-42b6-ae91-97a47dfce217",
+        "name": "In Progress",
+        "type": "started"
+      },
+      "startedAt": "2026-12-10T16:39:58.465Z",
+      "endedAt": null
+    }
+  ],
+  "createdBy": "robin@harbor.test",
+  "createdById": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+  "assignee": "robin@harbor.test",
+  "assigneeId": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+  "project": "Mobile checkout",
+  "projectId": "296378d9-4a3e-4a4c-b962-04f3ffea89f7",
+  "team": "Harbor Studio",
+  "teamId": "9c04a81b-4a3c-4bbf-959f-e0e2f657a0cd"
+}

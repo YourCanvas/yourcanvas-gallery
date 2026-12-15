@@ -1,0 +1,25 @@
+{
+  "id": "workflow.delete",
+  "title": "Delete a workflow",
+  "description": "Moves a monday.com workflow to the trash.",
+  "effect": "action",
+  "tool": "delete_workflow",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workflowObjectId": {
+        "type": "number",
+        "description": "The identifier of a workflow object, found in the workflow URL or returned by create_workflow. A workflow object is the entity that is retained across published versions. users can create draft versions related to this workflow object. This is NOT an automation id - the workflowId returned by create_automation identifies a board automation, which these..."
+      }
+    },
+    "required": [
+      "workflowObjectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

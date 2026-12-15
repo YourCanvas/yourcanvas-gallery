@@ -1,0 +1,31 @@
+{
+  "id": "chat.message.delete",
+  "title": "Delete a chat message",
+  "description": "Permanently deletes a ClickUp chat message or reply.",
+  "effect": "action",
+  "tool": "clickup_delete_chat_message",
+  "input": {
+    "type": "object",
+    "properties": {
+      "message_id": {
+        "type": "string",
+        "description": "ID of the chat message, reply or post to delete. Find it via clickup_get_chat_channel_messages or clickup_get_chat_message_replies.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "message_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

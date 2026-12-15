@@ -1,0 +1,50 @@
+{
+  "id": "vibe.update",
+  "title": "Update a Vibe app",
+  "description": "Sends a follow-up change request to an existing monday.com Vibe app.",
+  "effect": "action",
+  "tool": "vibe_update",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id"
+      },
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Follow-up message describing what to change in the app",
+        "maxLength": 16384
+      },
+      "model": {
+        "type": "string",
+        "enum": [
+          "GEMINI_4_HYDROGEN",
+          "GEMINI_4_NEON",
+          "CLAUDE_5_5_SONNET",
+          "CLAUDE_OPUS_5_5",
+          "GPT_6_2_SOL"
+        ],
+        "description": "LLM model for code generation, one of the models the Vibe editor offers. Set it only when the user explicitly asks for a specific model. otherwise omit it for automatic selection. The account admin's AI vendor policy may block some vendors - a blocked model fails with MODEL_UNAVAILABLE and lists the models available to you in details.available_models."
+      },
+      "wait_seconds": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 45,
+        "description": "Seconds to wait for the build turn (0-45, default 0). See the tool description for turn_status."
+      }
+    },
+    "required": [
+      "app_id",
+      "prompt"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

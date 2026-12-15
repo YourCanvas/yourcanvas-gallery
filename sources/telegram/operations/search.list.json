@@ -1,0 +1,143 @@
+{
+  "id": "search.list",
+  "title": "Search chats and messages",
+  "description": "Searches as Telegram's own search box does. It gives the chats whose name matches, then the messages that hold the words, the newest first. Each has the chat's id and name, and for a message its id, its text and when. Nothing is opened or marked read.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[^\\r\\n]+$",
+        "description": "What to search for, one line, as you would type it in Telegram's search box."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 30,
+        "description": "At most this many results, from the top. 30 when left out."
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "chat": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The chat's id."
+            },
+            "name": {
+              "type": "string",
+              "description": "The chat's name."
+            },
+            "message": {
+              "type": "boolean",
+              "description": "true for a message found, false for a chat whose name matches."
+            },
+            "messageId": {
+              "type": "string",
+              "description": "The message's id; empty for a chat."
+            },
+            "text": {
+              "type": "string",
+              "description": "The message found, or a chat's line under its name."
+            },
+            "at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When the message was sent; null for a chat."
+            }
+          },
+          "required": [
+            "chat",
+            "name",
+            "message",
+            "messageId",
+            "text",
+            "at"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/k/"
+    },
+    {
+      "wait": "#column-left .sidebar-header .input-search input"
+    },
+    {
+      "fill": "#column-left .sidebar-header .input-search input",
+      "value": "{input.query}"
+    },
+    {
+      "wait": "#search-container .search-group:not(.hide) .chatlist-chat[data-peer-id], #search-container [class*='_NoResults_']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "#search-container .search-group:not(.hide) .chatlist-chat[data-peer-id]",
+          "each": {
+            "chat": {
+              "get": "@data-peer-id"
+            },
+            "name": {
+              "css": ".peer-title",
+              "default": ""
+            },
+            "message": {
+              "self": "[data-mid]",
+              "get": "exists"
+            },
+            "messageId": {
+              "get": "@data-mid",
+              "default": ""
+            },
+            "text": {
+              "css": ".row-subtitle, .dialog-subtitle",
+              "default": ""
+            },
+            "at": {
+              "css": ".message-time",
+              "type": "date",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "found"
+    }
+  ],
+  "returns": "found",
+  "limit": "{input.limit}",
+  "empty": {
+    "selector": "#search-container [class*='_NoResults_']"
+  },
+  "test": {
+    "input": {
+      "query": "a",
+      "limit": 5
+    }
+  }
+}

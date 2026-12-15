@@ -1,0 +1,127 @@
+{
+  "board": {
+    "id": "8001001",
+    "name": "My first project",
+    "description": "Manage any type of project. Assign owners, set timelines and keep track of where your project stands.",
+    "state": "active",
+    "board_kind": "public",
+    "permissions": "everyone",
+    "url": "https://harbor-studio.monday.com/boards/8001001",
+    "updated_at": "2026-12-10T19:51:01Z",
+    "hierarchy_type": "classic",
+    "item_terminology": "task",
+    "items_count": 3,
+    "items_limit": 10000,
+    "creator": {
+      "id": "9001001",
+      "name": "Robin van Dijk",
+      "email": "robin@harbor.test"
+    },
+    "workspace": {
+      "id": "7001001",
+      "name": "Main workspace",
+      "kind": "open",
+      "description": null
+    },
+    "board_folder_id": null,
+    "columns": [
+      {
+        "id": "name",
+        "title": "Name",
+        "description": null,
+        "type": "name",
+        "settings": {},
+        "revision": "7ef035a6a0a46b2d61405894d90fef89"
+      },
+      {
+        "id": "project_owner",
+        "title": "Owner",
+        "description": "",
+        "type": "people",
+        "settings": {
+          "max_people_allowed": "0"
+        },
+        "revision": "7ef035a6a0a46b2d61405894d90fef89"
+      },
+      {
+        "id": "project_status",
+        "title": "Status",
+        "description": null,
+        "type": "status",
+        "settings": {
+          "labels": [
+            {
+              "id": 0,
+              "color": 0,
+              "label": "Working on it",
+              "index": 1,
+              "is_done": false,
+              "is_deactivated": false,
+              "hex": "#fdab3d"
+            },
+            {
+              "id": 1,
+              "color": 1,
+              "label": "Done",
+              "index": 0,
+              "is_done": true,
+              "is_deactivated": false,
+              "hex": "#00c875"
+            },
+            {
+              "id": 2,
+              "color": 2,
+              "label": "Stuck",
+              "index": 2,
+              "is_done": false,
+              "is_deactivated": false,
+              "hex": "#df2f4a"
+            },
+            {
+              "id": 5,
+              "color": 5,
+              "label": "Not Started",
+              "index": 3,
+              "is_done": false,
+              "is_deactivated": false,
+              "hex": "#c4c4c4"
+            }
+          ]
+        },
+        "revision": "7ef035a6a0a46b2d61405894d90fef89"
+      },
+      {
+        "id": "date",
+        "title": "Due date",
+        "description": null,
+        "type": "date",
+        "settings": {
+          "hide_footer": false
+        },
+        "revision": "7ef035a6a0a46b2d61405894d90fef89"
+      }
+    ],
+    "groups": [
+      {
+        "id": "new_group29179",
+        "title": "To-Do"
+      },
+      {
+        "id": "new_group43041",
+        "title": "Completed"
+      }
+    ],
+    "owners": [
+      {
+        "id": "9001001",
+        "name": "Robin van Dijk"
+      }
+    ],
+    "team_owners": [],
+    "tags": [],
+    "top_group": {
+      "id": "new_group29179"
+    },
+    "views": []
+  }
+}

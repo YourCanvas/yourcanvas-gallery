@@ -1,0 +1,1022 @@
+{
+  "format": 6,
+  "id": "google-docs-outline",
+  "version": 1,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Document outline",
+  "line": "The headings of one of your Google Docs in order, with each heading's level. Open it for the full outline. Every 15 minutes.",
+  "taskName": "Outline of a Google Doc",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "document": {
+      "kind": "text",
+      "label": "Document ID, from its address",
+      "pick": "Paste the ID from its address",
+      "sample": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
+    }
+  },
+  "steps": [
+    {
+      "id": "doc",
+      "source": "google-docs",
+      "operation": "document.get",
+      "input": {
+        "documentId": {
+          "$setting": "document"
+        }
+      }
+    },
+    {
+      "id": "headings",
+      "list": {
+        "from": [
+          {
+            "$from": "doc",
+            "items": "blocks"
+          }
+        ],
+        "where": [
+          {
+            "any": [
+              {
+                "field": "run1",
+                "matches": "\\S"
+              },
+              {
+                "field": "run2",
+                "matches": "\\S"
+              },
+              {
+                "field": "run3",
+                "matches": "\\S"
+              },
+              {
+                "field": "run4",
+                "matches": "\\S"
+              },
+              {
+                "field": "run5",
+                "matches": "\\S"
+              },
+              {
+                "field": "run6",
+                "matches": "\\S"
+              },
+              {
+                "field": "run7",
+                "matches": "\\S"
+              },
+              {
+                "field": "run8",
+                "matches": "\\S"
+              },
+              {
+                "field": "run9",
+                "matches": "\\S"
+              },
+              {
+                "field": "run10",
+                "matches": "\\S"
+              },
+              {
+                "field": "run11",
+                "matches": "\\S"
+              }
+            ]
+          },
+          {
+            "field": "style",
+            "matches": "^(TITLE|SUBTITLE|HEADING_[1-6])$"
+          }
+        ],
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Outline",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "tap": "open",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "value": {
+            "$from": "doc",
+            "path": "title"
+          },
+          "lines": 1,
+          "slot": "Document title",
+          "when": {
+            "on": {
+              "$from": "doc",
+              "path": "title"
+            },
+            "is": {
+              "matches": "\\S"
+            }
+          }
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "headings",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No headings in this document",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "parts": [
+                  {
+                    "$item": "run1"
+                  },
+                  {
+                    "$item": "run2"
+                  },
+                  {
+                    "$item": "run3"
+                  },
+                  {
+                    "$item": "run4"
+                  },
+                  {
+                    "$item": "run5"
+                  },
+                  {
+                    "$item": "run6"
+                  },
+                  {
+                    "$item": "run7"
+                  },
+                  {
+                    "$item": "run8"
+                  },
+                  {
+                    "$item": "run9"
+                  },
+                  {
+                    "$item": "run10"
+                  },
+                  {
+                    "$item": "run11"
+                  },
+                  {
+                    "$item": "run12"
+                  },
+                  {
+                    "$item": "run13"
+                  },
+                  {
+                    "$item": "run14"
+                  }
+                ],
+                "lines": 2,
+                "key": "text",
+                "grow": true
+              },
+              {
+                "type": "badge",
+                "priority": "low",
+                "slot": "Heading level",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$item": "style"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "equals": "TITLE"
+                        },
+                        "value": "Title"
+                      },
+                      {
+                        "is": {
+                          "equals": "SUBTITLE"
+                        },
+                        "value": "Subtitle"
+                      },
+                      {
+                        "is": {
+                          "equals": "HEADING_1"
+                        },
+                        "value": "H1"
+                      },
+                      {
+                        "is": {
+                          "equals": "HEADING_2"
+                        },
+                        "value": "H2"
+                      },
+                      {
+                        "is": {
+                          "equals": "HEADING_3"
+                        },
+                        "value": "H3"
+                      },
+                      {
+                        "is": {
+                          "equals": "HEADING_4"
+                        },
+                        "value": "H4"
+                      },
+                      {
+                        "is": {
+                          "equals": "HEADING_5"
+                        },
+                        "value": "H5"
+                      },
+                      {
+                        "is": {
+                          "equals": "HEADING_6"
+                        },
+                        "value": "H6"
+                      }
+                    ],
+                    "otherwise": "Heading"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "text",
+            "role": "head",
+            "value": {
+              "$from": "doc",
+              "path": "title"
+            },
+            "lines": 3,
+            "when": {
+              "on": {
+                "$from": "doc",
+                "path": "title"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "headings",
+              "path": "items"
+            },
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No headings in this document",
+            "item": {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "parts": [
+                    {
+                      "$item": "run1"
+                    },
+                    {
+                      "$item": "run2"
+                    },
+                    {
+                      "$item": "run3"
+                    },
+                    {
+                      "$item": "run4"
+                    },
+                    {
+                      "$item": "run5"
+                    },
+                    {
+                      "$item": "run6"
+                    },
+                    {
+                      "$item": "run7"
+                    },
+                    {
+                      "$item": "run8"
+                    },
+                    {
+                      "$item": "run9"
+                    },
+                    {
+                      "$item": "run10"
+                    },
+                    {
+                      "$item": "run11"
+                    },
+                    {
+                      "$item": "run12"
+                    },
+                    {
+                      "$item": "run13"
+                    },
+                    {
+                      "$item": "run14"
+                    }
+                  ],
+                  "lines": 2,
+                  "grow": true
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$item": "style"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": "TITLE"
+                          },
+                          "value": "Title"
+                        },
+                        {
+                          "is": {
+                            "equals": "SUBTITLE"
+                          },
+                          "value": "Subtitle"
+                        },
+                        {
+                          "is": {
+                            "equals": "HEADING_1"
+                          },
+                          "value": "H1"
+                        },
+                        {
+                          "is": {
+                            "equals": "HEADING_2"
+                          },
+                          "value": "H2"
+                        },
+                        {
+                          "is": {
+                            "equals": "HEADING_3"
+                          },
+                          "value": "H3"
+                        },
+                        {
+                          "is": {
+                            "equals": "HEADING_4"
+                          },
+                          "value": "H4"
+                        },
+                        {
+                          "is": {
+                            "equals": "HEADING_5"
+                          },
+                          "value": "H5"
+                        },
+                        {
+                          "is": {
+                            "equals": "HEADING_6"
+                          },
+                          "value": "H6"
+                        }
+                      ],
+                      "otherwise": "Heading"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": "Open in Google Docs",
+            "lines": 1,
+            "tap": {
+              "link": {
+                "$from": "doc",
+                "path": "url"
+              }
+            },
+            "when": {
+              "on": {
+                "$from": "doc",
+                "path": "url"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "doc": {
+      "documentId": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      "title": "Q1 Studio Plan",
+      "revisionId": "ALm37BV_104",
+      "url": null,
+      "blocks": [
+        {
+          "startIndex": 0,
+          "endIndex": 1,
+          "style": "",
+          "headingId": null,
+          "text": "",
+          "run1": "",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": []
+        },
+        {
+          "startIndex": 1,
+          "endIndex": 10,
+          "style": "HEADING_1",
+          "headingId": "h.overview",
+          "text": "Overview",
+          "run1": "Overview\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Overview\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 10,
+          "endIndex": 80,
+          "style": "NORMAL_TEXT",
+          "headingId": null,
+          "text": "Three client launches land between January and March.",
+          "run1": "Three client launches land between January and March.\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Three client launches land between January and March.\n",
+              "bold": false,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 80,
+          "endIndex": 91,
+          "style": "HEADING_1",
+          "headingId": "h.milestones",
+          "text": "Milestones",
+          "run1": "Milestones\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Milestones\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 91,
+          "endIndex": 105,
+          "style": "HEADING_2",
+          "headingId": "h.harbor",
+          "text": "Harbor Bakery",
+          "run1": "Harbor Bakery\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Harbor Bakery\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 105,
+          "endIndex": 116,
+          "style": "HEADING_2",
+          "headingId": "h.linde",
+          "text": "Linde & Co",
+          "run1": "Linde & Co\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Linde & Co\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 116,
+          "endIndex": 129,
+          "style": "HEADING_2",
+          "headingId": "h.noord",
+          "text": "Studio Noord",
+          "run1": "Studio Noord\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Studio Noord\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 129,
+          "endIndex": 141,
+          "style": "HEADING_1",
+          "headingId": "h.open",
+          "text": "Open points",
+          "run1": "Open points\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Open points\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        },
+        {
+          "startIndex": 141,
+          "endIndex": 155,
+          "style": "HEADING_2",
+          "headingId": "h.budget",
+          "text": "Draft budgets",
+          "run1": "Draft budgets\n",
+          "run2": "",
+          "run3": "",
+          "run4": "",
+          "run5": "",
+          "run6": "",
+          "run7": "",
+          "run8": "",
+          "run9": "",
+          "run10": "",
+          "run11": "",
+          "run12": "",
+          "run13": "",
+          "run14": "",
+          "runs": [
+            {
+              "text": "Draft budgets\n",
+              "bold": true,
+              "italic": false,
+              "link": null
+            }
+          ]
+        }
+      ],
+      "tabs": []
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Overzicht van een document",
+      "line": "De koppen van een van je Google Docs op volgorde, met het niveau van elke kop. Open hem voor het hele overzicht. Elk kwartier.",
+      "taskName": "Overzicht van een Google Doc",
+      "settings": {
+        "document": {
+          "label": "Document-ID, uit het adres",
+          "pick": "Plak de ID uit het adres"
+        }
+      },
+      "tile": {
+        "label": "Overzicht",
+        "texts": {
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen koppen in dit document",
+          "view.children.1.item.children.1.value.cases.when.0.value": "Titel",
+          "view.children.1.item.children.1.value.cases.when.1.value": "Ondertitel",
+          "view.children.1.item.children.1.value.cases.when.2.value": "K1",
+          "view.children.1.item.children.1.value.cases.when.3.value": "K2",
+          "view.children.1.item.children.1.value.cases.when.4.value": "K3",
+          "view.children.1.item.children.1.value.cases.when.5.value": "K4",
+          "view.children.1.item.children.1.value.cases.when.6.value": "K5",
+          "view.children.1.item.children.1.value.cases.when.7.value": "K6",
+          "view.children.1.item.children.1.value.cases.otherwise": "Kop",
+          "detail.view.children.1.more": "nog {n}",
+          "detail.view.children.1.empty": "Geen koppen in dit document",
+          "detail.view.children.1.item.children.1.value.cases.when.0.value": "Titel",
+          "detail.view.children.1.item.children.1.value.cases.when.1.value": "Ondertitel",
+          "detail.view.children.1.item.children.1.value.cases.when.2.value": "K1",
+          "detail.view.children.1.item.children.1.value.cases.when.3.value": "K2",
+          "detail.view.children.1.item.children.1.value.cases.when.4.value": "K3",
+          "detail.view.children.1.item.children.1.value.cases.when.5.value": "K4",
+          "detail.view.children.1.item.children.1.value.cases.when.6.value": "K5",
+          "detail.view.children.1.item.children.1.value.cases.when.7.value": "K6",
+          "detail.view.children.1.item.children.1.value.cases.otherwise": "Kop",
+          "detail.view.children.2.value": "Openen in Google Docs"
+        }
+      },
+      "sample": {
+        "doc": {
+          "documentId": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+          "title": "Studioplan Q1",
+          "revisionId": "ALm37BV_104",
+          "url": null,
+          "blocks": [
+            {
+              "startIndex": 0,
+              "endIndex": 1,
+              "style": "",
+              "headingId": null,
+              "text": "",
+              "run1": "",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": []
+            },
+            {
+              "startIndex": 1,
+              "endIndex": 11,
+              "style": "HEADING_1",
+              "headingId": "h.overview",
+              "text": "Overzicht",
+              "run1": "Overzicht\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Overzicht\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 11,
+              "endIndex": 80,
+              "style": "NORMAL_TEXT",
+              "headingId": null,
+              "text": "Tussen januari en maart gaan drie klantprojecten live.",
+              "run1": "Tussen januari en maart gaan drie klantprojecten live.\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Tussen januari en maart gaan drie klantprojecten live.\n",
+                  "bold": false,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 80,
+              "endIndex": 91,
+              "style": "HEADING_1",
+              "headingId": "h.milestones",
+              "text": "Mijlpalen",
+              "run1": "Mijlpalen\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Mijlpalen\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 91,
+              "endIndex": 110,
+              "style": "HEADING_2",
+              "headingId": "h.harbor",
+              "text": "Bakkerij De Haven",
+              "run1": "Bakkerij De Haven\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Bakkerij De Haven\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 110,
+              "endIndex": 122,
+              "style": "HEADING_2",
+              "headingId": "h.linde",
+              "text": "Linde & Co",
+              "run1": "Linde & Co\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Linde & Co\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 122,
+              "endIndex": 136,
+              "style": "HEADING_2",
+              "headingId": "h.noord",
+              "text": "Studio Noord",
+              "run1": "Studio Noord\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Studio Noord\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 136,
+              "endIndex": 148,
+              "style": "HEADING_1",
+              "headingId": "h.open",
+              "text": "Open punten",
+              "run1": "Open punten\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Open punten\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            },
+            {
+              "startIndex": 148,
+              "endIndex": 166,
+              "style": "HEADING_2",
+              "headingId": "h.budget",
+              "text": "Conceptbegrotingen",
+              "run1": "Conceptbegrotingen\n",
+              "run2": "",
+              "run3": "",
+              "run4": "",
+              "run5": "",
+              "run6": "",
+              "run7": "",
+              "run8": "",
+              "run9": "",
+              "run10": "",
+              "run11": "",
+              "run12": "",
+              "run13": "",
+              "run14": "",
+              "runs": [
+                {
+                  "text": "Conceptbegrotingen\n",
+                  "bold": true,
+                  "italic": false,
+                  "link": null
+                }
+              ]
+            }
+          ],
+          "tabs": []
+        }
+      }
+    }
+  }
+}

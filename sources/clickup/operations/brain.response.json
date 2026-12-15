@@ -1,0 +1,60 @@
+{
+  "id": "brain.response",
+  "title": "A Brain response",
+  "description": "Reads a ClickUp Brain response turn.",
+  "effect": "read",
+  "tool": "clickup_get_brain_response",
+  "input": {
+    "type": "object",
+    "properties": {
+      "room_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Brain room ID from the accepted send."
+      },
+      "root_comment_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Original thread root ID."
+      },
+      "turn_comment_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Accepted human comment ID to correlate with the response."
+      },
+      "conversation_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Conversation ID from a direct ask. Use with ai_result_id instead of the DM ids."
+      },
+      "ai_result_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Turn ID from a direct ask. Use with conversation_id instead of the DM ids."
+      },
+      "response_format": {
+        "description": "Use compact for polling. Omission or full preserves the complete authorized response.",
+        "type": "string",
+        "enum": [
+          "compact",
+          "full"
+        ]
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

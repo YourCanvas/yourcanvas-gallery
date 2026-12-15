@@ -1,0 +1,16 @@
+{
+  "type": "project",
+  "id": "6j8W33xv6mCjx4R9",
+  "object": {
+    "id": "6j8W33xv6mCjx4R9",
+    "name": "Website relaunch",
+    "description": "",
+    "color": "teal",
+    "isFavorite": false,
+    "isShared": false,
+    "inboxProject": false,
+    "viewStyle": "list",
+    "childOrder": 1,
+    "isArchived": false
+  }
+}

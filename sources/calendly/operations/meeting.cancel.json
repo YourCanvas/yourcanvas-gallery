@@ -1,0 +1,45 @@
+{
+  "id": "meeting.cancel",
+  "title": "Cancel a meeting",
+  "description": "Cancels a scheduled Calendly meeting and notifies its attendees.",
+  "effect": "action",
+  "tool": "meetings-cancel_event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "description": "Scheduled meeting URI. NOT the same as the invitee cancel_url (which is the public link you send to a human). not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "create_scheduled_event_cancellation_request": {
+        "default": null,
+        "description": "Optional cancellation reason.",
+        "properties": {
+          "reason": {
+            "default": null,
+            "description": "Reason for cancellation",
+            "maxLength": 10000,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

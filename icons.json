@@ -1,0 +1,14 @@
+{
+  "discord": "https://discord.com/assets/favicon.ico",
+  "gmail": "https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico",
+  "google-calendar": "https://calendar.google.com/googlecalendar/images/favicons_2020q4/calendar_31.ico",
+  "google-contacts": "https://www.gstatic.com/images/branding/product/2x/contacts_2022_48dp.png",
+  "google-docs": "https://www.gstatic.com/images/branding/product/2x/docs_2020q4_48dp.png",
+  "google-drive": "https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png",
+  "google-sheets": "https://www.gstatic.com/images/branding/product/2x/sheets_2020q4_48dp.png",
+  "google-tasks": "https://www.gstatic.com/images/branding/product/2x/tasks_48dp.png",
+  "make": "https://cdn.prod.website-files.com/6a294495bc84130c6dd0c4fd/6a7b9440756d01907cfc9ba4_favicon-32x32.png",
+  "notion": "https://www.notion.com/front-static/favicon.ico",
+  "search-console": "https://ssl.gstatic.com/search-console/scfe/search_console-64.png",
+  "todoist": "https://www.todoist.com/favicon.ico"
+}

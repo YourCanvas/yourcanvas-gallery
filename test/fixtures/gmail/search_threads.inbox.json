@@ -1,0 +1,76 @@
+{
+  "threads": [
+    {
+      "id": "19b0c4e2a7d35f18",
+      "messageCount": 3,
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0c4e2a7d35f18",
+      "messages": [
+        {
+          "id": "19b0c7f41e2a9d03",
+          "threadId": "19b0c4e2a7d35f18",
+          "subject": "Re: Plans for the garden on Saturday",
+          "snippet": "Saturday works for me. I will bring the seedlings and the long ladder.",
+          "sender": "lena.brooks@example.com",
+          "toRecipients": ["sam.porter@example.com"],
+          "addressDisplayNames": [
+            { "displayName": "Sam Porter", "emailAddress": "sam.porter@example.com" },
+            { "displayName": "Lena Brooks", "emailAddress": "lena.brooks@example.com" }
+          ],
+          "date": "2026-12-10T13:42:05Z",
+          "labelIds": ["UNREAD", "STARRED", "IMPORTANT", "CATEGORY_PERSONAL", "INBOX"],
+          "historyId": "4127730",
+          "internalDate": "1797079373000",
+          "sizeEstimate": 8411,
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0c7f41e2a9d03"
+        }
+      ]
+    },
+    {
+      "id": "19b0a1d03c5e7f42",
+      "messageCount": 2,
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0a1d03c5e7f42",
+      "messages": [
+        {
+          "id": "19b0b2e91f04a6c7",
+          "threadId": "19b0a1d03c5e7f42",
+          "subject": "Re: Invoice 2026-118",
+          "snippet": "Thanks, paid today. Have a good weekend.",
+          "sender": "sam.porter@example.com",
+          "toRecipients": ["accounts@harbourprint.example"],
+          "addressDisplayNames": [
+            { "displayName": "Harbour Print", "emailAddress": "accounts@harbourprint.example" },
+            { "displayName": "Sam Porter", "emailAddress": "sam.porter@example.com" }
+          ],
+          "date": "2026-12-09T09:02:47Z",
+          "labelIds": ["SENT"],
+          "historyId": "4127102",
+          "internalDate": "1796979767000",
+          "sizeEstimate": 5120,
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0b2e91f04a6c7"
+        }
+      ]
+    },
+    {
+      "id": "19af93b6d2e10c58",
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19af93b6d2e10c58",
+      "messages": [
+        {
+          "id": "19af93b6d2e10c58",
+          "threadId": "19af93b6d2e10c58",
+          "sender": "no-reply@parcels.example",
+          "toRecipients": ["sam.porter@example.com"],
+          "addressDisplayNames": [{ "displayName": "Sam Porter", "emailAddress": "sam.porter@example.com" }],
+          "date": "2026-12-08T17:40:00Z",
+          "labelIds": ["CATEGORY_UPDATES", "INBOX"],
+          "historyId": "4126055",
+          "internalDate": "1796924400000",
+          "sizeEstimate": 23104,
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19af93b6d2e10c58"
+        }
+      ]
+    }
+  ],
+  "nextPageToken": "08431279355183427620",
+  "resultCountEstimate": "214",
+  "omittedContent": { "omittedReasonCounts": [{ "omittedCount": 1, "reason": "DATA_PROTECTION_POLICY" }] }
+}

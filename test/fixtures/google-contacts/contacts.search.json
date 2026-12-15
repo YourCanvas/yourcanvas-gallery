@@ -1,0 +1,9 @@
+{
+  "results": [
+    { "name": "Mira Jansen", "email": "mira@harborbakery.example" },
+    { "name": "Tom Harbor", "email": "tom@harborbakery.example" },
+    { "email": "invoices@harborbakery.example" },
+    { "name": "Sanne Harbers" },
+    {}
+  ]
+}

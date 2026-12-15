@@ -1,0 +1,10 @@
+{
+  "range": "Invoices!A2:F51",
+  "majorDimension": "ROWS",
+  "values": [
+    ["Harbor Bakery", "€1,240.00", "Paid", "2 Dec 2026", "INV-1041", "Mira Jansen"],
+    ["Linde & Co", "€860.50", "Sent", "5 Dec 2026", "INV-1042"],
+    ["", "€420.00", "Draft"],
+    ["Studio Noord", "€2,315.00", "Overdue", "18 Nov 2026", "INV-1036", "Joris Bakker", "Second reminder sent"]
+  ]
+}

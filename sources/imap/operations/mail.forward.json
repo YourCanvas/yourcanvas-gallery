@@ -1,0 +1,101 @@
+{
+  "id": "mail.forward",
+  "title": "Forward a mail",
+  "description": "Sends a new mail with your note first and the original mail attached whole, after checking the original's sender and subject on the server. The subject goes out exactly as given. It always waits for your approval first.",
+  "effect": "action",
+  "sendsOut": true,
+  "command": "mail.forward",
+  "input": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "title": "To",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who it goes to. One to ten mail addresses, separated by commas."
+      },
+      "cc": {
+        "type": "string",
+        "title": "Cc",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a copy. Leave it out for none."
+      },
+      "bcc": {
+        "type": "string",
+        "title": "Bcc",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a blind copy. Leave it out for none."
+      },
+      "subject": {
+        "type": "string",
+        "title": "Subject",
+        "maxLength": 1000,
+        "description": "The forward's subject line, exactly as it goes out. Mail apps write Fwd and a colon before the original's subject."
+      },
+      "text": {
+        "type": "string",
+        "title": "Note",
+        "maxLength": 20000,
+        "description": "Your plain-text note above the attached mail. Leave it out for none."
+      },
+      "attachedSubject": {
+        "type": "string",
+        "title": "Attached mail",
+        "maxLength": 1000,
+        "description": "The subject of the mail attached, exactly as the list gives it."
+      },
+      "attachedFrom": {
+        "type": "string",
+        "title": "Attached mail's sender",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "The sender's address of the mail attached, its fromAddress."
+      },
+      "id": {
+        "type": "string",
+        "title": "Attached mail's id",
+        "minLength": 1,
+        "maxLength": 400,
+        "description": "The id of the mail attached, as inbox.list, sent.list or search.list gives it."
+      }
+    },
+    "required": [
+      "to",
+      "subject",
+      "attachedSubject",
+      "attachedFrom",
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "messageId": {
+        "type": "string"
+      },
+      "notice": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "notice"
+    ],
+    "additionalProperties": false
+  }
+}

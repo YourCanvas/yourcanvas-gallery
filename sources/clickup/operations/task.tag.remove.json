@@ -1,0 +1,37 @@
+{
+  "id": "task.tag.remove",
+  "title": "Remove a tag from a task",
+  "description": "Removes a tag from a ClickUp task.",
+  "effect": "action",
+  "tool": "clickup_remove_tag_from_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "ID of task. Works with both regular task IDs and custom IDs (like 'DEV-1234'). Use clickup_search to find task ID by name if needed.",
+        "maxLength": 16384
+      },
+      "tag_name": {
+        "type": "string",
+        "description": "Name of the tag to remove from the task.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "tag_name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

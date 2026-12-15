@@ -1,0 +1,203 @@
+{
+  "id": "mail.draft",
+  "title": "Write a draft",
+  "description": "Writes a new mail as a draft in your Gmail and sends nothing. It stays in your drafts for you to read, change and send yourself. It waits for your approval first.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who it would go to. One to ten mail addresses, separated by commas, each a bare address. Leave it out for a draft without recipients."
+      },
+      "cc": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a copy, written as for to. Leave it out for none."
+      },
+      "bcc": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a blind copy, written as for to. Leave it out for none."
+      },
+      "subject": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "The mail's text, plain text with line breaks. Your Gmail signature stays below it."
+      }
+    },
+    "required": [
+      "subject",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "subject": {
+        "type": ["string", "null"]
+      },
+      "snippet": {
+        "type": ["string", "null"]
+      },
+      "receivedAt": {
+        "type": ["string", "null"],
+        "format": "date-time",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "subject",
+      "snippet",
+      "receivedAt"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#drafts?compose=new"
+    },
+    {
+      "wait": "div[role='dialog'] div[name='to'] input"
+    },
+    {
+      "click": "div[role='dialog'] span.pE[role='link']"
+    },
+    {
+      "click": "div[role='dialog'] span.pB[role='link']"
+    },
+    {
+      "fill": "div[role='dialog'] div[name='to'] input",
+      "value": "{input.to}",
+      "press": "Enter",
+      "entries": true
+    },
+    {
+      "fill": "div[role='dialog'] div[name='cc'] input",
+      "value": "{input.cc}",
+      "press": "Enter",
+      "entries": true
+    },
+    {
+      "fill": "div[role='dialog'] div[name='bcc'] input",
+      "value": "{input.bcc}",
+      "press": "Enter",
+      "entries": true
+    },
+    {
+      "fill": "div[role='dialog'] input[name='subjectbox']",
+      "value": "{input.subject}"
+    },
+    {
+      "fill": "div[role='dialog'] div[role='textbox'][contenteditable='true'] > div:first-child, div[role='dialog'] div[role='textbox'][contenteditable='true']:not(:has(> div))",
+      "value": "{input.text}"
+    },
+    {
+      "click": "div[role='dialog'] .Ha",
+      "acts": true
+    },
+    {
+      "wait": "div[role='main'] tr.zA"
+    },
+    {
+      "extract": {
+        "subject": {
+          "page": "div[role='main'] tr.zA span.bog",
+          "default": ""
+        },
+        "snippet": {
+          "page": "div[role='main'] tr.zA span.y2",
+          "after": "-",
+          "default": ""
+        },
+        "receivedAt": {
+          "page": "div[role='main'] tr.zA td.xW span[title]",
+          "get": "@title",
+          "type": "date"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "div[role='dialog'] div[name='to']",
+      "entries": "div[role='option']",
+      "get": "@data-hovercard-id",
+      "input": "to"
+    },
+    {
+      "selector": "div[role='dialog'] div[name='cc']",
+      "entries": "div[role='option']",
+      "get": "@data-hovercard-id",
+      "input": "cc"
+    },
+    {
+      "selector": "div[role='dialog'] div[name='bcc']",
+      "entries": "div[role='option']",
+      "get": "@data-hovercard-id",
+      "input": "bcc"
+    },
+    {
+      "selector": "div[role='dialog'] input[name='subjectbox']",
+      "input": "subject"
+    },
+    {
+      "selector": "div[role='dialog'] div[role='textbox'][contenteditable='true']",
+      "without": ".gmail_signature, .gmail_signature_prefix, .gmail_quote",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "search.list",
+    "input": {
+      "query": "in:drafts subject:\"{input.subject}\"",
+      "limit": 100
+    },
+    "pairs": [
+      {
+        "row": "subject",
+        "receipt": "subject"
+      },
+      {
+        "row": "snippet",
+        "receipt": "snippet"
+      },
+      {
+        "row": "receivedAt",
+        "receipt": "receivedAt"
+      }
+    ]
+  },
+  "mcp": {
+    "tool": "create_draft",
+    "args": {
+      "to": { "$split": "{input.to}" },
+      "cc": { "$split": "{input.cc}" },
+      "bcc": { "$split": "{input.bcc}" },
+      "subject": "{input.subject}",
+      "body": "{input.text}",
+      "includeSignature": true
+    },
+    "extract": "structured",
+    "map": {
+      "subject": { "path": "subject", "default": null },
+      "snippet": { "path": "snippet", "default": null },
+      "receivedAt": { "path": "date", "type": "date", "default": null }
+    }
+  }
+}

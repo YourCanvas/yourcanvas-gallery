@@ -1,0 +1,84 @@
+{
+  "about": "Verbindt je assistent met je Stripe-betalingen, -facturen en -abonnementen.",
+  "note": "Kies één account of één sandbox bij het koppelen. Stripe vraagt je elke 14 dagen opnieuw te koppelen.",
+  "operations": {
+    "account": {
+      "title": "Je Stripe-account"
+    },
+    "balance": {
+      "title": "Saldo"
+    },
+    "payouts": {
+      "title": "Uitbetalingen"
+    },
+    "payments": {
+      "title": "Betalingen"
+    },
+    "payments.failed": {
+      "title": "Mislukte betalingen"
+    },
+    "payments.search": {
+      "title": "Betalingen zoeken"
+    },
+    "payment": {
+      "title": "Een betaling"
+    },
+    "refunds": {
+      "title": "Terugbetalingen"
+    },
+    "disputes": {
+      "title": "Geschillen"
+    },
+    "dispute": {
+      "title": "Een geschil"
+    },
+    "invoices": {
+      "title": "Facturen"
+    },
+    "invoice": {
+      "title": "Een factuur"
+    },
+    "subscriptions": {
+      "title": "Abonnementen"
+    },
+    "subscription": {
+      "title": "Een abonnement"
+    },
+    "customers": {
+      "title": "Klanten"
+    },
+    "customers.search": {
+      "title": "Klanten zoeken"
+    },
+    "customer": {
+      "title": "Een klant"
+    },
+    "prices": {
+      "title": "Prijzen"
+    },
+    "payment.links": {
+      "title": "Betaallinks"
+    },
+    "refund": {
+      "title": "Een betaling volledig terugbetalen"
+    },
+    "invoice.finalize": {
+      "title": "Een conceptfactuur afronden"
+    },
+    "invoice.void": {
+      "title": "Een factuur ongeldig maken"
+    },
+    "subscription.cancel.end": {
+      "title": "Een abonnement aan het eind van de periode opzeggen"
+    },
+    "subscription.cancel": {
+      "title": "Een abonnement nu opzeggen"
+    },
+    "payment.link.create": {
+      "title": "Een betaallink maken"
+    },
+    "customer.note": {
+      "title": "Een notitie bij een klant zetten"
+    }
+  }
+}

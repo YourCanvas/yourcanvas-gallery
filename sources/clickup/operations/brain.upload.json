@@ -1,0 +1,66 @@
+{
+  "id": "brain.upload",
+  "title": "Brain upload status",
+  "description": "Reads metadata and readiness for a ClickUp Brain file upload.",
+  "effect": "read",
+  "tool": "clickup_get_brain_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "upload": {
+        "type": "object",
+        "properties": {
+          "room_id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "root_comment_id": {
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^[1-9]\\d*$"
+          },
+          "upload_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+          },
+          "attachment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "room_id",
+          "upload_id",
+          "attachment_id"
+        ],
+        "additionalProperties": false
+      },
+      "accepted_root_comment_id": {
+        "type": "string",
+        "maxLength": 32,
+        "pattern": "^[1-9]\\d*$"
+      },
+      "accepted_turn_comment_id": {
+        "type": "string",
+        "maxLength": 32,
+        "pattern": "^[1-9]\\d*$"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "upload"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

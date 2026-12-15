@@ -1,0 +1,10 @@
+{
+  "message": "Workspaces retrieved",
+  "data": [
+    {
+      "id": "7001001",
+      "name": "Main workspace",
+      "url": "https://harbor-studio.monday.com/workspaces/7001001"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "effect": "read",
+  "id": "app.details",
+  "title": "A game",
+  "description": "One game on Steam by its number, as a list of that one game (Steam keys its answer by the number, and a number Steam does not know fails the read). It gives its name, wide cover, short description as plain text, price now and before as the store writes them (before is empty without a discount, and both are empty for a game that is free or not for sale), discount in percent, release date as the store writes it, first developer, and how many reviews recommend it. From the store's public app details, without a key. Without a country, Steam picks the store by your internet address.",
+  "sends": "The game's number and the country, when given, go to Steam (store.steampowered.com), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app": {
+        "type": "string",
+        "description": "The game's number on Steam, as in its store page's address after /app/, such as 413150.",
+        "pattern": "^[0-9]{1,10}$"
+      },
+      "country": {
+        "type": "string",
+        "description": "The country whose store and prices to read, in two capital letters (ISO 3166-1), such as NL, DE or US.",
+        "pattern": "^[A-Z]{2}$"
+      }
+    },
+    "required": [
+      "app"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "description": "The game's number on Steam, as app.details takes it.",
+              "pattern": "^[0-9]{1,10}$"
+            },
+            "name": {
+              "type": "string",
+              "description": "The game's name."
+            },
+            "cover": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The game's wide cover, from Steam's picture servers. As a picture's id the app shows; null when there is none."
+            },
+            "about": {
+              "type": "string",
+              "description": "The store's short description, as plain text."
+            },
+            "price": {
+              "type": "string",
+              "description": "The price now, as the store writes it: \"13,99€\"; empty when free or not for sale."
+            },
+            "before": {
+              "type": "string",
+              "description": "The price before the discount; empty without one."
+            },
+            "discount": {
+              "type": "number",
+              "description": "The discount in percent; 0 without one."
+            },
+            "released": {
+              "type": "string",
+              "description": "The release date as the store writes it (\"26 Feb, 2016\", \"Coming soon\")."
+            },
+            "developer": {
+              "type": "string",
+              "description": "The first developer the store names; empty when none."
+            },
+            "recommendations": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "How many reviews recommend it; null when the store does not say."
+            }
+          },
+          "required": [
+            "app",
+            "name",
+            "cover",
+            "about",
+            "price",
+            "before",
+            "discount",
+            "released",
+            "developer",
+            "recommendations"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/appdetails",
+      "query": {
+        "appids": "{input.app}",
+        "cc": "{input.country}",
+        "l": "english"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "each": {
+            "app": {
+              "path": "value.data.steam_appid",
+              "type": "text"
+            },
+            "name": {
+              "path": "value.data.name",
+              "type": "text"
+            },
+            "cover": {
+              "path": "value.data.header_image",
+              "type": "picture",
+              "default": null
+            },
+            "about": {
+              "path": "value.data.short_description",
+              "type": "markup",
+              "default": ""
+            },
+            "price": {
+              "path": "value.data.price_overview.final_formatted",
+              "type": "text",
+              "default": ""
+            },
+            "before": {
+              "path": "value.data.price_overview.initial_formatted",
+              "type": "text",
+              "default": ""
+            },
+            "discount": {
+              "path": "value.data.price_overview.discount_percent",
+              "type": "number",
+              "default": 0
+            },
+            "released": {
+              "path": "value.data.release_date.date",
+              "type": "text",
+              "default": ""
+            },
+            "developer": {
+              "path": "value.data.developers.0",
+              "type": "text",
+              "default": ""
+            },
+            "recommendations": {
+              "path": "value.data.recommendations.total",
+              "type": "number",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "game"
+    }
+  ],
+  "returns": "game",
+  "test": {
+    "input": {
+      "app": "413150",
+      "country": "NL"
+    }
+  }
+}

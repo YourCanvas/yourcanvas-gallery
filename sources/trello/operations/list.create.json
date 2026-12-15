@@ -1,0 +1,78 @@
+{
+  "id": "list.create",
+  "title": "Add a list",
+  "description": "Adds a list to a board.",
+  "effect": "action",
+  "tool": "trelloWriteList",
+  "call": {
+    "action": "create"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "name": {
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
+      "pos": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "const": "top",
+            "type": "string"
+          },
+          {
+            "const": "bottom",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "required": [
+      "boardId",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,77 @@
+{
+  "id": "doc.create",
+  "title": "Create a document",
+  "description": "Creates a new monday.com document from Markdown content.",
+  "effect": "action",
+  "tool": "create_doc",
+  "input": {
+    "type": "object",
+    "properties": {
+      "doc_name": {
+        "type": "string",
+        "description": "Name for the new document.",
+        "maxLength": 16384
+      },
+      "markdown": {
+        "type": "string",
+        "description": "Markdown content that will be imported into the newly created document as blocks.",
+        "maxLength": 16384
+      },
+      "location": {
+        "type": "string",
+        "enum": [
+          "workspace",
+          "item"
+        ],
+        "description": "Location where the document should be created - either in a workspace or attached to an item"
+      },
+      "docOwnerIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "minItems": 1,
+        "maxItems": 50,
+        "description": "Optional list of up to 50 user IDs to add as owners of a workspace document when it is created. Use this to add the agent owner so they keep access to the document. The usual membership rules still apply - only users from the same account are added, and guests and view-only users are never made owners. Ignored when location=\"item\", because item docs..."
+      },
+      "workspace_id": {
+        "type": "number",
+        "description": "[REQUIRED - use only when location=\"workspace\"] Workspace ID under which to create the new document"
+      },
+      "doc_kind": {
+        "type": "string",
+        "enum": [
+          "private",
+          "public",
+          "share"
+        ],
+        "description": "[OPTIONAL - use only when location=\"workspace\"] Document kind (public/private/share). Defaults to public."
+      },
+      "folder_id": {
+        "type": "number",
+        "description": "[OPTIONAL - use only when location=\"workspace\"] Optional folder ID to place the document inside a specific folder"
+      },
+      "item_id": {
+        "type": "number",
+        "description": "[REQUIRED - use only when location=\"item\"] Item ID to attach the new document to"
+      },
+      "column_id": {
+        "type": "string",
+        "description": "[OPTIONAL - use only when location=\"item\"] ID of an existing \"doc\" column on the board which contains the item. If not provided, the tool will create a new doc column automatically when creating a doc on an item.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "doc_name",
+      "markdown",
+      "location"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

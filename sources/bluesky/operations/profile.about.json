@@ -1,0 +1,144 @@
+{
+  "id": "profile.about",
+  "title": "Someone's profile",
+  "description": "One person's public Bluesky profile, from Bluesky's public AppView. It gives their name, handle, avatar, banner, the text about them, and how many follow them, they follow and posts they have.",
+  "effect": "read",
+  "sends": "The person's handle goes to Bluesky's public service (public.api.bsky.app), which sees it with your internet address. Nothing is signed in.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "actor": {
+        "type": "string",
+        "description": "The person's handle without @, or their did.",
+        "pattern": "^(did:plc:[a-z2-7]{24}|[A-Za-z0-9][A-Za-z0-9.-]{1,252})$",
+        "maxLength": 253
+      }
+    },
+    "required": [
+      "actor"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "handle": {
+        "type": "string"
+      },
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Their avatar. As a picture's id the app shows; null when there is none."
+      },
+      "banner": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Their banner. As a picture's id the app shows; null when there is none."
+      },
+      "about": {
+        "type": "string",
+        "description": "The text about them; empty when there is none."
+      },
+      "followers": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "follows": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "posts": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name",
+      "handle",
+      "avatar",
+      "banner",
+      "about",
+      "followers",
+      "follows",
+      "posts"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/xrpc/app.bsky.actor.getProfile",
+      "query": {
+        "actor": "{input.actor}"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "name": [
+          {
+            "path": "displayName",
+            "type": "text"
+          },
+          {
+            "path": "handle",
+            "type": "text"
+          }
+        ],
+        "handle": {
+          "path": "handle",
+          "type": "text"
+        },
+        "avatar": {
+          "path": "avatar",
+          "type": "picture",
+          "default": null
+        },
+        "banner": {
+          "path": "banner",
+          "type": "picture",
+          "default": null
+        },
+        "about": {
+          "path": "description",
+          "type": "text",
+          "default": ""
+        },
+        "followers": {
+          "path": "followersCount",
+          "type": "number",
+          "default": null
+        },
+        "follows": {
+          "path": "followsCount",
+          "type": "number",
+          "default": null
+        },
+        "posts": {
+          "path": "postsCount",
+          "type": "number",
+          "default": null
+        }
+      },
+      "as": "profile"
+    }
+  ],
+  "returns": "profile",
+  "test": {
+    "input": {
+      "actor": "bsky.app"
+    }
+  }
+}

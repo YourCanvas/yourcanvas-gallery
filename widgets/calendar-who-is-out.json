@@ -1,0 +1,454 @@
+{
+  "format": 6,
+  "id": "calendar-who-is-out",
+  "version": 1,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Who is out today",
+  "line": "People marked out, off or on leave today in your shared iCal calendar, by the words you set. Every half hour.",
+  "taskName": "Who is out from {calendar.host}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "asks": {
+    "calendar": {
+      "kind": "address",
+      "label": "The shared team calendar's iCal address",
+      "sample": {
+        "value": "https://outlook.live.com/owa/calendar/team/calendar.ics"
+      }
+    }
+  },
+  "settings": {
+    "words": {
+      "kind": "list",
+      "label": "Words that mean out",
+      "default": [
+        "out",
+        "off",
+        "ooo",
+        "leave",
+        "vacation",
+        "holiday",
+        "vrij",
+        "verlof",
+        "vakantie",
+        "afwezig"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "events",
+      "source": "calendar",
+      "operation": "events.list",
+      "input": {
+        "limit": 100
+      },
+      "settings": {
+        "calendar": {
+          "$ask": "calendar"
+        }
+      }
+    },
+    {
+      "id": "out",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "any": [
+              {
+                "field": "start",
+                "day": "today"
+              },
+              {
+                "field": "end",
+                "day": "today"
+              },
+              {
+                "all": [
+                  {
+                    "field": "start",
+                    "before": "now"
+                  },
+                  {
+                    "field": "end",
+                    "after": "now"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "title",
+            "contains": {
+              "$setting": "words"
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "Who is out",
+    "sub": "today",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "slot": "Count",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "count": {
+                  "$from": "out",
+                  "path": "items"
+                }
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "grow": true,
+              "value": "out today"
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "out",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "Everyone is in today",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "center",
+            "tap": "open",
+            "children": [
+              {
+                "type": "dot",
+                "tone": "off"
+              },
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 1,
+                "grow": true,
+                "key": "text",
+                "value": {
+                  "$item": "title"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "end",
+                  "as": "time"
+                },
+                "slot": "Until",
+                "priority": "low"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "out",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Everyone is in today",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "$item": "title"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Until ",
+                    {
+                      "$item": "end",
+                      "as": "time"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 2,
+              "value": {
+                "$item": "notes"
+              },
+              "when": {
+                "on": {
+                  "$item": "notes"
+                },
+                "is": {
+                  "not": {
+                    "equals": ""
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "events": {
+      "items": [
+        {
+          "id": "out-1",
+          "title": "Thijs off",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "allDay": true,
+          "where": "",
+          "notes": "Back on Friday.",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Thijs",
+          "calendar": "Team"
+        },
+        {
+          "id": "out-2",
+          "title": "Lin out at dentist",
+          "start": "2026-12-07T10:30:00.000Z",
+          "end": "2026-12-07T12:30:00.000Z",
+          "allDay": false,
+          "where": "",
+          "notes": "Back after lunch.",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Lin",
+          "calendar": "Team"
+        },
+        {
+          "id": "standup-1",
+          "title": "Team stand-up",
+          "start": "2026-12-07T08:30:00.000Z",
+          "end": "2026-12-07T08:45:00.000Z",
+          "allDay": false,
+          "where": "Room 1",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Aino",
+          "calendar": "Team"
+        }
+      ]
+    },
+    "out": {
+      "items": [
+        {
+          "id": "out-1",
+          "title": "Thijs off",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "allDay": true,
+          "where": "",
+          "notes": "Back on Friday.",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Thijs",
+          "calendar": "Team"
+        },
+        {
+          "id": "out-2",
+          "title": "Lin out at dentist",
+          "start": "2026-12-07T10:30:00.000Z",
+          "end": "2026-12-07T12:30:00.000Z",
+          "allDay": false,
+          "where": "",
+          "notes": "Back after lunch.",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": "Lin",
+          "calendar": "Team"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Wie is vandaag afwezig",
+      "line": "Collega's die vandaag vrij, met verlof of afwezig zijn in je gedeelde iCal-agenda, op de woorden die je instelt. Elk halfuur.",
+      "taskName": "Afwezig uit {calendar.host}",
+      "asks": {
+        "calendar": {
+          "label": "Het iCal-adres van de gedeelde teamagenda"
+        }
+      },
+      "settings": {
+        "words": {
+          "label": "Woorden voor afwezig"
+        }
+      },
+      "tile": {
+        "label": "Afwezig",
+        "sub": "vandaag",
+        "texts": {
+          "view.children.0.children.1.value": "vandaag afwezig",
+          "view.children.1.more": "Nog {n}",
+          "view.children.1.empty": "Iedereen is er vandaag",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Iedereen is er vandaag",
+          "detail.view.item.children.0.children.1.parts.0": "Tot "
+        }
+      },
+      "sample": {
+        "events": {
+          "items": [
+            {
+              "id": "out-1",
+              "title": "Thijs vrij",
+              "start": "2026-12-07",
+              "end": "2026-12-10",
+              "allDay": true,
+              "where": "",
+              "notes": "Vrijdag weer terug.",
+              "status": "confirmed",
+              "recurring": false,
+              "link": null,
+              "organizer": "Thijs",
+              "calendar": "Team"
+            },
+            {
+              "id": "out-2",
+              "title": "Lin afwezig tandarts",
+              "start": "2026-12-07T10:30:00.000Z",
+              "end": "2026-12-07T12:30:00.000Z",
+              "allDay": false,
+              "where": "",
+              "notes": "Na de lunch terug.",
+              "status": "confirmed",
+              "recurring": false,
+              "link": null,
+              "organizer": "Lin",
+              "calendar": "Team"
+            },
+            {
+              "id": "standup-1",
+              "title": "Teamstand-up",
+              "start": "2026-12-07T08:30:00.000Z",
+              "end": "2026-12-07T08:45:00.000Z",
+              "allDay": false,
+              "where": "Kamer 1",
+              "notes": "",
+              "status": "confirmed",
+              "recurring": true,
+              "link": null,
+              "organizer": "Aino",
+              "calendar": "Team"
+            }
+          ]
+        },
+        "out": {
+          "items": [
+            {
+              "id": "out-1",
+              "title": "Thijs vrij",
+              "start": "2026-12-07",
+              "end": "2026-12-10",
+              "allDay": true,
+              "where": "",
+              "notes": "Vrijdag weer terug.",
+              "status": "confirmed",
+              "recurring": false,
+              "link": null,
+              "organizer": "Thijs",
+              "calendar": "Team"
+            },
+            {
+              "id": "out-2",
+              "title": "Lin afwezig tandarts",
+              "start": "2026-12-07T10:30:00.000Z",
+              "end": "2026-12-07T12:30:00.000Z",
+              "allDay": false,
+              "where": "",
+              "notes": "Na de lunch terug.",
+              "status": "confirmed",
+              "recurring": false,
+              "link": null,
+              "organizer": "Lin",
+              "calendar": "Team"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

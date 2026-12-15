@@ -1,0 +1,48 @@
+{
+  "id": "comments.update",
+  "title": "Update comments",
+  "description": "Edits existing comments on tasks or projects.",
+  "effect": "action",
+  "tool": "update-comments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "comments": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the comment to update.",
+              "maxLength": 16384
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The new content for the comment.",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "id",
+            "content"
+          ]
+        },
+        "description": "The comments to update (up to 25 per call)."
+      }
+    },
+    "required": [
+      "comments"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

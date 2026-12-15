@@ -1,0 +1,535 @@
+{
+  "format": 14,
+  "id": "plausible-visitors",
+  "version": 2,
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Site visitors on Plausible",
+  "line": "Unique visitors, pageviews, bounce rate and daily visitor trend for one Plausible site. Every 15 minutes.",
+  "taskName": "Plausible site visitors",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "site": {
+      "kind": "choice",
+      "label": "Site",
+      "pick": "Which site should it follow?",
+      "from": {
+        "source": "plausible",
+        "operation": "sites.list",
+        "items": "sites",
+        "value": "domain",
+        "label": "domain"
+      },
+      "sample": "harbor-studio.example"
+    },
+    "period": {
+      "kind": "choice",
+      "label": "Period",
+      "options": [
+        {
+          "value": "7d",
+          "label": "Last 7 days"
+        },
+        {
+          "value": "30d",
+          "label": "Last 30 days"
+        },
+        {
+          "value": "month",
+          "label": "This month"
+        }
+      ],
+      "default": "7d"
+    }
+  },
+  "steps": [
+    {
+      "id": "totals",
+      "source": "plausible",
+      "operation": "stats.query",
+      "input": {
+        "site_id": {
+          "$setting": "site"
+        },
+        "metrics": [
+          "visitors",
+          "pageviews",
+          "bounce_rate",
+          "visit_duration"
+        ],
+        "date_range": {
+          "$setting": "period"
+        }
+      }
+    },
+    {
+      "id": "daily",
+      "source": "plausible",
+      "operation": "stats.query",
+      "input": {
+        "site_id": {
+          "$setting": "site"
+        },
+        "metrics": [
+          "visitors",
+          "pageviews"
+        ],
+        "date_range": {
+          "$setting": "period"
+        },
+        "dimensions": [
+          "time:day"
+        ],
+        "order_by": [
+          [
+            "time:day",
+            "asc"
+          ]
+        ]
+      }
+    }
+  ],
+  "tile": {
+    "label": "Visitors",
+    "sub": "{site} · {period.label}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "figure",
+          "value": {
+            "cases": {
+              "on": {
+                "$from": "totals",
+                "path": "metric_1"
+              },
+              "when": [
+                {
+                  "is": {
+                    "equals": null
+                  },
+                  "value": "0"
+                }
+              ],
+              "otherwise": {
+                "$from": "totals",
+                "path": "metric_1",
+                "as": "number",
+                "decimals": 0
+              }
+            }
+          },
+          "key": "value"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "lines": 1,
+          "slot": "Summary",
+          "priority": "low",
+          "parts": [
+            {
+              "cases": {
+                "on": {
+                  "$from": "totals",
+                  "path": "metric_2"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "equals": null
+                    },
+                    "value": "0"
+                  }
+                ],
+                "otherwise": {
+                  "$from": "totals",
+                  "path": "metric_2",
+                  "as": "number",
+                  "decimals": 0
+                }
+              }
+            },
+            " views · ",
+            {
+              "cases": {
+                "on": {
+                  "$from": "totals",
+                  "path": "metric_3"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "equals": null
+                    },
+                    "value": "0%"
+                  }
+                ],
+                "otherwise": {
+                  "$from": "totals",
+                  "path": "metric_3",
+                  "as": "number",
+                  "decimals": 0,
+                  "unit": "percent"
+                }
+              }
+            },
+            " bounce"
+          ]
+        },
+        {
+          "type": "spark",
+          "items": {
+            "$from": "daily",
+            "path": "rows"
+          },
+          "value": {
+            "$item": "metric_1",
+            "as": "number"
+          },
+          "grow": true,
+          "priority": "low",
+          "slot": "Trend"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "wrap": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$from": "totals",
+                      "path": "metric_1"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "equals": null
+                        },
+                        "value": "0"
+                      }
+                    ],
+                    "otherwise": {
+                      "$from": "totals",
+                      "path": "metric_1",
+                      "as": "number",
+                      "decimals": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "parts": [
+                  "visitors · ",
+                  {
+                    "cases": {
+                      "on": {
+                        "$from": "totals",
+                        "path": "metric_2"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": null
+                          },
+                          "value": "0"
+                        }
+                      ],
+                      "otherwise": {
+                        "$from": "totals",
+                        "path": "metric_2",
+                        "as": "number",
+                        "decimals": 0
+                      }
+                    }
+                  },
+                  " views · ",
+                  {
+                    "cases": {
+                      "on": {
+                        "$from": "totals",
+                        "path": "metric_3"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": null
+                          },
+                          "value": "0%"
+                        }
+                      ],
+                      "otherwise": {
+                        "$from": "totals",
+                        "path": "metric_3",
+                        "as": "number",
+                        "decimals": 0,
+                        "unit": "percent"
+                      }
+                    }
+                  },
+                  " bounce · ",
+                  {
+                    "cases": {
+                      "on": {
+                        "$from": "totals",
+                        "path": "metric_4"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": null
+                          },
+                          "value": "0"
+                        }
+                      ],
+                      "otherwise": {
+                        "$from": "totals",
+                        "path": "metric_4",
+                        "as": "number",
+                        "decimals": 0
+                      }
+                    }
+                  },
+                  "s avg"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "spark",
+            "items": {
+              "$from": "daily",
+              "path": "rows"
+            },
+            "value": {
+              "$item": "metric_1",
+              "as": "number"
+            }
+          },
+          {
+            "type": "table",
+            "items": {
+              "$from": "daily",
+              "path": "rows"
+            },
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No daily traffic in this period",
+            "columns": [
+              {
+                "header": "Day",
+                "value": {
+                  "$item": "dimension",
+                  "as": "time"
+                }
+              },
+              {
+                "header": "Visitors",
+                "value": {
+                  "$item": "metric_1",
+                  "as": "number",
+                  "decimals": 0
+                }
+              },
+              {
+                "header": "Views",
+                "value": {
+                  "$item": "metric_2",
+                  "as": "number",
+                  "decimals": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "totals": {
+      "site_id": "harbor-studio.example",
+      "from": "2026-12-03T00:00:00.000Z",
+      "to": "2026-12-09T23:59:59.000Z",
+      "total_rows": null,
+      "metric_1": 1842,
+      "metric_2": 3210,
+      "metric_3": 44,
+      "metric_4": 156,
+      "metric_5": null,
+      "metric_6": null,
+      "rows": [
+        {
+          "dimension": "",
+          "subdimension": null,
+          "metric_1": 1842,
+          "metric_2": 3210,
+          "metric_3": 44,
+          "metric_4": 156,
+          "metric_5": null,
+          "metric_6": null
+        }
+      ]
+    },
+    "daily": {
+      "site_id": "harbor-studio.example",
+      "from": "2026-12-03T00:00:00.000Z",
+      "to": "2026-12-09T23:59:59.000Z",
+      "total_rows": null,
+      "metric_1": 215,
+      "metric_2": 380,
+      "metric_3": null,
+      "metric_4": null,
+      "metric_5": null,
+      "metric_6": null,
+      "rows": [
+        {
+          "dimension": "2026-12-03",
+          "subdimension": null,
+          "metric_1": 215,
+          "metric_2": 380,
+          "metric_3": null,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "2026-12-04",
+          "subdimension": null,
+          "metric_1": 248,
+          "metric_2": 430,
+          "metric_3": null,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "2026-12-05",
+          "subdimension": null,
+          "metric_1": 292,
+          "metric_2": 510,
+          "metric_3": null,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "2026-12-06",
+          "subdimension": null,
+          "metric_1": 198,
+          "metric_2": 340,
+          "metric_3": null,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "2026-12-07",
+          "subdimension": null,
+          "metric_1": 264,
+          "metric_2": 465,
+          "metric_3": null,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "2026-12-08",
+          "subdimension": null,
+          "metric_1": 318,
+          "metric_2": 555,
+          "metric_3": null,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "2026-12-09",
+          "subdimension": null,
+          "metric_1": 307,
+          "metric_2": 530,
+          "metric_3": null,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Bezoekers op Plausible",
+      "line": "Unieke bezoekers, paginaweergaven, bouncepercentage en de dagelijkse lijn voor één Plausible-site. Elk kwartier.",
+      "taskName": "Plausible-bezoekers",
+      "settings": {
+        "site": {
+          "label": "Site",
+          "pick": "Welke site moet hij volgen?"
+        },
+        "period": {
+          "label": "Periode",
+          "options": {
+            "7d": {
+              "label": "Laatste 7 dagen"
+            },
+            "30d": {
+              "label": "Laatste 30 dagen"
+            },
+            "month": {
+              "label": "Deze maand"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Bezoekers",
+        "sub": "{site} · {period.label}",
+        "texts": {
+          "view.children.1.parts.1": " weergaven · ",
+          "view.children.1.parts.3": " bounce",
+          "detail.view.children.0.children.1.parts.0": "bezoekers · ",
+          "detail.view.children.0.children.1.parts.2": " weergaven · ",
+          "detail.view.children.0.children.1.parts.4": " bounce · ",
+          "detail.view.children.0.children.1.parts.6": "s gem.",
+          "detail.view.children.2.more": "nog {n}",
+          "detail.view.children.2.empty": "Geen dagelijks verkeer in deze periode",
+          "detail.view.children.2.columns.0.header": "Dag",
+          "detail.view.children.2.columns.1.header": "Bezoekers",
+          "detail.view.children.2.columns.2.header": "Weergaven"
+        }
+      }
+    }
+  }
+}

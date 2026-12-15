@@ -1,0 +1,137 @@
+{
+  "id": "event-type.availability.update",
+  "title": "Update booking page availability",
+  "description": "Replaces the availability schedule rules for a Calendly booking page.",
+  "effect": "action",
+  "tool": "event_types-update_event_type_availability_schedule",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "event_type": {
+        "description": "Event Type uri in which to update the availability schedule",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "update_event_type_availability_request": {
+        "description": "(required)",
+        "properties": {
+          "availability_rule": {
+            "description": "UpdateEventTypeAvailabilityRequestAvailabilityRule",
+            "properties": {
+              "timezone": {
+                "description": "The timezone for which this Event Type Availability Schedule is originated in.",
+                "type": "string",
+                "maxLength": 16384
+              },
+              "rules": {
+                "default": null,
+                "description": "The rules for an availability schedule.<br> <span style=\"color:red\">Warning - </span>Updating rules will overwrite all existing rules for the event type. Use the GET endpoint to first retrieve the existing rules and then pass the modified rules to the rules object.",
+                "items": {
+                  "description": "The rules for an availability schedule.",
+                  "properties": {
+                    "type": {
+                      "description": "The type of this Availability Rule. can be \"wday\" or a specific \"date\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "intervals": {
+                      "description": "The intervals to be applied to this Rule. Each interval represents when booking a meeting is allowed. If the interval array is empty, then there is no booking availability for that day. Time is in 24h format (i.e. \"17:30\") and local to the timezone in the Availability Schedule.",
+                      "items": {
+                        "description": "AvailabilityRuleIntervalsInner",
+                        "properties": {
+                          "from": {
+                            "default": null,
+                            "description": "Format - \"hh:mm\"",
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 16384
+                          },
+                          "to": {
+                            "default": null,
+                            "description": "Format - \"hh:mm\"",
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 16384
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "wday": {
+                      "default": null,
+                      "description": "The day of the week for which this Rule should be applied to.",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 16384
+                    },
+                    "date": {
+                      "default": null,
+                      "description": "A specific date in the future that this should be applied to (i.e. \"2030-12-31\").",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "intervals"
+                  ],
+                  "type": "object"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "user": {
+                "default": null,
+                "description": "Required when an admin or org owner is making the call to update a specific users availability schedule",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "timezone"
+            ],
+            "type": "object"
+          },
+          "availability_setting": {
+            "default": "host",
+            "description": "By default every host on the Event Type shares an identical schedule.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "availability_rule"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "event_type",
+      "update_event_type_availability_request"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

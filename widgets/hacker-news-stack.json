@@ -1,0 +1,446 @@
+{
+  "format": 6,
+  "id": "hacker-news-stack",
+  "version": 1,
+  "group": "follow",
+  "wall": "denali",
+  "name": "Hacker News, my stack",
+  "line": "Front-page Hacker News stories that match the topics in your stack, by points. Clear the list to see all front-page stories. Open one to read its comments. Every half hour.",
+  "taskName": "Hacker News, my stack",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "words": {
+      "kind": "list",
+      "label": "Topics in my stack",
+      "default": [
+        "Go",
+        "Postgres",
+        "Rust",
+        "SQLite",
+        "Kubernetes",
+        "TypeScript",
+        "AI"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "stories",
+      "source": "hacker-news",
+      "operation": "front.list",
+      "input": {
+        "limit": 30
+      }
+    },
+    {
+      "id": "matched",
+      "list": {
+        "from": [
+          {
+            "$from": "stories",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "title",
+            "contains": {
+              "$setting": "words"
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "points",
+          "dir": "desc"
+        },
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "HN",
+    "sub": "my stack",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "matched",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No stories match your stack right now",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "key": "text",
+            "value": {
+              "$item": "title"
+            },
+            "tone": {
+              "hi": {
+                "field": "points",
+                "above": 400
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "priority": "low",
+            "slot": "Points and comments",
+            "parts": [
+              {
+                "$item": "points",
+                "as": "number",
+                "decimals": 0
+              },
+              " points · ",
+              {
+                "$item": "comments",
+                "as": "number",
+                "decimals": 0
+              },
+              " comments · ",
+              {
+                "$item": "created",
+                "as": "relative"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "matched",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No stories match your stack right now",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 2,
+              "value": {
+                "$item": "title"
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "parts": [
+                {
+                  "$item": "author"
+                },
+                " · ",
+                {
+                  "$item": "points",
+                  "as": "number",
+                  "decimals": 0
+                },
+                " points · ",
+                {
+                  "$item": "comments",
+                  "as": "number",
+                  "decimals": 0
+                },
+                " comments"
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "hacker-news",
+          "operation": "item.open",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "author"
+                },
+                " · ",
+                {
+                  "$open": "host"
+                },
+                " · ",
+                {
+                  "$open": "created",
+                  "as": "time"
+                }
+              ],
+              "lines": 2
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "link"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              },
+              "when": {
+                "on": {
+                  "$open": "text"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$open": "points",
+                      "as": "number"
+                    },
+                    " points"
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "$open": "points"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "comments",
+                      "as": "number"
+                    },
+                    " comments"
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "$item": "comments"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "repeat",
+              "items": {
+                "$open": "comments"
+              },
+              "divide": true,
+              "more": "{n} more",
+              "empty": "No comments yet",
+              "item": {
+                "type": "col",
+                "gap": "sm",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "author"
+                      },
+                      " · ",
+                      {
+                        "$item": "created",
+                        "as": "relative"
+                      }
+                    ],
+                    "lines": 2
+                  },
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "text"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "stories": {
+      "items": [
+        {
+          "id": "50837118",
+          "title": "Postgres 18 async I/O, measured",
+          "author": "pgdude",
+          "points": 612,
+          "comments": 241,
+          "created": "2026-12-07T04:10:00.000Z",
+          "link": "https://example.com/postgres-async-io",
+          "host": "example.com",
+          "text": ""
+        },
+        {
+          "id": "50837205",
+          "title": "SQLite WAL checkpoints under heavy writes",
+          "author": "tlowe",
+          "points": 388,
+          "comments": 154,
+          "created": "2026-12-07T05:30:00.000Z",
+          "link": "https://example.com/sqlite-wal",
+          "host": "example.com",
+          "text": ""
+        },
+        {
+          "id": "50837310",
+          "title": "A brief history of mechanical watches",
+          "author": "horology",
+          "points": 215,
+          "comments": 88,
+          "created": "2026-12-07T03:00:00.000Z",
+          "link": "https://example.com/watches",
+          "host": "example.com",
+          "text": ""
+        },
+        {
+          "id": "50837400",
+          "title": "Why bridges hum in strong wind",
+          "author": "bridgeeng",
+          "points": 142,
+          "comments": 49,
+          "created": "2026-12-07T02:20:00.000Z",
+          "link": "https://example.com/bridges",
+          "host": "example.com",
+          "text": ""
+        }
+      ]
+    },
+    "matched": {
+      "items": [
+        {
+          "id": "50837118",
+          "title": "Postgres 18 async I/O, measured",
+          "author": "pgdude",
+          "points": 612,
+          "comments": 241,
+          "created": "2026-12-07T04:10:00.000Z",
+          "link": "https://example.com/postgres-async-io",
+          "host": "example.com",
+          "text": ""
+        },
+        {
+          "id": "50837205",
+          "title": "SQLite WAL checkpoints under heavy writes",
+          "author": "tlowe",
+          "points": 388,
+          "comments": 154,
+          "created": "2026-12-07T05:30:00.000Z",
+          "link": "https://example.com/sqlite-wal",
+          "host": "example.com",
+          "text": ""
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Hacker News, mijn stack",
+      "line": "Verhalen op de voorpagina van Hacker News die passen bij jouw stack, op punten. Maak de lijst leeg voor alle voorpaginaverhalen. Open er een voor de reacties. Elk halfuur.",
+      "taskName": "Hacker News, mijn stack",
+      "settings": {
+        "words": {
+          "label": "Onderwerpen in mijn stack"
+        }
+      },
+      "tile": {
+        "label": "HN",
+        "sub": "mijn stack",
+        "texts": {
+          "view.more": "Nog {n}",
+          "view.empty": "Geen verhalen voor jouw stack op dit moment",
+          "view.item.children.1.parts.1": " punten · ",
+          "view.item.children.1.parts.3": " reacties · ",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Geen verhalen voor jouw stack op dit moment",
+          "detail.view.item.children.1.parts.3": " punten · ",
+          "detail.view.item.children.1.parts.5": " reacties",
+          "detail.open.view.children.3.children.0.parts.1": " punten",
+          "detail.open.view.children.3.children.1.parts.1": " reacties",
+          "detail.open.view.children.4.more": "Nog {n}",
+          "detail.open.view.children.4.empty": "Nog geen reacties"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "comment.react",
+  "title": "React to a comment",
+  "description": "Adds or removes your emoji reaction on a Notion comment.",
+  "effect": "action",
+  "tool": "notion-set-comment-reaction",
+  "input": {
+    "type": "object",
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "The comment ID, with or without dashes. Use the id of a <comment> from get_comments, or the id returned by create_comment.",
+        "maxLength": 16384
+      },
+      "emoji": {
+        "type": "string",
+        "description": "One standard Unicode emoji.",
+        "maxLength": 16384
+      },
+      "reacted": {
+        "type": "boolean",
+        "description": "True to add the reaction, false to remove it."
+      }
+    },
+    "required": [
+      "comment_id",
+      "emoji",
+      "reacted"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

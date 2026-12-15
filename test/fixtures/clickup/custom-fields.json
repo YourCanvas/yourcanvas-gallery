@@ -1,0 +1,173 @@
+{
+  "list_fields": [
+    {
+      "id": "0a8eaf7a-2c42-4596-8ead-2563145ea08e",
+      "name": "Budget",
+      "type": "currency",
+      "type_config": {
+        "precision": 2,
+        "currency_type": "USD"
+      },
+      "required": false
+    },
+    {
+      "id": "3e3e79ab-9ca3-44fc-b026-e250890ff846",
+      "name": "Target value",
+      "type": "number",
+      "type_config": {},
+      "required": false
+    },
+    {
+      "id": "4f158f7e-0a41-463a-b117-5ed7177de32c",
+      "name": "Target audience",
+      "type": "short_text",
+      "type_config": {},
+      "required": false
+    },
+    {
+      "id": "81940f98-3a8a-4897-8c1c-ed649daefc8c",
+      "name": "Campaign type",
+      "type": "drop_down",
+      "type_config": {
+        "options": [
+          {
+            "id": "86821aa3-c060-4271-85e9-b5a60c27f718",
+            "name": "Product launch",
+            "color": null,
+            "orderindex": 0
+          },
+          {
+            "id": "694d15b6-cde7-4c15-89f2-4091fe5b58c4",
+            "name": "Nurture",
+            "color": null,
+            "orderindex": 1
+          },
+          {
+            "id": "3e1c86fe-665f-41a3-bc08-e6fe1f1ea68b",
+            "name": "Event",
+            "color": null,
+            "orderindex": 2
+          },
+          {
+            "id": "9e661cc0-d076-4442-a708-61d5dbb0279c",
+            "name": "Customer proof",
+            "color": null,
+            "orderindex": 3
+          },
+          {
+            "id": "16d34af0-a97e-4ea0-b216-0950078bc5cf",
+            "name": "Seasonal",
+            "color": null,
+            "orderindex": 4
+          }
+        ]
+      },
+      "required": false
+    },
+    {
+      "id": "8846bd39-ba4b-4391-a5f4-25505117be34",
+      "name": "Progress to target",
+      "type": "manual_progress",
+      "type_config": {
+        "end": 100,
+        "start": 0
+      },
+      "required": false
+    },
+    {
+      "id": "88ab3e5c-315a-438f-9bf3-08f7113ca2ed",
+      "name": "Primary channel",
+      "type": "drop_down",
+      "type_config": {
+        "options": [
+          {
+            "id": "af455a1c-0406-4b47-b0e0-17a9b907b2ad",
+            "name": "Email",
+            "color": null,
+            "orderindex": 0
+          },
+          {
+            "id": "030051f0-221f-41ca-ad84-ae4d525fc0d8",
+            "name": "Paid search",
+            "color": null,
+            "orderindex": 1
+          },
+          {
+            "id": "9d2fd1e8-e28f-4998-9191-e706505108cc",
+            "name": "Paid social",
+            "color": null,
+            "orderindex": 2
+          },
+          {
+            "id": "89584245-2af6-4fb4-ab0d-b7307de8a206",
+            "name": "Webinar",
+            "color": null,
+            "orderindex": 3
+          },
+          {
+            "id": "0aa0acd7-ab51-4171-8e12-833c9b6680e3",
+            "name": "Partner",
+            "color": null,
+            "orderindex": 4
+          }
+        ]
+      },
+      "required": false
+    },
+    {
+      "id": "9fb67af1-7865-410b-b780-4277eda41caa",
+      "name": "Baseline",
+      "type": "number",
+      "type_config": {},
+      "required": false
+    },
+    {
+      "id": "dce99f0b-cd18-4e4c-8aba-e8aacd77575f",
+      "name": "Objective",
+      "type": "drop_down",
+      "type_config": {
+        "options": [
+          {
+            "id": "c279ef21-f9a9-4916-820d-c598f1f24e66",
+            "name": "Create pipeline",
+            "color": null,
+            "orderindex": 0
+          },
+          {
+            "id": "884e35f3-0131-4928-81a6-e29ec8b48533",
+            "name": "Improve activation",
+            "color": null,
+            "orderindex": 1
+          },
+          {
+            "id": "603e78ab-6834-45e0-8e35-55e404a3c0ac",
+            "name": "Increase retention",
+            "color": null,
+            "orderindex": 2
+          },
+          {
+            "id": "2d99a177-8a81-4842-93af-b9b959626fab",
+            "name": "Build awareness",
+            "color": null,
+            "orderindex": 3
+          }
+        ]
+      },
+      "required": false
+    },
+    {
+      "id": "f5dccd8e-77d1-4958-830c-1a91a85c8d8e",
+      "name": "Current value",
+      "type": "number",
+      "type_config": {},
+      "required": false
+    },
+    {
+      "id": "ffe9bac2-25f9-4c38-a6d1-f416eb17b42b",
+      "name": "Target metric",
+      "type": "short_text",
+      "type_config": {},
+      "required": false
+    }
+  ]
+}

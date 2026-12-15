@@ -1,0 +1,188 @@
+{
+  "id": "reminders.update",
+  "title": "Update reminders",
+  "description": "Updates existing task reminders.",
+  "effect": "action",
+  "tool": "update-reminders",
+  "input": {
+    "type": "object",
+    "properties": {
+      "reminders": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "relative"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the relative reminder to update.",
+                  "maxLength": 16384
+                },
+                "minuteOffset": {
+                  "description": "New minute offset before task due time.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "service": {
+                  "description": "New delivery method: \"email\" or \"push\".",
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "push"
+                  ]
+                },
+                "isUrgent": {
+                  "description": "Whether this is an urgent reminder. Applies to relative and absolute reminders.",
+                  "type": "boolean"
+                },
+                "notifyUser": {
+                  "description": "Who to remind: user ID, email, name, or \"me\". Must collaborate on the task's project. Omit to keep the current one.",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "absolute"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the absolute reminder to update.",
+                  "maxLength": 16384
+                },
+                "due": {
+                  "description": "New due date/time for the reminder.",
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "description": "Due date in YYYY-MM-DD format.",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "string": {
+                      "description": "Natural language due string, e.g. \"tomorrow at 3pm\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "timezone": {
+                      "description": "Timezone for the reminder, e.g. \"America/New_York\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "lang": {
+                      "description": "Language for parsing the due string, e.g. \"en\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  }
+                },
+                "service": {
+                  "description": "New delivery method: \"email\" or \"push\".",
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "push"
+                  ]
+                },
+                "isUrgent": {
+                  "description": "Whether this is an urgent reminder. Applies to relative and absolute reminders.",
+                  "type": "boolean"
+                },
+                "notifyUser": {
+                  "description": "Who to remind: user ID, email, name, or \"me\". Must collaborate on the task's project. Omit to keep the current one.",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "location"
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the location reminder to update.",
+                  "maxLength": 16384
+                },
+                "name": {
+                  "description": "New location name.",
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "locLat": {
+                  "description": "New latitude.",
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "locLong": {
+                  "description": "New longitude.",
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "locTrigger": {
+                  "description": "New trigger condition: \"on_enter\" or \"on_leave\".",
+                  "type": "string",
+                  "enum": [
+                    "on_enter",
+                    "on_leave"
+                  ]
+                },
+                "radius": {
+                  "description": "New radius in meters.",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "notifyUser": {
+                  "description": "Who to remind: user ID, email, name, or \"me\". Must collaborate on the task's project. Omit to keep the current one.",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ]
+            }
+          ]
+        },
+        "description": "Array of reminders to update (max 25). Each must include the reminder type and ID. Only include fields that need to change."
+      }
+    },
+    "required": [
+      "reminders"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,52 @@
+{
+  "id": "skills",
+  "title": "Agent skills",
+  "description": "Lists Linear Agent skills available to you.",
+  "effect": "read",
+  "tool": "list_agent_skills",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "agentSkills": {
+        "type": "array",
+        "items": {}
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "agentSkills"
+    ]
+  },
+  "extract": "text-json"
+}

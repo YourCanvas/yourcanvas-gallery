@@ -1,0 +1,70 @@
+{
+  "id": "milestone",
+  "title": "A milestone",
+  "description": "Retrieves details of one project milestone.",
+  "effect": "read",
+  "tool": "get_milestone",
+  "input": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string",
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug",
+        "maxLength": 16384
+      },
+      "query": {
+        "type": "string",
+        "description": "Milestone name or ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "project",
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "progress": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "sortOrder": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "targetDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      }
+    }
+  },
+  "extract": "text-json"
+}

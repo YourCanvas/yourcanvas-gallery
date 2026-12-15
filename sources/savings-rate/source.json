@@ -1,0 +1,20 @@
+{
+  "id": "savings-rate",
+  "name": "Savings rate",
+  "about": "The average savings rate in a euro country, month by month.",
+  "via": "ECB open data",
+  "category": "money",
+  "site": "https://www.ecb.europa.eu",
+  "kind": "open",
+  "countries": ["AT", "BE", "BG", "CY", "DE", "EE", "FI", "FR", "HR", "IE", "IT", "LT", "LU", "LV", "NL", "SI", "SK"],
+  "operationOrigins": [
+    "https://data-api.ecb.europa.eu"
+  ],
+  "credit": {
+    "text": "Source: ECB Data Portal (European Central Bank)",
+    "licence": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html"
+  },
+  "pacing": {
+    "minRefetchMs": 21600000
+  }
+}

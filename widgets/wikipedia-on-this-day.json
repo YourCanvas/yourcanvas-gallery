@@ -1,0 +1,218 @@
+{
+  "format": 6,
+  "id": "wikipedia-on-this-day",
+  "version": 1,
+  "group": "follow",
+  "wall": "sea-of-cloud",
+  "name": "On this day on Wikipedia",
+  "line": "Historical events that happened on today's date, as chosen for the English Wikipedia main page. Tap one to read the article. Every morning.",
+  "taskName": "On this day on Wikipedia",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "steps": [
+    {
+      "id": "history",
+      "source": "wikipedia",
+      "operation": "onthisday.list",
+      "input": {
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "On this day",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "history",
+        "path": "events"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No events listed for today",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "start",
+        "tap": {
+          "link": {
+            "$item": "link"
+          }
+        },
+        "children": [
+          {
+            "type": "badge",
+            "value": {
+              "$item": "year"
+            },
+            "slot": "Year"
+          },
+          {
+            "type": "col",
+            "gap": "none",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "body",
+                "lines": 3,
+                "key": "text",
+                "value": {
+                  "$item": "text"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "priority": "low",
+                "slot": "Article",
+                "value": {
+                  "$item": "article"
+                },
+                "when": {
+                  "on": {
+                    "$item": "article"
+                  },
+                  "is": {
+                    "not": {
+                      "equals": null
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "history",
+          "path": "events"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No events listed for today",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "badge",
+              "value": {
+                "$item": "year"
+              }
+            },
+            {
+              "type": "col",
+              "gap": "xs",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "text"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "value": {
+                    "$item": "article"
+                  },
+                  "when": {
+                    "on": {
+                      "$item": "article"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "history": {
+      "events": [
+        {
+          "year": 1972,
+          "text": "The crew of Apollo 17 took The Blue Marble photograph of Earth on their way to the Moon.",
+          "article": "The Blue Marble",
+          "link": "https://en.wikipedia.org/wiki/The_Blue_Marble",
+          "picture": null
+        },
+        {
+          "year": 1941,
+          "text": "The Imperial Japanese Navy Air Service launched a surprise attack on Pearl Harbor in Hawaii.",
+          "article": "Attack on Pearl Harbor",
+          "link": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+          "picture": null
+        },
+        {
+          "year": 1909,
+          "text": "Belgian-American chemist Leo Baekeland patented Bakelite, the first synthetic plastic.",
+          "article": "Bakelite",
+          "link": "https://en.wikipedia.org/wiki/Bakelite",
+          "picture": null
+        },
+        {
+          "year": 1732,
+          "text": "The Theatre Royal opened at Covent Garden in London, later becoming the Royal Opera House.",
+          "article": "Royal Opera House",
+          "link": "https://en.wikipedia.org/wiki/Royal_Opera_House",
+          "picture": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Op deze dag op Wikipedia",
+      "line": "Historische gebeurtenissen op de datum van vandaag, gekozen voor de Engelse voorpagina van Wikipedia. Tik op een regel om het artikel te lezen. Elke ochtend.",
+      "taskName": "Op deze dag op Wikipedia",
+      "tile": {
+        "label": "Op deze dag",
+        "texts": {
+          "view.more": "Nog {n}",
+          "view.empty": "Geen gebeurtenissen voor vandaag",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Geen gebeurtenissen voor vandaag"
+        }
+      }
+    }
+  }
+}

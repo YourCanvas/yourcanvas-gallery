@@ -1,0 +1,102 @@
+{
+  "type": "changes",
+  "url": "https://app.notion.com/p/43228d07ef2e81b1b916d13ca7a15a06",
+  "start_time": "2026-12-09T16:41:15.857Z",
+  "end_time": "2026-12-10T16:41:15.857Z",
+  "authors": [
+    {
+      "url": "user://432d872b-594c-81df-bdc4-0002f348e789",
+      "name": "Robin Vale"
+    }
+  ],
+  "changes": [
+    {
+      "contributors": [
+        {
+          "author": "user://432d872b-594c-81df-bdc4-0002f348e789",
+          "source": "mcp",
+          "source_name": "MCP"
+        }
+      ],
+      "first_edit_time": "2026-12-10T16:40:37.043Z",
+      "last_edit_time": "2026-12-10T16:41:14.653Z",
+      "type": "properties",
+      "action": "added",
+      "title": "Release 3.14 Checklist",
+      "after": {
+        "title": "Release 3.14 Checklist"
+      }
+    },
+    {
+      "contributors": [
+        {
+          "author": "user://432d872b-594c-81df-bdc4-0002f348e789",
+          "source": "mcp",
+          "source_name": "MCP"
+        }
+      ],
+      "first_edit_time": "2026-12-10T16:40:37.043Z",
+      "last_edit_time": "2026-12-10T16:40:37.043Z",
+      "type": "block",
+      "action": "added",
+      "after": "- [ ] Feature flags configured"
+    },
+    {
+      "contributors": [
+        {
+          "author": "user://432d872b-594c-81df-bdc4-0002f348e789",
+          "source": "mcp",
+          "source_name": "MCP"
+        }
+      ],
+      "first_edit_time": "2026-12-10T16:40:37.043Z",
+      "last_edit_time": "2026-12-10T16:40:37.043Z",
+      "type": "block",
+      "action": "added",
+      "after": "- [ ] QA sign-off on checkout flows"
+    },
+    {
+      "contributors": [
+        {
+          "author": "user://432d872b-594c-81df-bdc4-0002f348e789",
+          "source": "mcp",
+          "source_name": "MCP"
+        }
+      ],
+      "first_edit_time": "2026-12-10T16:40:37.043Z",
+      "last_edit_time": "2026-12-10T16:40:37.043Z",
+      "type": "block",
+      "action": "added",
+      "after": "- [x] Database migrations verified on staging"
+    },
+    {
+      "contributors": [
+        {
+          "author": "user://432d872b-594c-81df-bdc4-0002f348e789",
+          "source": "mcp",
+          "source_name": "MCP"
+        }
+      ],
+      "first_edit_time": "2026-12-10T16:40:37.043Z",
+      "last_edit_time": "2026-12-10T16:40:37.043Z",
+      "type": "block",
+      "action": "added",
+      "after": "- [ ] Support team briefed"
+    },
+    {
+      "contributors": [
+        {
+          "author": "user://432d872b-594c-81df-bdc4-0002f348e789",
+          "source": "mcp",
+          "source_name": "MCP"
+        }
+      ],
+      "first_edit_time": "2026-12-10T16:40:37.043Z",
+      "last_edit_time": "2026-12-10T16:40:37.043Z",
+      "type": "block",
+      "action": "added",
+      "after": "- [x] Branch cut and changelog drafted"
+    }
+  ],
+  "message": "No start_time was given, so this lists the changes in the 24 hours before end_time. Tell the user, and pass start_time to look further back."
+}

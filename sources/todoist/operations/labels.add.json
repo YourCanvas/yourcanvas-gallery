@@ -1,0 +1,76 @@
+{
+  "id": "labels.add",
+  "title": "Add labels",
+  "description": "Creates one or more personal labels.",
+  "effect": "action",
+  "tool": "add-labels",
+  "input": {
+    "type": "object",
+    "properties": {
+      "labels": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "The name of the label."
+            },
+            "color": {
+              "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe.",
+              "type": "string",
+              "enum": [
+                "berry_red",
+                "red",
+                "orange",
+                "yellow",
+                "olive_green",
+                "lime_green",
+                "green",
+                "mint_green",
+                "teal",
+                "sky_blue",
+                "light_blue",
+                "blue",
+                "grape",
+                "violet",
+                "lavender",
+                "magenta",
+                "salmon",
+                "charcoal",
+                "grey",
+                "taupe"
+              ]
+            },
+            "order": {
+              "description": "The position of the label in the label list.",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "isFavorite": {
+              "description": "Whether the label is a favorite. Defaults to false.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "description": "The array of labels to add (up to 25 per call)."
+      }
+    },
+    "required": [
+      "labels"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

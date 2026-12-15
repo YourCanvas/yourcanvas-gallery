@@ -1,0 +1,386 @@
+{
+  "id": "sidebar.update",
+  "title": "Update sidebar tabs",
+  "description": "Replaces your ordered list of Notion sidebar tabs.",
+  "effect": "action",
+  "tool": "notion-update-sidebar-tabs",
+  "input": {
+    "type": "object",
+    "properties": {
+      "tabs": {
+        "description": "The complete desired ordered tab list. Preserve an existing id to update it, omit id to create a tab, and omit an existing tab to remove it.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "An id returned by get_sidebar_tabs. Omit only for a new tab.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "name": {
+              "type": "string",
+              "description": "The tab label shown in the sidebar.",
+              "maxLength": 16384
+            },
+            "icon": {
+              "description": "A Notion icon name or picker alias. Existing tabs preserve their icon when omitted; new tabs default to circle-dashed.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "shortcuts": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "new_page"
+                        ],
+                        "description": "The new page item type."
+                      },
+                      "id": {
+                        "description": "ID from get_sidebar_tabs. Omit for a new shortcut.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "dataSourceUrl": {
+                        "description": "The collection:// URL of the destination data source. Use at most one of dataSourceUrl and pageUrl.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "pageUrl": {
+                        "description": "The Notion URL of a page to create subpages in. Use at most one of dataSourceUrl and pageUrl.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "viewId": {
+                        "description": "An optional database view id in dataSourceUrl. New pages are created in that view.",
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "templateUrl": {
+                        "description": "An optional database template page URL that belongs to dataSourceUrl, or \"empty\" to create blank pages without the default template.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "label": {
+                        "description": "An optional custom label, limited to 150 characters. Prefer \"New {singular noun}\" when the database's created object is clear, for example \"New task\" for Tasks. Otherwise omit it to use the product default.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "icon": {
+                        "description": "An optional custom icon override using tool-docs://notion/pages/notion-icons.md or a single emoji. Omit it to use the database icon, or the generic compose icon when the shortcut has no database. Set it only when the user requests an override or there is a clear semantic reason.",
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      "openIn": {
+                        "description": "Page opening mode. Omit for the default.",
+                        "type": "string",
+                        "enum": [
+                          "side_peek",
+                          "center_peek",
+                          "full_page"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "page_link"
+                        ],
+                        "description": "The page link item type."
+                      },
+                      "id": {
+                        "description": "ID from get_sidebar_tabs. Omit for a new shortcut.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "pageUrl": {
+                        "type": "string",
+                        "description": "The Notion URL of the page or database the shortcut navigates to. The shortcut always shows that target's own title and icon.",
+                        "maxLength": 16384
+                      },
+                      "viewId": {
+                        "description": "An optional database view id. It must identify a view parented by the database in pageUrl. Omit it to open the user's most recently visited view.",
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "openIn": {
+                        "description": "Page opening mode. Omit for the default.",
+                        "type": "string",
+                        "enum": [
+                          "side_peek",
+                          "center_peek",
+                          "full_page"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "pageUrl"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "agent"
+                        ],
+                        "description": "The agent item type."
+                      },
+                      "id": {
+                        "description": "ID from get_sidebar_tabs. Omit for a new shortcut.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "workflowId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "description": "The id of the custom agent the shortcut navigates to."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "workflowId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "chat_thread"
+                        ],
+                        "description": "The chat thread item type."
+                      },
+                      "id": {
+                        "description": "ID from get_sidebar_tabs. Omit for a new shortcut.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "threadId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "description": "The id of the AI chat thread the shortcut opens."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "threadId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "chat_dashboard",
+                          "files"
+                        ],
+                        "description": "Open the chat dashboard or recent files."
+                      },
+                      "id": {
+                        "description": "ID from get_sidebar_tabs. Omit for a new shortcut.",
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "settings"
+                        ],
+                        "description": "The settings item type."
+                      },
+                      "id": {
+                        "description": "ID from get_sidebar_tabs. Omit for a new shortcut.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "panel": {
+                        "description": "An optional settings panel id. Omit it to open Settings without selecting a specific panel.",
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "description": "Ordered shortcuts for the tab. Use ids or object forms from the shortcutCatalog returned by get_sidebar_tabs."
+            },
+            "sections": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The built-in section id.",
+                        "maxLength": 16384
+                      },
+                      "itemLimit": {
+                        "description": "Maximum visible items for this section in this tab. Use the string form instead to use the default.",
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "database_view"
+                        ],
+                        "description": "The database view section type."
+                      },
+                      "id": {
+                        "description": "Stable occurrence id returned by get_sidebar_tabs. Omit only when adding a new database view section.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "viewUrl": {
+                        "type": "string",
+                        "description": "An explicit view:// URL or Notion URL containing a v= view id. A database page URL without a view id is ambiguous and invalid.",
+                        "maxLength": 16384
+                      },
+                      "templateUrl": {
+                        "description": "An optional template page URL in the view's data source used by the section's New button, or \"empty\" to create blank pages without the default template.",
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "itemLimit": {
+                        "description": "Maximum visible rows. Defaults to 5 when omitted.",
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "hidePageIcon": {
+                        "description": "Whether to hide page icons for rows in this section. Defaults to false.",
+                        "type": "boolean"
+                      },
+                      "customName": {
+                        "description": "An optional sidebar-only name that replaces the underlying view name in this section's label. Omit it to use the view name.",
+                        "type": "string",
+                        "maxLength": 150
+                      },
+                      "openIn": {
+                        "description": "How pages opened from this section appear. Omit it to use the database view's setting.",
+                        "type": "string",
+                        "enum": [
+                          "side_peek",
+                          "center_peek",
+                          "full_page"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "viewUrl"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "teamspace"
+                        ],
+                        "description": "The teamspace item type."
+                      },
+                      "teamspaceUrl": {
+                        "type": "string",
+                        "description": "The teamspace:// URL or id of a teamspace the current user has joined.",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "teamspaceUrl"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "string",
+                    "enum": [
+                      "meeting_databases"
+                    ]
+                  }
+                ]
+              },
+              "description": "Ordered sections for the tab. Use ids or object forms from the sectionCatalog returned by get_sidebar_tabs."
+            }
+          },
+          "required": [
+            "name",
+            "shortcuts",
+            "sections"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tabs"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

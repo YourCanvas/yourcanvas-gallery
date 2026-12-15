@@ -1,0 +1,38 @@
+{
+  "id": "groups",
+  "title": "Permission groups",
+  "description": "Lists permission groups you can see in the workspace.",
+  "effect": "read",
+  "tool": "notion-get-groups",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "description": "Optional group name to search for (case-insensitive), or a group ID from a People property value (space_permission_group-<id> or the bare ID) to look up that group.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "items": {}
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "results"
+    ]
+  },
+  "extract": "structured"
+}

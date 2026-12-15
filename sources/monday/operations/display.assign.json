@@ -1,0 +1,86 @@
+{
+  "id": "display.assign",
+  "title": "Assignment view data",
+  "description": "Prepares interactive assignment display data for monday.com.",
+  "effect": "read",
+  "tool": "show-assign",
+  "input": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "Board title",
+        "maxLength": 16384
+      },
+      "assignments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "itemId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Item ID",
+              "maxLength": 16384
+            },
+            "itemName": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Item name",
+              "maxLength": 16384
+            },
+            "user": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "User ID - MUST be a valid, non-empty ID from an actual user in the system. Do NOT use empty strings or placeholder values.",
+                  "maxLength": 16384
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "User name - MUST be the real name of an actual user in the system. Do NOT use empty strings, placeholder values, or made-up names.",
+                  "maxLength": 16384
+                },
+                "avatarUrl": {
+                  "type": "string",
+                  "description": "The user photo (photo_tiny or Photo thumb from the user object)",
+                  "maxLength": 16384
+                },
+                "jobTitle": {
+                  "type": "string",
+                  "description": "Job title (title from the user object)",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "description": "Assigned user"
+            }
+          },
+          "required": [
+            "itemId",
+            "itemName",
+            "user"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Array of item assignments"
+      }
+    },
+    "required": [
+      "title",
+      "assignments"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,102 @@
+{
+  "tasks": [
+    {
+      "id": "1amrxaynb5h",
+      "name": "Publish customer case study",
+      "status": "draft",
+      "url": "https://app.clickup.com/t/1amrxaynb5h",
+      "priority": "urgent",
+      "assignees": [
+        {
+          "id": 314641518,
+          "username": "Robin Vale"
+        }
+      ],
+      "due_date": "1796698800000",
+      "date_updated": "1796920816565",
+      "list": {
+        "id": "1500590000078990",
+        "name": "Content"
+      }
+    },
+    {
+      "id": "1amrxaynb5g",
+      "name": "Finalize Q1 launch timeline",
+      "status": "draft",
+      "url": "https://app.clickup.com/t/1amrxaynb5g",
+      "priority": "high",
+      "assignees": [
+        {
+          "id": 314641518,
+          "username": "Robin Vale"
+        }
+      ],
+      "due_date": "1796871600000",
+      "date_updated": "1796920821540",
+      "list": {
+        "id": "1500590000078989",
+        "name": "Campaigns"
+      }
+    },
+    {
+      "id": "1amrxaynb1q",
+      "name": "Healthcare analytics launch",
+      "status": "in planning",
+      "url": "https://app.clickup.com/t/1amrxaynb1q",
+      "priority": "urgent",
+      "assignees": [],
+      "due_date": "1798081200000",
+      "date_updated": "1796920344412",
+      "list": {
+        "id": "1500590000078989",
+        "name": "Campaigns"
+      }
+    },
+    {
+      "id": "1amrxaynb1p",
+      "name": "Q3 platform trial conversion",
+      "status": "live",
+      "url": "https://app.clickup.com/t/1amrxaynb1p",
+      "priority": "high",
+      "assignees": [],
+      "due_date": "1797303600000",
+      "date_updated": "1796920344409",
+      "list": {
+        "id": "1500590000078989",
+        "name": "Campaigns"
+      }
+    },
+    {
+      "id": "1amrxaynb1n",
+      "name": "Trial activation checklist",
+      "status": "in review",
+      "url": "https://app.clickup.com/t/1amrxaynb1n",
+      "priority": "high",
+      "assignees": [],
+      "due_date": "1797130800000",
+      "date_updated": "1796920344861",
+      "list": {
+        "id": "1500590000078990",
+        "name": "Content"
+      }
+    },
+    {
+      "id": "1amrxaynb1m",
+      "name": "Northstar analytics case study",
+      "status": "in production",
+      "url": "https://app.clickup.com/t/1amrxaynb1m",
+      "priority": "urgent",
+      "assignees": [],
+      "due_date": "1797390000000",
+      "date_updated": "1796920344841",
+      "list": {
+        "id": "1500590000078990",
+        "name": "Content"
+      }
+    }
+  ],
+  "count": 6,
+  "page": 0,
+  "has_more": false,
+  "next_page": null
+}

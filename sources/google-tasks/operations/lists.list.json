@@ -1,0 +1,86 @@
+{
+  "id": "lists.list",
+  "title": "List task lists",
+  "description": "Your task lists in Google Tasks, each with its ID and title. Your default list has the ID ~default.",
+  "effect": "read",
+  "tool": "list_task_lists",
+  "args": {
+    "pageSize": {
+      "$if": "{input.pageSize}",
+      "then": "{input.pageSize}",
+      "else": 100
+    }
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "pageSize": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Lists to return, at most 100. A hundred when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string"
+            },
+            "updated": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "updated"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "items": {
+      "path": "taskLists",
+      "default": [],
+      "each": {
+        "id": {
+          "path": "id",
+          "type": "text"
+        },
+        "title": {
+          "path": "title",
+          "type": "text",
+          "default": ""
+        },
+        "updated": {
+          "path": "lastModified",
+          "type": "date",
+          "default": null
+        }
+      }
+    }
+  }
+}

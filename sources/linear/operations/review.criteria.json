@@ -1,0 +1,31 @@
+{
+  "id": "review.criteria",
+  "title": "Review criteria",
+  "description": "Lists custom Linear Review criteria for the workspace.",
+  "effect": "read",
+  "tool": "list_review_criteria",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "criteria": {
+        "type": "array",
+        "items": {}
+      },
+      "maxCriteria": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "criteria"
+    ]
+  },
+  "extract": "text-json"
+}

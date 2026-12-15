@@ -1,0 +1,59 @@
+{
+  "id": "inbox.card.move",
+  "title": "Move an Inbox card to a board",
+  "description": "Moves a card from your Inbox to a list on a board.",
+  "effect": "action",
+  "tool": "trelloWriteInbox",
+  "call": {
+    "action": "move"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "listId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "boardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "pos": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "enum": [
+              "top",
+              "bottom"
+            ],
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "required": [
+      "cardId",
+      "listId",
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

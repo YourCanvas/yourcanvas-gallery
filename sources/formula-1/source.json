@@ -1,0 +1,20 @@
+{
+  "id": "formula-1",
+  "name": "Formula 1",
+  "about": "The Formula 1 calendar, the championship standings and the latest race's result.",
+  "via": "the Jolpica F1 API",
+  "category": "sport",
+  "site": "https://www.formula1.com",
+  "kind": "open",
+  "operationOrigins": [
+    "https://api.jolpi.ca"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "credit": {
+    "text": "Data from the Jolpica F1 API, CC BY-NC-SA 4.0",
+    "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "pacing": {
+    "minRefetchMs": 3600000
+  }
+}

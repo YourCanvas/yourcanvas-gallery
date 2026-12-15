@@ -1,0 +1,20 @@
+{
+  "comments": [
+    {
+      "id": "12f5cc6f-3875-4bfb-8313-1e15ca266de4",
+      "body": "Verified Safari 18 fallback behavior in staging.",
+      "attachments": [],
+      "createdAt": "2026-12-10T16:40:01.609Z",
+      "updatedAt": "2026-12-10T16:40:01.546Z",
+      "parentId": null,
+      "resolvedAt": null,
+      "quotedText": null,
+      "author": {
+        "id": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+        "name": "robin@harbor.test"
+      },
+      "onBehalfOf": null
+    }
+  ],
+  "hasNextPage": false
+}

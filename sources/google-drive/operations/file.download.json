@@ -1,0 +1,51 @@
+{
+  "id": "file.download",
+  "title": "Download a file",
+  "description": "Downloads the content of a Google Drive file as base64 text. For Google Docs, Sheets and Slides, exportMimeType picks the format to export to, or plain text when left out.",
+  "effect": "read",
+  "tool": "download_file_content",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The file's ID."
+      },
+      "exportMimeType": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "MIME type to export Google Docs, Sheets or Slides to, such as application/pdf or text/csv."
+      },
+      "revisionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Specific revision ID to download. Latest revision when left out."
+      }
+    },
+    "required": ["fileId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "The downloaded file content as returned by Drive, usually base64 encoded."
+      }
+    },
+    "required": ["content"],
+    "additionalProperties": false
+  },
+  "extract": "answer",
+  "map": {
+    "content": [
+      { "path": "structuredContent.content", "type": "text" },
+      { "path": "json.content", "type": "text" },
+      { "path": "text", "type": "text", "default": "" }
+    ]
+  }
+}

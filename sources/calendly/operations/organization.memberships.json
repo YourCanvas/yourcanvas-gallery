@@ -1,0 +1,203 @@
+{
+  "id": "organization.memberships",
+  "title": "Organization members",
+  "description": "Lists members and roles in a Calendly organization.",
+  "effect": "read",
+  "tool": "organizations-list_organization_memberships",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "page_token": {
+        "default": null,
+        "description": "The token to pass to get the next or previous portion of the collection",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "count": {
+        "default": null,
+        "description": "The number of rows to return",
+        "maximum": 100,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "email": {
+        "default": null,
+        "description": "Indicates if the results should be filtered by email address",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "organization": {
+        "default": null,
+        "description": "Indicates if the results should be filtered by organization",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "user": {
+        "default": null,
+        "description": "Indicates if the results should be filtered by user",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "role": {
+        "default": null,
+        "description": "Indicates if the results should be filtered by role",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      }
+    },
+    "type": "object"
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collection": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "uri": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "user": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "uri": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "slug": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "scheduling_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "timezone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "avatar_url": {},
+                "locale": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "created_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "updated_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                }
+              }
+            },
+            "organization": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "next_page": {},
+          "previous_page": {},
+          "next_page_token": {},
+          "previous_page_token": {}
+        }
+      }
+    },
+    "required": [
+      "collection"
+    ]
+  },
+  "extract": "structured"
+}

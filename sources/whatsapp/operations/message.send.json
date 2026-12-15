@@ -1,0 +1,153 @@
+{
+  "id": "message.send",
+  "title": "Send a WhatsApp message",
+  "description": "Sends one text message to one chat, found by its exact name with WhatsApp's search. It waits for your approval first. The engine opens the chat, types the text into WhatsApp's own message box, reads back the chat's name and the text, and only then clicks Send. It then waits for a new message of yours after the last one before the click, and confirms it in the chat with the approved text. A name two chats share is refused. It sends one paragraph of plain text, without line breaks, photos or files. Opening the chat marks it read.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "chat": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[^\\r\\n]+$",
+        "description": "The chat's name exactly as chats.list or search.list gives it."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "description": "The message, one paragraph of plain text without line breaks."
+      }
+    },
+    "required": [
+      "chat",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "messageId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "text": {
+        "type": "string"
+      },
+      "at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "messageId",
+      "text",
+      "at"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/"
+    },
+    {
+      "wait": "#side input[role='textbox']"
+    },
+    {
+      "fill": "#side input[role='textbox']",
+      "value": "{input.chat}"
+    },
+    {
+      "wait": "#pane-side [role='row'] h2"
+    },
+    {
+      "click": "#pane-side [role='row']:not(:has([data-testid^='chatlist-message-'])):has([data-testid='cell-frame-title'] span[title='{input.chat}']) [data-testid='cell-frame-container']"
+    },
+    {
+      "wait": "#main footer [data-testid='conversation-compose-box-input']"
+    },
+    {
+      "fill": "#main footer [data-testid='conversation-compose-box-input']",
+      "value": "{input.text}"
+    },
+    {
+      "extract": {
+        "id": {
+          "page": "#main div:has(> div > [role='row']):not(:has(~ div [role='row'])) [data-testid^='conv-msg-']",
+          "get": "@data-id",
+          "default": "none"
+        }
+      },
+      "as": "last"
+    },
+    {
+      "click": "#main footer:has([data-testid='conversation-compose-box-input'] [data-lexical-text]) button[data-tab='11']:has(svg path[d^='M4.4 19.43'])",
+      "acts": true
+    },
+    {
+      "wait": "#main footer [data-testid='conversation-compose-box-input']:not(:has([data-lexical-text]))"
+    },
+    {
+      "wait": "#main div:has(> div > [role='row']):not(:has(~ div [role='row'])) [data-testid^='conv-msg-']:not([data-id='{last.id}']) [data-testid='msg-meta'] [aria-label]"
+    },
+    {
+      "extract": {
+        "messageId": {
+          "page": "#main div:has(> div > [role='row']):not(:has(~ div [role='row'])) [data-testid^='conv-msg-']:not([data-id='{last.id}'])",
+          "get": "@data-id"
+        },
+        "text": {
+          "page": "#main div:has(> div > [role='row']):not(:has(~ div [role='row'])) [data-testid^='conv-msg-']:not([data-id='{last.id}']) [data-testid~='selectable-text']:not([data-testid='quoted-message'] *)",
+          "default": ""
+        },
+        "at": {
+          "page": "#main div:has(> div > [role='row']):not(:has(~ div [role='row'])) [data-testid^='conv-msg-']:not([data-id='{last.id}']) [data-pre-plain-text]",
+          "get": "@data-pre-plain-text",
+          "after": "[",
+          "before": "]",
+          "type": "date",
+          "default": null
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "#main header [data-testid='conversation-info-header-chat-title']",
+      "input": "chat"
+    },
+    {
+      "selector": "#pane-side [role='row']:not(:has([data-testid^='chatlist-message-'])) [data-testid='cell-frame-title'] span[title='{input.chat}']",
+      "get": "@title",
+      "input": "chat"
+    },
+    {
+      "selector": "#main footer [data-testid='conversation-compose-box-input']",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "chat.messages",
+    "input": {
+      "chat": "{input.chat}"
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "receipt": "messageId"
+      },
+      {
+        "row": "text",
+        "input": "text"
+      }
+    ]
+  },
+  "sendsOut": true
+}

@@ -1,0 +1,45 @@
+{
+  "collection": [
+    {
+      "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666666/invitees/77777777-7777-4777-8777-777777777777",
+      "email": "robin@harbor.test",
+      "first_name": null,
+      "last_name": null,
+      "name": "Alex Mercer",
+      "status": "active",
+      "questions_and_answers": [],
+      "timezone": "Europe/Berlin",
+      "event": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666666",
+      "created_at": "2026-12-10T20:00:08.697033Z",
+      "updated_at": "2026-12-10T20:00:08.697033Z",
+      "tracking": {
+        "utm_campaign": null,
+        "utm_source": null,
+        "utm_medium": null,
+        "utm_content": null,
+        "utm_term": null,
+        "salesforce_uuid": null
+      },
+      "text_reminder_number": null,
+      "rescheduled": false,
+      "old_invitee": null,
+      "new_invitee": null,
+      "cancel_url": "https://calendly.com/cancellations/77777777-7777-4777-8777-777777777777",
+      "reschedule_url": "https://calendly.com/reschedulings/77777777-7777-4777-8777-777777777777",
+      "routing_form_submission": null,
+      "cancellation": null,
+      "payment": null,
+      "no_show": null,
+      "reconfirmation": null,
+      "scheduling_method": "instant_book",
+      "invitee_scheduled_by": "https://api.calendly.com/users/11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "pagination": {
+    "count": 1,
+    "next_page": null,
+    "previous_page": null,
+    "next_page_token": null,
+    "previous_page_token": null
+  }
+}

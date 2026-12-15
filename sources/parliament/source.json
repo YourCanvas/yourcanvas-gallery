@@ -1,0 +1,20 @@
+{
+  "id": "parliament",
+  "name": "Tweede Kamer",
+  "about": "What the Tweede Kamer debates and votes on, and how each party voted.",
+  "via": "Tweede Kamer open data",
+  "category": "government",
+  "site": "https://www.tweedekamer.nl",
+  "kind": "open",
+  "countries": ["NL"],
+  "operationOrigins": [
+    "https://gegevensmagazijn.tweedekamer.nl"
+  ],
+  "credit": {
+    "text": "Open data of the Tweede Kamer der Staten-Generaal",
+    "licence": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pacing": {
+    "minRefetchMs": 900000
+  }
+}

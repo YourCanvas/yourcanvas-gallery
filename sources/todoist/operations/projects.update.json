@@ -1,0 +1,154 @@
+{
+  "id": "projects.update",
+  "title": "Update projects",
+  "description": "Updates existing Todoist projects.",
+  "effect": "action",
+  "tool": "update-projects",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projects": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the project to update.",
+              "maxLength": 16384
+            },
+            "name": {
+              "description": "The new name of the project.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "isFavorite": {
+              "description": "Whether the project is a favorite.",
+              "type": "boolean"
+            },
+            "viewStyle": {
+              "description": "The project view style.",
+              "type": "string",
+              "enum": [
+                "list",
+                "board",
+                "calendar",
+                "table"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the project (Markdown). Pass an empty string to clear it.",
+              "maxLength": 16384
+            },
+            "color": {
+              "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe.",
+              "type": "string",
+              "enum": [
+                "berry_red",
+                "red",
+                "orange",
+                "yellow",
+                "olive_green",
+                "lime_green",
+                "green",
+                "mint_green",
+                "teal",
+                "sky_blue",
+                "light_blue",
+                "blue",
+                "grape",
+                "violet",
+                "lavender",
+                "magenta",
+                "salmon",
+                "charcoal",
+                "grey",
+                "taupe"
+              ]
+            },
+            "icon": {
+              "description": "The project icon, or \"remove\" to restore the default # icon.",
+              "type": "string",
+              "enum": [
+                "briefcase",
+                "folder",
+                "diagram",
+                "headset",
+                "microphone",
+                "flag",
+                "bullseye",
+                "house",
+                "heart",
+                "airplane",
+                "gift",
+                "pin",
+                "school_cap",
+                "lightbulb",
+                "star",
+                "command_prompt",
+                "laptop",
+                "envelope",
+                "calendar",
+                "person",
+                "sofa",
+                "cup_and_heat_waves",
+                "paintpalette",
+                "broom",
+                "sun_max",
+                "moon",
+                "beach_umbrella",
+                "pizza",
+                "checkmark_line_3",
+                "basketball",
+                "face_smiling",
+                "dog",
+                "dollarsign",
+                "smartphone",
+                "person_2",
+                "chart_line_uptrend_xyaxis_in_square",
+                "laboratory_flask",
+                "telescope",
+                "book",
+                "document",
+                "sparkles",
+                "video",
+                "paintbrush",
+                "puzzlepiece_extension",
+                "clock",
+                "pills",
+                "birthday_cake",
+                "stethoscope",
+                "apple",
+                "remove"
+              ]
+            },
+            "folderId": {
+              "description": "The ID of a folder to move a workspace project into, or \"remove\" for the top level of its workspace.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "description": "The projects to update (up to 25 per call)."
+      }
+    },
+    "required": [
+      "projects"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

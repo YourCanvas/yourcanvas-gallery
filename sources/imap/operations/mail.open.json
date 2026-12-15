@@ -1,0 +1,36 @@
+{
+  "id": "mail.open",
+  "title": "Open a mail",
+  "description": "Opens one mail without marking it read, and gives its sender, subject, time sent and plain text.",
+  "effect": "read",
+  "command": "mail.open",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400,
+        "description": "The id of a message from a mail list."
+      }
+    },
+    "required": ["id"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "from": { "type": "string" },
+      "fromAddress": { "type": "string", "minLength": 1 },
+      "subject": { "type": "string" },
+      "sentAt": { "type": "string", "format": "date-time", "minLength": 1 },
+      "text": { "type": "string" }
+    },
+    "required": ["id", "from", "fromAddress", "subject", "sentAt", "text"],
+    "additionalProperties": false
+  },
+  "test": {
+    "input": { "id": { "$from": "inbox.list", "path": "items.0.id" } }
+  }
+}

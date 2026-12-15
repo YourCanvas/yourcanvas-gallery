@@ -1,0 +1,111 @@
+{
+  "id": "me",
+  "title": "Your Todoist account",
+  "description": "Your Todoist user profile, time zone and daily and weekly task goals.",
+  "effect": "read",
+  "tool": "user-info",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "userId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fullName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "timezone": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "currentLocalTime": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "startDay": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "startDayName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "weekStartDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "weekEndDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "currentWeekNumber": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "completedToday": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "dailyGoal": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "weeklyGoal": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "plan": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

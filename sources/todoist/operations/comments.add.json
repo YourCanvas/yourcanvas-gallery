@@ -1,0 +1,62 @@
+{
+  "id": "comments.add",
+  "title": "Add comments",
+  "description": "Adds one or more comments to tasks or projects.",
+  "effect": "action",
+  "tool": "add-comments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "comments": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "description": "The ID of the task to comment on.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "projectId": {
+              "description": "The ID of the project to comment on. Project ID should be an ID string, or the text \"inbox\", for inbox tasks.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The content of the comment.",
+              "maxLength": 16384
+            },
+            "notifyUsers": {
+              "description": "Who to notify about this comment — a user ID, email, full name, or \"me\" for each person. Set this whenever the comment mentions someone; the text of an @mention notifies nobody on its own. Omit to notify whoever the Todoist apps would (the task's assignee, assigner and creator on a first comment, or the previous comment's participants on a reply). Pass [\"none\"] to notify nobody.",
+              "minItems": 1,
+              "maxItems": 25,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              }
+            }
+          },
+          "required": [
+            "content"
+          ]
+        },
+        "description": "The array of comments to add (up to 25 per call)."
+      }
+    },
+    "required": [
+      "comments"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

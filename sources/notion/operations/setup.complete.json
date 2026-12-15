@@ -1,0 +1,28 @@
+{
+  "id": "setup.complete",
+  "title": "Complete Notion setup",
+  "description": "Records completion of the guided Notion connection setup.",
+  "effect": "action",
+  "tool": "notion-complete-mcp-setup",
+  "input": {
+    "type": "object",
+    "properties": {
+      "completed_setup": {
+        "type": "string",
+        "enum": [
+          "skills",
+          "setup_prompt"
+        ],
+        "description": "Setup type you have just completed."
+      }
+    },
+    "required": [
+      "completed_setup"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

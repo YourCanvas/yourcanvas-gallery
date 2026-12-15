@@ -1,0 +1,26 @@
+{
+  "labels": [
+    {
+      "id": "6c8afef2-94d3-4b62-9e5f-dd62fe6b032c",
+      "name": "Improvement",
+      "color": "#4EA7FC",
+      "description": null,
+      "archivedAt": null
+    },
+    {
+      "id": "669ce544-2567-444c-a77d-ab21a49c17ef",
+      "name": "Bug",
+      "color": "#EB5757",
+      "description": null,
+      "archivedAt": null
+    },
+    {
+      "id": "47ba6df8-754a-49cc-8fc5-68d478bd8b33",
+      "name": "Feature",
+      "color": "#BB87FC",
+      "description": null,
+      "archivedAt": null
+    }
+  ],
+  "hasNextPage": false
+}

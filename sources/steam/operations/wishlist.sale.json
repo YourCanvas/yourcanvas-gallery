@@ -1,0 +1,134 @@
+{
+  "effect": "read",
+  "id": "wishlist.sale",
+  "title": "A wishlist's games on sale",
+  "description": "The games on one person's public Steam wishlist that are on sale now, in the person's own order, at most 100. Each has its number, name, price now and before as the store writes them in that country's currency (\"14,99€\"), and its discount in percent. From Steam's public wishlist service (IWishlistService/GetWishlistSortedFiltered), without a key. The wishlist must be public, and is found by the person's 17-digit SteamID (Steam shows it under Account details), not their profile's name. Steam gives no picture or store address here.",
+  "sends": "The SteamID and the country go to Steam (api.steampowered.com), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "steamid": {
+        "type": "string",
+        "description": "The person's SteamID64, 17 digits, such as 76561198000000000.",
+        "pattern": "^7656119[0-9]{10}$"
+      },
+      "country": {
+        "type": "string",
+        "description": "The country whose store and prices to read, in two capital letters (ISO 3166-1), such as NL, DE or US.",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "At most this many games."
+      }
+    },
+    "required": [
+      "steamid",
+      "country"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "description": "The game's number on Steam, as app.details takes it.",
+              "pattern": "^[0-9]{1,10}$"
+            },
+            "name": {
+              "type": "string",
+              "description": "The game's name."
+            },
+            "price": {
+              "type": "string",
+              "description": "The price now, as the store writes it in the country's currency: \"14,99€\"."
+            },
+            "before": {
+              "type": "string",
+              "description": "The price before the discount, as the store writes it."
+            },
+            "discount": {
+              "type": "number",
+              "description": "The discount in percent: 75."
+            }
+          },
+          "required": [
+            "app",
+            "name",
+            "price",
+            "before",
+            "discount"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "https://api.steampowered.com/IWishlistService/GetWishlistSortedFiltered/v1/",
+      "query": {
+        "input_json": "{\"steamid\":\"{input.steamid}\",\"context\":{\"language\":\"english\",\"country_code\":\"{input.country}\"},\"data_request\":{\"include_basic_info\":true,\"include_all_purchase_options\":true},\"filters\":{\"min_discount_percent\":1},\"page_size\":100}"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "path": "response.items",
+          "each": {
+            "app": {
+              "path": "appid",
+              "type": "text"
+            },
+            "name": {
+              "path": "store_item.name",
+              "type": "text"
+            },
+            "price": {
+              "path": "store_item.best_purchase_option.formatted_final_price",
+              "type": "text"
+            },
+            "before": [
+              {
+                "path": "store_item.best_purchase_option.formatted_original_price",
+                "type": "text"
+              },
+              {
+                "path": "store_item.best_purchase_option.formatted_final_price",
+                "type": "text"
+              }
+            ],
+            "discount": {
+              "path": "store_item.best_purchase_option.discount_pct",
+              "type": "number",
+              "default": 0
+            }
+          }
+        }
+      },
+      "as": "wishlist"
+    }
+  ],
+  "returns": "wishlist",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "steamid": "76561198006409530",
+      "country": "NL",
+      "limit": 5
+    }
+  }
+}

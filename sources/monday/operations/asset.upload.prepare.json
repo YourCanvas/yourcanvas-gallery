@@ -1,0 +1,44 @@
+{
+  "id": "asset.upload.prepare",
+  "title": "Prepare a file upload",
+  "description": "Requests a presigned upload address to upload a file to monday.com.",
+  "effect": "action",
+  "tool": "get_asset_upload_url",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileName": {
+        "description": "The name of the file to upload, including extension (e.g. \"report.pdf\")",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "contentType": {
+        "description": "The MIME type of the file (e.g. \"application/pdf\", \"image/png\", \"text/plain\"). Optional when the file extension is a known type. it is then derived from the extension.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "fileSize": {
+        "description": "Exact size in bytes of the local file you will PUT, e.g. from wc -c < file. If you can't read it, you can't upload - don't call this tool. Maximum 500MB (524288000 bytes)",
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d+$",
+            "maxLength": 16384
+          },
+          {
+            "type": "number"
+          }
+        ]
+      }
+    },
+    "required": [
+      "fileName",
+      "fileSize"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

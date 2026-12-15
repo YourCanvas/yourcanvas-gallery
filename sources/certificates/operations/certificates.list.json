@@ -1,0 +1,110 @@
+{
+  "id": "certificates.list",
+  "title": "A domain's certificates",
+  "description": "The certificates for a domain (HTTPS, from the public Certificate Transparency logs) that have not expired yet, in the order they were found. Each says when it starts and ends, and who issued it. A site that renews in time has a new one well before the last ends. From SSLMate's Cert Spotter.",
+  "effect": "read",
+  "sends": "The domain you give goes to SSLMate's Cert Spotter (api.certspotter.com), with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 253,
+        "pattern": "^(?=[a-z0-9.-]{3,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$",
+        "description": "The domain, in small letters without www, such as example.com."
+      }
+    },
+    "required": [
+      "domain"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Cert Spotter's id of the certificate."
+            },
+            "notBefore": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When it starts."
+            },
+            "notAfter": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When it ends."
+            },
+            "issuer": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Who issued it, such as Let's Encrypt; null when the log does not say."
+            }
+          },
+          "required": [
+            "id",
+            "notBefore",
+            "notAfter",
+            "issuer"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/v1/issuances",
+      "query": {
+        "domain": "{input.domain}",
+        "expand": "issuer"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "each": {
+            "id": {
+              "path": "id",
+              "type": "text"
+            },
+            "notBefore": {
+              "path": "not_before",
+              "type": "date"
+            },
+            "notAfter": {
+              "path": "not_after",
+              "type": "date"
+            },
+            "issuer": {
+              "path": "issuer.friendly_name",
+              "type": "text",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "certificates"
+    }
+  ],
+  "returns": "certificates",
+  "test": {
+    "input": {
+      "domain": "wikipedia.org"
+    }
+  }
+}

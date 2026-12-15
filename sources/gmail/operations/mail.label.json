@@ -1,0 +1,176 @@
+{
+  "id": "mail.label",
+  "title": "Label a mail",
+  "description": "Puts one of your existing labels on one conversation, or takes it off (when on is false). It makes no new label. It waits for your approval first. Via browser the engine finds the mail with Gmail's search and checks its subject and sender on the page before it clicks, and a mail whose subject holds a double quote is not found.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{6,32}$",
+        "description": "The conversation's id, as inbox.list or search.list gives it."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The conversation's subject, exactly as inbox.list or search.list gives it."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "The sender's address, exactly as inbox.list or search.list gives it (fromAddress)."
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 225,
+        "description": "The label's name exactly as Gmail shows it in its Labels menu. A nested label comes with its parent, as Parent/Child."
+      },
+      "on": {
+        "type": "boolean",
+        "description": "true puts the label on, false takes it off."
+      }
+    },
+    "required": [
+      "id",
+      "subject",
+      "fromAddress",
+      "label",
+      "on"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "notice": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "labels": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id",
+      "notice",
+      "labels"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#search/in%3Aanywhere%20from%3A{input.fromAddress}%20subject%3A%22{input.subject}%22"
+    },
+    {
+      "wait": "div[role='main'] tr.zA:has(span[data-legacy-thread-id='{input.id}'])"
+    },
+    {
+      "click": "div[role='main'] tr.zA:has(span[data-legacy-thread-id='{input.id}']) td.oZ-x3 div[role='checkbox']"
+    },
+    {
+      "click": "div[role='main'] div[gh='mtb'] div.mw[role='button']"
+    },
+    {
+      "wait": "div[role='menu'] div[role='menuitemcheckbox'][title='{input.label}']"
+    },
+    {
+      "click": "div[role='menu'] div[role='menuitemcheckbox'][title='{input.label}']:not([aria-checked='{input.on}'])",
+      "acts": true
+    },
+    {
+      "wait": "div.vh #link_undo"
+    },
+    {
+      "extract": {
+        "id": {
+          "page": "div[role='main'] tr.zA:has(span[data-legacy-thread-id='{input.id}']) span.bog [data-legacy-thread-id]",
+          "get": "@data-legacy-thread-id"
+        },
+        "notice": {
+          "page": "div.vh span.bAq",
+          "default": ""
+        },
+        "labels": {
+          "css": "div[role='main'] tr.zA:has(span[data-legacy-thread-id='{input.id}']) div.at[title]",
+          "each": {
+            "name": {
+              "get": "@title"
+            }
+          }
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "div[role='main'] tr.zA.x7:has(span[data-legacy-thread-id='{input.id}']):has(span[email='{input.fromAddress}']) span.bog",
+      "input": "subject"
+    },
+    {
+      "selector": "div[role='main'] tr.zA.x7 span.bog",
+      "input": "subject"
+    },
+    {
+      "selector": "div[role='menu'] div[role='menuitemcheckbox'][title='{input.label}']",
+      "input": "label"
+    }
+  ],
+  "confirm": {
+    "operation": "search.list",
+    "input": {
+      "query": "in:anywhere from:{input.fromAddress} subject:\"{input.subject}\"",
+      "limit": 100
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "receipt": "id"
+      },
+      {
+        "row": "labels",
+        "receipt": "labels"
+      }
+    ]
+  },
+  "mcp": {
+    "before": {
+      "tool": "list_labels",
+      "extract": "structured",
+      "map": { "label": { "path": "labels", "find": { "name": "{input.label}" }, "get": "labelId" } }
+    },
+    "tool": { "$if": "{input.on}", "then": "label_thread", "else": "unlabel_thread" },
+    "args": { "threadId": "{input.id}", "labelIds": ["{before.label}"] },
+    "extract": "answer",
+    "map": { "id": { "default": null }, "notice": { "default": null }, "labels": { "default": null } }
+  }
+}

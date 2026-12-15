@@ -1,0 +1,245 @@
+{
+  "id": "chat.messages",
+  "title": "Read a chat",
+  "description": "Opens one chat, found by its exact name with WhatsApp's search, and gives the messages WhatsApp shows on opening it, the oldest first. For each it gives who sent it, the text, when, whether you sent it, and whether it is a photo, video, GIF or sticker, with its photos, a video's or a GIF's still and length, and a GIF's short clip, as the chat already shows them. Nothing is downloaded. Opening a chat marks its messages read and tells the sender, as opening it on your phone does. Of two chats with the same name it opens the first WhatsApp lists.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "chat": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[^\\r\\n]+$",
+        "description": "The chat's name exactly as chats.list or search.list gives it."
+      }
+    },
+    "required": [
+      "chat"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "messages": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sender": {
+              "type": "string",
+              "description": "Who sent it as WhatsApp names them (a contact's name, else their number); empty when WhatsApp shows no name."
+            },
+            "text": {
+              "type": "string",
+              "description": "The message's text, emoji included; a photo's or video's caption; empty for media without one."
+            },
+            "at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When it was sent; null for media without text, whose bubble shows the time of day only."
+            },
+            "fromMe": {
+              "type": "boolean"
+            },
+            "media": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "image",
+                "video",
+                "gif",
+                "sticker",
+                null
+              ],
+              "description": "What media it carries: image, video, gif or sticker; null for text, and for media WhatsApp shows otherwise (a voice message, a document)."
+            },
+            "photos": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "picture": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "picture"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Its photos as the chat shows them, an album's too; empty for none."
+            },
+            "picture": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A video's or a GIF's still as the chat shows it, a blurred preview until it is downloaded; null for none."
+            },
+            "clip": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A GIF's clip, which WhatsApp holds as a short video; null for none."
+            },
+            "duration": {
+              "type": "string",
+              "description": "A video's length as WhatsApp shows it (1:04); empty for none."
+            }
+          },
+          "required": [
+            "id",
+            "sender",
+            "text",
+            "at",
+            "fromMe",
+            "media",
+            "photos",
+            "picture",
+            "clip",
+            "duration"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "messages"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/"
+    },
+    {
+      "wait": "#side input[role='textbox']"
+    },
+    {
+      "fill": "#side input[role='textbox']",
+      "value": "{input.chat}"
+    },
+    {
+      "wait": "#pane-side [role='row'] h2"
+    },
+    {
+      "click": "#pane-side [role='row']:not(:has([data-testid^='chatlist-message-'])):has([data-testid='cell-frame-title'] span[title='{input.chat}']) [data-testid='cell-frame-container']"
+    },
+    {
+      "wait": "#main [data-testid='conversation-info-header-chat-title']"
+    },
+    {
+      "extract": {
+        "messages": {
+          "css": "#main [data-testid^='conv-msg-']:has([data-testid='msg-container'])",
+          "each": {
+            "id": {
+              "get": "@data-id"
+            },
+            "sender": [
+              {
+                "css": "[data-pre-plain-text]:not([data-testid='quoted-message'] *)",
+                "get": "@data-pre-plain-text",
+                "after": "] ",
+                "before": ": "
+              },
+              {
+                "css": "[data-testid='author']:not([data-testid='quoted-message'] *)",
+                "default": ""
+              }
+            ],
+            "text": {
+              "css": "[data-testid~='selectable-text']:not([data-testid='quoted-message'] *)",
+              "default": ""
+            },
+            "at": {
+              "css": "[data-pre-plain-text]:not([data-testid='quoted-message'] *)",
+              "get": "@data-pre-plain-text",
+              "after": "[",
+              "before": "]",
+              "type": "date",
+              "default": null
+            },
+            "fromMe": {
+              "css": "[data-testid='msg-meta'] [aria-label]",
+              "get": "exists"
+            },
+            "media": [
+              {
+                "css": "[data-testid='image-thumb-gif']:not([data-testid='quoted-message'] *)",
+                "get": "@data-testid",
+                "after": "thumb-"
+              },
+              {
+                "css": "[data-testid='image-thumb']",
+                "get": "@data-testid",
+                "before": "-thumb"
+              },
+              {
+                "css": "[data-testid='video-content']",
+                "get": "@data-testid",
+                "before": "-content"
+              },
+              {
+                "css": "[data-testid='sticker-container']",
+                "get": "@data-testid",
+                "before": "-container",
+                "default": null
+              }
+            ],
+            "photos": {
+              "css": "[data-testid='media-url-provider'] img[src]:not([data-testid='quoted-message'] *)",
+              "each": {
+                "picture": {
+                  "get": "@src",
+                  "type": "picture",
+                  "default": null
+                }
+              }
+            },
+            "picture": {
+              "css": "[data-testid='video-content'] [style*='background-image']:not([data-testid='quoted-message'] *), [data-testid='chat_thread_gif_thumb_image']:not([data-testid='quoted-message'] *)",
+              "type": "picture",
+              "default": null
+            },
+            "clip": {
+              "css": "[data-testid='image-thumb-gif'] video:not([data-testid='quoted-message'] *)",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "duration": {
+              "css": "[data-testid='video-content'] > span > span:not([data-testid='quoted-message'] *)",
+              "default": ""
+            }
+          }
+        }
+      },
+      "as": "chat"
+    }
+  ],
+  "returns": "chat",
+  "test": {
+    "input": {
+      "chat": {
+        "$from": "chats.list",
+        "path": "items.0.name"
+      }
+    }
+  }
+}

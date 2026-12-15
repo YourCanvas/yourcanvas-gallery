@@ -1,0 +1,135 @@
+{
+  "id": "projects",
+  "title": "Your projects",
+  "description": "Lists or searches the Todoist projects you belong to.",
+  "effect": "read",
+  "tool": "find-projects",
+  "input": {
+    "type": "object",
+    "properties": {
+      "searchText": {
+        "description": "Search for a project by name (partial and case insensitive match). Supports wildcards (e.g. \"work*\" for prefix match). Use \"\\*\" for a literal asterisk.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 30,
+        "description": "The maximum number of projects to return.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "cursor": {
+        "description": "The cursor to get the next page of projects (cursor is obtained from the previous call to this tool, with the same parameters).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "archivedStatus": {
+        "description": "Which projects to return by archive status: 'active' (default, non-archived only), 'archived' (archived only), or 'all' (both active and archived). Each project includes an isArchived field.",
+        "type": "string",
+        "enum": [
+          "active",
+          "archived",
+          "all"
+        ]
+      },
+      "folderId": {
+        "description": "Only projects in the workspace folder with this ID.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "includeUnjoined": {
+        "description": "Also list workspace projects the user can join but hasn't, in unjoinedProjects (first page only). They can't be read until the user joins them.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "isFavorite": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "isShared": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "inboxProject": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "viewStyle": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "childOrder": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "isArchived": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "projects"
+    ]
+  },
+  "extract": "structured"
+}

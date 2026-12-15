@@ -1,0 +1,197 @@
+{
+  "id": "quakes.list",
+  "title": "Earthquakes near a place",
+  "description": "The newest earthquakes within a distance of a place anywhere in the world, newest first, with when, where, how strong and how deep. Small quakes are included where the networks there record them, such as in Groningen. From the EMSC (European-Mediterranean Seismological Centre), which gathers the world's networks.",
+  "effect": "read",
+  "sends": "Your place's coordinates, cut to two decimals (about a kilometre), and the distance go to the EMSC's SeismicPortal (www.seismicportal.eu), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "lat": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90,
+        "description": "Latitude of the place in degrees, north positive."
+      },
+      "lon": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180,
+        "description": "Longitude of the place in degrees, east positive."
+      },
+      "radius": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 30,
+        "description": "How far from the place, in degrees of arc. One degree is about 111 km, so 2 is about 220 km, enough for a country the size of the Netherlands."
+      },
+      "minMagnitude": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "description": "Only quakes at least this strong. All of them unless given."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "description": "At most this many. Twenty unless given."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "lat",
+      "lon",
+      "radius"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "quakes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "The EMSC's id of the quake."
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When it happened."
+            },
+            "magnitude": {
+              "type": "number",
+              "description": "Its magnitude."
+            },
+            "magnitudeType": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Which magnitude, such as ml (local)."
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The region's name, in capitals, such as NETHERLANDS."
+            },
+            "latitude": {
+              "type": "number",
+              "description": "Latitude in degrees, north positive."
+            },
+            "longitude": {
+              "type": "number",
+              "description": "Longitude in degrees, east positive."
+            },
+            "depth": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Depth in kilometres."
+            }
+          },
+          "required": [
+            "id",
+            "at",
+            "magnitude",
+            "magnitudeType",
+            "region",
+            "latitude",
+            "longitude",
+            "depth"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "quakes"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/fdsnws/event/1/query",
+      "query": {
+        "format": "json",
+        "lat": {
+          "value": "{input.lat}",
+          "decimals": 2
+        },
+        "lon": {
+          "value": "{input.lon}",
+          "decimals": 2
+        },
+        "maxradius": {
+          "value": "{input.radius}",
+          "decimals": 1
+        },
+        "orderby": "time",
+        "limit": "20",
+        "minmag": "{input.minMagnitude}"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "quakes": {
+          "path": "features",
+          "each": {
+            "id": {
+              "path": "properties.unid",
+              "type": "text"
+            },
+            "at": {
+              "path": "properties.time",
+              "type": "date"
+            },
+            "magnitude": {
+              "path": "properties.mag",
+              "type": "number"
+            },
+            "magnitudeType": {
+              "path": "properties.magtype",
+              "type": "text",
+              "default": null
+            },
+            "region": {
+              "path": "properties.flynn_region",
+              "type": "text",
+              "default": null
+            },
+            "latitude": {
+              "path": "properties.lat",
+              "type": "number"
+            },
+            "longitude": {
+              "path": "properties.lon",
+              "type": "number"
+            },
+            "depth": {
+              "path": "properties.depth",
+              "type": "number",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "quakes"
+    }
+  ],
+  "returns": "quakes",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "lat": 52.37,
+      "lon": 4.9,
+      "radius": 2,
+      "limit": 5
+    }
+  }
+}

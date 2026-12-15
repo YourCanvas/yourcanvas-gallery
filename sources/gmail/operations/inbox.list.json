@@ -1,0 +1,100 @@
+{
+  "id": "inbox.list",
+  "title": "List inbox",
+  "description": "Your inbox, newest first (Via browser only its first tab, when you use tabs), page by page up to the number you ask for, or Gmail's first page of 50 when you ask for none. For each it gives the sender, subject, the start of the text, time received, whether it is unread, how many messages the conversation has, whether its latest message is from you, and the sender's picture where Gmail's pages show one.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {"type": "integer", "minimum": 1, "maximum": 500, "default": 50, "description": "At most this many conversations, read page by page from the top. Gmail's first page of 50 when left out."}
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "from": { "type": "string" },
+            "fromAddress": { "type": "string" },
+            "subject": { "type": "string" },
+            "snippet": { "type": "string" },
+            "receivedAt": { "type": "string", "format": "date-time", "minLength": 1 },
+            "unread": { "type": "boolean" },
+            "messages": { "type": "integer", "minimum": 1, "description": "How many messages the conversation has: 1 when Gmail shows no count." },
+            "lastFromMe": { "type": "boolean", "description": "Whether the conversation's latest message is from you." },
+            "picture": { "type": ["string", "null"], "description": "The sender's picture, as a picture's id the app shows; null where Gmail shows none." }
+          },
+          "required": ["id", "from", "fromAddress", "subject", "snippet", "receivedAt", "unread", "messages", "lastFromMe", "picture"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "steps": [
+    { "goto": "/mail/u/0/" },
+    { "wait": "div[role='main'] tr.zA, div[role='main'] td.TC" },
+    {
+      "extract": {
+        "items": {
+          "css": "div[role='main'] tr.zA",
+          "each": {
+            "id": { "css": "[data-legacy-thread-id]", "get": "@data-legacy-thread-id" },
+            "from": { "css": "span.zF, span.yP", "get": "@name", "default": "" },
+            "fromAddress": { "css": "span.zF, span.yP", "get": "@email", "default": "" },
+            "subject": { "css": "span.bog", "default": "" },
+            "snippet": { "css": "span.y2", "after": "-", "default": "" },
+            "receivedAt": { "css": "td.xW span[title]", "get": "@title", "type": "date" },
+            "unread": { "self": ".zE", "get": "exists" },
+            "messages": { "css": "span.bx0", "type": "number", "default": 1 },
+            "lastFromMe": { "css": "div.yW [email]:not(:has(~ [email])):is([name='me'], [name='ik'], [name='ich'], [name='moi'], [name='yo'], [name='io'], [name='eu'])", "get": "exists" },
+            "picture": { "css": "td.yX img[src^='https://lh3.googleusercontent.com/']", "get": "@src", "type": "picture", "default": null }
+          }
+        }
+      },
+      "as": "inbox"
+    }
+  ],
+  "returns": "inbox",
+  "limit": "{input.limit}",
+  "more": { "next": "div[role='main'] div[role='button']:has(> img.amJ):not([aria-disabled='true'])", "key": "id" },
+  "empty": { "selector": "div[role='main'] td.TC" },
+  "mcp": {
+    "tool": "search_threads",
+    "args": { "query": "in:inbox", "pageSize": 50, "view": "THREAD_VIEW_SUMMARY" },
+    "extract": "structured",
+    "more": { "from": "nextPageToken", "arg": "pageToken" },
+    "partial": "omittedContent",
+    "map": {
+      "items": {
+        "path": "threads",
+        "default": [],
+        "each": {
+          "id": { "path": "id" },
+          "from": [
+            {
+              "path": "messages.-1.addressDisplayNames",
+              "find": { "emailAddress": "messages.-1.sender" },
+              "get": "displayName"
+            },
+            { "path": "messages.-1.sender", "default": "" }
+          ],
+          "fromAddress": { "path": "messages.-1.sender", "default": "" },
+          "subject": { "path": "messages.-1.subject", "default": "" },
+          "snippet": { "path": "messages.-1.snippet", "default": "" },
+          "receivedAt": { "path": "messages.-1.date", "type": "date" },
+          "unread": { "path": "messages.-1.labelIds", "has": "UNREAD", "default": false },
+          "messages": { "path": "messageCount", "type": "number", "default": 1 },
+          "lastFromMe": { "path": "messages.-1.labelIds", "has": "SENT", "default": false },
+          "picture": { "default": null }
+        }
+      }
+    }
+  }
+}

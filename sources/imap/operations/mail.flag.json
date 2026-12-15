@@ -1,0 +1,51 @@
+{
+  "id": "mail.flag",
+  "title": "Flag a mail",
+  "description": "Marks one mail as starred or unstarred, or read or unread, after checking its sender and subject on the server. It waits for your approval first.",
+  "effect": "action",
+  "command": "mail.flag",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400,
+        "description": "The message's id."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "The message's subject."
+      },
+      "fromAddress": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "The sender's address."
+      },
+      "flag": {
+        "enum": ["flagged", "seen"],
+        "description": "Which flag to change, flagged for starred or seen for read."
+      },
+      "value": {
+        "type": "boolean",
+        "description": "True to set the flag, false to clear it."
+      }
+    },
+    "required": ["id", "subject", "fromAddress", "flag", "value"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string" },
+      "flag": { "type": "string" },
+      "value": { "type": "boolean" },
+      "notice": { "type": ["string", "null"] }
+    },
+    "required": ["id", "flag", "value", "notice"],
+    "additionalProperties": false
+  }
+}

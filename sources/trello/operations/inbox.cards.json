@@ -1,0 +1,53 @@
+{
+  "id": "inbox.cards",
+  "title": "Your Inbox cards",
+  "description": "The cards in your Trello Inbox.",
+  "effect": "read",
+  "tool": "trelloReadInbox",
+  "call": {
+    "action": "list_cards"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      },
+      "filter": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string",
+        "description": "open (when left out), archived or all."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "cards": {
+        "type": "array",
+        "items": {}
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "nextCursor": {}
+    },
+    "required": [
+      "cards"
+    ]
+  },
+  "extract": "text-json"
+}

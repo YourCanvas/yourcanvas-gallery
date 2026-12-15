@@ -1,0 +1,15 @@
+{
+  "about": "Zie wat er moet in Google Tasks, en voeg taken toe, wijzig ze of vink ze af.",
+  "note": "Werkt met je eigen Google-app, één keer ingesteld.",
+  "operations": {
+    "lists.list": { "title": "Je takenlijsten bekijken" },
+    "task.complete": { "title": "Een taak afvinken" },
+    "task.create": { "title": "Een taak toevoegen" },
+    "task.delete": { "title": "Een taak verwijderen" },
+    "task.get": { "title": "Een taak openen" },
+    "task.uncomplete": { "title": "Een taak weer openen" },
+    "task.undelete": { "title": "Een taak terugzetten" },
+    "task.update": { "title": "Een taak wijzigen" },
+    "tasks.list": { "title": "Je taken bekijken" }
+  }
+}

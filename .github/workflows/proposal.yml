@@ -1,0 +1,42 @@
+name: proposal
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  check:
+    if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: The base branch, its tools and its gallery
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: gallery
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: gallery/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: pnpm install, without the packages' scripts
+        working-directory: gallery
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: The proposal, as data
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --quiet "https://github.com/$GITHUB_REPOSITORY" "$GALLERY_PROPOSAL"
+          pnpm check
+        working-directory: gallery
+        env:
+          GALLERY_PROPOSAL: ${{ github.event.pull_request.head.sha }}
+          GALLERY_MAKER: ${{ github.event.pull_request.user.login }}
+          TOKEN: ${{ github.token }}

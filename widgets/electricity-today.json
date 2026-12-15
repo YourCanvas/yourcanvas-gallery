@@ -1,0 +1,478 @@
+{
+  "format": 11,
+  "id": "electricity-today",
+  "version": 2,
+  "group": "money",
+  "wall": "valley-cloud",
+  "name": "Electricity price today",
+  "line": "What electricity costs this hour on the day-ahead market where you live, and today's 24 hours as bars with the cheapest one marked, every hour.",
+  "taskName": "Electricity today",
+  "when": {
+    "rrule": "FREQ=HOURLY;BYMINUTE=1"
+  },
+  "settings": {
+    "area": {
+      "kind": "choice",
+      "label": "Your area at Nord Pool",
+      "pick": "Pick your area",
+      "options": [
+        {
+          "value": "AT",
+          "label": "Austria"
+        },
+        {
+          "value": "BE",
+          "label": "Belgium"
+        },
+        {
+          "value": "BG",
+          "label": "Bulgaria"
+        },
+        {
+          "value": "DK1",
+          "label": "Denmark, west (DK1)"
+        },
+        {
+          "value": "DK2",
+          "label": "Denmark, east (DK2)"
+        },
+        {
+          "value": "EE",
+          "label": "Estonia"
+        },
+        {
+          "value": "FI",
+          "label": "Finland"
+        },
+        {
+          "value": "FR",
+          "label": "France"
+        },
+        {
+          "value": "GER",
+          "label": "Germany and Luxembourg"
+        },
+        {
+          "value": "LV",
+          "label": "Latvia"
+        },
+        {
+          "value": "LT",
+          "label": "Lithuania"
+        },
+        {
+          "value": "NL",
+          "label": "Netherlands"
+        },
+        {
+          "value": "NO1",
+          "label": "Norway, east (NO1)"
+        },
+        {
+          "value": "NO2",
+          "label": "Norway, southwest (NO2)"
+        },
+        {
+          "value": "NO3",
+          "label": "Norway, central (NO3)"
+        },
+        {
+          "value": "NO4",
+          "label": "Norway, north (NO4)"
+        },
+        {
+          "value": "NO5",
+          "label": "Norway, west (NO5)"
+        },
+        {
+          "value": "PL",
+          "label": "Poland"
+        },
+        {
+          "value": "TEL",
+          "label": "Romania"
+        },
+        {
+          "value": "SE1",
+          "label": "Sweden, north (SE1)"
+        },
+        {
+          "value": "SE2",
+          "label": "Sweden, north central (SE2)"
+        },
+        {
+          "value": "SE3",
+          "label": "Sweden, south central (SE3)"
+        },
+        {
+          "value": "SE4",
+          "label": "Sweden, south (SE4)"
+        }
+      ],
+      "sample": "NL"
+    }
+  },
+  "steps": [
+    {
+      "id": "prices",
+      "source": "electricity-prices",
+      "operation": "today.prices",
+      "input": {
+        "area": {
+          "$setting": "area"
+        }
+      }
+    },
+    {
+      "id": "now",
+      "list": {
+        "from": [
+          {
+            "$from": "prices",
+            "items": "hours"
+          }
+        ],
+        "where": [
+          {
+            "field": "start",
+            "before": "now"
+          },
+          {
+            "field": "end",
+            "after": "now"
+          }
+        ],
+        "limit": 1
+      }
+    }
+  ],
+  "tile": {
+    "label": "Electricity",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "wrap": true,
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "now",
+                "path": "items",
+                "first": "price",
+                "as": "amount",
+                "currency": "EUR"
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "per kWh now",
+              "lines": 1
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "prices",
+            "path": "hours"
+          },
+          "value": {
+            "$item": "price",
+            "as": "amount",
+            "currency": "EUR"
+          },
+          "label": {
+            "$item": "start",
+            "as": "time"
+          },
+          "labels": true,
+          "highlight": "min",
+          "grow": true,
+          "slot": "Today's hours"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "bars",
+            "items": {
+              "$from": "prices",
+              "path": "hours"
+            },
+            "value": {
+              "$item": "price",
+              "as": "amount",
+              "currency": "EUR"
+            },
+            "label": {
+              "$item": "start",
+              "as": "time"
+            },
+            "labels": true,
+            "highlight": "min"
+          },
+          {
+            "type": "table",
+            "items": {
+              "$from": "prices",
+              "path": "hours"
+            },
+            "divide": true,
+            "empty": "No prices yet",
+            "columns": [
+              {
+                "header": "Hour",
+                "value": {
+                  "$item": "start",
+                  "as": "time"
+                }
+              },
+              {
+                "header": "Price per kWh",
+                "value": {
+                  "$item": "price",
+                  "as": "amount",
+                  "currency": "EUR"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "prices": {
+      "hours": [
+        {
+          "start": "2026-12-07T03:00:00.000Z",
+          "end": "2026-12-07T04:00:00.000Z",
+          "price": 0.2197
+        },
+        {
+          "start": "2026-12-07T04:00:00.000Z",
+          "end": "2026-12-07T05:00:00.000Z",
+          "price": 0.2251
+        },
+        {
+          "start": "2026-12-07T05:00:00.000Z",
+          "end": "2026-12-07T06:00:00.000Z",
+          "price": 0.2418
+        },
+        {
+          "start": "2026-12-07T06:00:00.000Z",
+          "end": "2026-12-07T07:00:00.000Z",
+          "price": 0.2795
+        },
+        {
+          "start": "2026-12-07T07:00:00.000Z",
+          "end": "2026-12-07T08:00:00.000Z",
+          "price": 0.3012
+        },
+        {
+          "start": "2026-12-07T08:00:00.000Z",
+          "end": "2026-12-07T09:00:00.000Z",
+          "price": 0.2874
+        },
+        {
+          "start": "2026-12-07T09:00:00.000Z",
+          "end": "2026-12-07T10:00:00.000Z",
+          "price": 0.2611
+        },
+        {
+          "start": "2026-12-07T10:00:00.000Z",
+          "end": "2026-12-07T11:00:00.000Z",
+          "price": 0.2433
+        },
+        {
+          "start": "2026-12-07T11:00:00.000Z",
+          "end": "2026-12-07T12:00:00.000Z",
+          "price": 0.2316
+        },
+        {
+          "start": "2026-12-07T12:00:00.000Z",
+          "end": "2026-12-07T13:00:00.000Z",
+          "price": 0.2287
+        },
+        {
+          "start": "2026-12-07T13:00:00.000Z",
+          "end": "2026-12-07T14:00:00.000Z",
+          "price": 0.2342
+        },
+        {
+          "start": "2026-12-07T14:00:00.000Z",
+          "end": "2026-12-07T15:00:00.000Z",
+          "price": 0.2498
+        },
+        {
+          "start": "2026-12-07T15:00:00.000Z",
+          "end": "2026-12-07T16:00:00.000Z",
+          "price": 0.2876
+        },
+        {
+          "start": "2026-12-07T16:00:00.000Z",
+          "end": "2026-12-07T17:00:00.000Z",
+          "price": 0.3297
+        },
+        {
+          "start": "2026-12-07T17:00:00.000Z",
+          "end": "2026-12-07T18:00:00.000Z",
+          "price": 0.3231
+        },
+        {
+          "start": "2026-12-07T18:00:00.000Z",
+          "end": "2026-12-07T19:00:00.000Z",
+          "price": 0.3005
+        },
+        {
+          "start": "2026-12-07T19:00:00.000Z",
+          "end": "2026-12-07T20:00:00.000Z",
+          "price": 0.2769
+        },
+        {
+          "start": "2026-12-07T20:00:00.000Z",
+          "end": "2026-12-07T21:00:00.000Z",
+          "price": 0.2561
+        },
+        {
+          "start": "2026-12-07T21:00:00.000Z",
+          "end": "2026-12-07T22:00:00.000Z",
+          "price": 0.2489
+        },
+        {
+          "start": "2026-12-07T22:00:00.000Z",
+          "end": "2026-12-07T23:00:00.000Z",
+          "price": 0.2394
+        }
+      ]
+    },
+    "now": {
+      "items": [
+        {
+          "start": "2026-12-07T07:00:00.000Z",
+          "end": "2026-12-07T08:00:00.000Z",
+          "price": 0.3012
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Stroomprijs vandaag",
+      "line": "Wat stroom dit uur kost op de day-aheadmarkt waar je woont, en de 24 uur van vandaag als balken met de goedkoopste gemarkeerd, elk uur.",
+      "taskName": "Stroom vandaag",
+      "settings": {
+        "area": {
+          "label": "Je gebied bij Nord Pool",
+          "pick": "Kies je gebied",
+          "options": {
+            "AT": {
+              "label": "Oostenrijk"
+            },
+            "BE": {
+              "label": "België"
+            },
+            "BG": {
+              "label": "Bulgarije"
+            },
+            "DK1": {
+              "label": "Denemarken, west (DK1)"
+            },
+            "DK2": {
+              "label": "Denemarken, oost (DK2)"
+            },
+            "EE": {
+              "label": "Estland"
+            },
+            "FI": {
+              "label": "Finland"
+            },
+            "FR": {
+              "label": "Frankrijk"
+            },
+            "GER": {
+              "label": "Duitsland en Luxemburg"
+            },
+            "LV": {
+              "label": "Letland"
+            },
+            "LT": {
+              "label": "Litouwen"
+            },
+            "NL": {
+              "label": "Nederland"
+            },
+            "NO1": {
+              "label": "Noorwegen, oost (NO1)"
+            },
+            "NO2": {
+              "label": "Noorwegen, zuidwest (NO2)"
+            },
+            "NO3": {
+              "label": "Noorwegen, midden (NO3)"
+            },
+            "NO4": {
+              "label": "Noorwegen, noord (NO4)"
+            },
+            "NO5": {
+              "label": "Noorwegen, west (NO5)"
+            },
+            "PL": {
+              "label": "Polen"
+            },
+            "TEL": {
+              "label": "Roemenië"
+            },
+            "SE1": {
+              "label": "Zweden, noord (SE1)"
+            },
+            "SE2": {
+              "label": "Zweden, midden-noord (SE2)"
+            },
+            "SE3": {
+              "label": "Zweden, midden-zuid (SE3)"
+            },
+            "SE4": {
+              "label": "Zweden, zuid (SE4)"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Stroom",
+        "texts": {
+          "view.children.0.children.1.value": "per kWh nu",
+          "detail.view.children.1.empty": "Nog geen prijzen",
+          "detail.view.children.1.columns.0.header": "Uur",
+          "detail.view.children.1.columns.1.header": "Prijs per kWh"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "id": "chat.messages",
+  "title": "Read a chat",
+  "description": "Opens one chat by its id and gives the messages Telegram shows on opening it, the oldest first. For each it gives its id, who sent it in a group, the text, when, whether you sent it, and whether it carries a photo, video, file or sticker. Opening a chat marks its messages read and tells the sender, as opening it in Telegram does. Each message's photos, a video's still and short clip, and a group sender's picture come as the chat already shows them. Nothing is downloaded.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "chat": {
+        "type": "string",
+        "pattern": "^-?[0-9]{1,20}$",
+        "description": "The chat's id, as the chat list or a search gives it."
+      }
+    },
+    "required": [
+      "chat"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sender": {
+              "type": "string",
+              "description": "In a group, who sent it, on the first message of a run; else empty."
+            },
+            "text": {
+              "type": "string",
+              "description": "The text, or a media's caption; empty for media without one."
+            },
+            "at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When it was sent."
+            },
+            "fromMe": {
+              "type": "boolean"
+            },
+            "media": {
+              "type": "boolean",
+              "description": "Whether it carries a photo, video, file, voice message or sticker."
+            },
+            "avatar": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The sender's picture beside a group's messages; null without one."
+            },
+            "photos": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "picture": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "picture"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Its photos as the chat shows them, an album's too; empty for none."
+            },
+            "video": {
+              "type": "boolean",
+              "description": "Whether it is a video or a GIF."
+            },
+            "picture": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A video's still as the chat shows it; null for none."
+            },
+            "clip": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A short video or GIF Telegram already holds; null for none, or one too long."
+            },
+            "duration": {
+              "type": "string",
+              "description": "A video's length as Telegram shows it; empty for none."
+            },
+            "gif": {
+              "type": "boolean",
+              "description": "Whether its video is a GIF, which plays on a loop."
+            }
+          },
+          "required": [
+            "id",
+            "sender",
+            "text",
+            "at",
+            "fromMe",
+            "media",
+            "avatar",
+            "photos",
+            "video",
+            "picture",
+            "clip",
+            "duration",
+            "gif"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/k/#{input.chat}"
+    },
+    {
+      "wait": ".chat-info .peer-title[data-peer-id='{input.chat}']"
+    },
+    {
+      "wait": ".bubbles .bubble[data-mid]:not(.service), .bubbles [class*='empty-bubble-placeholder']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": ".bubbles .bubble[data-mid]:not(.service)",
+          "each": {
+            "id": {
+              "get": "@data-mid"
+            },
+            "sender": {
+              "css": ".name .peer-title",
+              "default": ""
+            },
+            "text": {
+              "css": ".message",
+              "without": ".time, .reactions, .bubble-name-forwarded, .reply",
+              "default": ""
+            },
+            "at": {
+              "css": ".time .time-inner",
+              "get": "@title",
+              "type": "date",
+              "default": null
+            },
+            "fromMe": {
+              "self": ".is-out",
+              "get": "exists"
+            },
+            "media": {
+              "css": ".attachment, .media-photo, .media-video, .document-container, .media-sticker-wrapper, audio-element",
+              "get": "exists"
+            },
+            "avatar": {
+              "up": ".bubbles-group",
+              "css": ".bubbles-group-avatar img.avatar-photo",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "photos": {
+              "css": ".attachment img.media-photo",
+              "each": {
+                "picture": {
+                  "get": "@src",
+                  "type": "picture",
+                  "default": null
+                }
+              }
+            },
+            "video": {
+              "css": ".attachment video",
+              "get": "exists"
+            },
+            "picture": {
+              "css": ".attachment video",
+              "type": "picture",
+              "default": null
+            },
+            "clip": {
+              "css": ".attachment video",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "duration": {
+              "css": ".attachment .video-time",
+              "default": ""
+            },
+            "gif": {
+              "css": ".attachment video[loop]",
+              "get": "exists"
+            }
+          }
+        }
+      },
+      "as": "chat"
+    }
+  ],
+  "returns": "chat",
+  "empty": {
+    "selector": ".bubbles [class*='empty-bubble-placeholder']"
+  },
+  "test": {
+    "input": {
+      "chat": {
+        "$from": "chats.list",
+        "path": "items.0.id"
+      }
+    }
+  }
+}

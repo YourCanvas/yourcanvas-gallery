@@ -1,0 +1,22 @@
+{
+  "about": "De Formule 1-kalender, de stand in het kampioenschap en de uitslag van de laatste race.",
+  "via": "de Jolpica F1 API",
+  "operations": {
+    "standings.drivers": {
+      "title": "Kampioenschap van de coureurs",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de Jolpica F1 API (api.jolpi.ca) om de stand, en die ziet je internetadres."
+    },
+    "standings.teams": {
+      "title": "Kampioenschap van de teams",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de Jolpica F1 API (api.jolpi.ca) om de stand, en die ziet je internetadres."
+    },
+    "races.season": {
+      "title": "De races van dit seizoen",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de Jolpica F1 API (api.jolpi.ca) om de kalender, en die ziet je internetadres."
+    },
+    "results.last": {
+      "title": "Uitslag van de laatste race",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de Jolpica F1 API (api.jolpi.ca) om de uitslag, en die ziet je internetadres."
+    }
+  }
+}

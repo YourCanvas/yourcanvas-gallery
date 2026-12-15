@@ -1,0 +1,56 @@
+{
+  "id": "sections.update",
+  "title": "Update sections",
+  "description": "Renames, archives or unarchives project sections.",
+  "effect": "action",
+  "tool": "update-sections",
+  "input": {
+    "type": "object",
+    "properties": {
+      "sections": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the section to update.",
+              "maxLength": 16384
+            },
+            "name": {
+              "description": "The new name of the section.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the section (Markdown). Pass an empty string to clear it.",
+              "maxLength": 16384
+            },
+            "isArchived": {
+              "description": "true archives (keeping its tasks, unlike deleting it), false unarchives.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "description": "The sections to update (up to 25 per call)."
+      }
+    },
+    "required": [
+      "sections"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

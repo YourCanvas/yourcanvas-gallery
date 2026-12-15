@@ -1,0 +1,32 @@
+{
+  "id": "file-upload.create",
+  "title": "Create a file upload link",
+  "description": "Creates a short-lived upload URL for one local file.",
+  "effect": "action",
+  "tool": "notion-create-file-upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "filename": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The filename to create in Notion, including a supported extension such as .pdf, .png, or .zip.",
+        "maxLength": 16384
+      },
+      "content_type": {
+        "description": "Optional MIME type, such as application/pdf or image/png. Prefer omitting it so the type is inferred from the filename: a type that disagrees with the extension is stored as given, and the file then renders as the wrong kind.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      }
+    },
+    "required": [
+      "filename"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

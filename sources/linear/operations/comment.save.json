@@ -1,0 +1,74 @@
+{
+  "id": "comment.save",
+  "title": "Add or edit a comment",
+  "description": "Creates or edits a comment on an issue, project, document or milestone.",
+  "effect": "action",
+  "tool": "save_comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Comment ID. If provided, updates the existing comment",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "issueId": {
+        "description": "Issue ID or identifier (e.g., LIN-123). P-prefixed identifiers (e.g., P-ENG-123) are projects, not issues (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "projectId": {
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "initiativeId": {
+        "description": "Initiative name, ID, identifier (e.g., I-123), or slug (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "documentId": {
+        "description": "Document ID or slug (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "milestoneId": {
+        "description": "Milestone UUID (provide exactly one parent). Resolve milestone names via list_milestones first.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "statusUpdateId": {
+        "description": "Status update UUID (provide exactly one parent). Resolve status updates via get_status_updates first.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "statusUpdateType": {
+        "description": "Set only together with statusUpdateId; omit for issue, project, initiative, document, and milestone comments. Type of status update named by statusUpdateId, as returned by get_status_updates. Omit to check both project and initiative status updates.",
+        "type": "string",
+        "enum": [
+          "project",
+          "initiative"
+        ]
+      },
+      "parentId": {
+        "description": "Parent comment ID (for replies, only when creating). To post in a thread synced with an external service such as Jira, pass the ID of that thread's root comment",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "body": {
+        "type": "string",
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. To mention a user, use @displayName (e.g., @johndoe). Mentions here notify the user. To embed an image or file, upload it with prepare_file_upload and insert the returned markdown",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "body"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,80 @@
+{
+  "id": "sections",
+  "title": "A project's sections",
+  "description": "Lists or searches the sections inside a project.",
+  "effect": "read",
+  "tool": "find-sections",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the project to search sections in. Project ID should be an ID string, or the text \"inbox\", for inbox tasks.",
+        "maxLength": 16384
+      },
+      "searchText": {
+        "description": "Search for a section by name (partial and case insensitive match). Supports wildcards (e.g. \"work*\" for prefix match). Use \"\\*\" for a literal asterisk. If omitted, all sections in the project are returned.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "archivedStatus": {
+        "description": "Default 'active'. 'archived' returns only archived sections, 'all' both.",
+        "type": "string",
+        "enum": [
+          "active",
+          "archived",
+          "all"
+        ]
+      }
+    },
+    "required": [
+      "projectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "sections": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sectionOrder": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "isArchived": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "sections"
+    ]
+  },
+  "extract": "structured"
+}

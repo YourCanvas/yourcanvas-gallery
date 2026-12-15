@@ -1,0 +1,15 @@
+{
+  "name": "Stroomprijzen",
+  "about": "Stroomprijzen per uur voor vandaag en morgen, zodat je stroom gebruikt als die goedkoop is.",
+  "via": "Nord Pool",
+  "operations": {
+    "today.prices": {
+      "title": "Stroomprijzen vandaag",
+      "sends": "Het gebied dat je kiest en de datum gaan naar Nord Pool (dataportal-api.nordpoolgroup.com), dat ze samen met je internetadres ziet."
+    },
+    "tomorrow.prices": {
+      "title": "Stroomprijzen morgen",
+      "sends": "Het gebied dat je kiest en de datum gaan naar Nord Pool (dataportal-api.nordpoolgroup.com), dat ze samen met je internetadres ziet."
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "id": "results.last",
+  "title": "The latest race's result",
+  "description": "The result of the latest Formula 1 race, with the race's name, round and day, and per driver the place, team, starting place, points, status and time or gap, winner first. Its one entry under races is missing before a new season's first race.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks the Jolpica F1 API (api.jolpi.ca) for the result, and it sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "races": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The race's name, such as Abu Dhabi Grand Prix."
+            },
+            "season": {
+              "type": "integer",
+              "description": "The season."
+            },
+            "round": {
+              "type": "integer",
+              "description": "The race's round."
+            },
+            "date": {
+              "type": "string",
+              "description": "The race day.",
+              "format": "date"
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "position": {
+                    "type": "integer",
+                    "description": "The place the driver was classified in, 1 for the winner."
+                  },
+                  "code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The driver's three-letter code, such as VER."
+                  },
+                  "givenName": {
+                    "type": "string",
+                    "description": "The driver's first name."
+                  },
+                  "familyName": {
+                    "type": "string",
+                    "description": "The driver's last name."
+                  },
+                  "team": {
+                    "type": "string",
+                    "description": "The driver's team."
+                  },
+                  "grid": {
+                    "type": "integer",
+                    "description": "The place on the starting grid; 0 for a start from the pit lane."
+                  },
+                  "points": {
+                    "type": "number",
+                    "description": "The points the race gave."
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Finished, Lapped, Retired, Disqualified and such, in English."
+                  },
+                  "time": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The race time for the winner (1:27:36.635), the gap for the others who finished on the lead lap (+5.123); null for the rest."
+                  }
+                },
+                "required": [
+                  "position",
+                  "code",
+                  "givenName",
+                  "familyName",
+                  "team",
+                  "grid",
+                  "points",
+                  "status",
+                  "time"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The drivers, winner first."
+            }
+          },
+          "required": [
+            "name",
+            "season",
+            "round",
+            "date",
+            "results"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The latest race, one entry; empty before a new season's first race."
+      }
+    },
+    "required": [
+      "races"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/ergast/f1/current/last/results.json",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "races": {
+          "path": "MRData.RaceTable.Races",
+          "each": {
+            "name": {
+              "path": "raceName",
+              "type": "text"
+            },
+            "season": {
+              "path": "season",
+              "type": "number"
+            },
+            "round": {
+              "path": "round",
+              "type": "number"
+            },
+            "date": {
+              "path": "date",
+              "type": "date"
+            },
+            "results": {
+              "path": "Results",
+              "each": {
+                "position": {
+                  "path": "position",
+                  "type": "number"
+                },
+                "code": {
+                  "path": "Driver.code",
+                  "type": "text",
+                  "default": null
+                },
+                "givenName": {
+                  "path": "Driver.givenName",
+                  "type": "text"
+                },
+                "familyName": {
+                  "path": "Driver.familyName",
+                  "type": "text"
+                },
+                "team": {
+                  "path": "Constructor.name",
+                  "type": "text"
+                },
+                "grid": {
+                  "path": "grid",
+                  "type": "number"
+                },
+                "points": {
+                  "path": "points",
+                  "type": "number"
+                },
+                "status": {
+                  "path": "status",
+                  "type": "text"
+                },
+                "time": {
+                  "path": "Time.time",
+                  "type": "text",
+                  "default": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "as": "race"
+    }
+  ],
+  "returns": "race"
+}

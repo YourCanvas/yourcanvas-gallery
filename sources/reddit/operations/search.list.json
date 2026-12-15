@@ -1,0 +1,212 @@
+{
+  "id": "search.list",
+  "title": "Search posts",
+  "description": "The first page of posts matching a search, in all of Reddit or in one subreddit, through old.reddit.com. Each has its title, subreddit, author, score, number of comments, time posted, links, its flair, and the start of its own text as Reddit's search shows it (empty for a link post).",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "subreddit": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_]{2,21}$"
+      },
+      "sort": {
+        "enum": [
+          "relevance",
+          "new",
+          "top",
+          "comments"
+        ]
+      },
+      "time": {
+        "enum": [
+          "hour",
+          "day",
+          "week",
+          "month",
+          "year",
+          "all"
+        ]
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^t3_"
+            },
+            "post": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{4,12}$",
+              "description": "The post's id as post.comments takes it: the id without t3_."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subreddit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "author": {
+              "type": "string"
+            },
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "comments": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "created": {
+              "type": "string", "format": "date-time",
+              "minLength": 1
+            },
+            "link": {
+              "type": "string",
+              "minLength": 1
+            },
+            "permalink": {
+              "type": "string",
+              "pattern": "^https://old\\.reddit\\.com/"
+            },
+            "flair": {
+              "type": ["string", "null"],
+              "description": "The post's flair, as its subreddit labels it; null when it has none."
+            },
+            "text": {
+              "type": "string",
+              "description": "The start of the post's own text, as Reddit's search shows it; empty for a link or a picture."
+            }
+          },
+          "required": [
+            "id",
+            "post",
+            "title",
+            "subreddit",
+            "author",
+            "score",
+            "comments",
+            "created",
+            "link",
+            "permalink",
+            "flair",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": [
+        "/r/{input.subreddit}/search",
+        "/search"
+      ],
+      "query": {
+        "q": "{input.query}",
+        "type": "link",
+        "restrict_sr": {
+          "when": "input.subreddit",
+          "value": "on"
+        },
+        "sort": "{input.sort}",
+        "t": "{input.time}"
+      }
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "div.search-result-link",
+          "each": {
+            "id": {
+              "get": "@data-fullname"
+            },
+            "post": {
+              "get": "@data-fullname",
+              "after": "t3_"
+            },
+            "title": {
+              "css": "a.search-title"
+            },
+            "subreddit": {
+              "css": "a.search-subreddit-link",
+              "after": "r/"
+            },
+            "author": {
+              "css": ".search-author a",
+              "default": ""
+            },
+            "score": {
+              "css": ".search-score",
+              "type": "number",
+              "default": null,
+              "before": " "
+            },
+            "comments": {
+              "css": "a.search-comments",
+              "type": "number",
+              "default": null,
+              "before": " "
+            },
+            "created": {
+              "css": "time",
+              "get": "@datetime",
+              "type": "date"
+            },
+            "link": {
+              "css": "a.search-title",
+              "get": "@href",
+              "type": "url"
+            },
+            "permalink": {
+              "css": "a.search-comments",
+              "get": "@href",
+              "type": "url"
+            },
+            "flair": {
+              "css": "span.linkflairlabel",
+              "default": null
+            },
+            "text": {
+              "css": "div.search-result-body div.md",
+              "default": ""
+            }
+          }
+        }
+      },
+      "as": "search"
+    }
+  ],
+  "returns": "search",
+  "empty": {
+    "selector": "#noresults"
+  },
+  "test": { "input": { "query": "netherlands" } }
+}

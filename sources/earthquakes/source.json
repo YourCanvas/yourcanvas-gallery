@@ -1,0 +1,19 @@
+{
+  "id": "earthquakes",
+  "name": "Earthquakes",
+  "about": "Recent earthquakes near any place in the world, and how strong they were.",
+  "via": "EMSC open data",
+  "category": "weather",
+  "site": "https://www.seismicportal.eu",
+  "kind": "open",
+  "operationOrigins": [
+    "https://www.seismicportal.eu"
+  ],
+  "credit": {
+    "text": "Credit: EMSC-CSEM SeismicPortal, https://www.seismicportal.eu",
+    "licence": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "pacing": {
+    "minRefetchMs": 300000
+  }
+}

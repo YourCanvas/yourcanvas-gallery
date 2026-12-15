@@ -1,0 +1,69 @@
+{
+  "id": "diff.comment.save",
+  "title": "Comment on a diff",
+  "description": "Creates, edits or drafts a comment on a Linear diff.",
+  "effect": "action",
+  "tool": "save_diff_comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "urlOrId": {
+        "description": "Linear review URL, diff slug, pull request ID, Linear full identifier, or GitHub PR URL",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "commentId": {
+        "description": "Existing comment ID to edit",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "draftId": {
+        "description": "Existing persisted draft ID to edit or submit",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "draft": {
+        "default": false,
+        "description": "Save as a private persisted draft without submitting",
+        "type": "boolean"
+      },
+      "parentId": {
+        "description": "Top-level comment ID to reply to; also required when submitting a persisted reply draft",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "body": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. To embed an image or file, upload it with prepare_file_upload and insert the returned markdown",
+        "maxLength": 16384
+      },
+      "anchor": {
+        "description": "Optional comment anchor copied from a diff thread or built for a file or diff hunk",
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "anchorContent": {
+        "description": "Exact source text of the anchor's end line; stored with an inline draft so it can be re-anchored after the diff receives new revisions",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "reviewFindingId": {
+        "description": "Linear Review finding to comment on. Cannot be combined with parentId, anchor, or saving a draft",
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "body"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

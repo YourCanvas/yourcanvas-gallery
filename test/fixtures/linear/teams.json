@@ -1,0 +1,16 @@
+{
+  "teams": [
+    {
+      "id": "9c04a81b-4a3c-4bbf-959f-e0e2f657a0cd",
+      "key": "HAR",
+      "parentId": null,
+      "displayName": "Harbor Studio",
+      "icon": "Compass",
+      "name": "Harbor Studio",
+      "visibility": "public",
+      "createdAt": "2026-12-10T16:29:58.691Z",
+      "updatedAt": "2026-12-10T16:29:58.792Z"
+    }
+  ],
+  "hasNextPage": false
+}

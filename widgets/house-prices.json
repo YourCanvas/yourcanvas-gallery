@@ -1,0 +1,245 @@
+{
+  "format": 6,
+  "id": "house-prices",
+  "version": 1,
+  "group": "money",
+  "wall": "valley-cloud",
+  "name": "House prices",
+  "line": "The average price paid for an existing home in the Netherlands, the change against a year earlier, and its line over two years. Every day.",
+  "taskName": "House prices",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=10;BYMINUTE=0"
+  },
+  "steps": [
+    {
+      "id": "prices",
+      "source": "house-prices",
+      "operation": "price.months",
+      "input": {
+        "months": 24
+      }
+    },
+    {
+      "id": "changes",
+      "source": "house-prices",
+      "operation": "change.months",
+      "input": {
+        "months": 24
+      }
+    },
+    {
+      "id": "line",
+      "list": {
+        "from": [
+          {
+            "$from": "prices",
+            "items": "months"
+          }
+        ],
+        "orderBy": {
+          "field": "month",
+          "dir": "asc"
+        },
+        "limit": 24
+      }
+    }
+  ],
+  "tile": {
+    "label": "House prices",
+    "sub": "Netherlands",
+    "view": {
+      "type": "col",
+      "gap": "xs",
+      "children": [
+        {
+          "type": "text",
+          "role": "figure",
+          "value": {
+            "$from": "prices",
+            "path": "months",
+            "first": "price",
+            "as": "amount",
+            "currency": "EUR",
+            "decimals": 0
+          },
+          "key": "value"
+        },
+        {
+          "type": "delta",
+          "value": {
+            "$from": "changes",
+            "path": "months",
+            "first": "change",
+            "as": "number",
+            "unit": "percent",
+            "decimals": 1
+          },
+          "than": "vs a year earlier",
+          "slot": "Year change"
+        },
+        {
+          "type": "spark",
+          "items": {
+            "$from": "line",
+            "path": "items"
+          },
+          "value": {
+            "$item": "price",
+            "as": "number"
+          },
+          "slot": "Two-year line",
+          "grow": true
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$from": "prices",
+                  "path": "months",
+                  "first": "price",
+                  "as": "amount",
+                  "currency": "EUR",
+                  "decimals": 0
+                }
+              },
+              {
+                "type": "delta",
+                "value": {
+                  "$from": "changes",
+                  "path": "months",
+                  "first": "change",
+                  "as": "number",
+                  "unit": "percent",
+                  "decimals": 1
+                },
+                "than": "vs a year earlier"
+              }
+            ]
+          },
+          {
+            "type": "spark",
+            "items": {
+              "$from": "line",
+              "path": "items"
+            },
+            "value": {
+              "$item": "price",
+              "as": "number"
+            }
+          },
+          {
+            "type": "table",
+            "items": {
+              "$from": "prices",
+              "path": "months"
+            },
+            "divide": true,
+            "empty": "No monthly prices yet",
+            "columns": [
+              {
+                "header": "Month",
+                "value": {
+                  "$item": "month"
+                }
+              },
+              {
+                "header": "Average price",
+                "value": {
+                  "$item": "price",
+                  "as": "amount",
+                  "currency": "EUR",
+                  "decimals": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "prices": {
+      "months": [
+        { "month": "2026-10", "price": 508793 },
+        { "month": "2026-09", "price": 506200 },
+        { "month": "2026-08", "price": 504100 },
+        { "month": "2026-07", "price": 501800 },
+        { "month": "2026-06", "price": 499200 },
+        { "month": "2026-05", "price": 496500 },
+        { "month": "2026-04", "price": 493900 },
+        { "month": "2026-03", "price": 491200 },
+        { "month": "2026-02", "price": 488600 },
+        { "month": "2026-01", "price": 486400 },
+        { "month": "2025-12", "price": 484100 },
+        { "month": "2025-11", "price": 482000 }
+      ]
+    },
+    "changes": {
+      "months": [
+        { "month": "2026-10", "change": 2.9 },
+        { "month": "2026-09", "change": 3.4 },
+        { "month": "2026-08", "change": 4.1 }
+      ]
+    },
+    "line": {
+      "items": [
+        { "month": "2025-11", "price": 482000 },
+        { "month": "2025-12", "price": 484100 },
+        { "month": "2026-01", "price": 486400 },
+        { "month": "2026-02", "price": 488600 },
+        { "month": "2026-03", "price": 491200 },
+        { "month": "2026-04", "price": 493900 },
+        { "month": "2026-05", "price": 496500 },
+        { "month": "2026-06", "price": 499200 },
+        { "month": "2026-07", "price": 501800 },
+        { "month": "2026-08", "price": 504100 },
+        { "month": "2026-09", "price": 506200 },
+        { "month": "2026-10", "price": 508793 }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Huizenprijzen",
+      "line": "De gemiddelde koopprijs van een bestaande woning in Nederland, het verschil met een jaar eerder en de lijn over twee jaar. Elke dag.",
+      "taskName": "Huizenprijzen",
+      "tile": {
+        "label": "Huizenprijzen",
+        "sub": "Nederland",
+        "texts": {
+          "view.children.1.than": "t.o.v. een jaar eerder",
+          "detail.view.children.0.children.1.than": "t.o.v. een jaar eerder",
+          "detail.view.children.2.empty": "Nog geen maandprijzen",
+          "detail.view.children.2.columns.0.header": "Maand",
+          "detail.view.children.2.columns.1.header": "Gemiddelde prijs"
+        }
+      }
+    }
+  }
+}

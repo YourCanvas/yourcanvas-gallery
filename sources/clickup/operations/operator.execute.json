@@ -1,0 +1,76 @@
+{
+  "id": "operator.execute",
+  "title": "Run a ClickUp operator",
+  "description": "Runs a ClickUp API operator on a task, list, status or custom field.",
+  "effect": "action",
+  "tool": "clickup_execute_operator",
+  "input": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "string",
+        "description": "Lowercase model name from clickup_get_operators.",
+        "maxLength": 16384
+      },
+      "operator": {
+        "type": "string",
+        "enum": [
+          "get",
+          "list",
+          "create",
+          "update",
+          "delete",
+          "get_many",
+          "list_children",
+          "duplicate",
+          "merge",
+          "archive",
+          "unarchive",
+          "restore",
+          "search",
+          "query",
+          "move",
+          "create_many",
+          "update_many",
+          "delete_many"
+        ],
+        "description": "Operator from the canonical taxonomy, e.g. get_many, update_many. Only enabled pairs are accepted."
+      },
+      "operation_id": {
+        "description": "Underlying API operationId; only needed when clickup_get_operators lists several for the pair.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "parameters": {
+        "description": "Path and query parameters keyed by the names shown by clickup_get_operators (e.g. list_id). workspace_id is filled in automatically.",
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "body": {
+        "description": "Request body shaped per the schema shown by clickup_get_operators.",
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "query": {
+        "description": "Optional JMESPath expression applied to the response to return only what you need, e.g. items[*].{id: id, name: name}.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "model",
+      "operator"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

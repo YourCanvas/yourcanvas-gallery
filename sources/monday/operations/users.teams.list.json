@@ -1,0 +1,79 @@
+{
+  "id": "users.teams.list",
+  "title": "Users and teams",
+  "description": "Lists users and teams in your monday.com account.",
+  "effect": "read",
+  "tool": "list_users_and_teams",
+  "input": {
+    "type": "object",
+    "properties": {
+      "userIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "maxItems": 500,
+        "description": "Specific user IDs to fetch.[IMPORTANT] ALWAYS use when you have user IDs in context. PREFER over general search. RETURNS - user profiles including team memberships"
+      },
+      "teamIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "maxItems": 500,
+        "description": "Specific team IDs to fetch.[IMPORTANT] ALWAYS use when you have team IDs in context, NEVER fetch all teams if specific IDs are available. RETURNS - Team details with owners and optional member data."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name-based USER search ONLY. STANDALONE parameter - cannot be combined with others. PREFERRED method for finding users when you know names. Performs fuzzy matching. CRITICAL - This parameter searches for USERS ONLY, NOT teams. To search for teams, use teamIds parameter instead.",
+        "maxLength": 16384
+      },
+      "getMe": {
+        "type": "boolean",
+        "description": "[TOP PRIORITY] Use ALWAYS when requesting current user information. Examples of when it should be used - [\"get my user\" or \"get my teams\"]. This parameter CONFLICTS with all others."
+      },
+      "includeTeams": {
+        "type": "boolean",
+        "description": "[AVOID] This fetches all teams in the account. To fetch a specific user's teams just fetch that user by id and you will get their team memberships."
+      },
+      "teamsOnly": {
+        "type": "boolean",
+        "description": "Fetch only teams, no users returned. Combine with includeTeamMembers for member details."
+      },
+      "includeTeamMembers": {
+        "type": "boolean",
+        "description": "Set to true only when you need additional member details for teams other than names and ids."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "action_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

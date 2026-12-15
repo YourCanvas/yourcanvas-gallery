@@ -1,0 +1,58 @@
+{
+  "id": "account",
+  "title": "Your Stripe account",
+  "description": "The connected Stripe account: its name, country and default currency.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetAccount"
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "account"
+      },
+      "id": {
+        "type": "string"
+      },
+      "country": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "default_currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "business_profile": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "settings": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "object",
+      "id"
+    ]
+  },
+  "extract": "structured"
+}

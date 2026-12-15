@@ -1,0 +1,609 @@
+{
+  "id": "meeting.book",
+  "title": "Book a meeting",
+  "description": "Books a Calendly time slot for an invitee and sends a confirmation.",
+  "effect": "action",
+  "tool": "meetings-create_invitee",
+  "inputAt": "post_invitee_request",
+  "input": {
+    "description": "(required)",
+    "properties": {
+      "event_type": {
+        "description": "Canonical reference (unique identifier) for the event type being scheduled",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "start_time": {
+        "description": "The start time in UTC of the scheduled event",
+        "format": "date-time",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "invitee": {
+        "description": "PostInviteeRequestInvitee",
+        "properties": {
+          "name": {
+            "default": null,
+            "description": "The full name of the invitee. Required if first_name is not provided",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "first_name": {
+            "default": null,
+            "description": "The first name of the invitee. Required if name is not provided",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "last_name": {
+            "default": null,
+            "description": "The last name of the invitee",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "email": {
+            "description": "The email of the invitee",
+            "type": "string",
+            "maxLength": 16384
+          },
+          "timezone": {
+            "description": "The timezone of the invitee",
+            "type": "string",
+            "maxLength": 16384
+          },
+          "text_reminder_number": {
+            "default": null,
+            "description": "Invitee's phone number for SMS reminders. Must be a valid phone number (e.g. +14155551234)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "email",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "location": {
+        "default": null,
+        "description": "The polymorphic base type for an event location that Calendly supports. Note - - Location.kind must be supplied if location is defined. - Location must match location specified on the EventType. - Do not pass the location object for an EventType with a round_robin pooling_type. Example data - {\"kind\" - \"zoom_conference\"} representing an instance of...",
+        "properties": {
+          "oneof_schema_1_validator": {
+            "default": null,
+            "description": "Information for an In Person Meeting",
+            "properties": {
+              "kind": {
+                "description": "Indicates that the event will be an in-person meeting.",
+                "type": "string",
+                "maxLength": 16384
+              },
+              "location": {
+                "description": "The specific physical location",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "location"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_2_validator": {
+            "default": null,
+            "description": "Information for an Inbound Call",
+            "properties": {
+              "kind": {
+                "description": "Indicates that the invitee will call the event host",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_3_validator": {
+            "default": null,
+            "description": "Information about an Outbound Call",
+            "properties": {
+              "kind": {
+                "description": "Indicates that the event host (publisher) will call the invitee",
+                "type": "string",
+                "maxLength": 16384
+              },
+              "location": {
+                "description": "The phone number the event host (publisher) will use to call the invitee",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "location"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_4_validator": {
+            "default": null,
+            "description": "Information about a Zoom Conference",
+            "properties": {
+              "kind": {
+                "description": "The event location is a Zoom conference",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_5_validator": {
+            "default": null,
+            "description": "Information for a Google Conference",
+            "properties": {
+              "kind": {
+                "description": "The event location is a Google Meet or Hangouts conference",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_6_validator": {
+            "default": null,
+            "description": "Information for a GotoMeeting Conference",
+            "properties": {
+              "kind": {
+                "description": "The event location is a GoToMeeting conference",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_7_validator": {
+            "default": null,
+            "description": "Information for a Microsoft Teams Conference",
+            "properties": {
+              "kind": {
+                "description": "The event location is a Microsoft Teams conference",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_8_validator": {
+            "default": null,
+            "description": "Information about a WebEx Conference",
+            "properties": {
+              "kind": {
+                "description": "The event location is a WebEx conference",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_9_validator": {
+            "default": null,
+            "description": "Information for an Invitee Specified Location",
+            "properties": {
+              "kind": {
+                "description": "Indicates that the event location will be selected by the invitee",
+                "type": "string",
+                "maxLength": 16384
+              },
+              "location": {
+                "description": "The event location description provided by the invitee",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "location"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "oneof_schema_10_validator": {
+            "default": null,
+            "description": "Information for a Custom Location",
+            "properties": {
+              "kind": {
+                "description": "The event location doesn't fall into a standard category defined by the event host (publisher)",
+                "type": "string",
+                "maxLength": 16384
+              },
+              "location": {
+                "description": "The specific custom location",
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "kind",
+              "location"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "actual_instance": {
+            "anyOf": [
+              {
+                "description": "Information for a Custom Location",
+                "properties": {
+                  "kind": {
+                    "description": "The event location doesn't fall into a standard category defined by the event host (publisher)",
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "location": {
+                    "description": "The specific custom location",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind",
+                  "location"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information for a Google Conference",
+                "properties": {
+                  "kind": {
+                    "description": "The event location is a Google Meet or Hangouts conference",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information for a GotoMeeting Conference",
+                "properties": {
+                  "kind": {
+                    "description": "The event location is a GoToMeeting conference",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information for an In Person Meeting",
+                "properties": {
+                  "kind": {
+                    "description": "Indicates that the event will be an in-person meeting.",
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "location": {
+                    "description": "The specific physical location",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind",
+                  "location"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information for an Inbound Call",
+                "properties": {
+                  "kind": {
+                    "description": "Indicates that the invitee will call the event host",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information for an Invitee Specified Location",
+                "properties": {
+                  "kind": {
+                    "description": "Indicates that the event location will be selected by the invitee",
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "location": {
+                    "description": "The event location description provided by the invitee",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind",
+                  "location"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information for a Microsoft Teams Conference",
+                "properties": {
+                  "kind": {
+                    "description": "The event location is a Microsoft Teams conference",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information about an Outbound Call",
+                "properties": {
+                  "kind": {
+                    "description": "Indicates that the event host (publisher) will call the invitee",
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "location": {
+                    "description": "The phone number the event host (publisher) will use to call the invitee",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind",
+                  "location"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information about a WebEx Conference",
+                "properties": {
+                  "kind": {
+                    "description": "The event location is a WebEx conference",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "description": "Information about a Zoom Conference",
+                "properties": {
+                  "kind": {
+                    "description": "The event location is a Zoom conference",
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "one_of_schemas": {
+            "default": [
+              "InviteeCustomLocation",
+              "InviteeGoogleConference",
+              "InviteeGotoMeetingConference",
+              "InviteeInPersonMeeting",
+              "InviteeInboundCall",
+              "InviteeInviteeSpecifiedLocation",
+              "InviteeMicrosoftTeamsConference",
+              "InviteeOutboundCall",
+              "InviteeWebExConference",
+              "InviteeZoomConference"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "questions_and_answers": {
+        "default": null,
+        "items": {
+          "description": "A response to a question on a booking page form. Required questions must be included in the body and match on the question string exactly.",
+          "properties": {
+            "question": {
+              "description": "A question for the invitee. String is case sensitive and must exactly match the question.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "answer": {
+              "description": "The invitee's response to the question",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "position": {
+              "description": "The position of the question in relation to others",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "question",
+            "answer",
+            "position"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "tracking": {
+        "default": null,
+        "description": "The UTM and Salesforce tracking parameters associated with an Invitee",
+        "properties": {
+          "utm_campaign": {
+            "description": "The UTM parameter used to track a campaign",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "utm_source": {
+            "description": "The UTM parameter that identifies the source (platform where the traffic originates)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "utm_medium": {
+            "description": "The UTM parameter that identifies the type of input (e.g. Cost Per Click (CPC), social media, affiliate or QR code)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "utm_content": {
+            "description": "UTM content tracking parameter",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "utm_term": {
+            "description": "The UTM parameter used to track keywords",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "salesforce_uuid": {
+            "description": "The Salesforce record unique identifier",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "utm_campaign",
+          "utm_source",
+          "utm_medium",
+          "utm_content",
+          "utm_term",
+          "salesforce_uuid"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "event_guests": {
+        "default": null,
+        "description": "Emails of invitee guests. Max 10.",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "maxItems": 10,
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "event_type",
+      "start_time",
+      "invitee"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

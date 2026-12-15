@@ -1,0 +1,45 @@
+{
+  "id": "board.fields",
+  "title": "A board's custom fields",
+  "description": "The custom fields a board's cards may have.",
+  "effect": "read",
+  "tool": "trelloReadBoard",
+  "call": {
+    "action": "list_custom_fields"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "customFields": {
+        "type": "array",
+        "items": {}
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "nextCursor": {}
+    },
+    "required": [
+      "customFields"
+    ]
+  },
+  "extract": "text-json"
+}

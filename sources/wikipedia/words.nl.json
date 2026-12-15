@@ -1,0 +1,14 @@
+{
+  "about": "Het uitgelichte artikel van de dag op Wikipedia, en wat er op deze dag gebeurde.",
+  "via": "open data van Wikipedia",
+  "operations": {
+    "featured.today": {
+      "title": "Het uitgelichte artikel van vandaag (Engelstalig)",
+      "sends": "De datum van vandaag gaat naar Wikipedia (en.wikipedia.org), dat hem samen met je internetadres ziet."
+    },
+    "onthisday.list": {
+      "title": "Op deze dag (Engelstalig)",
+      "sends": "De datum van vandaag gaat naar Wikipedia (en.wikipedia.org), dat hem samen met je internetadres ziet. De afbeelding bij elke gebeurtenis komt van Wikimedia (thumb.wikimedia.org)."
+    }
+  }
+}

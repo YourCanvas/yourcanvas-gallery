@@ -1,0 +1,331 @@
+{
+  "format": 6,
+  "id": "calendar-days-until",
+  "version": 1,
+  "group": "day",
+  "wall": "lake-mcdonald",
+  "name": "Days until an event",
+  "line": "A countdown to the next matching event in your iCal calendar over the next thirty days, by the name you enter. Every hour.",
+  "taskName": "Countdown from {calendar.host}",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "asks": {
+    "calendar": {
+      "kind": "address",
+      "label": "Your calendar's private iCal address",
+      "sample": {
+        "value": "https://outlook.live.com/owa/calendar/private/calendar.ics"
+      }
+    }
+  },
+  "settings": {
+    "event": {
+      "kind": "text",
+      "label": "Event name",
+      "pick": "Name of the event to count down to",
+      "sample": "Lisbon"
+    }
+  },
+  "steps": [
+    {
+      "id": "events",
+      "source": "calendar",
+      "operation": "events.list",
+      "input": {
+        "limit": 100
+      },
+      "settings": {
+        "calendar": {
+          "$ask": "calendar"
+        }
+      }
+    },
+    {
+      "id": "picked",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "any": [
+              {
+                "field": "end",
+                "after": "now"
+              },
+              {
+                "all": [
+                  {
+                    "field": "allDay",
+                    "equals": true
+                  },
+                  {
+                    "field": "end",
+                    "day": "today"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "allDay",
+                    "equals": true
+                  },
+                  {
+                    "field": "end",
+                    "day": "tomorrow"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "title",
+            "contains": {
+              "$setting": "event"
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 10
+      }
+    }
+  ],
+  "tile": {
+    "label": "{event}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "picked",
+        "path": "items"
+      },
+      "limit": 1,
+      "empty": "No matching event in the next 30 days",
+      "item": {
+        "type": "col",
+        "gap": "xs",
+        "tap": "open",
+        "children": [
+          {
+            "type": "text",
+            "role": "figure",
+            "value": {
+              "$item": "start",
+              "as": "relative"
+            },
+            "tone": "hi",
+            "key": "value"
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "value": {
+              "$item": "title"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "$item": "start",
+              "as": "time"
+            },
+            "slot": "Date"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "$item": "where"
+            },
+            "slot": "Location",
+            "priority": "low",
+            "when": {
+              "on": {
+                "$item": "where"
+              },
+              "is": {
+                "not": {
+                  "equals": ""
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "timeline",
+        "items": {
+          "$from": "picked",
+          "path": "items"
+        },
+        "time": {
+          "$item": "start",
+          "as": "time"
+        },
+        "more": "{n} more",
+        "empty": "No matching event in the next 30 days",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 2,
+              "value": {
+                "$item": "title"
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "value": {
+                "$item": "where"
+              },
+              "when": {
+                "on": {
+                  "$item": "where"
+                },
+                "is": {
+                  "not": {
+                    "equals": ""
+                  }
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 3,
+              "value": {
+                "$item": "notes"
+              },
+              "when": {
+                "on": {
+                  "$item": "notes"
+                },
+                "is": {
+                  "not": {
+                    "equals": ""
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "events": {
+      "items": [
+        {
+          "id": "trip-lisbon",
+          "title": "Lisbon trip",
+          "start": "2026-12-25T07:05:00.000Z",
+          "end": "2026-12-29T18:00:00.000Z",
+          "allDay": false,
+          "where": "Lisbon, Portugal",
+          "notes": "Flight KL1695 at 07:05 from Schiphol.",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Personal"
+        },
+        {
+          "id": "dentist-1",
+          "title": "Dentist",
+          "start": "2026-12-10T10:30:00.000Z",
+          "end": "2026-12-10T11:00:00.000Z",
+          "allDay": false,
+          "where": "Utrecht",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Personal"
+        }
+      ]
+    },
+    "picked": {
+      "items": [
+        {
+          "id": "trip-lisbon",
+          "title": "Lisbon trip",
+          "start": "2026-12-25T07:05:00.000Z",
+          "end": "2026-12-29T18:00:00.000Z",
+          "allDay": false,
+          "where": "Lisbon, Portugal",
+          "notes": "Flight KL1695 at 07:05 from Schiphol.",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Personal"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Dagen tot een afspraak",
+      "line": "Een aftelling naar de eerstvolgende passende afspraak in je iCal-agenda in de komende dertig dagen, op de naam die je invult. Elk uur.",
+      "taskName": "Aftellen uit {calendar.host}",
+      "asks": {
+        "calendar": {
+          "label": "Het geheime iCal-adres van je agenda"
+        }
+      },
+      "settings": {
+        "event": {
+          "label": "Naam van afspraak",
+          "pick": "Naam van de afspraak om af te tellen"
+        }
+      },
+      "tile": {
+        "texts": {
+          "view.empty": "Geen passende afspraak in de komende 30 dagen",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Geen passende afspraak in de komende 30 dagen"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "files.recent",
+  "title": "Recent files",
+  "description": "Your most recent Google Drive files, ordered by recency, last modified by anyone, or last modified by you. Returns up to 30 files per page by default.",
+  "effect": "read",
+  "tool": "list_recent_files",
+  "args": {
+    "orderBy": "{input.orderBy}",
+    "pageSize": {
+      "$if": "{input.pageSize}",
+      "then": "{input.pageSize}",
+      "else": 30
+    },
+    "excludeContentSnippets": "{input.excludeContentSnippets}",
+    "snippetVerbosity": "{input.snippetVerbosity}",
+    "includeExternalityState": "{input.includeExternalityState}"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "orderBy": {
+        "enum": [
+          "recency",
+          "lastModified",
+          "lastModifiedByMe"
+        ],
+        "description": "How to order the files. Recency when left out."
+      },
+      "pageSize": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Files per page, at most 100. Thirty when left out."
+      },
+      "excludeContentSnippets": {
+        "type": "boolean",
+        "description": "Leave out generated content snippets. Do not set with snippetVerbosity."
+      },
+      "snippetVerbosity": {
+        "enum": [
+          "BRIEF",
+          "MEDIUM",
+          "DETAILED",
+          "MAX_ALLOWED"
+        ],
+        "description": "How much snippet text to include. Do not set when excludeContentSnippets is true."
+      },
+      "includeExternalityState": {
+        "type": "boolean",
+        "description": "Also return whether each file is shared outside your organisation."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string" },
+            "mimeType": { "type": "string" },
+            "extension": { "type": ["string", "null"] },
+            "size": { "type": ["number", "null"] },
+            "url": { "type": ["string", "null"] },
+            "owner": { "type": ["string", "null"] },
+            "ownerName": { "type": ["string", "null"] },
+            "modifiedBy": { "type": ["string", "null"] },
+            "modifiedByEmail": { "type": ["string", "null"] },
+            "modifiedTime": { "type": ["string", "null"], "format": "date-time" },
+            "createdTime": { "type": ["string", "null"], "format": "date-time" },
+            "viewedTime": { "type": ["string", "null"], "format": "date-time" },
+            "sharedTime": { "type": ["string", "null"], "format": "date-time" },
+            "description": { "type": "string" },
+            "snippet": { "type": "string" },
+            "parentId": { "type": ["string", "null"] },
+            "sharedDriveId": { "type": ["string", "null"] },
+            "starred": { "type": "boolean" },
+            "trashed": { "type": "boolean" },
+            "readOnly": { "type": "boolean" },
+            "visibility": { "type": ["string", "null"] },
+            "etag": { "type": ["string", "null"] }
+          },
+          "required": [
+            "id",
+            "title",
+            "mimeType",
+            "extension",
+            "size",
+            "url",
+            "owner",
+            "ownerName",
+            "modifiedBy",
+            "modifiedByEmail",
+            "modifiedTime",
+            "createdTime",
+            "viewedTime",
+            "sharedTime",
+            "description",
+            "snippet",
+            "parentId",
+            "sharedDriveId",
+            "starred",
+            "trashed",
+            "readOnly",
+            "visibility",
+            "etag"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "more": {
+    "from": "nextPageToken",
+    "arg": "pageToken"
+  },
+  "map": {
+    "items": {
+      "path": "files",
+      "default": [],
+      "each": {
+        "id": { "path": "id", "type": "text" },
+        "title": { "path": "title", "type": "text", "default": "" },
+        "mimeType": { "path": "mimeType", "type": "text", "default": "" },
+        "extension": { "path": "fileExtension", "type": "text", "default": null },
+        "size": { "path": "fileSize", "type": "number", "default": null },
+        "url": { "path": "viewUrl", "type": "url", "default": null },
+        "owner": { "path": "owner", "type": "text", "default": null },
+        "ownerName": [
+          { "path": "ownerName", "type": "text" },
+          { "path": "owner", "type": "text", "default": null }
+        ],
+        "modifiedBy": [
+          { "path": "lastModifyingUserName", "type": "text" },
+          { "path": "lastModifyingUserEmail", "type": "text", "default": null }
+        ],
+        "modifiedByEmail": { "path": "lastModifyingUserEmail", "type": "text", "default": null },
+        "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null },
+        "createdTime": { "path": "createdTime", "type": "date", "default": null },
+        "viewedTime": { "path": "viewedByMeTime", "type": "date", "default": null },
+        "sharedTime": { "path": "sharedWithMeTime", "type": "date", "default": null },
+        "description": { "path": "description", "type": "text", "default": "" },
+        "snippet": { "path": "contentSnippet", "type": "text", "default": "" },
+        "parentId": { "path": "parentId", "type": "text", "default": null },
+        "sharedDriveId": { "path": "sharedDriveId", "type": "text", "default": null },
+        "starred": { "path": "starred", "default": false },
+        "trashed": { "path": "trashed", "default": false },
+        "readOnly": { "path": "readOnly", "default": false },
+        "visibility": { "path": "visibility", "type": "text", "default": null },
+        "etag": { "path": "etag", "type": "text", "default": null }
+      }
+    }
+  }
+}

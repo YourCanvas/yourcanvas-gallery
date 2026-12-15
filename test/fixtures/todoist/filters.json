@@ -1,0 +1,20 @@
+{
+  "filters": [
+    {
+      "id": "2376277830",
+      "name": "Assigned to me",
+      "query": "assigned to: me",
+      "color": "charcoal",
+      "isFavorite": false,
+      "itemOrder": 1
+    },
+    {
+      "id": "2376277831",
+      "name": "Priority 1",
+      "query": "priority 1",
+      "color": "charcoal",
+      "isFavorite": false,
+      "itemOrder": 2
+    }
+  ]
+}

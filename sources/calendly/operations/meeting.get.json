@@ -1,0 +1,193 @@
+{
+  "id": "meeting.get",
+  "title": "A scheduled meeting",
+  "description": "Reads details of a single scheduled Calendly meeting.",
+  "effect": "read",
+  "tool": "meetings-get_event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "description": "Scheduled meeting URI. not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "meeting_notes_plain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "meeting_notes_html": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "end_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "event_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "invitees_counter": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "total": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "active": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "limit": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "event_memberships": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "user": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "user_email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "user_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "buffered_end_time": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "buffered_start_time": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "event_guests": {
+            "type": "array",
+            "items": {}
+          },
+          "cancellation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "calendar_event": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "resource"
+    ]
+  },
+  "extract": "structured"
+}

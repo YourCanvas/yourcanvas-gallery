@@ -1,0 +1,33 @@
+{
+  "id": "member.find",
+  "title": "Find a member",
+  "description": "Finds a workspace member by email, username or display name.",
+  "effect": "read",
+  "tool": "clickup_find_member_by_name",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name_or_email": {
+        "type": "string",
+        "description": "The email, username or display name of the member to find.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "name_or_email"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "member": {}
+    }
+  },
+  "extract": "structured"
+}

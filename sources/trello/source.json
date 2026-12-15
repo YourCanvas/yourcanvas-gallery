@@ -1,0 +1,29 @@
+{
+  "id": "trello",
+  "name": "Trello",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://trello.com",
+  "about": "Connects your assistant to your Trello boards, lists and cards.",
+  "note": "When you connect Trello, you choose which workspace it may see.",
+  "mcp": {
+    "url": "https://mcp.trello.com/v1",
+    "tools": {
+      "trelloReadBoard": "read",
+      "trelloReadCard": "read",
+      "trelloReadChecklist": "read",
+      "trelloReadInbox": "read",
+      "trelloReadList": "read",
+      "trelloReadMember": "read",
+      "trelloReadPlanner": "read",
+      "trelloReadWorkspace": "read",
+      "trelloSearch": "read",
+      "trelloWriteBoard": "write",
+      "trelloWriteCard": "write",
+      "trelloWriteChecklist": "write",
+      "trelloWriteInbox": "write",
+      "trelloWriteList": "write",
+      "trelloWritePlanner": "write"
+    }
+  }
+}

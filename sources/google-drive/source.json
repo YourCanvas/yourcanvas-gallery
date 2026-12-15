@@ -1,0 +1,40 @@
+{
+  "id": "google-drive",
+  "name": "Google Drive",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://drivemcp.googleapis.com",
+  "about": "Find, read and manage your Google Drive files, folders, comments and sharing.",
+  "note": "Needs your own Google app, set up once.",
+  "mcp": {
+    "url": "https://drivemcp.googleapis.com/mcp/v1",
+    "tools": {
+      "add_comment_reply": "write",
+      "copy_file": "write",
+      "create_file": "write",
+      "download_file_content": "read",
+      "get_file_metadata": "read",
+      "get_file_permissions": "read",
+      "get_shared_drive_metadata": "read",
+      "list_file_revisions": "read",
+      "list_recent_files": "read",
+      "list_shared_drives": "read",
+      "read_file_content": "read",
+      "request_access": "write",
+      "resolve_comment_thread": "write",
+      "search_files": "read",
+      "share_file": "write",
+      "trash_file": "write",
+      "update_file": "write",
+      "upload_file_revision": "write"
+    },
+    "needs": "own-app",
+    "help": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.readonly",
+      "https://www.googleapis.com/auth/drive.file"
+    ],
+    "authorize": { "access_type": "offline", "prompt": "consent" },
+    "account": { "claim": "email" }
+  }
+}

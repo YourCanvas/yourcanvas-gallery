@@ -1,0 +1,57 @@
+{
+  "id": "project.move",
+  "title": "Move a project",
+  "description": "Moves a project between personal and workspace contexts.",
+  "effect": "action",
+  "tool": "project-move",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "move-to-workspace",
+          "move-to-personal"
+        ],
+        "description": "The action to perform on the project."
+      },
+      "projectId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the project to move.",
+        "maxLength": 16384
+      },
+      "workspaceId": {
+        "description": "The target workspace ID. Required when action is move-to-workspace.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "folderId": {
+        "description": "Optional target folder ID within the workspace.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "visibility": {
+        "description": "Optional access visibility for the project in the workspace (restricted, team, or public).",
+        "type": "string",
+        "enum": [
+          "restricted",
+          "team",
+          "public"
+        ]
+      }
+    },
+    "required": [
+      "action",
+      "projectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

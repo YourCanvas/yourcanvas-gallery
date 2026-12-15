@@ -1,0 +1,8001 @@
+{
+  "message": "GraphQL schema retrieved",
+  "query_fields": [
+    {
+      "name": "account",
+      "description": "Get the connected account's information."
+    },
+    {
+      "name": "app_installs",
+      "description": "Get a collection of installs of an app."
+    },
+    {
+      "name": "app_subscription",
+      "description": "Get the current app subscription. Note: This query does not work in the playground"
+    },
+    {
+      "name": "app_subscription_operations",
+      "description": "Get operations counter current value"
+    },
+    {
+      "name": "apps_monetization_info",
+      "description": "Get apps monetization information for an account"
+    },
+    {
+      "name": "apps_monetization_status",
+      "description": "Get apps monetization status for an account"
+    },
+    {
+      "name": "assets",
+      "description": "Get a collection of assets by ids."
+    },
+    {
+      "name": "board_view_docs",
+      "description": "Get the docs that are rendered as views of a board."
+    },
+    {
+      "name": "boards",
+      "description": "Get a collection of boards."
+    },
+    {
+      "name": "complexity",
+      "description": "Get the complexity data of your queries."
+    },
+    {
+      "name": "docs",
+      "description": "Get a collection of docs."
+    },
+    {
+      "name": "folders",
+      "description": "Get a collection of folders. Note: This query won't return folders from closed workspaces to which you are not subscribed"
+    },
+    {
+      "name": "items",
+      "description": "Get a collection of items."
+    },
+    {
+      "name": "items_page_by_column_values",
+      "description": "Search items by multiple columns and values."
+    },
+    {
+      "name": "me",
+      "description": "Get the connected user's information."
+    },
+    {
+      "name": "next_items_page",
+      "description": "Get next pages of board's items (rows) by cursor."
+    },
+    {
+      "name": "tags",
+      "description": "Get a collection of tags."
+    },
+    {
+      "name": "teams",
+      "description": "Get a collection of teams."
+    },
+    {
+      "name": "template_installation_status",
+      "description": "Get the status of a use_template async operation. Returns null if the process_id is invalid, expired, or unauthorized."
+    },
+    {
+      "name": "version",
+      "description": "Get the API version in use"
+    },
+    {
+      "name": "versions",
+      "description": "Get a list containing the versions of the API"
+    },
+    {
+      "name": "webhooks",
+      "description": "Get a collection of webhooks for the board"
+    },
+    {
+      "name": "workspaces",
+      "description": "Get a collection of workspaces."
+    },
+    {
+      "name": "trigger_events",
+      "description": "List trigger events with optional filters"
+    },
+    {
+      "name": "trigger_event",
+      "description": "Fetch a single trigger event by UUID"
+    },
+    {
+      "name": "block_events",
+      "description": "List block events for a given trigger UUID"
+    },
+    {
+      "name": "tool_events",
+      "description": "List tool events for a given trigger UUID"
+    },
+    {
+      "name": "account_trigger_statistics",
+      "description": "Get aggregated automation runs statistics in the account"
+    },
+    {
+      "name": "account_triggers_statistics_by_entity_id",
+      "description": "Get aggregated automation runs statistics grouped by entity Ids"
+    },
+    {
+      "name": "get_directory_resources",
+      "description": "Fetch resources information from the resource directory"
+    },
+    {
+      "name": "work_schedules",
+      "description": "Returns active work schedules for the caller's account"
+    },
+    {
+      "name": "time_offs",
+      "description": "Returns active time off schedules for the caller's account"
+    },
+    {
+      "name": "resources_availability",
+      "description": "Returns resources availability: work schedule and time offs schedule for users and teams"
+    },
+    {
+      "name": "account_availability_defaults",
+      "description": "Returns the account-level default work schedule and time off schedule"
+    },
+    {
+      "name": "user_pto",
+      "description": "Returns personal PTO collections for the requested users; maximum 100 user IDs per call"
+    },
+    {
+      "name": "managed_column",
+      "description": "Get managed column data."
+    },
+    {
+      "name": "get_column_type_schema",
+      "description": "Retrieves the JSON schema definition for a specific column type. Use this query before calling update_column mutation to understand the structure and validation rules for the defaults parameter. The schema defines what properties are available when updating columns of a specific type."
+    },
+    {
+      "name": "get_object_schemas",
+      "description": "Retrieve active account object schemas by their IDs or names. Only returns account-level object schemas (not global). Object schemas define the structure and columns of boards. If no parameters are provided, all account object schemas are returned. Pass exclude_created_by_monday: true to omit the schemas seeded by monday.com and return only schemas created by users in this account. Results are paginated using page and limit parameters."
+    },
+    {
+      "name": "departments",
+      "description": "Get account departments"
+    },
+    {
+      "name": "search",
+      "description": "Search API. Each field searches a single entity type with tailored filters."
+    },
+    {
+      "name": "knowledge_base_search",
+      "description": "Search knowledge base snippets."
+    },
+    {
+      "name": "aggregate_history",
+      "description": "Retrieve aggregated board data at specific historical dates for point-in-time analysis. When the query references a date column, results are only available from when date column history began for that board; earlier timestamps are rejected."
+    },
+    {
+      "name": "items_history",
+      "description": "Retrieve historical item data from a board at a specific point in time. When the query references a date column, results are only available from when date column history began for that board; earlier timestamps are rejected."
+    },
+    {
+      "name": "user_configs",
+      "description": "Get all user configs for the account."
+    },
+    {
+      "name": "users",
+      "description": "Get users."
+    },
+    {
+      "name": "notetaker",
+      "description": "Namespace for all notetaker-related queries."
+    },
+    {
+      "name": "export_job_status",
+      "description": "Fetch the status of an async board export job. Returns null for unknown job IDs. Poll until status is COMPLETED (use download_url), FAILED (read failure_reason), or CANCELLED. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION."
+    },
+    {
+      "name": "sprints",
+      "description": "Get a collection of monday dev sprints"
+    },
+    {
+      "name": "object_types_unique_keys",
+      "description": "Retrieves a list of available object types that can be created or queried. Each object type is uniquely identified by an 'object_type_unique_key'. This key is required for mutations like 'create_object' and for filtering in the 'objects' query. Use this query to discover what types of objects are available in the system (e.g., 'workflows', 'projects') and get their corresponding unique keys. The structure of unique key is 'app_slug::app_feature_slug'."
+    },
+    {
+      "name": "objects",
+      "description": "Retrieves a list of objects from the Monday.com Objects Platform based on specified filters. This query can return any type of object (board, doc, dashboard, workflow, etc.) depending on the filter criteria. Use object_type_unique_keys to filter for specific object types."
+    },
+    {
+      "name": "object_relations",
+      "description": "Fetch relations for a specific object"
+    },
+    {
+      "name": "empty",
+      "description": "Placeholder query field for automations-test microservice.\n  This can be replaced with actual queries as the service evolves."
+    },
+    {
+      "name": "job_status",
+      "description": "Get the status of an async job by its external ID"
+    },
+    {
+      "name": "notifications",
+      "description": ""
+    },
+    {
+      "name": "notifications_settings",
+      "description": "Retrieves the current user's notification settings across all available channels."
+    },
+    {
+      "name": "mute_board_settings",
+      "description": "Get mute board notification settings for the current user"
+    },
+    {
+      "name": "connections",
+      "description": "Returns connections for the authenticated user. Supports filtering, pagination, ordering, and partial-scope options."
+    },
+    {
+      "name": "user_connections",
+      "description": "Returns connections that belong to the authenticated user."
+    },
+    {
+      "name": "account_connections",
+      "description": "Returns all connections for the account. Requires admin privileges."
+    },
+    {
+      "name": "connection",
+      "description": "Fetch a single connection by its unique ID."
+    },
+    {
+      "name": "connection_board_ids",
+      "description": "Get board IDs that are linked to a specific connection."
+    },
+    {
+      "name": "form",
+      "description": "Fetch a form by its token. The returned form includes all the details of the form such as its settings, questions, title, etc. Use this endpoint when you need to retrieve complete form data for display or processing. Requires that the requesting user has read access to the associated board."
+    },
+    {
+      "name": "all_widgets_schema",
+      "description": "Returns all available widget schemas for documentation and validation purposes"
+    },
+    {
+      "name": "account_roles",
+      "description": "Get all roles for the account"
+    },
+    {
+      "name": "agents",
+      "description": "Retrieves agent users and their subscriber memberships."
+    },
+    {
+      "name": "service_user_tokens",
+      "description": "Retrieves API tokens for the given service users."
+    },
+    {
+      "name": "service_users",
+      "description": "Retrieves all service users in the account with their token last activity."
+    },
+    {
+      "name": "allowed_sequences_to_enroll",
+      "description": "Get sequences that the current user is allowed to enroll items to, that are connected to the provided board. Returns sequences owned by the user or sequences where the user has access to the sender connection."
+    },
+    {
+      "name": "get_view_schema_by_type",
+      "description": "Retrieves the JSON schema definition for a specific create view type. \n  Use this query before calling create_view mutation to understand the structure and validation rules for the settings parameter. \n  The schema defines what properties are available when creating views of a specific type."
+    },
+    {
+      "name": "updates",
+      "description": ""
+    },
+    {
+      "name": "replies",
+      "description": "Get a collection of replies by their IDs, or filtered by board IDs and date range."
+    },
+    {
+      "name": "fetch_job_status",
+      "description": "Get the status of a backfill or ingest job"
+    },
+    {
+      "name": "favorites",
+      "description": "Get all personal list items by list ID"
+    },
+    {
+      "name": "analytics_events",
+      "description": "Search analytics events by identifier"
+    },
+    {
+      "name": "campaigns",
+      "description": "List email campaigns for the current account with optional filtering and sorting"
+    },
+    {
+      "name": "campaign",
+      "description": "Get a single email campaign by ID"
+    },
+    {
+      "name": "brand_kit",
+      "description": "Get the brand kit for the current account"
+    },
+    {
+      "name": "insights",
+      "description": "List market insights for the current account"
+    },
+    {
+      "name": "insight",
+      "description": "Get a single market insight by ID"
+    },
+    {
+      "name": "segments",
+      "description": "List audience segments for the current account"
+    },
+    {
+      "name": "segment",
+      "description": "Get a single audience segment by ID"
+    },
+    {
+      "name": "settings",
+      "description": "Get marketing channels settings for the current account"
+    },
+    {
+      "name": "usage",
+      "description": "Usage metrics for the current account"
+    },
+    {
+      "name": "custom_activity",
+      "description": ""
+    },
+    {
+      "name": "timeline_item",
+      "description": ""
+    },
+    {
+      "name": "timeline",
+      "description": "Fetches timeline items for a given item"
+    },
+    {
+      "name": "board_candidates",
+      "description": "Get board candidates based on workspace and usage type"
+    },
+    {
+      "name": "export_graph",
+      "description": "Export the dependency graph for a specific board"
+    },
+    {
+      "name": "dependency_column_config",
+      "description": "Fetch dependency column configuration for a board"
+    },
+    {
+      "name": "export_events",
+      "description": "Export events for a board within a date range. Requires a valid X-Tool-Execution-Secret header."
+    },
+    {
+      "name": "item_dependency",
+      "description": "Get all dependency predecessors for a specific item, including dependency type and lag per edge"
+    },
+    {
+      "name": "board_dependencies",
+      "description": "Get all dependency predecessors for every item on a board, paginated. Each item includes its predecessor edges with dependency type and lag."
+    },
+    {
+      "name": "would_create_mls_rollup_cycle",
+      "description": "Returns true if connecting source_item_id -> target_item_id would create an MLS rollup cycle"
+    },
+    {
+      "name": "board_dependency_cycles",
+      "description": "Fetch the dependency cycles on a board"
+    },
+    {
+      "name": "audit_logs",
+      "description": "Retrieve audit logs for your Monday account. You can\n  filter logs by event types, user ID, IP address and start and end date.\n  \n  Here is an example audit log query:\n  \n  query {\n  audit_logs(\n  user_id: \"1234567890\"\n  events: [\"login\", \"logout\"]\n  ip_address: \"123.123.123.123\"\n  start_time: \"2021-01-01T00:00:00Z\"\n  end_time: \"2021-01-01T23:59:59Z\"\n  limit: 100\n  page: 1\n  ) {\n  logs {\n  timestamp\n  event\n  ip_address\n  user {\n  id\n  name\n  email\n  }\n  activity_metadata\n  }\n  pagination {\n  page\n  page_size\n  has_more_pages\n  next_page_number\n  }\n  }\n  }\n  \n  To get the list of all possible event types, you should use the audit_event_catalogue query like this:\n  \n  query {\n  audit_event_catalogue {\n  name\n  description\n  metadata_details\n  }\n  }"
+    },
+    {
+      "name": "audit_event_catalogue",
+      "description": "Lists all the audit event types that can be logged and information about them.\n  \n  Example query:\n  \n  query {\n  audit_event_catalogue {\n  name\n  description\n  metadata_details\n  }\n  }"
+    },
+    {
+      "name": "board_automations",
+      "description": "Get board automations. Filter by ids (specific automation IDs) or board_ids (up to 1 board). Omit all filters to get all account automations."
+    },
+    {
+      "name": "validations",
+      "description": "Get validations configuration for a board"
+    },
+    {
+      "name": "items_page",
+      "description": "Retrieves a paginated page of items from a board. Provide input for the first page, or cursor for subsequent pages."
+    },
+    {
+      "name": "aggregate",
+      "description": "Performs aggregation operations on board data"
+    },
+    {
+      "name": "article_blocks",
+      "description": "Retrieves blocks for the published version of a specific article if the requesting user has permission to access it. Returns paginated blocks in their position order. Will return an error if the user lacks the required permissions."
+    },
+    {
+      "name": "articles",
+      "description": "Retrieves a list of published articles with their metadata and content blocks that the requesting user has permission to access. Articles without proper permissions will be filtered out. By default, returns the first 25 blocks per article. To retrieve more blocks, use the article_blocks query."
+    },
+    {
+      "name": "doc_version_diff",
+      "description": "Retrieves the content diff between two versions of a document. Pass two restoring point dates (from doc_version_history) to see what blocks were added, deleted, or changed. Only blocks with changes are returned."
+    },
+    {
+      "name": "doc_version_history",
+      "description": "Retrieves the version history of a document. Returns a list of restoring points (snapshots) with timestamps and the users who made changes. Snapshots are grouped in 5-minute intervals. Use the since and until arguments to filter the time range."
+    },
+    {
+      "name": "export_markdown_from_doc",
+      "description": "Converts document content into standard markdown format for external use, backup, or processing. Exports the entire document by default, or specific blocks if block IDs are provided. Use this to extract content for integration with other systems, create backups, generate reports, or process document content with external tools. The output is clean, portable markdown that preserves formatting and structure."
+    },
+    {
+      "name": "app",
+      "description": "Get an app by ID or slug."
+    },
+    {
+      "name": "ask_developer_docs",
+      "description": "Query the monday.com apps documentation using AI. Returns an AI-generated answer based on the documentation."
+    },
+    {
+      "name": "get_app_lifecycle_subscriptions",
+      "description": "Get lifecycle subscriptions for all entity types in a specific app version. If version_id is not provided, resolves the active version (user testing version, live, or latest)."
+    },
+    {
+      "name": "platform_api",
+      "description": "Platform API data."
+    },
+    {
+      "name": "marketplace_app_discounts",
+      "description": ""
+    },
+    {
+      "name": "app_subscriptions",
+      "description": ""
+    }
+  ],
+  "mutation_fields": [
+    {
+      "name": "add_file_to_column",
+      "description": "Add a file to a column value."
+    },
+    {
+      "name": "add_file_to_update",
+      "description": "Add a file to an update."
+    },
+    {
+      "name": "add_teams_to_board",
+      "description": "Add teams subscribers to a board."
+    },
+    {
+      "name": "add_teams_to_workspace",
+      "description": "Add teams to a workspace."
+    },
+    {
+      "name": "add_users_to_board",
+      "description": "Add subscribers to a board."
+    },
+    {
+      "name": "add_users_to_team",
+      "description": "Add users to team."
+    },
+    {
+      "name": "add_users_to_workspace",
+      "description": "Add users to a workspace."
+    },
+    {
+      "name": "archive_board",
+      "description": "Archive a board."
+    },
+    {
+      "name": "archive_group",
+      "description": "Archives a group in a specific board."
+    },
+    {
+      "name": "archive_item",
+      "description": "Archive an item."
+    },
+    {
+      "name": "batch_extend_trial_period",
+      "description": "Extends trial period of an application to selected accounts"
+    },
+    {
+      "name": "change_column_metadata",
+      "description": "Change a column's properties"
+    },
+    {
+      "name": "change_column_title",
+      "description": "Change a column's title"
+    },
+    {
+      "name": "change_column_value",
+      "description": "Change an item's column value."
+    },
+    {
+      "name": "change_item_position",
+      "description": "Change an item's position."
+    },
+    {
+      "name": "change_multiple_column_values",
+      "description": "Changes the column values of a specific item."
+    },
+    {
+      "name": "change_simple_column_value",
+      "description": "Change an item's column with simple value."
+    },
+    {
+      "name": "clear_item_updates",
+      "description": "Clear an item's updates."
+    },
+    {
+      "name": "complexity",
+      "description": "Get the complexity data of your mutations."
+    },
+    {
+      "name": "create_board",
+      "description": "Create a new board."
+    },
+    {
+      "name": "create_column",
+      "description": "Generic mutation for creating any column type with validation. Supports creating column with properties like title, description, and type-specific defaults/settings. The mutation validates input against the column type's schema before applying changes. Use get_column_type_schema query to understand available properties for each column type."
+    },
+    {
+      "name": "create_doc",
+      "description": "Create a new doc."
+    },
+    {
+      "name": "create_doc_block",
+      "description": "Create new document block"
+    },
+    {
+      "name": "create_folder",
+      "description": "Creates a folder in a specific workspace."
+    },
+    {
+      "name": "create_group",
+      "description": "Creates a new group in a specific board."
+    },
+    {
+      "name": "create_item",
+      "description": "Create a new item."
+    },
+    {
+      "name": "create_notification",
+      "description": "Create a new notification."
+    },
+    {
+      "name": "create_or_get_tag",
+      "description": "Create a new tag or get it if it already exists."
+    },
+    {
+      "name": "create_subitem",
+      "description": "Create subitem."
+    },
+    {
+      "name": "create_webhook",
+      "description": "Create a new webhook."
+    },
+    {
+      "name": "create_workspace",
+      "description": "Create a new workspace."
+    },
+    {
+      "name": "delete_board",
+      "description": "Delete a board."
+    },
+    {
+      "name": "delete_column",
+      "description": "Delete a column."
+    },
+    {
+      "name": "delete_doc_block",
+      "description": "Delete a document block"
+    },
+    {
+      "name": "delete_folder",
+      "description": "Deletes a folder in a specific workspace."
+    },
+    {
+      "name": "delete_group",
+      "description": "Deletes a group in a specific board."
+    },
+    {
+      "name": "delete_item",
+      "description": "Delete an item."
+    },
+    {
+      "name": "delete_subscribers_from_board",
+      "description": "Remove subscribers from the board."
+    },
+    {
+      "name": "delete_teams_from_board",
+      "description": "Remove team subscribers from the board."
+    },
+    {
+      "name": "delete_teams_from_workspace",
+      "description": "Delete teams from a workspace."
+    },
+    {
+      "name": "delete_users_from_workspace",
+      "description": "Delete users from a workspace."
+    },
+    {
+      "name": "delete_webhook",
+      "description": "Delete a new webhook."
+    },
+    {
+      "name": "delete_workspace",
+      "description": "Delete workspace."
+    },
+    {
+      "name": "duplicate_board",
+      "description": "Duplicate a board."
+    },
+    {
+      "name": "duplicate_group",
+      "description": "Duplicate a group."
+    },
+    {
+      "name": "duplicate_item",
+      "description": "Duplicate an item."
+    },
+    {
+      "name": "increase_app_subscription_operations",
+      "description": "Increase operations counter"
+    },
+    {
+      "name": "move_item_to_board",
+      "description": "Move an item to a different board."
+    },
+    {
+      "name": "move_item_to_group",
+      "description": "Move an item to a different group."
+    },
+    {
+      "name": "remove_mock_app_subscription",
+      "description": "Remove mock app subscription for the current account"
+    },
+    {
+      "name": "remove_users_from_team",
+      "description": "Remove users from team."
+    },
+    {
+      "name": "set_board_permission",
+      "description": "Set or update the board's permission to specified role. This concept is also\n  known as default board role, general access or board permission set."
+    },
+    {
+      "name": "set_mock_app_subscription",
+      "description": "Set mock app subscription for the current account"
+    },
+    {
+      "name": "update_assets_on_item",
+      "description": "Update item column value by existing assets"
+    },
+    {
+      "name": "update_board",
+      "description": "Update Board attribute."
+    },
+    {
+      "name": "update_board_hierarchy",
+      "description": "Update a board's position, workspace, or account product."
+    },
+    {
+      "name": "update_doc_block",
+      "description": "Update a document block"
+    },
+    {
+      "name": "update_folder",
+      "description": "Updates a folder."
+    },
+    {
+      "name": "update_group",
+      "description": "Update an existing group."
+    },
+    {
+      "name": "update_overview_hierarchy",
+      "description": "Update the position of a dashboard."
+    },
+    {
+      "name": "update_teams_board_role",
+      "description": "Update board roles for multiple teams."
+    },
+    {
+      "name": "update_users_board_role",
+      "description": "Update board roles for multiple users."
+    },
+    {
+      "name": "update_workspace",
+      "description": "Update an existing workspace."
+    },
+    {
+      "name": "use_template",
+      "description": "Use a template"
+    },
+    {
+      "name": "update_directory_resources_attributes",
+      "description": "Update attributes (Job Role, Skills, or Location) for multiple resources in the directory"
+    },
+    {
+      "name": "create_work_schedule",
+      "description": "Create one or more named work schedules for the account; maximum 100 inputs per call"
+    },
+    {
+      "name": "update_work_schedule",
+      "description": "Update the name and/or working hours of an existing work schedule"
+    },
+    {
+      "name": "delete_work_schedule",
+      "description": "Soft-delete one or more work schedules; maximum 100 IDs per call"
+    },
+    {
+      "name": "assign_work_schedule",
+      "description": "Assign a work schedule to multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Pass the account default schedule ID to revert resources to the account default. Maximum 100 user IDs and 100 team IDs per call."
+    },
+    {
+      "name": "unassign_work_schedule",
+      "description": "Remove explicit work schedule assignments from multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Maximum 100 user IDs and 100 team IDs per call."
+    },
+    {
+      "name": "create_time_off",
+      "description": "Create one or more named time off schedules for the account; maximum 100 inputs per call"
+    },
+    {
+      "name": "update_time_off",
+      "description": "Update the name of a time off schedule"
+    },
+    {
+      "name": "delete_time_off",
+      "description": "Soft-delete one or more time off schedules; maximum 100 IDs per call"
+    },
+    {
+      "name": "assign_time_off",
+      "description": "Assign a time off schedule to multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Pass the account default time off ID to revert resources to the account default. Maximum 100 user IDs and 100 team IDs per call."
+    },
+    {
+      "name": "unassign_time_off",
+      "description": "Remove explicit time off assignments from multiple users and/or teams. Returns per-resource outcomes split by resource kind, allowing partial success. Maximum 100 user IDs and 100 team IDs per call."
+    },
+    {
+      "name": "create_time_off_entry",
+      "description": "Add one or more non-working date entries to a time off schedule; maximum 100 inputs per call"
+    },
+    {
+      "name": "update_time_off_entry",
+      "description": "Update the name or date range of one or more existing time off entries; maximum 100 inputs per call"
+    },
+    {
+      "name": "delete_time_off_entry",
+      "description": "Soft-delete one or more time off entries; maximum 100 IDs per call"
+    },
+    {
+      "name": "create_pto_entry",
+      "description": "Create one or more PTO entries for users; maximum 100 inputs per call"
+    },
+    {
+      "name": "update_pto_entry",
+      "description": "Update the name or date range of existing PTO entries; maximum 100 inputs per call"
+    },
+    {
+      "name": "delete_pto_entry",
+      "description": "Soft-delete one or more PTO entries; maximum 100 IDs per call"
+    },
+    {
+      "name": "create_dropdown_managed_column",
+      "description": "Create managed column of type dropdown mutation."
+    },
+    {
+      "name": "create_status_managed_column",
+      "description": "Create managed column of type status mutation."
+    },
+    {
+      "name": "update_dropdown_managed_column",
+      "description": "Update managed column of type dropdown mutation."
+    },
+    {
+      "name": "update_status_managed_column",
+      "description": "Update managed column of type status mutation."
+    },
+    {
+      "name": "activate_managed_column",
+      "description": "Activate managed column mutation."
+    },
+    {
+      "name": "deactivate_managed_column",
+      "description": "Deactivate managed column mutation."
+    },
+    {
+      "name": "delete_managed_column",
+      "description": "Delete managed column mutation."
+    },
+    {
+      "name": "update_status_column",
+      "description": "Updates a status column's properties including title, description, and status label settings. Status columns allow users to track item progress through customizable labels (e.g., \"Working on it\", \"Done\", \"Stuck\"). This mutation is specifically for status/color columns and provides type-safe updates."
+    },
+    {
+      "name": "update_dropdown_column",
+      "description": "Updates a dropdown column's properties including title, description, and dropdown label settings. Dropdown columns allow users to select from a predefined list of options. This mutation is specifically for dropdown columns and provides type-safe updates."
+    },
+    {
+      "name": "update_column",
+      "description": "Generic mutation for updating any column type with validation. Supports updating column properties like title, description, and type-specific defaults/settings. The mutation validates input against the column type's schema before applying changes. Use get_column_type_schema query to understand available properties for each column type."
+    },
+    {
+      "name": "create_status_column",
+      "description": "Creates a new status column with strongly typed settings. Status columns allow users to track item progress through customizable labels (e.g., \"Working on it\", \"Done\", \"Stuck\"). This mutation is specifically for status/color columns and provides type-safe creation with label configuration."
+    },
+    {
+      "name": "create_dropdown_column",
+      "description": "Creates a new dropdown column with strongly typed settings. Dropdown columns allow users to select from a predefined list of options. This mutation is specifically for dropdown columns and provides type-safe creation with dropdown options configuration."
+    },
+    {
+      "name": "attach_status_managed_column",
+      "description": "Creates a new status column in a board that is linked to a managed column. The column data and settings are controlled by the managed column. Only title and description can be overridden locally."
+    },
+    {
+      "name": "attach_dropdown_managed_column",
+      "description": "Creates a new dropdown column in a board that is linked to a managed column. The column data and settings are controlled by the managed column. Title, description, and dropdown-specific settings (limit_select, label_limit_count) can be overridden locally."
+    },
+    {
+      "name": "create_object_schema",
+      "description": "Create a new account object schema."
+    },
+    {
+      "name": "update_object_schema",
+      "description": "Update an account object schema."
+    },
+    {
+      "name": "delete_object_schema",
+      "description": "Delete an account object schema. Can only delete if there are no boards attached to the object schema. Object schemas define the structure and columns of boards."
+    },
+    {
+      "name": "connect_board_to_object_schema",
+      "description": "Connect a board to an object schema."
+    },
+    {
+      "name": "create_object_schema_columns",
+      "description": "Create columns on an account object schema."
+    },
+    {
+      "name": "set_object_schema_column_active_state",
+      "description": "Deactivate or reactivate a column on an account object schema."
+    },
+    {
+      "name": "detach_boards_from_object_schema",
+      "description": "Detach boards from their object schemas."
+    },
+    {
+      "name": "update_object_schema_columns",
+      "description": "Update columns on an account object schema."
+    },
+    {
+      "name": "bulk_object_schema_column_actions",
+      "description": "Execute multiple object schema column actions in a single request. Actions are executed sequentially in the order provided. If any action fails, execution stops and an error is returned."
+    },
+    {
+      "name": "assign_department_members",
+      "description": "Assigns members to a department."
+    },
+    {
+      "name": "clear_users_department",
+      "description": "Clear users department"
+    },
+    {
+      "name": "assign_department_owner",
+      "description": "Assigns an owner to a department."
+    },
+    {
+      "name": "unassign_department_owners",
+      "description": "Unassigns owners from a department."
+    },
+    {
+      "name": "create_department",
+      "description": "Creates a new department."
+    },
+    {
+      "name": "update_department",
+      "description": "Updates a department."
+    },
+    {
+      "name": "delete_department",
+      "description": "Deletes a department."
+    },
+    {
+      "name": "run_prompt",
+      "description": "Run a prompt against an AI model and return the completion response. For more advanced capabilities, use Models REST API."
+    },
+    {
+      "name": "update_view_restriction_type",
+      "description": "Sets who can see or customize a view."
+    },
+    {
+      "name": "update_view_restriction_permittee",
+      "description": "Adds or removes a user or team from a view rule set to specific members."
+    },
+    {
+      "name": "execute_integration_block",
+      "description": "Execute an integration block with the provided field values"
+    },
+    {
+      "name": "update_notetaker_auto_join_settings",
+      "description": "Agents should change auto-join with the update_notetaker_settings MCP tool instead. Updates which meetings Notetaker joins automatically for the current user; omitted arguments are left unchanged. Errors, by `extensions.code`: AUTO_JOIN_FIELD_LOCKED when an account admin locked a requested setting to a different value (`extensions.field` names it); NOTETAKER_SETTINGS_DISABLED when the feature is off for the account. A 403 with `reason` notetaker-not-allowed-per-scope, account-blocked, user-blocked or ai-not-allowed means the user has no Notetaker access. The setting is saved even when the user or account is out of AI credits."
+    },
+    {
+      "name": "create_board_export",
+      "description": "Export a board. Returns ExportFile (sync) or ExportAsyncJob (async) based on board size and server conditions. The server chooses which branch to return; the choice is not part of the contract and may be retuned without notice. Callers MUST handle both branches. Sync: use download_url directly. Async: poll export_job_status until COMPLETED, FAILED, or CANCELLED. The exported file is always CSV. Available to enterprise accounts only; other accounts receive FORBIDDEN_EXCEPTION."
+    },
+    {
+      "name": "create_object",
+      "description": "Creates a new object in the Monday.com Objects Platform. The type of object created is determined by the object_type_unique_key parameter. This mutation can create boards, docs, dashboards, workflows, or specialized objects like CRM, capacity manager, etc. Under the hood, this creates a board with the corresponding app_feature_id."
+    },
+    {
+      "name": "delete_object",
+      "description": "Permanently deletes an object from the Monday.com Objects Platform. Unlike archiving, deletion is only reversible for 30 days and removes all associated data. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). WARNING: This operation cannot be undone after 30 days."
+    },
+    {
+      "name": "archive_object",
+      "description": "Archives an object in the Monday.com Objects Platform, changing its state to \"archived\" while preserving all data. Archived objects remain in the system but are hidden from regular views. This operation works for any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Under the hood, this archives the board that represents this object."
+    },
+    {
+      "name": "add_subscribers_to_object",
+      "description": "Adds users to an existing object as either subscribers or owners. Subscribers receive notifications about object changes, while owners have full control permissions. Works with any object type including boards, docs, dashboards, workflows, and specialized objects (CRM, capacity manager, etc.). Equivalent to the add_users_to_board mutation in the boards API."
+    },
+    {
+      "name": "update_object",
+      "description": "Updates an object."
+    },
+    {
+      "name": "publish_object",
+      "description": "Publishes object out of draft state. Returns {success: true} on success, {success: false} on failure."
+    },
+    {
+      "name": "unpublish_object",
+      "description": "Unpublishes object from public state back to draft state. Returns {success: true} on success, {success: false} on failure."
+    },
+    {
+      "name": "create_object_relations",
+      "description": "Create relations for an object"
+    },
+    {
+      "name": "delete_object_relation",
+      "description": "Delete a specific object relation or all relations for an object. Returns the number of relations deleted."
+    },
+    {
+      "name": "update_notification_setting",
+      "description": "Updates a notification setting's enabled status."
+    },
+    {
+      "name": "update_mute_board_settings",
+      "description": "Update mute notification settings for a board. Allows muting all notifications for all users, only for the current user, or setting mentions/assigns-only. Returns the updated mute state for the board. Requires appropriate permissions for muting all users."
+    },
+    {
+      "name": "connect_project_to_portfolio",
+      "description": "Connect an existing project to a portfolio. When a callback_url is provided the mutation returns immediately with a process_id, and the result is POSTed to that URL once the operation completes. The callback payload is: { is_success: boolean, process_id: string, portfolio_item_id?: string }."
+    },
+    {
+      "name": "create_portfolio",
+      "description": "Create a new portfolio. When a callback_url is provided the mutation returns immediately with a process_id, and the portfolio_id is POSTed to that URL once the portfolio is actually created. The callback payload is: { is_success: boolean, process_id: string, portfolio_id?: number }."
+    },
+    {
+      "name": "update_form",
+      "description": "Update form properties including title, description, or question order."
+    },
+    {
+      "name": "update_form_settings",
+      "description": "Update form configuration including features, appearance, and accessibility options."
+    },
+    {
+      "name": "create_form_question",
+      "description": "Create a new question within a form. Returns the created question with auto-generated ID."
+    },
+    {
+      "name": "update_form_question",
+      "description": "Update an existing question properties including title, type, or settings. Requires question ID."
+    },
+    {
+      "name": "delete_question",
+      "description": "Permanently remove a question from a form. This action cannot be undone."
+    },
+    {
+      "name": "activate_form",
+      "description": "Activate a form to make it visible to users and accept new submissions."
+    },
+    {
+      "name": "deactivate_form",
+      "description": "Deactivate a form to hide it from users and stop accepting submissions. Form data is preserved."
+    },
+    {
+      "name": "shorten_form_url",
+      "description": "Shorten a URL for a form and store it in the form settings. Returns the shortened link object."
+    },
+    {
+      "name": "create_form_tag",
+      "description": "Create a new tag for a form. Tags are used to categorize and track responses. (e.g. UTM tags)"
+    },
+    {
+      "name": "delete_form_tag",
+      "description": "Delete a tag from a form"
+    },
+    {
+      "name": "create_form",
+      "description": "Create a new form with specified configuration. Returns the created form with its unique token."
+    },
+    {
+      "name": "set_form_password",
+      "description": "Set a password on a form to restrict access. This will enable password protection for the form."
+    },
+    {
+      "name": "create_widget",
+      "description": "Create a new widget."
+    },
+    {
+      "name": "delete_widget",
+      "description": "Delete an existing widget."
+    },
+    {
+      "name": "create_dashboard",
+      "description": "Create a new dashboard."
+    },
+    {
+      "name": "update_dashboard",
+      "description": "Update an existing dashboard."
+    },
+    {
+      "name": "delete_dashboard",
+      "description": "Delete an existing dashboard."
+    },
+    {
+      "name": "create_team",
+      "description": "Creates a new team."
+    },
+    {
+      "name": "activate_users",
+      "description": "Activates the specified users."
+    },
+    {
+      "name": "deactivate_users",
+      "description": "Deactivates the specified users."
+    },
+    {
+      "name": "delete_team",
+      "description": "Deletes the specified team."
+    },
+    {
+      "name": "update_users_role",
+      "description": "Updates the role of the specified users."
+    },
+    {
+      "name": "assign_team_owners",
+      "description": "Assigns the specified users as owners of the specified team."
+    },
+    {
+      "name": "remove_team_owners",
+      "description": "Removes the specified users as owners of the specified team."
+    },
+    {
+      "name": "update_email_domain",
+      "description": "Updates the email domain for the specified users."
+    },
+    {
+      "name": "update_multiple_users",
+      "description": "Updates attributes for users."
+    },
+    {
+      "name": "invite_users",
+      "description": "Invite users to the account."
+    },
+    {
+      "name": "revoke_service_user_tokens",
+      "description": "Revokes all API tokens for a service user."
+    },
+    {
+      "name": "regenerate_service_user_token",
+      "description": "Revokes all existing tokens and generates a new API token for a service user."
+    },
+    {
+      "name": "create_service_user",
+      "description": "Creates a new service user."
+    },
+    {
+      "name": "enroll_items_to_sequence",
+      "description": "Enroll multiple items to a single sequence. Maximum 50 items per request."
+    },
+    {
+      "name": "create_view_table",
+      "description": "Create a new table view"
+    },
+    {
+      "name": "create_view",
+      "description": "Create a view"
+    },
+    {
+      "name": "update_view_table",
+      "description": "Update an existing board table view"
+    },
+    {
+      "name": "update_view",
+      "description": "Update an existing view"
+    },
+    {
+      "name": "delete_view",
+      "description": "Delete an existing board subset/view"
+    },
+    {
+      "name": "change_board_kind",
+      "description": "Change the privacy kind (public / private / shareable) of a board"
+    },
+    {
+      "name": "duplicate_view",
+      "description": "Duplicate an existing board subset/view"
+    },
+    {
+      "name": "restore_view",
+      "description": "Restore a deleted board subset/view"
+    },
+    {
+      "name": "like_update",
+      "description": ""
+    },
+    {
+      "name": "unlike_update",
+      "description": ""
+    },
+    {
+      "name": "delete_update",
+      "description": ""
+    },
+    {
+      "name": "edit_update",
+      "description": ""
+    },
+    {
+      "name": "pin_to_top",
+      "description": ""
+    },
+    {
+      "name": "unpin_from_top",
+      "description": ""
+    },
+    {
+      "name": "create_update",
+      "description": ""
+    },
+    {
+      "name": "bulk_delete_items",
+      "description": "Asynchronously delete items on a board"
+    },
+    {
+      "name": "bulk_archive_items",
+      "description": "Asynchronously archive items on a board"
+    },
+    {
+      "name": "backfill_items",
+      "description": "Initialize a backfill job for a board and group. Designed for data migrations with no side effects and a 20k row limit. Returns job ID and upload URL to begin the process."
+    },
+    {
+      "name": "ingest_items",
+      "description": "Initialize an ingest job for a board and group. Designed for ongoing integrations with full side effects and a 10k row limit. Returns job ID and upload URL to begin the process."
+    },
+    {
+      "name": "undo_action",
+      "description": "Undo a previously completed action, or cancel one still in flight"
+    },
+    {
+      "name": "cancel_bulk_import",
+      "description": "Cancel a bulk import. A queued import is removed from its board queue and ends CANCELLED. A running import stops after the item waves it has started, and ends CANCELLED with the counts so far. The status can still read QUEUED or PROCESSING for a moment after this returns, so poll fetch_job_status and do not retry the cancel. A second call for a queued import in that window returns IMPORT_NOT_CANCELLABLE (409). An ingest_items or backfill_items job created on an API version older than 2027-01 returns IMPORT_NOT_CANCELLABLE (409)."
+    },
+    {
+      "name": "create_favorite",
+      "description": "Add workspace object to favorites"
+    },
+    {
+      "name": "delete_favorite",
+      "description": "Remove an object from favorites"
+    },
+    {
+      "name": "update_favorite_position",
+      "description": "Update the position of an object in favorites"
+    },
+    {
+      "name": "create_timeline_item",
+      "description": ""
+    },
+    {
+      "name": "delete_timeline_item",
+      "description": ""
+    },
+    {
+      "name": "create_custom_activity",
+      "description": ""
+    },
+    {
+      "name": "delete_custom_activity",
+      "description": ""
+    },
+    {
+      "name": "configure_categorize_ai_column",
+      "description": "Configures a column to categorize items based on content analysis."
+    },
+    {
+      "name": "configure_summarize_ai_column",
+      "description": "Configures a column to generate concise summaries of input text."
+    },
+    {
+      "name": "configure_translate_ai_column",
+      "description": "Configures a column to translate text to a target language."
+    },
+    {
+      "name": "configure_improve_text_ai_column",
+      "description": "Configures a column to rewrite or improve text quality."
+    },
+    {
+      "name": "configure_extract_ai_column",
+      "description": "Configures a column to extract structured information from text."
+    },
+    {
+      "name": "configure_open_block_ai_column",
+      "description": "Configures a column with a custom AI prompt for complex or flexible operations."
+    },
+    {
+      "name": "configure_write_me_ai_column",
+      "description": "Configures a column to generate new text content from a prompt."
+    },
+    {
+      "name": "configure_person_assignment_ai_column",
+      "description": "Configures a column to assign a person to items based on context."
+    },
+    {
+      "name": "remove_ai_from_column",
+      "description": "Removes AI configuration from a column, deleting all associated automation recipes."
+    },
+    {
+      "name": "convert_board_to_project",
+      "description": "Convert an existing monday.com board into a project with enhanced project management capabilities. This mutation transforms a regular board by applying project-specific features and configurations through column mappings that define how existing board columns should be interpreted in the project context. The conversion process is asynchronous and returns a process_id for tracking completion. Optionally accepts a callback URL for notification when the conversion completes. Use this when you have an existing board with data that needs to be upgraded to a full project with advanced project management features like Resource Planner integration."
+    },
+    {
+      "name": "create_project",
+      "description": "Create a new project in monday.com from scratch. This mutation initiates asynchronous project creation with comprehensive customization options including: privacy settings (private/public/share), optional companions like Resource Planner for enhanced project management capabilities, workspace assignment for organizational structure, folder placement for better organization, and template selection for predefined project structures. Since project creation is asynchronous, you can optionally provide a callback_url where the project ID will be sent via POST request once creation completes. The callback will receive: { is_success: boolean, process_id: string, project_id?: number }. Returns a process_id for tracking the creation request."
+    },
+    {
+      "name": "update_dependency_column",
+      "description": "Update the dependency column for a specific pulse"
+    },
+    {
+      "name": "batch_update_dependency_column",
+      "description": "Batch update the dependency column values in a board. Limited to 50 items per batch."
+    },
+    {
+      "name": "delete_board_automation",
+      "description": "Delete a board automation by ID."
+    },
+    {
+      "name": "add_required_column",
+      "description": "Add a required column to a board"
+    },
+    {
+      "name": "remove_required_column",
+      "description": "Remove a required column from a board"
+    },
+    {
+      "name": "create_validation_rule",
+      "description": "Create a validation rule"
+    },
+    {
+      "name": "update_validation_rule",
+      "description": "Update a validation rule"
+    },
+    {
+      "name": "delete_validation_rule",
+      "description": "Delete a validation rule"
+    },
+    {
+      "name": "add_content_to_doc_from_markdown",
+      "description": "Adds markdown content to an existing document by converting it into document blocks. Use this to append content to the end of a document or insert content after a specific block. The markdown will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the IDs of the newly created blocks on success."
+    },
+    {
+      "name": "create_article",
+      "description": "Creates a new article in the specified workspace. Optionally accepts a name and folder ID. Returns the created article metadata."
+    },
+    {
+      "name": "create_doc_blocks",
+      "description": "Creates multiple document blocks in a single operation for efficient content creation. Use this when adding substantial content like importing documents, creating structured content (articles, reports, guides), or building complex document sections. Supports all block types including text paragraphs, headers, bullet/numbered lists, images, tables, code blocks, and more. Much faster than creating blocks individually. Perfect for content migration, template creation, or generating documents from external data. Maximum 25 blocks per request."
+    },
+    {
+      "name": "delete_article",
+      "description": "Deletes an article with the specified object ID"
+    },
+    {
+      "name": "delete_doc",
+      "description": "Permanently deletes a document and all its content from the system. This action cannot be undone. The document will be removed from all user views and workspaces. Use with caution - ensure the document is no longer needed before deletion. Returns success status and the deleted document ID."
+    },
+    {
+      "name": "delete_doc_blocks",
+      "description": "Deletes multiple document blocks in a single operation. Maximum 100 blocks per request."
+    },
+    {
+      "name": "duplicate_doc",
+      "description": "Creates an exact copy of an existing document, including all content, structure, and formatting. Use this to create templates, backup documents before major changes, or create variations of existing documents. The duplicated document will have a new unique ID and can be modified independently. Returns the new document's ID on success."
+    },
+    {
+      "name": "import_doc_from_html",
+      "description": "Imports HTML content as a new document by converting it into document blocks. The HTML will be parsed and converted into the appropriate document block types (text, headers, lists, etc.). Returns the ID of the newly created document on success."
+    },
+    {
+      "name": "publish_article",
+      "description": "Publishes an article with the specified object ID. Allows setting privacy level, target folder, and managing subscribers (users and teams). Returns the updated article metadata."
+    },
+    {
+      "name": "update_article_block",
+      "description": "Updates the content of a specific article block. The block must belong to a draft article that the user has permission to edit. Cannot update blocks of published articles."
+    },
+    {
+      "name": "update_doc_name",
+      "description": "Update a document's name/title. Changes are applied immediately and visible to all users with access to the document."
+    },
+    {
+      "name": "set_item_description_content",
+      "description": "Sets an item description document's content with new markdown data. This mutation converts the provided markdown into document blocks and replaces the existing content of the item's description. Returns the IDs of the newly created blocks on success. Note: Markdown does not support text colors or background highlights. Any existing colored or highlighted text will be lost after replacement."
+    },
+    {
+      "name": "update_app_feature",
+      "description": "Update an app feature."
+    },
+    {
+      "name": "create_app_feature",
+      "description": "Create a new app feature."
+    },
+    {
+      "name": "update_app_lifecycle_subscription",
+      "description": "Update (or create) lifecycle subscriptions for an entity. This will soft delete all existing subscriptions for this entity_identifier and create new ones."
+    },
+    {
+      "name": "delete_app_lifecycle_subscription",
+      "description": "Delete all lifecycle subscriptions for an entity. Returns true if deleted successfully or if no subscriptions exist."
+    },
+    {
+      "name": "promote_app",
+      "description": "Promotes the latest draft app version of an app to live. Promotion is asynchronous — poll the returned version's status field (via the app query) until it transitions to LIVE. Only app collaborators can perform this action."
+    },
+    {
+      "name": "create_app",
+      "description": "Creates a new app with the specified configuration."
+    },
+    {
+      "name": "update_app",
+      "description": "Updates an existing app. If the app latest version is live, a new draft version is automatically created and updated."
+    },
+    {
+      "name": "submit_api_feedback",
+      "description": "Report a bug, a missing capability, a documentation problem or general feedback about the monday API. Do NOT include any personally identifiable information (PII) such as names, email addresses, phone numbers, or any other personal data."
+    },
+    {
+      "name": "create_marketplace_app_discount",
+      "description": "Create a marketplace app discount"
+    },
+    {
+      "name": "delete_marketplace_app_discount",
+      "description": ""
+    },
+    {
+      "name": "grant_marketplace_app_discount",
+      "description": ""
+    }
+  ],
+  "types": [
+    {
+      "name": "Account",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AccountProduct",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ActivityLogType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppInstall",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppInstallAccount",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppInstallPermissions",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppInstallUser",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppMonetizationStatus",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppSubscription",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppSubscriptionOperationsCounter",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppVersion",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppsMonetizationInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Asset",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssetsSource",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BatchExtendTrialPeriod",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BatchUndoResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BatteryValueItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Board",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardAccessLevel",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardAttributes",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardBasicRoleName",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardDuplication",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardEditPermissions",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardHierarchy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardIdMapping",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardObjectType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardSubscriberKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardView",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardViewAccessLevel",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardViewPermissions",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardViewTypeValues",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardsOrderBy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CalculatedCapabilityInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CalculatedFunction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ChangeTeamMembershipsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Column",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ColumnCapabilitiesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ColumnCapability",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ColumnMappingInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ColumnProperty",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ColumnType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ColumnValue",
+      "kind": "INTERFACE"
+    },
+    {
+      "name": "CompareValue",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "Complexity",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Country",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateDocBoardInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateDocInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateDocWorkspaceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CustomFieldMetas",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CustomFieldValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Date",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "DependencyLink",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocBlockContentType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DocsOrderBy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Document",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocumentBlock",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocumentBlockIdOnly",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DropdownValueOption",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DuplicateBoardType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DynamicPosition",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ExtendTrialPeriod",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FailedTeamBoardRoleUpdate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FailedUserBoardRoleUpdate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "File",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "FileAssetInvalidValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FileAssetValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FileColumnValue",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FileDocValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FileInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FileLinkValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FileLinkValueKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FileValueItem",
+      "kind": "UNION"
+    },
+    {
+      "name": "FirstDayOfTheWeek",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Folder",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FolderColor",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FolderCustomIcon",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FolderFontWeight",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Group",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GroupAttributes",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ISO8601DateTime",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "Item",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemDescription",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemNicknameInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsOrderByDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsPageByColumnValuesQuery",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsQuery",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsQueryGroup",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsQueryOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsQueryOrderBy",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsQueryRule",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsQueryRuleOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "JSON",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "Kind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MirroredItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MirroredValue",
+      "kind": "UNION"
+    },
+    {
+      "name": "Mutation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Notification",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotificationTargetType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "NumberValueUnitDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ObjectType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "OutOfOffice",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Overview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PeopleEntity",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Plan",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PositionRelative",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Query",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Reply",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RichTextFormat",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SetBoardPermissionResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "State",
+      "kind": "ENUM"
+    },
+    {
+      "name": "StatusLabelStyle",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Tag",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Team",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Template",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TemplateInstallationStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TemplateInstallationStatusResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeTrackingHistoryItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Update",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateBoardHierarchyAttributesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateBoardHierarchyResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateOverviewHierarchy",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateOverviewHierarchyAttributesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateTeamsBoardRoleResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateUsersBoardRoleResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateWorkspaceAttributesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "User",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UserPermit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserPermitReasonContext",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserPermitScopeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UserPermitScopeKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UserPermits",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserPermitsScope",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Version",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VersionKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Webhook",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WebhookEventType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Workspace",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkspaceIcon",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkspaceKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkspaceMembershipKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkspaceSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkspaceSubscriberKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkspacesOrderBy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkspacesQueryAccountProductKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkspacesQueryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AccountTriggerStatistics",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AccountTriggerStatisticsFiltersInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AccountTriggersByEntityId",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AccountTriggersByEntityIdFiltersInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BlockEvent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BlockEventsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DateRangeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ToolEvent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ToolEventsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TriggerEvent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TriggerEventState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TriggerEventsFiltersInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TriggerEventsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DashboardDataResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WidgetResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WidgetStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AccountAvailabilityDefaults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AddAllocationsToResourcesResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AddedAllocatedResource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllocatedResource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllocatedResourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AllocatedResourceOperationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Allocation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllocationEffort",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllocationResource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllocationTimeline",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllocationToResourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AllocationToResourceResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllocationUpdateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AssignTimeOffInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AssignTimeOffResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignTimeOffTeamResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignTimeOffUserResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignWorkScheduleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AssignWorkScheduleResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignWorkScheduleTeamResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignWorkScheduleUserResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Attribute",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardTimeOff",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardTimeOffMutationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardTimeOffsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConflictSeverity",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreatePtoEntryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateTimeOffEntryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateTimeOffInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateWorkScheduleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DeleteAllocationResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeletePlannerResourceResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DirectoryResource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DirectoryResourceAttribute",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DirectoryResourceAttributeValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DirectoryResourceKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DirectoryResourcesResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EffortUnit",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Error",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GetAllocationsResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GetAttributesResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PlannerResourceKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ProjectScheduleConflicts",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PtoEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ResourceAttributeTypeInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ResourceAttributeTypeKey",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ResourceDirectoryInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ResourceTimeOffRange",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ResourceWorkWeekday",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ResourcesAvailability",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ScheduleConflict",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TeamAssignment",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeOff",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeOffDeleteResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeOffEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeOffEntryDeleteResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeOffEntryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TimeOffEntryKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TimeOffEntryResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeOffResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimesOffPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateAllocationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateDirectoryResourceAttributesResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdatePtoEntryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateTimeOffEntryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateTimeOffInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateWorkScheduleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UserAssignment",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserPto",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WeekDay",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkSchedule",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkScheduleDay",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkScheduleDayInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkScheduleDeleteResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkSchedulePage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkScheduleResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkSchedules",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AdHocJudgeConsumer",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AdHocJudgeErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AdHocJudgeOutputFieldKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AdHocJudgeOutputSchemaFieldInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AdHocJudgeOutputValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AdHocJudgeResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AdHocJudgeResultError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AdHocJudgeTraceMapperInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Agent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AgentActivityRun",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AgentActivityRunStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AgentActivityRunsConnection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AgentActivityStep",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GovernanceRisk",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Risk",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AttachBoardToObjectSchemaResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardConnection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BulkDetachBoardResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CalculatedCapability",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CanOverrideField",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ChildBoardDataViewSource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ColumnActiveStateAction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ColumnCapabilities",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ColumnPolicyInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ColumnSettings",
+      "kind": "UNION"
+    },
+    {
+      "name": "ConnectBoardsRelationType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateDropdownColumnSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateDropdownLabelInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateObjectSchemaColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateObjectSchemaColumnsActionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateObjectSchemaFromBoardInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateStatusColumnSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateStatusLabelInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataView",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewAddTargetColumnResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewAddTargetColumnSourceMapping",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewAuthorizationKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataViewAuthorizationObject",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewAuthorizationObjectInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewAutomapping",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewAutomappingSources",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewColumnLevelError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewColumnMapping",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewColumnMappingInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewColumnSubType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataViewNewTargetColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewPaginatedSources",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewPaginationMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewRestoreDroppedReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataViewRestoreDroppedSource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewRestoreMappingError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewRestoreResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewSource",
+      "kind": "UNION"
+    },
+    {
+      "name": "DataViewSourceColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewSourceColumnUnavailable",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewSourceColumnUnavailableCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataViewSourceError",
+      "kind": "UNION"
+    },
+    {
+      "name": "DataViewSourceId",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewSourceIdInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewSourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewSourceKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataViewSourceRelationType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataViewSourceUpdateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewStructure",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewStructureSource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewStructureSourceKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataViewTarget",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewTargetColumnChangesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewTargetInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataViewValidationFailure",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewValidationLimitDetails",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataViewValidationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeleteObjectSchemaColumnsActionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DisabledReasonInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DiscardObjectSchemaBoardChangesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DisconnectTemplateBoardsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DropdownColumnSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DropdownLabel",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DropdownManagedColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DropdownSettingsOverridesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "EnableConnectBoardsScaleModeResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EntityDataViewSource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ManagedColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ManagedColumnState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ManagedColumnTypes",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ObjectSchema",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaAction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ObjectSchemaActionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ObjectSchemaActionResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaBoardChangesPreview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaColumnChange",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaColumnChangeType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ObjectSchemaColumnPolicy",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaColumnTags",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaConnectedBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaConnectedBoards",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaConnectedBoardsPagination",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemaSurfaceKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ObjectSchemaSurfacePreview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectSchemasFromBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PolicyMessagesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PublishObjectSchemaFromBoardInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ScaleCapability",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "StandaloneBoardDataViewSource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "StatusCalculatedCapabilityInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "StatusCalculatedFunction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "StatusColumnCapabilitiesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "StatusColumnColors",
+      "kind": "ENUM"
+    },
+    {
+      "name": "StatusColumnSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "StatusLabel",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "StatusManagedColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TemplateConnectedBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TemplateConnectedBoardsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TemplateStructure",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TemplateStructureBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TemplateStructurePublishState",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateDropdownColumnSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateDropdownLabelInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateObjectSchemaColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateObjectSchemaColumnsActionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateStatusColumnSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateStatusLabelInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BoardInferredMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardManualMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SuggestedAgent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SuggestedTrigger",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SuggestionPersona",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SuggestionPersonaGender",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateBoardInferredMetadataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateBoardInferredMetadataResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateBoardManualMetadataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateBoardManualMetadataResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignDepartmentMembersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignDepartmentOwnerResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ClearUsersDepartmentResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateDepartmentDataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Department",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UnassignDepartmentOwnerResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateDepartmentOptionsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BoardPermission",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoostConfigurationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CrossEntityDateRangeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LookupNamespace",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Meeting",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingMatchByInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MeetingSearchAccess",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MeetingSearchFieldsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MeetingsDateRangeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PersonsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RerankingStrategy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Search",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SearchBoardResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchBoardResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchDateRangeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "SearchDateRangeLegacyInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "SearchDocChunk",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchDocHighlights",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchDocResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchDocResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedDoc",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedMeeting",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedMeetingActionItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedMeetingTalkingPoint",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedMeetingV2",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedOverview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedTimelineItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedUpdate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedUser",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedVibeApp",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchIndexedWorkspace",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchItemResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchItemResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingActionItemHighlights",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingActionItemResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingActionItemResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingHighlights",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingResultV2",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingResultsV2",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingTalkingPointHighlights",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingTalkingPointResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchMeetingTalkingPointResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchNamespace",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchOverviewResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchOverviewResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchStrategy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SearchTimelineItemResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchTimelineItemResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchUpdateResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchUpdateResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchUserResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchUserResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchVibeAppResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchVibeAppResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchWorkspaceResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchWorkspaceResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimelineItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimelineItemKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TimelineItemProductKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeApp",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppSearchVisibilityState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AiModel",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RunPromptConfigInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RunPromptResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateViewRestrictionPermitteeResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateViewRestrictionTypeResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ViewPermitteeAction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ViewPermitteeType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ViewRestrictionType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ViewRuleType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "KnowledgeBaseAnswer",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SnippetSearchResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LiveWorkflowAutomationsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowAutomation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowAutomationsPageInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowAutomationsPaginationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowBuilderCreateResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowBuilderPrivacyKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkflowBuilderPublishResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowStep",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateHistoryBasicAggregationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateHistoryDateResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateHistoryFilterGroupInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryFilterOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateHistoryFilterRuleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryFromElement",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateHistoryFromInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryFunction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateHistoryGroupByInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryGroupByResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateHistoryItemsQueryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryOrderByInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryQueryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryQueryOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateHistoryResultEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateHistoryResultSet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateHistoryResultValue",
+      "kind": "UNION"
+    },
+    {
+      "name": "AggregateHistorySelectColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistorySelectFunctionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistorySelectInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistorySelectKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateHistorySortDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateHistoryTableFromElement",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateHistoryTableFromInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryUnionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateHistoryUnionQueryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "HistoricalRangeLimitReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsHistoryColumnResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsHistoryFilterGroupInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistoryFilterOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsHistoryFilterRuleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistoryFromElement",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsHistoryFromInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistoryFunction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsHistoryFunctionResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsHistoryItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsHistoryItemsQueryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistoryOrderByInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistoryQueryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistoryQueryOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsHistoryResultEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsHistoryResultSet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsHistoryResultValue",
+      "kind": "UNION"
+    },
+    {
+      "name": "ItemsHistorySelectColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistorySelectElementInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistorySelectFunctionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsHistorySelectKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsHistorySortDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SourceBoardInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardPreview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BuildConfigInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BuildSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BuildingBlock",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateMagicSolutionPayload",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DashboardPreview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FilterMode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormPreview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InternalCallbackInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MagicProductKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MagicSolutionFileError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MagicSolutionFileInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MaxEntitiesPerTypeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ModifyMagicSolutionInternalCallbackInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ModifyMagicSolutionPayload",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "OperationStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "StructurePreview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UploadedFile",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowCutoffNode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AddIntegrationToolInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AddIntegrationToolResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AiActionResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AiDocumentActionResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AllowedFileMime",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AppAudit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppAuditKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AssetCaptionStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AssetCompletePartInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AssetCompleteUploadInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AssetPartUrl",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssetSizeRange",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssetUploadResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BillingCycleDates",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardDataSourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BoardPromptSuggestions",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardViewPermission",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ChatMessage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ChatMessageComponentReference",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ChatMessageComponentReferenceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ChatMessageContextSource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ChatMessageFile",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ChatMessageFileInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ChatMessageIntegrationBlock",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ChatMessageKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ChatMessagePaginationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ChatModeKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ChatSender",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CodeFile",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConfigureIntegrationFieldDependency",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConfigureIntegrationFieldSavedScope",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConfigureIntegrationFieldStep",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConfigureIntegrationFieldStepInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConfigureIntegrationFieldStepResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConfigureIntegrationFieldValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConfigureMultiToolInstance",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConfigureMultiToolResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConnectedBoardPermission",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ContextSourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ContextSourceType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateAppModeInput",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateBoardViewPreBuiltResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CredentialsCreatedInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CredentialsCreatedResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CurrentPublicTemplateLinkResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataSourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DeploymentResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DisconnectIntegrationConnectionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DisconnectIntegrationConnectionResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EnhancedPromptResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExternalAccessEligibility",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExternalAccessEligibilityBlocker",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ExternalMember",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExternalMembersPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExternalMembershipStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FeedbackSentiment",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FileUploadUrl",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GenerateMarketplaceTemplateResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GeneratePublicTemplateLinkResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GenerateRemixLinkResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "HostEntityType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "HostTargetInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ImageActionError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ImageActionResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InspirationItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InstallFromPublicTemplateLinkResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InstallFromRemixResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "IntegrationBlockReferenceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "IntegrationExecutionResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "IntegrationVariable",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LLMModelInput",
+      "kind": "ENUM"
+    },
+    {
+      "name": "LLMModelVendor",
+      "kind": "ENUM"
+    },
+    {
+      "name": "LLMThinkingEffort",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ManualCodeChangesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ManualCodeEditInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ManualCodeFileInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MessageTypeInput",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MondayAssetDocumentSourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MondayDataSourceType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PromptSuggestion",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PromptSuggestionFor",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PromptSuggestionPlatform",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PublicTemplateLinkPreviewResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PublishedCommunityAppsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PublishedCommunityAppsSortBy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "QueueMessageResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "QueuedMessage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "QueuedMessageFile",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RecentVibeApp",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ReinviteBlockedExternalUsersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ReinviteExternalMembersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RelevantPromptSuggestion",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RemoveExternalMemberFromAllAppsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RemoveIntegrationToolsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RemoveIntegrationToolsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RestoreIntegrationInstanceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RestoreIntegrationInstanceResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SaveCodeChangesResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SharedTemplate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SharedTemplateKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SharedTemplateStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SkippedExternalMemberReinvite",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SortOrder",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SuccessResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SyncWorkspacePermissionsResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ThemeDefinitionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ThemeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TokenUsage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ToolCallDecision",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ToolCallResponseInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ToolFieldsConfiguredInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ToolFieldsConfiguredResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TransitionToExternalEligibility",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TurnOffIntegrationInstanceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TurnOffIntegrationInstanceResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateMarketplaceDataResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserFeedback",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserRequest",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserRequestKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UserRequestStatusKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAggregateBucket",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAggregateFn",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppAccess",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppAnalyticsUserType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppAnalyticsViewerType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppConfigInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VibeAppCounts",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppInstance",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppIntegrationPolicy",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppOwner",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppOwnerPhotoUrl",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppPublishStatus",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppSearchScope",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppSearchSortField",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppSearchSortInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VibeAppSortField",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppSortInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VibeAppState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppStateCounts",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppStorage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppUIMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppUserAccess",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAppVersionStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAppVisitKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAsset",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAuthenticatedIntegration",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationAttention",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationAttentionReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationCreator",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationDetail",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationFlow",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationFlowStep",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationIntegration",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationLimit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationPreview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationRun",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationRunDetail",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationRunDetailStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationRunInProgress",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationRunSource",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationRunStarted",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationRunStats",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationRunStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationRunsFilter",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationRunsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationRunsPeriod",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationScopeType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationStepFailure",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationStepKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationStepProblem",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationStepResource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationStepResourceType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationStepResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationStepResultStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeAutomationSuggestedFix",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationViewerRights",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeAutomationWithRuns",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeBatchOpInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VibeCodeVersion",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeCodeVersionWhereInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VibeCollection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeCollectionField",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeConnectedIntegration",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeConnectedIntegrationDetail",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeDocument",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeDocumentConnection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeFilterInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VibeFilterOp",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeMemory",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeMemoryScope",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeMemoryScopeKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeMutations",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeOrderByInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VibePermissions",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibePublishedStatusFilter",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeQueries",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeSortDir",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeSubscription",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeVariant",
+      "kind": "ENUM"
+    },
+    {
+      "name": "VibeVersionsHistory",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VibeWatermarkAvailability",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WebSearchConfigInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WebSearchOptionsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WhatsNewItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkspaceBoardGroup",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkspacePermissionsSyncReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateApiUserResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateMultipleUsersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateUserInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateUserInvitationMethod",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FailedUserProfilePicture",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InvitationMethod",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PhotoUrl",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UncreatedUser",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UnupdatedUser",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdatableUserStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateUserInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateUserProfilePictureInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateUsersProfilePictureResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateUsersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserCreationFlow",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UserKindFilter",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UserKindFilterInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UserKindValue",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UserStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UsersSortDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UsersSortField",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UsersSortInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ActionItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CalendarMeeting",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CalendarMeetingParticipant",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingAccess",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MeetingAccessFilter",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MeetingDynamics",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingMatch",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingMonologue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingRecording",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingRecordingFailureReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MeetingRecordingStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MeetingSearchArea",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MeetingSpeakerStat",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingWorkspace",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MeetingsFilterInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MeetingsResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotetakerAutoJoinLocks",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotetakerAutoJoinMode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "NotetakerAutoJoinSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotetakerNoAccessReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "NotetakerQueries",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotetakerSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotetakerSetupStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PageInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Participant",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RecordingMediaType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TalkingPoint",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Topic",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TranscriptEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConnectedItemColumnFormat",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateBoardExportOptionsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ExportAsyncJob",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExportBoardResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExportFailureReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ExportFile",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExportFormat",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ExportJobStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ExportJobStatusInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ExportOptionsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ExportResult",
+      "kind": "UNION"
+    },
+    {
+      "name": "HeaderFormat",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemMetadataField",
+      "kind": "ENUM"
+    },
+    {
+      "name": "NonImportableColumns",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PeopleColumnFormat",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Sprint",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SprintSnapshot",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SprintSnapshotColumnMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SprintSnapshotItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SprintSnapshotItemColumnValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SprintSnapshotKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SprintState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SprintTimeline",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Object",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectOperationResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectRelation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ObjectRelationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ObjectState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ObjectTypeUniqueKey",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "OrderBy",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PrivacyKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RelationDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RelationKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SubscriberKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TargetObject",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateObjectInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AsyncJobResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AsyncJobStatus",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "JobState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ActivityLog",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserActivityLogsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardMuteSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardMuteState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ChannelEditableStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ChannelType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CustomizableBoardSettings",
+      "kind": "ENUM"
+    },
+    {
+      "name": "NotificationSetting",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotificationSettingChannel",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NotificationV2",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ScopeType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AddExistingProjectsToPortfolioResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConnectProjectResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreatePortfolioResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "HaltPortfolioBulkAddBatchResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PortfolioBulkAddFailedItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PortfolioBulkAddFailureReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PortfolioBulkAddResultsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PortfolioBulkAddState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PortfolioBulkAddStatusResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SearchBenchmarkResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ActivateWorkflowResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Block",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BlockContextData",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BlocksResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ChangeWorkflowOwnerResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConditionOperandPrimitiveType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Connection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateWorkflowFromTemplateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateWorkflowResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CrudAccessLevel",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DeactivateWorkflowResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeleteWorkflowResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DependencyConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DependencyField",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DetachWorkflowsFromTemplateResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FieldInformation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FieldType",
+      "kind": "INTERFACE"
+    },
+    {
+      "name": "FieldTypeImplementation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FieldTypeRelationType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FieldTypeState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "GetBlocksInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "HostType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "InputFieldConfig",
+      "kind": "INTERFACE"
+    },
+    {
+      "name": "InputFieldConstraints",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LiteBuilderContextData",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LiveWorkflowsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LiveWorkflowsPageInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MondayAgentsContextData",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NextPageRequestData",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Option",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "OutputFieldConfig",
+      "kind": "INTERFACE"
+    },
+    {
+      "name": "OutputFieldConstraints",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PaginationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PrimitiveTypes",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RemoteOptionsDependencySourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RemoteOptionsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RemoteOptionsResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ResyncLiveWorkflowTriggersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RouteConditionCapabilities",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RouteConditionOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RouteConditionOperatorCapability",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RunOnceSource",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RunWorkflowOnceResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SaveWorkflowAsTemplateResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "StopWorkflowRunOnceResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TransformationType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateWorkflowFromTemplateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateWorkflowInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateWorkflowMetadataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateWorkflowResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Workflow",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowBlock",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowBlockCredentialField",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowBlockCredentialFieldInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowBlockFieldInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowBlockInputField",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowBlockKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkflowBlockNextMappingSchema",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowBuilderContextData",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowCustomizationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowDraftDiscardResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowDraftPromoteResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowHostData",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowHostDataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowIterator",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowIteratorInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowRunOnceTriggerEntities",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowRunOnceTriggerEntity",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowTemplateContext",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkflowTemplateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowTemplateWorkflowBlockFieldInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowTemplateWorkflowBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WorkflowVariableSchema",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorkflowVariableSourceKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WorkflowsPaginationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Action",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ConditionOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CountryAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateFormTagInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateQuestionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DateAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DateRangeAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DehydratedFormResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeleteFormTagInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FileAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormAccessibility",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormAccessibilityInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormAfterSubmissionView",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormAfterSubmissionViewInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormAiTranslate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormAiTranslateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormAlignment",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormAppearance",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormAppearanceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormBackground",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormBackgroundInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormBackgrounds",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormCloseDate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormCloseDateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormDraftSubmission",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormDraftSubmissionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormFeatures",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormFeaturesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormFontSize",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormFormat",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormLayout",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormLayoutInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormLayoutStyle",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormLogo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormLogoInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormLogoPosition",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormLogoSize",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormMonday",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormMondayInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormPassword",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormPasswordInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormPreSubmissionView",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormPreSubmissionViewInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormQuestion",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormQuestionOption",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormQuestionPrefillAccountLookups",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormQuestionPrefillSources",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormQuestionSelectDisplay",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormQuestionSelectOrderByOptions",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormQuestionSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormQuestionSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormQuestionType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "FormRedirectAfterSubmission",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormRedirectAfterSubmissionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormRequireLogin",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormRequireLoginInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormResponseLimit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormResponseLimitInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormShortenedLink",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormStartButton",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormStartButtonInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormSubmissionResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormSubmitButton",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormSubmitButtonInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "FormTag",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormText",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormTextInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "HourAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LocationAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LocationCityInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LocationCountryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LocationStreetInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LocationStreetNumberInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MessageKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PhoneAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PhonePrefixPredefined",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PhonePrefixPredefinedInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PrefillSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PrefillSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "QuestionOptionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "QuestionOrderInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RepositorySource",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ResourceType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ResponseForm",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SetFormPasswordInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ShowIfConditionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ShowIfRuleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ShowIfRulesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "SubitemAnswerInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TagInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateFormInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateFormSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateQuestionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ValidationErrorType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Message",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MessageSenderType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MessageType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MessagesPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ReactionSummary",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SendMessageInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ThreadSessionMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ToggleReactionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ToggleReactionResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardRelationColumnDefaultsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BoardRelationConnectedBoardsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConnectedBoardColumnMappingInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConnectedBoardInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConnectedColumnItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConnectedTargetColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CursorPaginatedConnectedColumnsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MirrorCalc",
+      "kind": "ENUM"
+    },
+    {
+      "name": "MirrorColumnDefaultsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MirrorDisplayedLinkedColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MirrorSum",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PaginatedConnectedBoards",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TargetSchemaGroup",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Dashboard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DashboardKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ExternalWidget",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Widget",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WidgetParentInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WidgetParentKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "WidgetParentOutput",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WidgetSchemaInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Instance",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AccountRole",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ActivateUsersError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ActivateUsersErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ActivateUsersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AgentMembershipRole",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AgentSubscriber",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AgentSubscriberEntity",
+      "kind": "UNION"
+    },
+    {
+      "name": "AgentSubscriberKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AgentUserMapping",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AgentUserStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ApiAppUserMapping",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ApiAppUserMappingKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AssignTeamOwnersError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignTeamOwnersErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AssignTeamOwnersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BaseRoleName",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateServiceUserResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateTeamAttributesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateTeamOptionsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DeactivateUsersError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeactivateUsersErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DeactivateUsersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InviteUsersError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InviteUsersErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "InviteUsersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Product",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RemoveTeamOwnersError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RemoveTeamOwnersErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RemoveTeamOwnersResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ServiceUser",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ServiceUserToken",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SubscribeTeamsToAgentResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SubscribeUsersToAgentResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TransferAgentOwnershipPreviousOwnerRole",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TransferAgentOwnershipResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UnsubscribeTeamsFromAgentResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UnsubscribeUsersFromAgentResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateEmailDomainAttributesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateEmailDomainError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateEmailDomainErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateEmailDomainResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateUserAttributesError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateUserAttributesErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateUserAttributesResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateUsersRoleError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateUsersRoleErrorCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateUsersRoleResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserAttributesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UserRole",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UserUpdateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AgentMeetingOwnerActionResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BatchSubmissionRequestInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "MarkAgentConversationReadResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UnsaveAgentResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EnrollToSequenceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "EnrollToSequenceResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Sequence",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SequenceContext",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SequenceStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardKindInput",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ChangeBoardKindResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ColumnPropertyInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ColumnsConfigInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConditionalFormattingConditionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConditionalFormattingFormattingInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConditionalFormattingRuleBucketInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConditionalFormattingRuleContextInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConditionalFormattingRuleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConditionalFormattingTargetInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateViewWidgetInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreatedViewWidget",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreatedViewWidgetError",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GroupByColumnConfigInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "GroupByConditionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "GroupBySettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "GroupBySortSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsQueryFilterInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsQueryRuleFilterInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "SortDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TableViewSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ViewContext",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ViewKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ViewMutationKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AttributionEntity",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Like",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MentionType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateMention",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdatePin",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdatesPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Watcher",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardEnhancementResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConvertColumnsToAiResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BulkDeleteInit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BulkImportFailureReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BulkImportState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsJobItemCounts",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsJobStatus",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "JobStatus",
+      "kind": "UNION"
+    },
+    {
+      "name": "OnMatchBehaviour",
+      "kind": "ENUM"
+    },
+    {
+      "name": "OnMatchInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UndoResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UploadJobInit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateFavoriteInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateFavoriteResultType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeleteFavoriteInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DeleteFavoriteInputResultType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GraphqlFolder",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GraphqlHierarchyObjectItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GraphqlMondayObject",
+      "kind": "ENUM"
+    },
+    {
+      "name": "HierarchyObjectID",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "HierarchyObjectIDInputType",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ListType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ObjectDynamicPositionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateFavoriteResultType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateObjectHierarchyPositionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Effort",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EffortKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "GroupByResourceAttribute",
+      "kind": "ENUM"
+    },
+    {
+      "name": "PortfolioNoConnectedProjects",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PortfolioResource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PortfolioResourcesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PortfolioResourcesSearchInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PortfolioUtilizationReport",
+      "kind": "UNION"
+    },
+    {
+      "name": "PortfolioUtilizationReportInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TimeBucket",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeGranularity",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TimePeriodHeader",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeRangeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UtilizationDenominator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UtilizationRatios",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UtilizationReport",
+      "kind": "UNION"
+    },
+    {
+      "name": "UtilizationReportGroup",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UtilizationReportGrouped",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UtilizationReportInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UtilizationReportProjectBreakdown",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UtilizationReportResource",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UtilizationReportUngrouped",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsAdditionalQuota",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsAnalyticsEvent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsAnalyticsEventKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsAnalyticsEventsResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsAnalyticsSummary",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsBrandColor",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsBrandColorKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsBrandImage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsBrandImageKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsBrandImageStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsBrandKit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsCompanyInformation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsContactsBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsEmailCampaign",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsFacets",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsInsight",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsInsightClassificationKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsInsightFacets",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsInsightSourceFacet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsInsightStatusFacet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsInsightStatusKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsInsightTypeFacet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsPhysicalAddress",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsScheduleKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsSegment",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsSettings",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsSortField",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsSortOrder",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsStatusFacet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsStatusKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CampaignsUnsubscribeFooter",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsUnsubscribePage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsUsage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsUsageForDomain",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsUsageKey",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CampaignsUserFacet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CustomActivity",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CustomActivityColor",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CustomActivityIcon",
+      "kind": "ENUM"
+    },
+    {
+      "name": "EmailTimelineItemMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Note",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NoteData",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimelineItemMetadata",
+      "kind": "UNION"
+    },
+    {
+      "name": "TimelineItemTimeRange",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TimelineItemsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimelineResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AiColumnEntity",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AiColumnExtraSettingsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AiColumnImproverLength",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AiColumnLanguage",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AiColumnOutputLength",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AiColumnPersonGroupInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AiColumnRefinementLevel",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AiColumnRemoveResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AiColumnResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AiColumnSource",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AiColumnTone",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BoardUsage",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ColumnsMappingInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConvertBoardToProjectInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ConvertBoardToProjectResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateProjectInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateProjectResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardDependencies",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardDependencyCyclesResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardGraphExport",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CycleEdge",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CycleEdgeType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DependencyColumnConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DependencyColumnConfigResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DependencyCycle",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DependencyEdge",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DependencyPulseValueInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DependencyRelatedColumnTypes",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DependencyRelatedValueInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DependencyRelation",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DependencyValueInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Event",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EventsExport",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ImportGraphDataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ImportGraphEdgeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ImportGraphNodeInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemDependency",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MetadataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PayloadInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TimelineDateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateDependencyColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AccountContext",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AssignedBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Intelligence",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RelevantBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RelevantDoc",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RelevantPerson",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RelevantWorkspace",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserContext",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UserContextResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SaveWorkspaceAsTemplateResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Solution",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TemplateType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "UpdateWidgetsSurfaceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "WidgetsSurface",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AuditEventCatalogueEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AuditLogEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AuditLogPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Pagination",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AutomationsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardAutomation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardAutomationCreateInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BoardAutomationCreateResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardAutomationDeleteResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GroupInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "GroupOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RequiredColumns",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RuleConstraintInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RuleOperator",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ValidationRule",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ValidationRuleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Validations",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ValidationsEntityType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateBasicAggregationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateFromElementType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateFromTableInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateGroupByElementInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateGroupByResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateQueryInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateQueryResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateResult",
+      "kind": "UNION"
+    },
+    {
+      "name": "AggregateResultEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateResultSet",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AggregateSelectColumnInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateSelectElementInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateSelectElementType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AggregateSelectFunctionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AggregateSelectFunctionName",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageBatteryValueItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageCalculatedCapability",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageCalculatedFunction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsPageColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageColumnCapabilities",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageColumnCapability",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsPageColumnTypeFilter",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsPageColumnValue",
+      "kind": "INTERFACE"
+    },
+    {
+      "name": "ItemsPageDropdownValueOption",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageFileAssetValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageFileDocValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageFileLinkValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageFileLinkValueKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ItemsPageFileValueItem",
+      "kind": "UNION"
+    },
+    {
+      "name": "ItemsPageGroup",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ItemsPageLinkedBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageLinkedItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageMirroredItem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPagePeopleEntity",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageSubitem",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SqlDescribeSourceInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Article",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ArticleBlock",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ArticleMetadata",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Attributes",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AttributesInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "BlockAlignment",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BlockChanges",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BlockContent",
+      "kind": "UNION"
+    },
+    {
+      "name": "BlockDirection",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BlotContent",
+      "kind": "UNION"
+    },
+    {
+      "name": "BlotInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Cell",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ColumnStyle",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ColumnStyleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DeletedDocBlock",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DiffBlock",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DividerBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DocBaseBlockContent",
+      "kind": "INTERFACE"
+    },
+    {
+      "name": "DocBlocksFromMarkdownResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DocObjectLink",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocRestoringPoint",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocVersionDiff",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocVersionHistory",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocsColumnValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocsColumnValueInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DocsMention",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DocumentBlockV2",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DuplicateType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ExportMarkdownResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ImageBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ImportDocFromHtmlResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InsertOps",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InsertOpsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LayoutBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "ListBlock",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ListBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "Mention",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MentionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "NoticeBoxBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "NoticeBoxTheme",
+      "kind": "ENUM"
+    },
+    {
+      "name": "Operation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "OperationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "PageBreakBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "RestoringPointAgentAttribution",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TableBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "TableRow",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TextBlock",
+      "kind": "ENUM"
+    },
+    {
+      "name": "TextBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "VideoBlockInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataHubAccountCredits",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubAccountExportRun",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubAccountExportSkipReason",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubAccountExportUser",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubAccountExportUserCost",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubAccountExportUserJob",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubAnalyticsBuildState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubAnalyticsTable",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubAnalyticsTableChange",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubAnalyticsTableRename",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubBoardCredits",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubCapabilities",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportAllowance",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportBudget",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportCost",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportEstimate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportEstimateFailure",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubExportEstimateProgress",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportEstimateStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubExportFailureCode",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubExportJob",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportJobStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubExportJobsPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportPricing",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportSchedule",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportScheduleInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "DataHubExportScheduleLastRun",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportScheduleOutcome",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubExportScheduleUserScope",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubExportSelection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubExportSizeThresholds",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubHeavyBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubLayer",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubNextExportRun",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubPageInfo",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubQueryColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubQueryResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubQueryRow",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubQueryStart",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubQueryStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DataHubQueuedUserExport",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubSkippedUserExport",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubTable",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubTableColumn",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubUserExportCancellation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubUserExportEstimate",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubWorkspaceSelection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DataHubWorkspaceSelectionInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AppDeletionResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppDocumentationAiResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppFeatureRelation",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppFeatureRelationKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AppFeatureReleaseDataInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AppFeatureReleaseInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AppFeatureReleaseKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AppFeatureType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppFeatureTypeE",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AppKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AppPermission",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AppStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "AppType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppVersionStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "CreateAppFeatureRelationInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateAppInputV2",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateAppResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeveloperAppVersion",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InstallAppInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "InstallAppResponse",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LifecycleEventInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "LifecycleSubscriptionKind",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpdateAppFeatureInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateAppInputV2",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "UpdateLifecycleSubscriptionsInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "AddAssetToLeftPaneResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Artifact",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ArtifactAsset",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ArtifactGenerationStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ArtifactRun",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ArtifactState",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ApiFeedbackKind",
+      "kind": "ENUM"
+    },
+    {
+      "name": "ApiFeedbackOutcome",
+      "kind": "ENUM"
+    },
+    {
+      "name": "DailyAnalytics",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DailyLimit",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DailyLimitAddon",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PlatformApi",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PlatformApiDailyAnalyticsByApp",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PlatformApiDailyAnalyticsByDay",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PlatformApiDailyAnalyticsByUser",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SubmitApiFeedbackInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "SubmitApiFeedbackResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ConnectMigrationJobResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateEntitySnapshotResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateMigrationJobResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeleteEntityIdMappingsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EntityIdMappingInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "GetEntitiesForMigrationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GetRestoresQueryResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GetSnapshotsQueryResults",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MetDependency",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MigratedEntityIdMappingsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MigrationProgress",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "OngoingProgress",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PendingPackage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PendingPackageConnection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ProcessingNode",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ProgressResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RestoreEntityResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RestoreHistoryEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RestoreRollbackAction",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RestoreRollbackLayer",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RestoreRollbackMember",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RestoreRollbackPlan",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RestoreStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RollbackPackageStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RollbackRequest",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RollbackRequestLayer",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RollbackRequestMember",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RollbackRequestMembersPage",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RollbackRequestStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "RollbackRestoreMutationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RollbackSnapshotMutationResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SnapshotHistoryEntry",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SnapshotStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SnapshottableBoard",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SnapshottableBoardConnection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SnapshottableOverview",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SnapshottableOverviewConnection",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SnapshottableWorkspace",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UpsertEntityIdMappingsResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppSubscriptionDetails",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "AppSubscriptions",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateMarketplaceAppDiscount",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreateMarketplaceAppDiscountInput",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "CreateMarketplaceAppDiscountResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeleteMarketplaceAppDiscount",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DeleteMarketplaceAppDiscountResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DiscountPeriod",
+      "kind": "ENUM"
+    },
+    {
+      "name": "GrantMarketplaceAppDiscount",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GrantMarketplaceAppDiscountData",
+      "kind": "INPUT_OBJECT"
+    },
+    {
+      "name": "GrantMarketplaceAppDiscountResult",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MarketplaceAppDiscount",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SubscriptionDiscount",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SubscriptionDiscountModelType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SubscriptionDiscountType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SubscriptionPeriodType",
+      "kind": "ENUM"
+    },
+    {
+      "name": "SubscriptionStatus",
+      "kind": "ENUM"
+    },
+    {
+      "name": "BatteryValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BoardRelationValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ButtonValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CheckboxValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ColorPickerValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CountryValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CreationLogValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DateValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DependencyValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DirectDocValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DocValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DropdownValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "EmailValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FileValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "FormulaValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "GroupValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "HourValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "IntegrationValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemIdValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LastUpdatedValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LinkValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LocationValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LongTextValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "MirrorValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NumbersValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PeopleValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PersonValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PhoneValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ProgressValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "RatingValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "StatusValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SubtasksValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TagsValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TeamValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TextValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimeTrackingValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TimelineValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "UnsupportedValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VoteValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WeekValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "WorldClockValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "BaseFieldType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CustomInputFieldConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "CustomOutputFieldConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "InterfaceInputFieldConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PrimitiveFieldType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PrimitiveInputFieldConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PrimitiveOutputFieldConfig",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "SubfieldsFieldType",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageBatteryValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageBoardRelationValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageBoardValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageButtonValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageCheckboxValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageColorPickerValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageCountryValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageCreationLogValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageDateValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageDependencyValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageDirectDocValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageDocValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageDropdownValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageEmailValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageFileValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageFormulaValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageGroupValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageHourValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageItemIdValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageLastUpdatedValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageLinkValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageLocationValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageLongTextValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageMirrorValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageNumbersValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPagePeopleValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPagePhoneValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageProgressValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageRatingValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageStatusValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageSubtasksValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageTagsValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageTextValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageTimeTrackingValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageTimelineValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageUnknownValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageVoteValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageWeekValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ItemsPageWorldClockValue",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "DividerContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ImageContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "LayoutContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "ListBlockContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "NoticeBoxContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "PageBreakContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TableContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "TextBlockContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "VideoContent",
+      "kind": "OBJECT"
+    },
+    {
+      "name": "Int",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "Float",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "String",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "Boolean",
+      "kind": "SCALAR"
+    },
+    {
+      "name": "ID",
+      "kind": "SCALAR"
+    }
+  ]
+}

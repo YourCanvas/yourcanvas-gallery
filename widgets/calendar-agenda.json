@@ -1,0 +1,532 @@
+{
+  "format": 6,
+  "id": "calendar-agenda",
+  "version": 1,
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Today and tomorrow",
+  "line": "Your calendar for today and tomorrow as one line of times, with where each one is. From the private iCal address Outlook, Google Calendar or iCloud gives you. Every half hour.",
+  "taskName": "Calendar from {calendar.host}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "asks": {
+    "calendar": {
+      "kind": "address",
+      "label": "Your calendar's private iCal address",
+      "sample": {
+        "value": "https://outlook.live.com/owa/calendar/private/calendar.ics"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "events",
+      "source": "calendar",
+      "operation": "events.list",
+      "input": {
+        "limit": 100
+      },
+      "settings": {
+        "calendar": {
+          "$ask": "calendar"
+        }
+      }
+    },
+    {
+      "id": "soon",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "any": [
+              {
+                "field": "start",
+                "day": "today"
+              },
+              {
+                "field": "start",
+                "day": "tomorrow"
+              },
+              {
+                "field": "end",
+                "day": "today"
+              },
+              {
+                "all": [
+                  {
+                    "field": "start",
+                    "before": "now"
+                  },
+                  {
+                    "field": "end",
+                    "after": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "Agenda",
+    "sub": "{calendar.host}",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "soon",
+        "path": "items"
+      },
+      "time": {
+        "$item": "start",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "Nothing planned today or tomorrow",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 2,
+                "grow": true,
+                "value": {
+                  "$item": "title"
+                },
+                "key": "text"
+              },
+              {
+                "type": "badge",
+                "value": "Maybe",
+                "priority": "low",
+                "slot": "Not yet sure",
+                "when": {
+                  "on": {
+                    "$item": "status"
+                  },
+                  "is": {
+                    "equals": "tentative"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": "All day",
+            "when": {
+              "on": {
+                "$item": "allDay"
+              },
+              "is": {
+                "equals": true
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "priority": "low",
+            "slot": "Where",
+            "value": {
+              "$item": "where"
+            },
+            "when": {
+              "on": {
+                "$item": "where"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "timeline",
+        "items": {
+          "$from": "events",
+          "path": "items"
+        },
+        "time": {
+          "$item": "start",
+          "as": "time"
+        },
+        "more": "{n} more",
+        "empty": "Nothing planned in the coming month",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 2,
+                  "grow": true,
+                  "value": {
+                    "$item": "title"
+                  }
+                },
+                {
+                  "type": "badge",
+                  "value": "Cancelled",
+                  "tone": "bad",
+                  "when": {
+                    "on": {
+                      "$item": "status"
+                    },
+                    "is": {
+                      "equals": "cancelled"
+                    }
+                  }
+                },
+                {
+                  "type": "badge",
+                  "value": "Maybe",
+                  "when": {
+                    "on": {
+                      "$item": "status"
+                    },
+                    "is": {
+                      "equals": "tentative"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "value": "All day",
+              "when": {
+                "on": {
+                  "$item": "allDay"
+                },
+                "is": {
+                  "equals": true
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "value": {
+                "$item": "where"
+              },
+              "when": {
+                "on": {
+                  "$item": "where"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "parts": [
+                "Organised by ",
+                {
+                  "$item": "organizer"
+                }
+              ],
+              "when": {
+                "on": {
+                  "$item": "organizer"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 6
+    },
+    "medium": {
+      "w": 6,
+      "h": 9
+    },
+    "narrow": {
+      "w": 8,
+      "h": 12
+    }
+  },
+  "sample": {
+    "events": {
+      "items": [
+        {
+          "id": "e1",
+          "title": "Ski trip",
+          "start": "2026-12-03",
+          "end": "2026-12-06",
+          "allDay": true,
+          "where": "Flachau",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e2",
+          "title": "Football training Sam",
+          "start": "2026-12-05T08:30:00Z",
+          "end": "2026-12-05T09:45:00Z",
+          "allDay": false,
+          "where": "Sportpark Zuilen",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Coach Ruud",
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e3",
+          "title": "Brunch with Lotte",
+          "start": "2026-12-05T10:30:00Z",
+          "end": "2026-12-05T12:00:00Z",
+          "allDay": false,
+          "where": "De Zagerij",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e4",
+          "title": "Call with the New York office",
+          "start": "2026-12-05T16:00:00Z",
+          "end": "2026-12-05T16:30:00Z",
+          "allDay": false,
+          "where": "Microsoft Teams Meeting",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": "https://teams.example.com/l/meetup-join/19%3a8f2c",
+          "organizer": "Marcus Bell",
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e5",
+          "title": "Dinner at Anna's",
+          "start": "2026-12-05T18:00:00Z",
+          "end": "2026-12-05T21:00:00Z",
+          "allDay": false,
+          "where": "Oudegracht 112, Utrecht",
+          "notes": "",
+          "status": "tentative",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e6",
+          "title": "Lunch with Daan",
+          "start": "2026-12-06T11:00:00Z",
+          "end": "2026-12-06T12:00:00Z",
+          "allDay": false,
+          "where": "Café Ledig Erf",
+          "notes": "",
+          "status": "cancelled",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e7",
+          "title": "Run along the Vecht",
+          "start": "2026-12-06T09:00:00Z",
+          "end": "2026-12-06T10:00:00Z",
+          "allDay": false,
+          "where": "",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e8",
+          "title": "Stand-up",
+          "start": "2026-12-07T08:00:00Z",
+          "end": "2026-12-07T08:15:00Z",
+          "allDay": false,
+          "where": "Microsoft Teams Meeting",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        }
+      ]
+    },
+    "soon": {
+      "items": [
+        {
+          "id": "e1",
+          "title": "Ski trip",
+          "start": "2026-12-03",
+          "end": "2026-12-06",
+          "allDay": true,
+          "where": "Flachau",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e2",
+          "title": "Football training Sam",
+          "start": "2026-12-05T08:30:00Z",
+          "end": "2026-12-05T09:45:00Z",
+          "allDay": false,
+          "where": "Sportpark Zuilen",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": "Coach Ruud",
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e3",
+          "title": "Brunch with Lotte",
+          "start": "2026-12-05T10:30:00Z",
+          "end": "2026-12-05T12:00:00Z",
+          "allDay": false,
+          "where": "De Zagerij",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e4",
+          "title": "Call with the New York office",
+          "start": "2026-12-05T16:00:00Z",
+          "end": "2026-12-05T16:30:00Z",
+          "allDay": false,
+          "where": "Microsoft Teams Meeting",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": false,
+          "link": "https://teams.example.com/l/meetup-join/19%3a8f2c",
+          "organizer": "Marcus Bell",
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e5",
+          "title": "Dinner at Anna's",
+          "start": "2026-12-05T18:00:00Z",
+          "end": "2026-12-05T21:00:00Z",
+          "allDay": false,
+          "where": "Oudegracht 112, Utrecht",
+          "notes": "",
+          "status": "tentative",
+          "recurring": false,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        },
+        {
+          "id": "e7",
+          "title": "Run along the Vecht",
+          "start": "2026-12-06T09:00:00Z",
+          "end": "2026-12-06T10:00:00Z",
+          "allDay": false,
+          "where": "",
+          "notes": "",
+          "status": "confirmed",
+          "recurring": true,
+          "link": null,
+          "organizer": null,
+          "calendar": "Calendar"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Vandaag en morgen",
+      "line": "Je agenda van vandaag en morgen als één lijn van tijden, met waar elke afspraak is. Via het privé-iCal-adres dat Outlook, Google Agenda of iCloud je geeft. Elk halfuur.",
+      "taskName": "Agenda van {calendar.host}",
+      "asks": {
+        "calendar": {
+          "label": "Het privé-iCal-adres van je agenda"
+        }
+      },
+      "tile": {
+        "label": "Agenda",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Niets gepland vandaag of morgen",
+          "view.item.children.0.children.1.value": "Misschien",
+          "view.item.children.1.value": "Hele dag",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets gepland de komende maand",
+          "detail.view.item.children.0.children.1.value": "Afgezegd",
+          "detail.view.item.children.0.children.2.value": "Misschien",
+          "detail.view.item.children.1.value": "Hele dag",
+          "detail.view.item.children.3.parts.0": "Georganiseerd door "
+        }
+      }
+    }
+  }
+}

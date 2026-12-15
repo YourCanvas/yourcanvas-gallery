@@ -1,0 +1,47 @@
+{
+  "id": "notification.send",
+  "title": "Send a notification",
+  "description": "Sends a bell and optional email notification to a monday.com user.",
+  "effect": "action",
+  "tool": "create_notification",
+  "input": {
+    "type": "object",
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "description": "The user ID to send the notification to",
+        "maxLength": 16384
+      },
+      "target_id": {
+        "type": "string",
+        "description": "The target ID (update/reply ID for Post type, item/board ID for Project type)",
+        "maxLength": 16384
+      },
+      "text": {
+        "type": "string",
+        "description": "The notification text",
+        "maxLength": 16384
+      },
+      "target_type": {
+        "type": "string",
+        "enum": [
+          "Post",
+          "Project"
+        ],
+        "description": "The target type (Post for update/reply, Project for item/board)"
+      }
+    },
+    "required": [
+      "user_id",
+      "target_id",
+      "text",
+      "target_type"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,36 @@
+{
+  "object": "balance",
+  "available": [
+    {
+      "amount": 0,
+      "currency": "eur",
+      "source_types": {
+        "card": 0
+      }
+    }
+  ],
+  "livemode": false,
+  "pending": [
+    {
+      "amount": -359,
+      "currency": "eur",
+      "source_types": {
+        "card": -359
+      }
+    }
+  ],
+  "refund_and_dispute_prefunding": {
+    "available": [
+      {
+        "amount": 0,
+        "currency": "eur"
+      }
+    ],
+    "pending": [
+      {
+        "amount": 0,
+        "currency": "eur"
+      }
+    ]
+  }
+}

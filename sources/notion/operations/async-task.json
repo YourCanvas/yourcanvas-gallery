@@ -1,0 +1,26 @@
+{
+  "id": "async-task",
+  "title": "An async task status",
+  "description": "Checks the status of a long-running Notion task.",
+  "effect": "read",
+  "tool": "notion-get-async-task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the async task to retrieve, as returned in the async_task response of the tool that started it.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

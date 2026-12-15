@@ -1,0 +1,83 @@
+{
+  "id": "rate.latest",
+  "title": "The euro against a currency",
+  "description": "The euro's reference rate against one currency, as the European Central Bank sets it on working days at about 16:00 Central European Time. It gives how much of that currency one euro buys, and the day it was set. From the ECB.",
+  "effect": "read",
+  "sends": "The currency you ask for goes to the European Central Bank's data service (data-api.ecb.europa.eu), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "currency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$",
+        "description": "The currency's three-letter code, such as USD, GBP or CHF."
+      }
+    },
+    "required": [
+      "currency"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "currency": {
+        "type": "string",
+        "description": "The currency's code, such as USD."
+      },
+      "name": {
+        "type": "string",
+        "description": "The currency's name in English, such as US dollar."
+      },
+      "day": {
+        "type": "string",
+        "format": "date",
+        "description": "The day the rate was set."
+      },
+      "rate": {
+        "type": "number",
+        "description": "How much of the currency one euro buys."
+      }
+    },
+    "required": [
+      "currency",
+      "name",
+      "day",
+      "rate"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/service/data/EXR/D.{input.currency}.EUR.SP00.A",
+      "query": {
+        "lastNObservations": "1",
+        "format": "jsondata"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "currency": {
+          "path": "structure.dimensions.series.1.values.0.id",
+          "type": "text"
+        },
+        "name": {
+          "path": "structure.dimensions.series.1.values.0.name",
+          "type": "text"
+        },
+        "day": {
+          "path": "structure.dimensions.observation.0.values.0.id",
+          "type": "date"
+        },
+        "rate": {
+          "path": "dataSets.0.series.0:0:0:0:0.observations.0.0",
+          "type": "number"
+        }
+      },
+      "as": "rate"
+    }
+  ],
+  "returns": "rate",
+  "test": { "input": { "currency": "USD" } }
+}

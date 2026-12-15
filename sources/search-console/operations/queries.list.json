@@ -1,0 +1,149 @@
+{
+  "id": "queries.list",
+  "title": "Top search queries of a property",
+  "description": "The searches on Google that showed a property over the last 7, 28 or 90 days, most clicks first, as Search Console's performance report lists them. Each has the query, its clicks and impressions, the click-through rate (in percent) and the average position.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "property": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^(https?://[^\\s]+|sc-domain:[^\\s]+)$",
+        "description": "The property as Search Console names it. That is a web address with its / at the end (https://www.example.nl/), or sc-domain with the domain after it (sc-domain:example.nl)."
+      },
+      "days": {
+        "type": "integer",
+        "enum": [
+          7,
+          28,
+          90
+        ],
+        "description": "The period, the last 7, 28 or 90 days Search Console has data for (it runs two or three days behind)."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 25,
+        "description": "At most this many, those with the most clicks first. 25 when left out."
+      }
+    },
+    "required": [
+      "property",
+      "days"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Most clicks first.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1
+            },
+            "clicks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "impressions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ctr": {
+              "type": "number",
+              "description": "Clicks per impression, in percent."
+            },
+            "position": {
+              "type": "number",
+              "description": "The average position in the results, 1 the first."
+            }
+          },
+          "required": [
+            "query",
+            "clicks",
+            "impressions",
+            "ctr",
+            "position"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/search-console/performance/search-analytics",
+      "query": {
+        "resource_id": "{input.property}",
+        "num_of_days": "{input.days}",
+        "breakdown": "query",
+        "hl": "en"
+      }
+    },
+    {
+      "wait": "table:has(th[data-label='QUERIES'])"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "table tbody tr",
+          "each": {
+            "query": {
+              "css": "td[data-label='QUERIES']",
+              "get": "@data-string-value",
+              "type": "text"
+            },
+            "clicks": {
+              "css": "td[data-label='CLICKS']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            },
+            "impressions": {
+              "css": "td[data-label='IMPRESSIONS']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            },
+            "ctr": {
+              "css": "td[data-label='CTR']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            },
+            "position": {
+              "css": "td[data-label='POSITION']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            }
+          }
+        }
+      },
+      "as": "top"
+    }
+  ],
+  "returns": "top",
+  "limit": "{input.limit}",
+  "empty": {
+    "selector": "table:has(th[data-label='QUERIES']):not(:has(tbody tr))"
+  },
+  "test": {
+    "input": {
+      "property": {
+        "$from": "property.current",
+        "path": "property"
+      },
+      "days": 28,
+      "limit": 5
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "comment.delete",
+  "title": "Delete a comment",
+  "description": "Deletes a comment you wrote on Notion.",
+  "effect": "action",
+  "tool": "notion-delete-comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "The comment ID, with or without dashes. Use the id of a <comment> from get_comments, or the id returned by create_comment.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "comment_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

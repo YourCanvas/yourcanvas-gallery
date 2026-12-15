@@ -1,0 +1,84 @@
+{
+  "id": "shared-drives.list",
+  "title": "List shared drives",
+  "description": "Lists your Google Workspace shared drives, optionally filtered by a Drive query on name.",
+  "effect": "read",
+  "tool": "list_shared_drives",
+  "args": {
+    "query": "{input.query}",
+    "pageSize": {
+      "$if": "{input.pageSize}",
+      "then": "{input.pageSize}",
+      "else": 50
+    }
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "maxLength": 1024,
+        "description": "Structured query on shared drive name, such as name contains 'Design'."
+      },
+      "pageSize": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Shared drives per page, at most 100. Fifty when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "name": { "type": "string" },
+            "createdTime": { "type": ["string", "null"], "format": "date-time" },
+            "creator": { "type": ["string", "null"] },
+            "hidden": { "type": "boolean" },
+            "canAddChildren": { "type": "boolean" },
+            "canDownloadFiles": { "type": "boolean" }
+          },
+          "required": [
+            "id",
+            "name",
+            "createdTime",
+            "creator",
+            "hidden",
+            "canAddChildren",
+            "canDownloadFiles"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "more": {
+    "from": "nextPageToken",
+    "arg": "pageToken"
+  },
+  "map": {
+    "items": {
+      "path": "sharedDrives",
+      "default": [],
+      "each": {
+        "id": { "path": "id", "type": "text" },
+        "name": { "path": "name", "type": "text", "default": "" },
+        "createdTime": { "path": "createTime", "type": "date", "default": null },
+        "creator": { "path": "creator", "type": "text", "default": null },
+        "hidden": { "path": "hidden", "default": false },
+        "canAddChildren": { "path": "capabilities.canAddChildren", "default": false },
+        "canDownloadFiles": { "path": "capabilities.canDownloadFiles", "default": false }
+      }
+    }
+  }
+}

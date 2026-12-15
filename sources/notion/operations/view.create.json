@@ -1,0 +1,73 @@
+{
+  "id": "view.create",
+  "title": "Create a database view",
+  "description": "Creates a new view on a Notion database.",
+  "effect": "action",
+  "tool": "notion-create-view",
+  "input": {
+    "type": "object",
+    "properties": {
+      "data_source_id": {
+        "type": "string",
+        "description": "The data source (collection) ID. Accepts a collection:// URI from <data-source> tags or a bare UUID.",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "description": "The name of the view.",
+        "maxLength": 16384
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "table",
+          "board",
+          "list",
+          "calendar",
+          "timeline",
+          "gallery",
+          "form",
+          "chart",
+          "map",
+          "dashboard"
+        ],
+        "description": "The type of view to create."
+      },
+      "database_id": {
+        "description": "The database to add a view tab to. Accepts a Notion URL or a bare UUID. Mutually exclusive with parent_page_id and dashboard_view_id; exactly one must be provided.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "parent_page_id": {
+        "description": "A page to create an inline linked database view on, like the UI /linked command. Accepts a Notion URL or a bare UUID. The new linked view block is appended at the end of the page and references data_source_id. Mutually exclusive with database_id and dashboard_view_id; exactly one must be provided.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "dashboard_view_id": {
+        "description": "A dashboard view to add this view to as a widget, in a new row. Accepts a view:// URI, a Notion URL with ?v=, or a bare UUID. type can't be dashboard. Mutually exclusive with database_id and parent_page_id; exactly one must be provided.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "show_data_source_title": {
+        "description": "Whether the new linked view block shows its data source title above the view, like the Show data source title toggle in the Notion app. Defaults to true. Only valid with parent_page_id.",
+        "type": "boolean"
+      },
+      "configure": {
+        "description": "View configuration DSL directives and examples: - FILTER \"Property\" = \"value\" — filter rows. Relation values must be a page URL or UUID; person values must be a user URI (user://<user_id>), user UUID, or \"me\". Names are not supported for either. - QUICK FILTER \"Property\" — add a quick filter to the view's filter bar with no criteria; add a condition to preselect one (QUICK FILTER \"Status\" = \"Do...",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "data_source_id",
+      "name",
+      "type"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

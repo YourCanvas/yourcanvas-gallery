@@ -1,0 +1,8 @@
+{
+  "about": "Lees je Google Docs en bewerk ze, pas de opmaak aan of plaats opmerkingen.",
+  "note": "Werkt met je eigen Google-app, één keer ingesteld.",
+  "operations": {
+    "document.get": { "title": "Een document lezen" },
+    "document.update": { "title": "Een document wijzigen" }
+  }
+}

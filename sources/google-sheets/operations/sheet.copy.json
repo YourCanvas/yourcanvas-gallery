@@ -1,0 +1,84 @@
+{
+  "id": "sheet.copy",
+  "title": "Copy a sheet to another spreadsheet",
+  "description": "Copies one sheet of a Google Sheets spreadsheet, with its cells and formatting, into another spreadsheet as a new sheet. Waits for your approval. Others who share the other spreadsheet see the copy.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "copy_sheet_to_another_spreadsheet",
+  "input": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The spreadsheet's ID, the part of its address between /d/ and the next slash."
+      },
+      "sheetId": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "description": "The ID of the sheet to copy."
+      },
+      "destinationSpreadsheetId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The ID of the spreadsheet to copy it into."
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "sheetId",
+      "destinationSpreadsheetId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "sheetId": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "index": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "sheetId",
+      "title",
+      "index"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "sheetId": {
+      "path": "content.sheetId",
+      "default": null
+    },
+    "title": {
+      "path": "content.title",
+      "type": "text",
+      "default": null
+    },
+    "index": {
+      "path": "content.index",
+      "default": null
+    }
+  }
+}

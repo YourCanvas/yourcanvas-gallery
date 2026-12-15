@@ -1,0 +1,26 @@
+{
+  "id": "vibe.delete",
+  "title": "Delete a Vibe app",
+  "description": "Permanently deletes a monday.com Vibe app and its assets.",
+  "effect": "action",
+  "tool": "vibe_delete",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id"
+      }
+    },
+    "required": [
+      "app_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

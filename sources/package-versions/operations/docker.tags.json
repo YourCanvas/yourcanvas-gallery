@@ -1,0 +1,118 @@
+{
+  "id": "docker.tags",
+  "title": "A Docker image's newest tags",
+  "description": "The tags of one image on Docker Hub, the last pushed first, each with when it was pushed and the size Docker Hub reports. Official images are under the namespace library (library/nginx). A rebuilt image moves an old tag up too.",
+  "effect": "read",
+  "sends": "The image you pick goes to Docker Hub (hub.docker.com), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "namespace": {
+        "type": "string",
+        "maxLength": 255,
+        "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+        "description": "The image's namespace, the part before the slash. It is library for an official image, else the user or organisation, such as grafana."
+      },
+      "repository": {
+        "type": "string",
+        "maxLength": 255,
+        "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+        "description": "The image's name, the part after the slash, such as nginx."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 10,
+        "description": "How many tags at most."
+      }
+    },
+    "required": [
+      "namespace",
+      "repository"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The tag, such as 1.31.10 or latest."
+            },
+            "updated": {
+              "type": "string",
+              "description": "When it was last pushed.",
+              "format": "date-time"
+            },
+            "size": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Its size in bytes as Docker Hub reports it; null when not given."
+            }
+          },
+          "required": [
+            "name",
+            "updated",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The tags, the last pushed first."
+      }
+    },
+    "required": [
+      "tags"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "https://hub.docker.com/v2/namespaces/{input.namespace}/repositories/{input.repository}/tags",
+      "query": {
+        "ordering": "last_updated",
+        "page_size": "{input.limit}"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "tags": {
+          "path": "results",
+          "each": {
+            "name": {
+              "path": "name",
+              "type": "text"
+            },
+            "updated": {
+              "path": "last_updated",
+              "type": "date"
+            },
+            "size": {
+              "path": "full_size",
+              "type": "number",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "image"
+    }
+  ],
+  "returns": "image",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "namespace": "library",
+      "repository": "nginx",
+      "limit": 5
+    }
+  }
+}

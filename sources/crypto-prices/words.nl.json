@@ -1,0 +1,19 @@
+{
+  "name": "Cryptokoersen",
+  "about": "Wat Bitcoin en andere munten nu kosten en hoe ze bewogen, zonder account.",
+  "via": "de openbare koersen van Bitstamp",
+  "operations": {
+    "price.pair": {
+      "title": "De koers van een munt nu",
+      "sends": "De munt en valuta die je kiest gaan naar Bitstamp (www.bitstamp.net), dat ze samen met je internetadres ziet."
+    },
+    "prices.all": {
+      "title": "Alle koersen op de beurs",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt Bitstamp (www.bitstamp.net) om al zijn koersen, en dat ziet je internetadres."
+    },
+    "history.days": {
+      "title": "De koers van een munt per dag",
+      "sends": "De munt en valuta die je kiest gaan naar Bitstamp (www.bitstamp.net), dat ze samen met je internetadres ziet."
+    }
+  }
+}

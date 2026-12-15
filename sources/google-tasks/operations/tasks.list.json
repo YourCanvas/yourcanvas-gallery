@@ -1,0 +1,297 @@
+{
+  "id": "tasks.list",
+  "title": "List tasks",
+  "description": "Your open Google Tasks from all your lists, or from one list with taskListId. Give state for completed tasks or both, and timeFilter for the tasks scheduled or completed in a window of days. Tasks do not come in the order the Google Tasks apps show; sort siblings by position for that order.",
+  "effect": "read",
+  "tool": "list_tasks",
+  "args": {
+    "filter": {
+      "taskListId": "{input.taskListId}",
+      "state": "{input.state}",
+      "includeDeleted": "{input.includeDeleted}",
+      "timeFilter": "{input.timeFilter}"
+    },
+    "pageSize": {
+      "$if": "{input.pageSize}",
+      "then": "{input.pageSize}",
+      "else": 100
+    }
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "taskListId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Only the tasks of this list, by its ID from lists.list, or ~default for your default list. All lists when left out."
+      },
+      "state": {
+        "enum": [
+          "UNCOMPLETED",
+          "COMPLETED",
+          "ALL"
+        ],
+        "description": "Open tasks (UNCOMPLETED), done ones (COMPLETED) or both (ALL). Open when left out, done with a COMPLETED_TIME timeFilter."
+      },
+      "includeDeleted": {
+        "type": "boolean",
+        "description": "Also deleted tasks, which task.undelete can restore."
+      },
+      "timeFilter": {
+        "type": "object",
+        "properties": {
+          "property": {
+            "enum": [
+              "SCHEDULED_TIME",
+              "COMPLETED_TIME"
+            ],
+            "description": "The day the window applies to. The scheduled day, or the day it was completed."
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First day of the window (YYYY-MM-DD). Open-ended back when left out, so it takes overdue tasks."
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Last day of the window (YYYY-MM-DD). The same as startDate for one day. Open-ended on when left out."
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "IANA time zone for the day bounds of COMPLETED_TIME."
+          }
+        },
+        "required": [
+          "property"
+        ],
+        "additionalProperties": false,
+        "description": "Only tasks whose scheduled or completed day falls in a window of days."
+      },
+      "pageSize": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Tasks per page, at most 100. A hundred when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "listId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The ID of the task list it is in."
+            },
+            "due": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "The day the task is scheduled for, else its deadline. Null when it has neither."
+            },
+            "scheduledDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "The day the task is scheduled for (YYYY-MM-DD)."
+            },
+            "scheduledTime": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The time it is scheduled for (HH:MM:SS), when it has one."
+            },
+            "deadlineDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "The day it must be done by (YYYY-MM-DD)."
+            },
+            "completed": {
+              "type": "boolean"
+            },
+            "deleted": {
+              "type": "boolean"
+            },
+            "parentId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The parent task's ID for a subtask."
+            },
+            "position": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Its 0-based place among its siblings in the list's own order."
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The task in Google Tasks on the web."
+            },
+            "updated": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "sharedFrom": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "DOCUMENT or SPACE when the task is shared from a document or a Chat space, where others see changes to it."
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "notes",
+            "listId",
+            "due",
+            "scheduledDate",
+            "scheduledTime",
+            "deadlineDate",
+            "completed",
+            "deleted",
+            "parentId",
+            "position",
+            "link",
+            "updated",
+            "sharedFrom"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "more": {
+    "from": "nextPageToken",
+    "arg": "pageToken"
+  },
+  "map": {
+    "items": {
+      "path": "tasks",
+      "default": [],
+      "each": {
+        "id": {
+          "path": "id",
+          "type": "text"
+        },
+        "title": {
+          "path": "title",
+          "type": "text",
+          "default": ""
+        },
+        "notes": {
+          "path": "description",
+          "type": "text",
+          "default": ""
+        },
+        "listId": {
+          "path": "taskListId",
+          "type": "text",
+          "default": null
+        },
+        "due": [
+          {
+            "path": "scheduledDate",
+            "type": "date"
+          },
+          {
+            "path": "deadlineDate",
+            "type": "date",
+            "default": null
+          }
+        ],
+        "scheduledDate": {
+          "path": "scheduledDate",
+          "type": "date",
+          "default": null
+        },
+        "scheduledTime": {
+          "path": "scheduledTime",
+          "type": "text",
+          "default": null
+        },
+        "deadlineDate": {
+          "path": "deadlineDate",
+          "type": "date",
+          "default": null
+        },
+        "completed": {
+          "path": "completed",
+          "default": false
+        },
+        "deleted": {
+          "path": "deleted",
+          "default": false
+        },
+        "parentId": {
+          "path": "parentTaskId",
+          "type": "text",
+          "default": null
+        },
+        "position": {
+          "path": "position",
+          "default": null
+        },
+        "link": {
+          "path": "link",
+          "type": "url",
+          "default": null
+        },
+        "updated": {
+          "path": "lastModified",
+          "type": "date",
+          "default": null
+        },
+        "sharedFrom": {
+          "path": "assignmentInfo.surfaceType",
+          "type": "text",
+          "default": null
+        }
+      }
+    }
+  }
+}

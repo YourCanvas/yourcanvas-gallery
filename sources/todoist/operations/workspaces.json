@@ -1,0 +1,37 @@
+{
+  "id": "workspaces",
+  "title": "Your workspaces",
+  "description": "Lists the Todoist workspaces you belong to.",
+  "effect": "read",
+  "tool": "list-workspaces",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workspaces": {
+        "type": "array",
+        "items": {}
+      },
+      "count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "workspaces"
+    ]
+  },
+  "extract": "structured"
+}

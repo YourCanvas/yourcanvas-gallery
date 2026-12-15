@@ -1,0 +1,14 @@
+{
+  "members": [
+    {
+      "id": "ari:cloud:trello::user/7f4ee38169681f60871985bb",
+      "username": "samrivera",
+      "fullName": "Lena Brooks",
+      "role": "admin"
+    }
+  ],
+  "pageInfo": {
+    "endCursor": "eyJwYWdlIjoxfQ",
+    "hasNextPage": false
+  }
+}

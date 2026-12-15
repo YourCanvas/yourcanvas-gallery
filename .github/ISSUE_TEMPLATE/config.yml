@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security issue
+    url: https://github.com/YourCanvas/yourcanvas-gallery/blob/main/SECURITY.md
+    about: Please report it privately, never in a public issue.
+  - name: Bugs and ideas for the app
+    url: https://github.com/YourCanvas/yourcanvas/issues/new/choose
+    about: Everything that is not about one source or widget.
+  - name: Questions and help
+    url: https://github.com/YourCanvas/yourcanvas/blob/main/SUPPORT.md
+    about: Send feedback in the app's Help menu reaches us directly.

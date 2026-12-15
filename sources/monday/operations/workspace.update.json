@@ -1,0 +1,49 @@
+{
+  "id": "workspace.update",
+  "title": "Update a workspace",
+  "description": "Updates the name, description or kind of a monday.com workspace.",
+  "effect": "action",
+  "tool": "update_workspace",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "The ID of the workspace to update",
+        "maxLength": 16384
+      },
+      "attributeAccountProductId": {
+        "type": "number",
+        "description": "The target account product's ID to move the workspace to"
+      },
+      "attributeDescription": {
+        "type": "string",
+        "description": "The description of the workspace to update",
+        "maxLength": 16384
+      },
+      "attributeKind": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "open",
+          "template"
+        ],
+        "description": "The kind of the workspace to update (open / closed / template)"
+      },
+      "attributeName": {
+        "type": "string",
+        "description": "The name of the workspace to update",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

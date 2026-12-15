@@ -1,0 +1,118 @@
+{
+  "id": "view.create",
+  "title": "Create a board view",
+  "description": "Creates a new filtered or sorted view tab on a monday.com board.",
+  "effect": "action",
+  "tool": "create_view",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "The board ID to create the view on",
+        "maxLength": 16384
+      },
+      "type": {
+        "default": "TABLE",
+        "description": "The type of board view to create",
+        "type": "string",
+        "enum": [
+          "TABLE",
+          "DASHBOARD",
+          "FORM",
+          "APP"
+        ]
+      },
+      "name": {
+        "description": "The name of the view",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "filter": {
+        "description": "Filter configuration for the view",
+        "type": "object",
+        "properties": {
+          "rules": {
+            "description": "Filter rules",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "column_id": {
+                  "type": "string",
+                  "description": "The column ID to filter by",
+                  "maxLength": 16384
+                },
+                "compare_value": {
+                  "default": [],
+                  "description": "The value(s) to compare against"
+                },
+                "operator": {
+                  "description": "Comparison operator (e.g. any_of, not_any_of, is_empty)",
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "column_id",
+                "compare_value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "operator": {
+            "description": "Logical operator between rules (and / or)",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "additionalProperties": false
+      },
+      "sort": {
+        "description": "Sort configuration for the view",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "column_id": {
+              "type": "string",
+              "description": "The column ID to sort by",
+              "maxLength": 16384
+            },
+            "direction": {
+              "description": "Sort direction (asc or desc)",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "column_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "tags": {
+        "description": "Tag names used to categorize and filter views in the board header",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "settings": {
+        "description": "Type-specific view settings as a JSON object. Only TABLE views accept settings. Prefer create_view_table, which types them. FORM, DASHBOARD and APP views accept no settings."
+      }
+    },
+    "required": [
+      "boardId",
+      "type"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

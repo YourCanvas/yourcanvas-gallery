@@ -1,0 +1,45 @@
+{
+  "message": "User context",
+  "user": {
+    "id": "9001001",
+    "name": "Robin van Dijk",
+    "title": ""
+  },
+  "account": {
+    "tier": "pro",
+    "active_members_count": 1,
+    "is_during_trial": true,
+    "products": [
+      {
+        "kind": "core",
+        "tier": "pro"
+      }
+    ]
+  },
+  "favorites": [],
+  "relevantBoards": [],
+  "relevantDocs": [
+    {
+      "id": "4001001",
+      "name": "Launch Plan",
+      "objectId": "8001003"
+    }
+  ],
+  "relevantPeople": [],
+  "notetaker": {
+    "status": "NOT_CONNECTED",
+    "has_access": true,
+    "reason": null,
+    "calendar_connected": false,
+    "setup_url": "https://harbor-studio.monday.com/product_view/notetaker/meetings-page-product-view",
+    "instructions": "No calendar is connected. Never connect one with another tool: Notetaker cannot see those. In one reply, call show_connect_integration twice (load it if needed), once with integrationName googleCalendar, once with outlookCalendar. If that tool does not exist, give setup_url as a markdown link labelled \"Set up Notetaker\". Do not ask which calendar or meetings: once connected, offer only the options get_notetaker_settings returns.",
+    "auto_join": {
+      "self_hosted": "OFF",
+      "invited": "OFF",
+      "locked": {
+        "self_hosted": false,
+        "invited": false
+      }
+    }
+  }
+}

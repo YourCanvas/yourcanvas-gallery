@@ -1,0 +1,480 @@
+{
+ "format": 10,
+ "id": "stripe-payouts",
+ "version": 2,
+ "group": "money",
+ "wall": "lake-mcdonald",
+ "name": "Balance and payouts on Stripe",
+ "line": "Your Stripe balance, what is still on the way, and the payouts to your bank with the day each lands. Every hour.",
+ "taskName": "Balance and payouts on Stripe",
+ "when": {
+  "rrule": "FREQ=HOURLY"
+ },
+ "steps": [
+  {
+   "id": "balance",
+   "source": "stripe",
+   "operation": "balance"
+  },
+  {
+   "id": "payouts",
+   "source": "stripe",
+   "operation": "payouts",
+   "input": {
+    "limit": 20
+   }
+  }
+ ],
+ "tile": {
+  "label": "Balance",
+  "view": {
+   "type": "col",
+   "gap": "sm",
+   "children": [
+    {
+     "type": "row",
+     "gap": "sm",
+     "align": "base",
+     "children": [
+      {
+       "type": "text",
+       "role": "kicker",
+       "value": "Available",
+       "lines": 1,
+       "grow": true
+      },
+      {
+       "type": "badge",
+       "value": "Test",
+       "tone": "off",
+       "when": {
+        "on": {
+         "$from": "balance",
+         "path": "livemode"
+        },
+        "is": {
+         "equals": false
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "balance",
+      "path": "available"
+     },
+     "limit": 3,
+     "empty": "No balance yet",
+     "item": {
+      "type": "text",
+      "role": "figure",
+      "value": {
+       "$item": "amount",
+       "as": "amount",
+       "currency": {
+        "$item": "currency"
+       },
+       "minor": true
+      },
+      "lines": 1,
+      "key": "value",
+      "slot": "Available"
+     }
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "balance",
+      "path": "pending"
+     },
+     "limit": 3,
+     "empty": "Nothing pending",
+     "item": {
+      "type": "text",
+      "role": "meta",
+      "parts": [
+       {
+        "$item": "amount",
+        "as": "amount",
+        "currency": {
+         "$item": "currency"
+        },
+        "minor": true
+       },
+       " still pending"
+      ],
+      "lines": 1,
+      "when": {
+       "on": {
+        "$item": "amount"
+       },
+       "is": {
+        "above": 0
+       }
+      }
+     }
+    },
+    {
+     "type": "text",
+     "role": "kicker",
+     "value": "Payouts",
+     "lines": 1
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "payouts",
+      "path": "data"
+     },
+     "limit": 4,
+     "fill": true,
+     "divide": true,
+     "more": "{n} more",
+     "empty": "No payouts yet",
+     "item": {
+      "type": "row",
+      "gap": "sm",
+      "align": "base",
+      "children": [
+       {
+        "type": "text",
+        "role": "title",
+        "value": {
+         "$item": "arrival_date",
+         "as": "relative"
+        },
+        "lines": 1,
+        "key": "text"
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "value": {
+         "cases": {
+          "on": {
+           "$item": "status"
+          },
+          "when": [
+           {
+            "is": {
+             "equals": "paid"
+            },
+            "value": "Paid out"
+           },
+           {
+            "is": {
+             "equals": "in_transit"
+            },
+            "value": "On the way"
+           },
+           {
+            "is": {
+             "equals": "failed"
+            },
+            "value": "Failed"
+           },
+           {
+            "is": {
+             "equals": "canceled"
+            },
+            "value": "Canceled"
+           }
+          ],
+          "otherwise": "Pending"
+         }
+        },
+        "lines": 1,
+        "grow": true,
+        "tone": {
+         "bad": {
+          "field": "status",
+          "equals": "failed"
+         }
+        }
+       },
+       {
+        "type": "text",
+        "role": "body",
+        "value": {
+         "$item": "amount",
+         "as": "amount",
+         "currency": {
+          "$item": "currency"
+         },
+         "minor": true
+        },
+        "lines": 1,
+        "slot": "Amount"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "detail": {
+   "view": {
+    "type": "repeat",
+    "items": {
+     "$from": "payouts",
+     "path": "data"
+    },
+    "divide": true,
+    "more": "{n} more",
+    "empty": "No payouts yet",
+    "item": {
+     "type": "row",
+     "gap": "sm",
+     "align": "base",
+     "children": [
+      {
+       "type": "text",
+       "role": "title",
+       "value": {
+        "$item": "arrival_date",
+        "as": "relative"
+       },
+       "lines": 1,
+       "key": "text"
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": {
+        "cases": {
+         "on": {
+          "$item": "status"
+         },
+         "when": [
+          {
+           "is": {
+            "equals": "paid"
+           },
+           "value": "Paid out"
+          },
+          {
+           "is": {
+            "equals": "in_transit"
+           },
+           "value": "On the way"
+          },
+          {
+           "is": {
+            "equals": "failed"
+           },
+           "value": "Failed"
+          },
+          {
+           "is": {
+            "equals": "canceled"
+           },
+           "value": "Canceled"
+          }
+         ],
+         "otherwise": "Pending"
+        }
+       },
+       "lines": 1,
+       "grow": true,
+       "tone": {
+        "bad": {
+         "field": "status",
+         "equals": "failed"
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "body",
+       "value": {
+        "$item": "amount",
+        "as": "amount",
+        "currency": {
+         "$item": "currency"
+        },
+        "minor": true
+       },
+       "lines": 1,
+       "slot": "Amount"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "size": {
+  "wide": {
+   "w": 2,
+   "h": 4
+  },
+  "medium": {
+   "w": 3,
+   "h": 6
+  },
+  "narrow": {
+   "w": 4,
+   "h": 8
+  }
+ },
+ "sample": {
+  "balance": {
+   "object": "balance",
+   "available": [
+    {
+     "amount": 482050,
+     "currency": "eur"
+    }
+   ],
+   "pending": [
+    {
+     "amount": 96400,
+     "currency": "eur"
+    }
+   ],
+   "livemode": true
+  },
+  "payouts": {
+   "object": "list",
+   "has_more": false,
+   "data": [
+    {
+     "id": "po_1Pq1Example",
+     "object": "payout",
+     "amount": 231000,
+     "currency": "eur",
+     "arrival_date": 1796652000,
+     "created": 1796479200,
+     "status": "in_transit",
+     "livemode": true
+    },
+    {
+     "id": "po_1Pq2Example",
+     "object": "payout",
+     "amount": 118000,
+     "currency": "eur",
+     "arrival_date": 1796565600,
+     "created": 1796392800,
+     "status": "pending",
+     "livemode": true
+    },
+    {
+     "id": "po_1Pq3Example",
+     "object": "payout",
+     "amount": 94000,
+     "currency": "eur",
+     "arrival_date": 1796392800,
+     "created": 1796220000,
+     "status": "paid",
+     "livemode": true
+    },
+    {
+     "id": "po_1Pq4Example",
+     "object": "payout",
+     "amount": 106000,
+     "currency": "eur",
+     "arrival_date": 1796220000,
+     "created": 1796047200,
+     "status": "paid",
+     "livemode": true
+    }
+   ]
+  }
+ },
+ "i18n": {
+  "nl": {
+   "name": "Saldo en uitbetalingen op Stripe",
+   "line": "Je Stripe-saldo, wat nog onderweg is, en de uitbetalingen naar je bank met de dag waarop elke aankomt. Elk uur.",
+   "taskName": "Saldo en uitbetalingen op Stripe",
+   "tile": {
+    "label": "Saldo",
+    "texts": {
+     "view.children.0.children.0.value": "Beschikbaar",
+     "view.children.0.children.1.value": "Test",
+     "view.children.1.empty": "Nog geen saldo",
+     "view.children.2.empty": "Niets in behandeling",
+     "view.children.2.item.parts.1": " nog in behandeling",
+     "view.children.3.value": "Uitbetalingen",
+     "view.children.4.more": "nog {n}",
+     "view.children.4.empty": "Nog geen uitbetalingen",
+     "view.children.4.item.children.1.value.cases.when.0.value": "Uitbetaald",
+     "view.children.4.item.children.1.value.cases.when.1.value": "Onderweg",
+     "view.children.4.item.children.1.value.cases.when.2.value": "Mislukt",
+     "view.children.4.item.children.1.value.cases.when.3.value": "Geannuleerd",
+     "view.children.4.item.children.1.value.cases.otherwise": "In behandeling",
+     "detail.view.more": "nog {n}",
+     "detail.view.empty": "Nog geen uitbetalingen",
+     "detail.view.item.children.1.value.cases.when.0.value": "Uitbetaald",
+     "detail.view.item.children.1.value.cases.when.1.value": "Onderweg",
+     "detail.view.item.children.1.value.cases.when.2.value": "Mislukt",
+     "detail.view.item.children.1.value.cases.when.3.value": "Geannuleerd",
+     "detail.view.item.children.1.value.cases.otherwise": "In behandeling"
+    }
+   },
+   "sample": {
+    "balance": {
+     "object": "balance",
+     "available": [
+      {
+       "amount": 482050,
+       "currency": "eur"
+      }
+     ],
+     "pending": [
+      {
+       "amount": 96400,
+       "currency": "eur"
+      }
+     ],
+     "livemode": true
+    },
+    "payouts": {
+     "object": "list",
+     "has_more": false,
+     "data": [
+      {
+       "id": "po_1Pq1Example",
+       "object": "payout",
+       "amount": 231000,
+       "currency": "eur",
+       "arrival_date": 1796652000,
+       "created": 1796479200,
+       "status": "in_transit",
+       "livemode": true
+      },
+      {
+       "id": "po_1Pq2Example",
+       "object": "payout",
+       "amount": 118000,
+       "currency": "eur",
+       "arrival_date": 1796565600,
+       "created": 1796392800,
+       "status": "pending",
+       "livemode": true
+      },
+      {
+       "id": "po_1Pq3Example",
+       "object": "payout",
+       "amount": 94000,
+       "currency": "eur",
+       "arrival_date": 1796392800,
+       "created": 1796220000,
+       "status": "paid",
+       "livemode": true
+      },
+      {
+       "id": "po_1Pq4Example",
+       "object": "payout",
+       "amount": 106000,
+       "currency": "eur",
+       "arrival_date": 1796220000,
+       "created": 1796047200,
+       "status": "paid",
+       "livemode": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

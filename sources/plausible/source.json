@@ -1,0 +1,16 @@
+{
+  "id": "plausible",
+  "name": "Plausible",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://plausible.io",
+  "about": "Connects your assistant to your Plausible Analytics websites and traffic statistics.",
+  "note": "When you connect Plausible, Your Canvas can read the websites and analytics in your authorized team.",
+  "mcp": {
+    "url": "https://plausible.io/mcp",
+    "tools": {
+      "list_sites": "read",
+      "query_stats": "read"
+    }
+  }
+}

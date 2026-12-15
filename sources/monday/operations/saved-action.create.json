@@ -1,0 +1,95 @@
+{
+  "id": "saved-action.create",
+  "title": "Save a reusable script",
+  "description": "Saves a reusable code script in your monday.com account.",
+  "effect": "action",
+  "tool": "create_action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Short, descriptive action name",
+        "maxLength": 16384
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "Short summary - what data the code accesses (specific boards/items by name or ID, or scope if broad), what processing it performs, and how the result is returned. Max 255 characters. Write this well — it is how the action is discovered and reused later."
+      },
+      "output_description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "description": "Required. Instructions describing what should be done with the execution output (e.g. \"post the summary as an update on item 123\"), max 2000 characters. Echoed back in the run_action response."
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "javascript",
+          "typescript",
+          "python"
+        ],
+        "description": "Programming language — one of - javascript, typescript, python"
+      },
+      "code": {
+        "type": "string",
+        "description": "Source code (max 1 MB)",
+        "maxLength": 16384
+      },
+      "vars_schema": {
+        "description": "Variable definitions — injected as environment variables at execution time",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "string",
+                "number",
+                "boolean",
+                "json"
+              ]
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "default": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ],
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "name",
+            "type",
+            "required"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "name",
+      "description",
+      "output_description",
+      "language",
+      "code"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

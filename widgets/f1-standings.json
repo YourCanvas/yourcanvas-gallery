@@ -1,0 +1,335 @@
+{
+  "format": 6,
+  "id": "f1-standings",
+  "version": 1,
+  "group": "follow",
+  "wall": "denali",
+  "name": "Formula 1 standings",
+  "line": "The drivers' championship after the latest race, leader first, with their team and points. Every six hours.",
+  "taskName": "Formula 1 standings",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=6"
+  },
+  "steps": [
+    {
+      "id": "standings",
+      "source": "formula-1",
+      "operation": "standings.drivers"
+    },
+    {
+      "id": "drivers",
+      "list": {
+        "from": [
+          {
+            "$from": "standings",
+            "items": "standings.drivers"
+          }
+        ],
+        "orderBy": {
+          "field": "points",
+          "dir": "desc"
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "F1 standings",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "drivers",
+        "path": "items"
+      },
+      "divide": true,
+      "fill": true,
+      "more": "{n} more",
+      "empty": "The season has not started yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "$item": "position",
+              "as": "number"
+            }
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 1,
+            "grow": true,
+            "value": {
+              "$item": "familyName"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "$item": "team"
+            },
+            "priority": "low",
+            "slot": "Teams"
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "lines": 1,
+            "value": {
+              "$item": "points",
+              "as": "number"
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "drivers",
+          "path": "items"
+        },
+        "divide": true,
+        "empty": "The season has not started yet",
+        "columns": [
+          {
+            "header": "#",
+            "value": {
+              "$item": "position",
+              "as": "number"
+            }
+          },
+          {
+            "header": "Driver",
+            "value": {
+              "$item": "familyName"
+            }
+          },
+          {
+            "header": "Team",
+            "value": {
+              "$item": "team"
+            }
+          },
+          {
+            "header": "Wins",
+            "value": {
+              "$item": "wins",
+              "as": "number"
+            }
+          },
+          {
+            "header": "Points",
+            "value": {
+              "$item": "points",
+              "as": "number"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "standings": {
+      "season": 2026,
+      "standings": [
+        {
+          "round": 23,
+          "drivers": [
+            {
+              "position": 1,
+              "points": 442,
+              "wins": 10,
+              "code": "ANT",
+              "givenName": "Andrea Kimi",
+              "familyName": "Antonelli",
+              "team": "Mercedes"
+            },
+            {
+              "position": 2,
+              "points": 341,
+              "wins": 5,
+              "code": "VER",
+              "givenName": "Max",
+              "familyName": "Verstappen",
+              "team": "Red Bull"
+            },
+            {
+              "position": 3,
+              "points": 294,
+              "wins": 3,
+              "code": "RUS",
+              "givenName": "George",
+              "familyName": "Russell",
+              "team": "Mercedes"
+            },
+            {
+              "position": 4,
+              "points": 284,
+              "wins": 3,
+              "code": "NOR",
+              "givenName": "Lando",
+              "familyName": "Norris",
+              "team": "McLaren"
+            },
+            {
+              "position": 5,
+              "points": 283,
+              "wins": 1,
+              "code": "HAM",
+              "givenName": "Lewis",
+              "familyName": "Hamilton",
+              "team": "Ferrari"
+            },
+            {
+              "position": 6,
+              "points": 262,
+              "wins": 1,
+              "code": "LEC",
+              "givenName": "Charles",
+              "familyName": "Leclerc",
+              "team": "Ferrari"
+            },
+            {
+              "position": 7,
+              "points": 200,
+              "wins": 0,
+              "code": "PIA",
+              "givenName": "Oscar",
+              "familyName": "Piastri",
+              "team": "McLaren"
+            },
+            {
+              "position": 8,
+              "points": 130,
+              "wins": 0,
+              "code": "HAD",
+              "givenName": "Isack",
+              "familyName": "Hadjar",
+              "team": "Red Bull"
+            }
+          ]
+        }
+      ]
+    },
+    "drivers": {
+      "items": [
+        {
+          "position": 1,
+          "points": 442,
+          "wins": 10,
+          "code": "ANT",
+          "givenName": "Andrea Kimi",
+          "familyName": "Antonelli",
+          "team": "Mercedes"
+        },
+        {
+          "position": 2,
+          "points": 341,
+          "wins": 5,
+          "code": "VER",
+          "givenName": "Max",
+          "familyName": "Verstappen",
+          "team": "Red Bull"
+        },
+        {
+          "position": 3,
+          "points": 294,
+          "wins": 3,
+          "code": "RUS",
+          "givenName": "George",
+          "familyName": "Russell",
+          "team": "Mercedes"
+        },
+        {
+          "position": 4,
+          "points": 284,
+          "wins": 3,
+          "code": "NOR",
+          "givenName": "Lando",
+          "familyName": "Norris",
+          "team": "McLaren"
+        },
+        {
+          "position": 5,
+          "points": 283,
+          "wins": 1,
+          "code": "HAM",
+          "givenName": "Lewis",
+          "familyName": "Hamilton",
+          "team": "Ferrari"
+        },
+        {
+          "position": 6,
+          "points": 262,
+          "wins": 1,
+          "code": "LEC",
+          "givenName": "Charles",
+          "familyName": "Leclerc",
+          "team": "Ferrari"
+        },
+        {
+          "position": 7,
+          "points": 200,
+          "wins": 0,
+          "code": "PIA",
+          "givenName": "Oscar",
+          "familyName": "Piastri",
+          "team": "McLaren"
+        },
+        {
+          "position": 8,
+          "points": 130,
+          "wins": 0,
+          "code": "HAD",
+          "givenName": "Isack",
+          "familyName": "Hadjar",
+          "team": "Red Bull"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Stand Formule 1",
+      "line": "Het kampioenschap van de coureurs na de laatste race, de leider bovenaan, met hun team en punten. Elke zes uur.",
+      "taskName": "Stand Formule 1",
+      "tile": {
+        "label": "Stand F1",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Het seizoen is nog niet begonnen",
+          "detail.view.empty": "Het seizoen is nog niet begonnen",
+          "detail.view.columns.0.header": "#",
+          "detail.view.columns.1.header": "Coureur",
+          "detail.view.columns.2.header": "Team",
+          "detail.view.columns.3.header": "Zeges",
+          "detail.view.columns.4.header": "Punten"
+        }
+      }
+    }
+  }
+}

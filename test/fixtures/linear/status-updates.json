@@ -1,0 +1,26 @@
+{
+  "statusUpdates": [
+    {
+      "id": "c4874743-e821-4ded-af4f-07a230c950f9",
+      "body": "Payment flow integration passed QA on staging.",
+      "health": "onTrack",
+      "url": "https://linear.app/harbor-studio/project/mobile-checkout-89c3f5941a9c/activity#project-update-c4874743",
+      "createdAt": "2026-12-10T16:40:04.519Z",
+      "updatedAt": "2026-12-10T16:40:04.519Z",
+      "editedAt": null,
+      "archivedAt": null,
+      "diffMarkdown": "**Status**: In Progress\n**Target date** set to Dec 20th\n**Start date** set to Dec 1st\n\n*Progress since Dec 10*:\n—  **Beta launch** added:  0%  ·  Dec 18",
+      "isDiffHidden": false,
+      "user": {
+        "id": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+        "name": "robin@harbor.test"
+      },
+      "type": "project",
+      "project": {
+        "id": "296378d9-4a3e-4a4c-b962-04f3ffea89f7",
+        "name": "Mobile checkout"
+      }
+    }
+  ],
+  "hasNextPage": false
+}

@@ -1,0 +1,143 @@
+{
+  "id": "library.list",
+  "title": "Your Library",
+  "description": "The playlists, albums, artists, podcasts and audiobooks in Your Library, as its list shows them, pinned ones first. For each it gives its id and kind, its name, and the line under it, such as who made it. Nothing is played.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300,
+        "default": 30,
+        "description": "At most this many items. 30 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Its Spotify id: of a playlist for playlist.tracks, of an album for album.tracks."
+            },
+            "kind": {
+              "type": "string",
+              "minLength": 1,
+              "description": "playlist, album, artist, show (a podcast), audiobook or collection (Liked Songs, Your Episodes)."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subtitle": {
+              "type": "string",
+              "description": "The line under it as Spotify shows it, such as Playlist • its maker."
+            },
+            "pinned": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "subtitle",
+            "pinned"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/"
+    },
+    {
+      "wait": "[role='grid'] [role='row'][aria-selected] p[id^='listrow-title-spotify:']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "[role='grid'] [role='row'][aria-selected]:has(p[id^='listrow-title-spotify:'])",
+          "each": {
+            "id": [
+              {
+                "css": "p[id^='listrow-title-spotify:'][id*=':playlist:']",
+                "get": "@id",
+                "after": ":playlist:"
+              },
+              {
+                "css": "p[id^='listrow-title-spotify:'][id*=':album:']",
+                "get": "@id",
+                "after": ":album:"
+              },
+              {
+                "css": "p[id^='listrow-title-spotify:'][id*=':artist:']",
+                "get": "@id",
+                "after": ":artist:"
+              },
+              {
+                "css": "p[id^='listrow-title-spotify:'][id*=':show:']",
+                "get": "@id",
+                "after": ":show:"
+              },
+              {
+                "css": "p[id^='listrow-title-spotify:'][id*=':audiobook:']",
+                "get": "@id",
+                "after": ":audiobook:"
+              },
+              {
+                "css": "p[id^='listrow-title-spotify:']",
+                "get": "@id",
+                "after": "listrow-title-spotify:"
+              }
+            ],
+            "kind": {
+              "css": "p[id^='listrow-title-spotify:']",
+              "get": "@id",
+              "after": "listrow-title-spotify:",
+              "before": ":"
+            },
+            "title": {
+              "css": "p[id^='listrow-title-spotify:']"
+            },
+            "subtitle": {
+              "css": "p[id^='listrow-subtitle-spotify:']",
+              "default": ""
+            },
+            "pinned": {
+              "css": "p[id^='listrow-subtitle-spotify:'] svg",
+              "get": "exists"
+            }
+          }
+        }
+      },
+      "as": "library"
+    }
+  ],
+  "returns": "library",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "[role='grid']:has([role='row'][aria-selected] p[id^='listrow-title-spotify:']) [data-overlayscrollbars-viewport], nav [data-overlayscrollbars-viewport]:has([role='grid'])",
+    "key": "id"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "id": "spreadsheet.get",
+  "title": "See a spreadsheet's sheets",
+  "description": "Gives a Google Sheets spreadsheet's title, address, locale and time zone, its sheets with their IDs, names and sizes, and its named ranges. Set includeGridData, best with ranges, to also get each cell's shown text, its number and its formula.",
+  "effect": "read",
+  "tool": "get_spreadsheet",
+  "input": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The spreadsheet's ID, the part of its address between /d/ and the next slash."
+      },
+      "ranges": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "A range in A1 notation, such as Sheet1!A1:D20."
+        },
+        "description": "Only these ranges, in A1 notation. The whole spreadsheet when left out."
+      },
+      "includeGridData": {
+        "type": "boolean",
+        "description": "Also give the cells of the sheets or ranges."
+      }
+    },
+    "required": [
+      "spreadsheetId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string"
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "locale": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "timeZone": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sheets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sheetId": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "index": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "hidden": {
+              "type": "boolean"
+            },
+            "rowCount": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "columnCount": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "rows": {
+              "type": "array",
+              "description": "With includeGridData, the cells of the first range read in this sheet.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cells": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "number": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "formula": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "number",
+                        "formula"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "cells"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "sheetId",
+            "title",
+            "index",
+            "hidden",
+            "rowCount",
+            "columnCount",
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "namedRanges": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "namedRangeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sheetId": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "namedRangeId",
+            "sheetId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "title",
+      "url",
+      "locale",
+      "timeZone",
+      "sheets",
+      "namedRanges"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "spreadsheetId": {
+      "path": "content.spreadsheetId",
+      "type": "text"
+    },
+    "title": {
+      "path": "content.properties.title",
+      "type": "text",
+      "default": ""
+    },
+    "url": {
+      "path": "content.spreadsheetUrl",
+      "type": "url",
+      "default": null
+    },
+    "locale": {
+      "path": "content.properties.locale",
+      "type": "text",
+      "default": null
+    },
+    "timeZone": {
+      "path": "content.properties.timeZone",
+      "type": "text",
+      "default": null
+    },
+    "sheets": {
+      "path": "content.sheets",
+      "default": [],
+      "each": {
+        "sheetId": {
+          "path": "properties.sheetId",
+          "default": null
+        },
+        "title": {
+          "path": "properties.title",
+          "type": "text",
+          "default": ""
+        },
+        "index": {
+          "path": "properties.index",
+          "default": null
+        },
+        "hidden": {
+          "path": "properties.hidden",
+          "default": false
+        },
+        "rowCount": {
+          "path": "properties.gridProperties.rowCount",
+          "default": null
+        },
+        "columnCount": {
+          "path": "properties.gridProperties.columnCount",
+          "default": null
+        },
+        "rows": {
+          "path": "data.0.rowData",
+          "default": [],
+          "each": {
+            "cells": {
+              "path": "values",
+              "default": [],
+              "each": {
+                "text": {
+                  "path": "formattedValue",
+                  "type": "text",
+                  "default": ""
+                },
+                "number": {
+                  "path": "effectiveValue.numberValue",
+                  "type": "number",
+                  "default": null
+                },
+                "formula": {
+                  "path": "userEnteredValue.formulaValue",
+                  "type": "text",
+                  "default": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "namedRanges": {
+      "path": "content.namedRanges",
+      "default": [],
+      "each": {
+        "name": {
+          "path": "name",
+          "type": "text",
+          "default": ""
+        },
+        "namedRangeId": {
+          "path": "namedRangeId",
+          "type": "text",
+          "default": null
+        },
+        "sheetId": {
+          "path": "range.sheetId",
+          "default": null
+        }
+      }
+    }
+  }
+}

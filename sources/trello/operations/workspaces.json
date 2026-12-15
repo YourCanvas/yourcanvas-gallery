@@ -1,0 +1,82 @@
+{
+  "id": "workspaces",
+  "title": "Your workspaces",
+  "description": "The Trello workspaces you can see.",
+  "effect": "read",
+  "tool": "trelloReadWorkspace",
+  "call": {
+    "action": "list"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 1024,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "nextCursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workspaces": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "displayName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "workspaces"
+    ]
+  },
+  "extract": "text-json"
+}

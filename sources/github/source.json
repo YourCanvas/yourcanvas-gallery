@@ -1,0 +1,14 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "about": "Keep up with issues, reviews, releases and failed builds on GitHub.",
+  "via": "the website",
+  "category": "tools",
+  "site": "https://github.com",
+  "origins": ["https://github.com", "https://github.githubassets.com", "https://avatars.githubusercontent.com"],
+  "operationOrigins": ["https://github.com"],
+  "login": { "url": "https://github.com/login" },
+  "account": { "page": "meta[name='user-login']", "get": "@content" },
+  "signedOut": "input#login_field, a[href^='/login']",
+  "challenge": "form[action^='/sessions/two-factor'], form[action^='/sessions/verified-device']"
+}

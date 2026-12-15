@@ -1,0 +1,26 @@
+{
+  "message": "Documents retrieved (1)",
+  "pagination": {
+    "current_page": 1,
+    "limit": 25,
+    "count": 1,
+    "has_more_pages": false
+  },
+  "data": [
+    {
+      "id": "4001001",
+      "object_id": "8001003",
+      "name": "Launch Plan",
+      "doc_kind": "public",
+      "created_at": "2026-12-10",
+      "created_by": "Robin van Dijk",
+      "url": "https://harbor-studio.monday.com/docs/8001003",
+      "relative_url": "/docs/8001003",
+      "workspace": "Main workspace",
+      "workspace_id": "7001001",
+      "doc_folder_id": null,
+      "settings": "{}",
+      "blocks_as_markdown": "# Launch Plan\n\n Checklist for beta release."
+    }
+  ]
+}

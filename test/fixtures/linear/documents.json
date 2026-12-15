@@ -1,0 +1,36 @@
+{
+  "documents": [
+    {
+      "id": "3aa27914-f956-4b27-8f6d-d073a335e07f",
+      "title": "Checkout rollout checklist",
+      "content": "## Pre-launch checks\n\n* Verify webhook retries\n* Confirm receipt templates",
+      "icon": null,
+      "color": null,
+      "url": "https://linear.app/harbor-studio/document/checkout-rollout-checklist-ba3ce5464d67",
+      "slugId": "ba3ce5464d67",
+      "createdAt": "2026-12-10T16:40:03.683Z",
+      "updatedAt": "2026-12-10T16:40:03.683Z",
+      "archivedAt": null,
+      "creator": {
+        "id": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+        "name": "robin@harbor.test"
+      },
+      "updatedBy": {
+        "id": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+        "name": "robin@harbor.test"
+      },
+      "project": {
+        "id": "296378d9-4a3e-4a4c-b962-04f3ffea89f7",
+        "name": "Mobile checkout"
+      },
+      "initiative": null,
+      "team": null,
+      "issue": null,
+      "cycle": null,
+      "private": false,
+      "workspace": false,
+      "parentDocument": null
+    }
+  ],
+  "hasNextPage": false
+}

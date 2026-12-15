@@ -1,0 +1,927 @@
+{
+ "format": 10,
+ "id": "stripe-today",
+ "version": 2,
+ "group": "money",
+ "wall": "city-blue-hour",
+ "name": "Payments today on Stripe",
+ "line": "What came in on Stripe today, per currency, with the latest payments. Failed ones in red. Every 15 minutes.",
+ "taskName": "Payments today on Stripe",
+ "when": {
+  "rrule": "FREQ=MINUTELY;INTERVAL=15"
+ },
+ "steps": [
+  {
+   "id": "balance",
+   "source": "stripe",
+   "operation": "balance"
+  },
+  {
+   "id": "payments",
+   "source": "stripe",
+   "operation": "payments",
+   "input": {
+    "limit": 100
+   }
+  },
+  {
+   "id": "today",
+   "list": {
+    "from": [
+     {
+      "$from": "payments",
+      "items": "data"
+     }
+    ],
+    "where": [
+     {
+      "field": "status",
+      "equals": "succeeded"
+     },
+     {
+      "field": "created",
+      "day": "today"
+     }
+    ],
+    "group": {
+     "by": "currency"
+    },
+    "totals": {
+     "total": {
+      "sum": "amount_captured"
+     },
+     "refunded": {
+      "sum": "amount_refunded"
+     },
+     "count": {
+      "count": true
+     }
+    },
+    "orderBy": {
+     "field": "total",
+     "dir": "desc"
+    },
+    "limit": 5
+   }
+  },
+  {
+   "id": "capped",
+   "list": {
+    "from": [
+     {
+      "$from": "payments",
+      "items": "data",
+      "carry": [
+       "has_more"
+      ]
+     }
+    ],
+    "where": [
+     {
+      "field": "has_more",
+      "equals": true
+     },
+     {
+      "field": "created",
+      "day": "today"
+     }
+    ],
+    "limit": 1
+   }
+  }
+ ],
+ "tile": {
+  "label": "Payments today",
+  "view": {
+   "type": "col",
+   "gap": "sm",
+   "children": [
+    {
+     "type": "row",
+     "gap": "sm",
+     "align": "base",
+     "children": [
+      {
+       "type": "text",
+       "role": "kicker",
+       "value": "Today",
+       "lines": 1,
+       "grow": true
+      },
+      {
+       "type": "badge",
+       "value": "Test",
+       "tone": "off",
+       "when": {
+        "on": {
+         "$from": "balance",
+         "path": "livemode"
+        },
+        "is": {
+         "equals": false
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "today",
+      "path": "items"
+     },
+     "limit": 3,
+     "empty": "No payments yet today",
+     "item": {
+      "type": "col",
+      "gap": "none",
+      "children": [
+       {
+        "type": "text",
+        "role": "figure",
+        "value": {
+         "$item": "total",
+         "as": "amount",
+         "currency": {
+          "$item": "key"
+         },
+         "minor": true
+        },
+        "lines": 1,
+        "key": "value",
+        "slot": "Revenue today"
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "parts": [
+         {
+          "$item": "count",
+          "as": "number"
+         },
+         " payments"
+        ],
+        "lines": 1
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "parts": [
+         {
+          "$item": "refunded",
+          "as": "amount",
+          "currency": {
+           "$item": "key"
+          },
+          "minor": true
+         },
+         " refunded"
+        ],
+        "lines": 1,
+        "when": {
+         "on": {
+          "$item": "refunded"
+         },
+         "is": {
+          "above": 0
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "role": "meta",
+     "value": "Counts the latest 100 payments",
+     "lines": 1,
+     "when": {
+      "on": {
+       "$from": "capped",
+       "path": "items",
+       "first": "id"
+      },
+      "is": {
+       "matches": "\\S"
+      }
+     }
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "payments",
+      "path": "data"
+     },
+     "limit": 5,
+     "fill": true,
+     "divide": true,
+     "more": "{n} more",
+     "empty": "No payments yet",
+     "item": {
+      "type": "row",
+      "gap": "sm",
+      "align": "base",
+      "tap": "open",
+      "children": [
+       {
+        "type": "text",
+        "role": "title",
+        "value": {
+         "$item": "customer.name"
+        },
+        "lines": 1,
+        "grow": true,
+        "key": "text"
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "value": {
+         "$item": "created",
+         "as": "relative"
+        },
+        "lines": 1,
+        "priority": "low"
+       },
+       {
+        "type": "text",
+        "role": "body",
+        "value": {
+         "$item": "amount",
+         "as": "amount",
+         "currency": {
+          "$item": "currency"
+         },
+         "minor": true
+        },
+        "lines": 1,
+        "tone": {
+         "bad": {
+          "field": "status",
+          "equals": "failed"
+         },
+         "off": {
+          "field": "refunded",
+          "equals": true
+         }
+        },
+        "slot": "Amount"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "detail": {
+   "view": {
+    "type": "repeat",
+    "items": {
+     "$from": "payments",
+     "path": "data"
+    },
+    "divide": true,
+    "more": "{n} more",
+    "empty": "No payments yet",
+    "item": {
+     "type": "row",
+     "gap": "sm",
+     "align": "base",
+     "tap": "open",
+     "children": [
+      {
+       "type": "text",
+       "role": "title",
+       "value": {
+        "$item": "customer.name"
+       },
+       "lines": 1,
+       "grow": true,
+       "key": "text"
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": {
+        "$item": "created",
+        "as": "relative"
+       },
+       "lines": 1,
+       "priority": "low"
+      },
+      {
+       "type": "text",
+       "role": "body",
+       "value": {
+        "$item": "amount",
+        "as": "amount",
+        "currency": {
+         "$item": "currency"
+        },
+        "minor": true
+       },
+       "lines": 1,
+       "tone": {
+        "bad": {
+         "field": "status",
+         "equals": "failed"
+        },
+        "off": {
+         "field": "refunded",
+         "equals": true
+        }
+       },
+       "slot": "Amount"
+      }
+     ]
+    }
+   },
+   "open": {
+    "read": {
+     "source": "stripe",
+     "operation": "payment",
+     "input": {
+      "id": {
+       "$item": "id"
+      }
+     }
+    },
+    "view": {
+     "type": "col",
+     "gap": "md",
+     "children": [
+      {
+       "type": "text",
+       "role": "meta",
+       "value": {
+        "$open": "created",
+        "as": "time"
+       },
+       "lines": 1
+      },
+      {
+       "type": "text",
+       "role": "head",
+       "value": {
+        "$open": "amount",
+        "as": "amount",
+        "currency": {
+         "$open": "currency"
+        },
+        "minor": true
+       },
+       "lines": 1
+      },
+      {
+       "type": "text",
+       "role": "title",
+       "value": {
+        "$open": "customer.name"
+       },
+       "lines": 1
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": {
+        "$open": "customer.email"
+       },
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "customer.email"
+        },
+        "is": {
+         "matches": "\\S"
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "body",
+       "value": {
+        "$open": "description"
+       },
+       "lines": 3,
+       "when": {
+        "on": {
+         "$open": "description"
+        },
+        "is": {
+         "matches": "\\S"
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "body",
+       "value": {
+        "$open": "failure_message"
+       },
+       "lines": 3,
+       "tone": "bad",
+       "when": {
+        "on": {
+         "$open": "status"
+        },
+        "is": {
+         "equals": "failed"
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        {
+         "$open": "amount_refunded",
+         "as": "amount",
+         "currency": {
+          "$open": "currency"
+         },
+         "minor": true
+        },
+        " refunded"
+       ],
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "amount_refunded"
+        },
+        "is": {
+         "above": 0
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": "Open the receipt",
+       "lines": 1,
+       "tap": {
+        "link": {
+         "$open": "receipt_url"
+        }
+       },
+       "when": {
+        "on": {
+         "$open": "receipt_url"
+        },
+        "is": {
+         "matches": "\\S"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "size": {
+  "wide": {
+   "w": 2,
+   "h": 4
+  },
+  "medium": {
+   "w": 3,
+   "h": 6
+  },
+  "narrow": {
+   "w": 4,
+   "h": 8
+  }
+ },
+ "sample": {
+  "balance": {
+   "object": "balance",
+   "available": [
+    {
+     "amount": 482050,
+     "currency": "eur"
+    }
+   ],
+   "pending": [
+    {
+     "amount": 96400,
+     "currency": "eur"
+    }
+   ],
+   "livemode": true
+  },
+  "payments": {
+   "object": "list",
+   "has_more": false,
+   "data": [
+    {
+     "id": "ch_3Pq1Example",
+     "object": "charge",
+     "amount": 4500,
+     "amount_captured": 4500,
+     "amount_refunded": 0,
+     "currency": "eur",
+     "created": 1796486520,
+     "status": "succeeded",
+     "paid": true,
+     "refunded": false,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq1AnaCosta",
+      "object": "customer",
+      "name": "Ana Costa",
+      "email": "ana.costa@example.com"
+     },
+     "description": "Plant care plan",
+     "failure_message": null,
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example1",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq1Example",
+     "livemode": true
+    },
+    {
+     "id": "ch_3Pq2Example",
+     "object": "charge",
+     "amount": 2450,
+     "amount_captured": 2450,
+     "amount_refunded": 0,
+     "currency": "eur",
+     "created": 1796484600,
+     "status": "succeeded",
+     "paid": true,
+     "refunded": false,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq2GrahamHall",
+      "object": "customer",
+      "name": "Graham Hall",
+      "email": "graham.hall@example.com"
+     },
+     "description": "Ceramic mug",
+     "failure_message": null,
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example2",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq2Example",
+     "livemode": true
+    },
+    {
+     "id": "ch_3Pq3Example",
+     "object": "charge",
+     "amount": 900,
+     "amount_captured": 0,
+     "amount_refunded": 0,
+     "currency": "eur",
+     "created": 1796482800,
+     "status": "failed",
+     "paid": false,
+     "refunded": false,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq3MeiTanaka",
+      "object": "customer",
+      "name": "Mei Tanaka",
+      "email": "mei.tanaka@example.com"
+     },
+     "description": "Plant care plan",
+     "failure_message": "Your card was declined.",
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example3",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq3Example",
+     "livemode": true
+    },
+    {
+     "id": "ch_3Pq4Example",
+     "object": "charge",
+     "amount": 12900,
+     "amount_captured": 12900,
+     "amount_refunded": 0,
+     "currency": "eur",
+     "created": 1796477400,
+     "status": "succeeded",
+     "paid": true,
+     "refunded": false,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq6NoahJansen",
+      "object": "customer",
+      "name": "Noah Jansen",
+      "email": "noah.jansen@example.com"
+     },
+     "description": "Olive tree, large",
+     "failure_message": null,
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example4",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq4Example",
+     "livemode": true
+    },
+    {
+     "id": "ch_3Pq5Example",
+     "object": "charge",
+     "amount": 2450,
+     "amount_captured": 2450,
+     "amount_refunded": 2450,
+     "currency": "eur",
+     "created": 1796468400,
+     "status": "succeeded",
+     "paid": true,
+     "refunded": true,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq5SofiaRossi",
+      "object": "customer",
+      "name": "Sofia Rossi",
+      "email": "sofia.rossi@example.com"
+     },
+     "description": "Ceramic mug",
+     "failure_message": null,
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example5",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq5Example",
+     "livemode": true
+    },
+    {
+     "id": "ch_3Pq6Example",
+     "object": "charge",
+     "amount": 7350,
+     "amount_captured": 7350,
+     "amount_refunded": 0,
+     "currency": "eur",
+     "created": 1796389200,
+     "status": "succeeded",
+     "paid": true,
+     "refunded": false,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq4LarsBerg",
+      "object": "customer",
+      "name": "Lars Berg",
+      "email": "lars.berg@example.com"
+     },
+     "description": "Three ceramic mugs",
+     "failure_message": null,
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example6",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq6Example",
+     "livemode": true
+    }
+   ]
+  },
+  "today": {
+   "items": [
+    {
+     "key": "eur",
+     "total": 19850,
+     "refunded": 0,
+     "count": 3
+    }
+   ]
+  },
+  "capped": {
+   "items": []
+  }
+ },
+ "i18n": {
+  "nl": {
+   "name": "Betalingen vandaag op Stripe",
+   "line": "Wat er vandaag binnenkwam op Stripe, per valuta, met de laatste betalingen. Mislukte in rood. Elk kwartier.",
+   "taskName": "Betalingen vandaag op Stripe",
+   "tile": {
+    "label": "Betalingen vandaag",
+    "texts": {
+     "view.children.0.children.0.value": "Vandaag",
+     "view.children.0.children.1.value": "Test",
+     "view.children.1.empty": "Vandaag nog geen betalingen",
+     "view.children.1.item.children.1.parts.1": " betalingen",
+     "view.children.1.item.children.2.parts.1": " terugbetaald",
+     "view.children.2.value": "Telt de laatste 100 betalingen",
+     "view.children.3.more": "nog {n}",
+     "view.children.3.empty": "Nog geen betalingen",
+     "detail.view.more": "nog {n}",
+     "detail.view.empty": "Nog geen betalingen",
+     "detail.open.view.children.6.parts.1": " terugbetaald",
+     "detail.open.view.children.7.value": "Bon openen"
+    }
+   },
+   "sample": {
+    "balance": {
+     "object": "balance",
+     "available": [
+      {
+       "amount": 482050,
+       "currency": "eur"
+      }
+     ],
+     "pending": [
+      {
+       "amount": 96400,
+       "currency": "eur"
+      }
+     ],
+     "livemode": true
+    },
+    "payments": {
+     "object": "list",
+     "has_more": false,
+     "data": [
+      {
+       "id": "ch_3Pq1Example",
+       "object": "charge",
+       "amount": 4500,
+       "amount_captured": 4500,
+       "amount_refunded": 0,
+       "currency": "eur",
+       "created": 1796486520,
+       "status": "succeeded",
+       "paid": true,
+       "refunded": false,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq1AnaCosta",
+        "object": "customer",
+        "name": "Ana Costa",
+        "email": "ana.costa@example.com"
+       },
+       "description": "Plantenzorgplan",
+       "failure_message": null,
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example1",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq1Example",
+       "livemode": true
+      },
+      {
+       "id": "ch_3Pq2Example",
+       "object": "charge",
+       "amount": 2450,
+       "amount_captured": 2450,
+       "amount_refunded": 0,
+       "currency": "eur",
+       "created": 1796484600,
+       "status": "succeeded",
+       "paid": true,
+       "refunded": false,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq2GrahamHall",
+        "object": "customer",
+        "name": "Graham Hall",
+        "email": "graham.hall@example.com"
+       },
+       "description": "Keramische mok",
+       "failure_message": null,
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example2",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq2Example",
+       "livemode": true
+      },
+      {
+       "id": "ch_3Pq3Example",
+       "object": "charge",
+       "amount": 900,
+       "amount_captured": 0,
+       "amount_refunded": 0,
+       "currency": "eur",
+       "created": 1796482800,
+       "status": "failed",
+       "paid": false,
+       "refunded": false,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq3MeiTanaka",
+        "object": "customer",
+        "name": "Mei Tanaka",
+        "email": "mei.tanaka@example.com"
+       },
+       "description": "Plantenzorgplan",
+       "failure_message": "Je kaart is geweigerd.",
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example3",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq3Example",
+       "livemode": true
+      },
+      {
+       "id": "ch_3Pq4Example",
+       "object": "charge",
+       "amount": 12900,
+       "amount_captured": 12900,
+       "amount_refunded": 0,
+       "currency": "eur",
+       "created": 1796477400,
+       "status": "succeeded",
+       "paid": true,
+       "refunded": false,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq6NoahJansen",
+        "object": "customer",
+        "name": "Noah Jansen",
+        "email": "noah.jansen@example.com"
+       },
+       "description": "Olijfboom, groot",
+       "failure_message": null,
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example4",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq4Example",
+       "livemode": true
+      },
+      {
+       "id": "ch_3Pq5Example",
+       "object": "charge",
+       "amount": 2450,
+       "amount_captured": 2450,
+       "amount_refunded": 2450,
+       "currency": "eur",
+       "created": 1796468400,
+       "status": "succeeded",
+       "paid": true,
+       "refunded": true,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq5SofiaRossi",
+        "object": "customer",
+        "name": "Sofia Rossi",
+        "email": "sofia.rossi@example.com"
+       },
+       "description": "Keramische mok",
+       "failure_message": null,
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example5",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq5Example",
+       "livemode": true
+      },
+      {
+       "id": "ch_3Pq6Example",
+       "object": "charge",
+       "amount": 7350,
+       "amount_captured": 7350,
+       "amount_refunded": 0,
+       "currency": "eur",
+       "created": 1796389200,
+       "status": "succeeded",
+       "paid": true,
+       "refunded": false,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq4LarsBerg",
+        "object": "customer",
+        "name": "Lars Berg",
+        "email": "lars.berg@example.com"
+       },
+       "description": "Drie keramische mokken",
+       "failure_message": null,
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example6",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq6Example",
+       "livemode": true
+      }
+     ]
+    },
+    "today": {
+     "items": [
+      {
+       "key": "eur",
+       "total": 19850,
+       "refunded": 0,
+       "count": 3
+      }
+     ]
+    },
+    "capped": {
+     "items": []
+    }
+   }
+  }
+ }
+}

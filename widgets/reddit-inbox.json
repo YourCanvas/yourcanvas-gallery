@@ -1,0 +1,302 @@
+{
+  "format": 6,
+  "id": "reddit-inbox",
+  "version": 1,
+  "group": "follow",
+  "wall": "city-blue-hour",
+  "name": "Reddit inbox",
+  "line": "Replies, mentions and private messages in your Reddit inbox, newest first, with how many are unread. Open it to read full messages. Every 15 minutes.",
+  "taskName": "Inbox of {account.reddit}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "steps": [
+    {
+      "id": "inbox",
+      "source": "reddit",
+      "operation": "inbox.list",
+      "input": {
+        "limit": 25
+      }
+    }
+  ],
+  "tile": {
+    "label": "Reddit inbox",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "slot": "Unread count",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "count": {
+                  "$from": "inbox",
+                  "path": "items",
+                  "where": {
+                    "field": "unread",
+                    "equals": true
+                  }
+                }
+              },
+              "tone": {
+                "hi": {
+                  "above": 0
+                }
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "grow": true,
+              "value": "unread"
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "inbox",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "Your Reddit inbox is quiet",
+          "item": {
+            "type": "col",
+            "gap": "none",
+            "tap": "open",
+            "children": [
+              {
+                "type": "row",
+                "gap": "sm",
+                "align": "base",
+                "children": [
+                  {
+                    "type": "dot",
+                    "tone": "hi",
+                    "when": {
+                      "on": {
+                        "$item": "unread"
+                      },
+                      "is": {
+                        "equals": true
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "lines": 1,
+                    "grow": true,
+                    "parts": [
+                      {
+                        "$item": "author"
+                      },
+                      " · ",
+                      {
+                        "$item": "subject"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "$item": "created",
+                      "as": "relative"
+                    },
+                    "slot": "Time",
+                    "priority": "low"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "role": "body",
+                "lines": 2,
+                "key": "text",
+                "value": {
+                  "$item": "text"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "inbox",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Your Reddit inbox is quiet",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "dot",
+                  "tone": "hi",
+                  "when": {
+                    "on": {
+                      "$item": "unread"
+                    },
+                    "is": {
+                      "equals": true
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "grow": true,
+                  "parts": [
+                    {
+                      "$item": "author"
+                    },
+                    " · ",
+                    {
+                      "$item": "subject"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "created",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 2,
+              "value": {
+                "$item": "title"
+              },
+              "when": {
+                "on": {
+                  "$item": "title"
+                },
+                "is": {
+                  "not": {
+                    "equals": ""
+                  }
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$item": "text"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "inbox": {
+      "items": [
+        {
+          "id": "t1_k4m5n6",
+          "type": "comment",
+          "subject": "comment reply",
+          "title": "Best bike routes around Utrecht?",
+          "author": "fietsfan",
+          "subreddit": "Utrecht",
+          "text": "Good tip on the Vecht path, I rode it this morning and it was completely clear.",
+          "created": "2026-12-07T06:50:00.000Z",
+          "unread": true,
+          "post": "1def45",
+          "comment": "k4m5n6",
+          "link": "https://old.reddit.com/r/Utrecht/comments/1def45/bike_routes/k4m5n6/?context=3"
+        },
+        {
+          "id": "t4_9x8y7z",
+          "type": "message",
+          "subject": "Coffee meetup",
+          "title": "",
+          "author": "roaster_nl",
+          "subreddit": "",
+          "text": "Are you still coming to the cupping session on Friday afternoon?",
+          "created": "2026-12-06T19:15:00.000Z",
+          "unread": true,
+          "post": null,
+          "comment": null,
+          "link": null
+        },
+        {
+          "id": "t1_a1b2c3",
+          "type": "comment",
+          "subject": "post reply",
+          "title": "Comparing small espresso grinders",
+          "author": "barista_dev",
+          "subreddit": "espresso",
+          "text": "I have been using the flat-burr model for six months with zero retention issues.",
+          "created": "2026-12-05T14:00:00.000Z",
+          "unread": false,
+          "post": "1xyz89",
+          "comment": "a1b2c3",
+          "link": "https://old.reddit.com/r/espresso/comments/1xyz89/grinders/a1b2c3/?context=3"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Reddit-inbox",
+      "line": "Reacties, vermeldingen en privéberichten in je Reddit-inbox, nieuwste eerst, met hoeveel er ongelezen zijn. Open hem voor volledige berichten. Elk kwartier.",
+      "taskName": "Inbox van {account.reddit}",
+      "tile": {
+        "label": "Reddit-inbox",
+        "texts": {
+          "view.children.0.children.1.value": "ongelezen",
+          "view.children.1.more": "Nog {n}",
+          "view.children.1.empty": "Je Reddit-inbox is rustig",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Je Reddit-inbox is rustig"
+        }
+      }
+    }
+  }
+}

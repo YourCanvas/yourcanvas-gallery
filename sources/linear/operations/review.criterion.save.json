@@ -1,0 +1,74 @@
+{
+  "id": "review.criterion.save",
+  "title": "Save a review criterion",
+  "description": "Creates or updates a custom Linear Review criterion.",
+  "effect": "action",
+  "tool": "save_review_criterion",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "ID of the criterion to update, from list_review_criteria. Omit to create",
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "name": {
+        "description": "Name shown as a badge on the findings the criterion raises and in settings. Keep it to one or two words, such as Security or API design",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "instructions": {
+        "description": "Markdown instructions that tell Linear what to check in the pull request",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000
+      },
+      "enabled": {
+        "description": "Whether Linear checks the criterion in reviews",
+        "type": "boolean"
+      },
+      "repositoryScope": {
+        "description": "all: run in every repository Linear reviews; selected: run only in repositories",
+        "type": "string",
+        "enum": [
+          "all",
+          "selected"
+        ]
+      },
+      "repositories": {
+        "description": "Repositories the criterion runs in when repositoryScope is selected. Replaces the saved list",
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "hostname": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Host of the repository, such as github.com",
+              "maxLength": 16384
+            },
+            "fullName": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Full name of the repository, such as owner/repo",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "hostname",
+            "fullName"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "vibe.publication.manage",
+  "title": "Publish or unpublish a Vibe app",
+  "description": "Changes the publication state of a monday.com Vibe app.",
+  "effect": "action",
+  "tool": "vibe_publication",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id"
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "publish",
+          "unpublish"
+        ],
+        "description": "publish = make the app live on the caller account. unpublish = remove it from the account"
+      }
+    },
+    "required": [
+      "app_id",
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

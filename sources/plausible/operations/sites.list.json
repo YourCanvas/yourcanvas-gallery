@@ -1,0 +1,44 @@
+{
+  "id": "sites.list",
+  "title": "Websites",
+  "description": "Lists the Plausible Analytics websites in your authorized team with each site's domain and time zone.",
+  "effect": "read",
+  "tool": "list_sites",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "sites": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "domain": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "timezone": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "sites"
+    ]
+  },
+  "extract": "text-json"
+}

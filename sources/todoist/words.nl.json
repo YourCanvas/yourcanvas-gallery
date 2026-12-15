@@ -1,0 +1,180 @@
+{
+  "about": "Verbindt je assistent met je Todoist-taken, -projecten, -secties en -labels.",
+  "note": "Bij het koppelen van Todoist kan Your Canvas de taken en projecten in je account lezen en beheren.",
+  "operations": {
+    "activity": {
+      "title": "Activiteitenlogboek"
+    },
+    "collaborators": {
+      "title": "Medewerkers op een project"
+    },
+    "comment.get": {
+      "title": "Een reactie"
+    },
+    "comments": {
+      "title": "Reacties"
+    },
+    "comments.add": {
+      "title": "Reacties toevoegen"
+    },
+    "comments.update": {
+      "title": "Reacties wijzigen"
+    },
+    "filters": {
+      "title": "Je filters"
+    },
+    "filters.add": {
+      "title": "Filters toevoegen"
+    },
+    "filters.update": {
+      "title": "Filters wijzigen"
+    },
+    "folders": {
+      "title": "Mappen van een werkruimte"
+    },
+    "folders.add": {
+      "title": "Werkruimtemappen toevoegen"
+    },
+    "folders.update": {
+      "title": "Werkruimtemappen hernoemen"
+    },
+    "item.fetch": {
+      "title": "Een taak of project ophalen"
+    },
+    "labels": {
+      "title": "Je labels"
+    },
+    "labels.add": {
+      "title": "Labels toevoegen"
+    },
+    "labels.update": {
+      "title": "Labels wijzigen"
+    },
+    "me": {
+      "title": "Je Todoist-account"
+    },
+    "object.delete": {
+      "title": "Een Todoist-item verwijderen"
+    },
+    "objects.reorder": {
+      "title": "Projecten of secties herschikken"
+    },
+    "overview": {
+      "title": "Overzicht van account of project"
+    },
+    "project.export": {
+      "title": "Een project exporteren"
+    },
+    "project.get": {
+      "title": "Een project"
+    },
+    "project.health": {
+      "title": "Gezondheid van een project"
+    },
+    "project.health.analyze": {
+      "title": "Projectgezondheid analyseren"
+    },
+    "project.import": {
+      "title": "Importeren in een project"
+    },
+    "project.manage": {
+      "title": "Een project archiveren, herstellen of openen"
+    },
+    "project.move": {
+      "title": "Een project verplaatsen"
+    },
+    "project.stats": {
+      "title": "Activiteit van een project"
+    },
+    "projects": {
+      "title": "Je projecten"
+    },
+    "projects.add": {
+      "title": "Projecten toevoegen"
+    },
+    "projects.update": {
+      "title": "Projecten wijzigen"
+    },
+    "reminders": {
+      "title": "Herinneringen bij een taak"
+    },
+    "reminders.add": {
+      "title": "Herinneringen toevoegen"
+    },
+    "reminders.update": {
+      "title": "Herinneringen wijzigen"
+    },
+    "search": {
+      "title": "Zoeken in Todoist"
+    },
+    "section.get": {
+      "title": "Een sectie"
+    },
+    "sections": {
+      "title": "De secties van een project"
+    },
+    "sections.add": {
+      "title": "Secties toevoegen"
+    },
+    "sections.update": {
+      "title": "Secties wijzigen"
+    },
+    "stats.productivity": {
+      "title": "Productiviteitsstatistieken"
+    },
+    "status": {
+      "title": "Je status"
+    },
+    "status.set": {
+      "title": "Je status instellen"
+    },
+    "task.get": {
+      "title": "Een taak"
+    },
+    "tasks": {
+      "title": "Taken zoeken"
+    },
+    "tasks.add": {
+      "title": "Taken toevoegen"
+    },
+    "tasks.assign": {
+      "title": "Taken toewijzen of vrijgeven"
+    },
+    "tasks.by-date": {
+      "title": "Taken op datum"
+    },
+    "tasks.complete": {
+      "title": "Een taak afronden"
+    },
+    "tasks.completed": {
+      "title": "Afgeronde taken"
+    },
+    "tasks.reschedule": {
+      "title": "Taken verzetten"
+    },
+    "tasks.uncomplete": {
+      "title": "Taken heropenen"
+    },
+    "tasks.update": {
+      "title": "Taken wijzigen"
+    },
+    "template.add": {
+      "title": "Een projectsjabloon opslaan"
+    },
+    "template.get": {
+      "title": "Een sjabloon"
+    },
+    "template.update": {
+      "title": "Een projectsjabloon wijzigen"
+    },
+    "templates": {
+      "title": "Projectsjablonen"
+    },
+    "workspace.insights": {
+      "title": "Inzichten van een werkruimte"
+    },
+    "workspaces": {
+      "title": "Je werkruimtes"
+    }
+  }
+}

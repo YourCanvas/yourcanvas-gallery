@@ -1,0 +1,108 @@
+{
+  "id": "tasks.add",
+  "title": "Add tasks",
+  "description": "Adds one or more tasks to a project, section or parent task.",
+  "effect": "action",
+  "tool": "add-tasks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The task name/title. Should be concise and actionable (e.g., \"Review PR #123\", \"Call dentist\"). For longer content, use the description field instead. Supports Markdown.",
+              "maxLength": 16384
+            },
+            "description": {
+              "description": "Additional details, notes, or context for the task. Use this for longer content rather than putting it in the task name. Supports Markdown.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "priority": {
+              "description": "Task priority as a string: \"p1\" (highest), \"p2\" (high), \"p3\" (medium), or \"p4\" (lowest/default). Integers like 1, 2, 3, or 4 are not accepted.",
+              "type": "string",
+              "enum": [
+                "p1",
+                "p2",
+                "p3",
+                "p4"
+              ]
+            },
+            "dueString": {
+              "description": "The due date for the task, in natural language. Also use natural language for recurrences; do not prefix it with \"recurring\".",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "deadlineDate": {
+              "description": "The deadline date for the task in ISO 8601 format (YYYY-MM-DD, e.g., \"2025-12-31\"). Deadlines are immovable constraints shown with a different indicator than due dates.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "duration": {
+              "description": "The duration of the task. Use format: \"2h\" (hours), \"90m\" (minutes), \"2h30m\" (combined), \"1.5h\" (decimal hours), or \"3d\" (whole days; days cannot be combined with hours or minutes). Todoist apps only display durations under 24 hours: a longer or day-based duration is stored and reported by this server, but the apps show the task as having no duration.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "labels": {
+              "description": "The labels to attach to the task.",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "projectId": {
+              "description": "The project ID to add this task to. Project ID should be an ID string, or the text \"inbox\", for inbox tasks.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "sectionId": {
+              "description": "The section ID to add this task to.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "parentId": {
+              "description": "The parent task ID (for subtasks).",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "order": {
+              "description": "Position of the task among sibling tasks under the same parent/section.",
+              "type": "number"
+            },
+            "responsibleUser": {
+              "description": "Assign task to this user. Can be \"me\" (assigns to current user), a user ID, name, or email address. User must be a collaborator on the target project.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "isUncompletable": {
+              "description": "Whether this task should be uncompletable (organizational header). Tasks with isUncompletable: true appear as organizational headers and cannot be completed.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "content"
+          ]
+        },
+        "description": "The array of tasks to add (max 100)."
+      }
+    },
+    "required": [
+      "tasks"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

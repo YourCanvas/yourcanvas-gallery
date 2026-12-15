@@ -1,0 +1,117 @@
+{
+  "id": "board.activity",
+  "title": "Board activity",
+  "description": "Reads recent activity events for a monday.com board.",
+  "effect": "read",
+  "tool": "get_board_activity",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The id of the board to get activity for"
+      },
+      "itemIds": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Filter activity to specific item ids. Omit to get activity for the whole board."
+      },
+      "userIds": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Filter activity to actions performed by specific user ids."
+      },
+      "fromDate": {
+        "type": "string",
+        "description": "Start date for activity range (ISO8601DateTime format). Defaults to 30 days ago. Limited to the last 90 days. Older dates are clamped to 90 days ago",
+        "maxLength": 16384
+      },
+      "toDate": {
+        "type": "string",
+        "description": "End date for activity range (ISO8601DateTime format). Defaults to now",
+        "maxLength": 16384
+      },
+      "includeData": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to include the raw data payload for each activity entry. The data field contains the full before/after state of changes and can be very large. Only set to true when you need the detailed change data."
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "board_id": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "board_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "board_url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "event": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "entity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "user_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

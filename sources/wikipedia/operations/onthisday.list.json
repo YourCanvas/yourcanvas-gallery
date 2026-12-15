@@ -1,0 +1,115 @@
+{
+  "id": "onthisday.list",
+  "title": "On this day",
+  "description": "Events that happened on today's date in earlier years, as the English Wikipedia selects them for its main page. Each has the year, what happened, and the article it links to. In English.",
+  "effect": "read",
+  "sends": "Today's date goes to Wikipedia (en.wikipedia.org), which sees it with your internet address. Each event's picture is fetched from Wikimedia (thumb.wikimedia.org).",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "description": "At most this many events. All of the day's unless given."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "year": {
+              "type": "integer",
+              "description": "The year it happened; negative before the common era."
+            },
+            "text": {
+              "type": "string",
+              "description": "What happened, in a sentence."
+            },
+            "article": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The title of the article it links to."
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri",
+              "description": "The address of that article."
+            },
+            "picture": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "A picture of the article it links to, as its id, which the app shows; null when it has none."
+            }
+          },
+          "required": [
+            "year",
+            "text",
+            "article",
+            "link",
+            "picture"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "events"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/rest_v1/feed/onthisday/selected/{days.0.month}/{days.0.day}",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "events": {
+          "path": "selected",
+          "each": {
+            "year": {
+              "path": "year",
+              "type": "number"
+            },
+            "text": {
+              "path": "text",
+              "type": "text"
+            },
+            "article": {
+              "path": "pages.0.titles.normalized",
+              "type": "text",
+              "default": null
+            },
+            "link": {
+              "path": "pages.0.content_urls.desktop.page",
+              "type": "url",
+              "default": null
+            },
+            "picture": {
+              "path": "pages.0.thumbnail.source",
+              "type": "picture",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "events"
+    }
+  ],
+  "returns": "events",
+  "limit": "{input.limit}"
+}

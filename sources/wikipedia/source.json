@@ -1,0 +1,21 @@
+{
+  "id": "wikipedia",
+  "name": "Wikipedia",
+  "about": "Wikipedia's featured article of the day, and what happened on this day.",
+  "via": "Wikipedia open data",
+  "category": "news",
+  "site": "https://en.wikipedia.org",
+  "kind": "open",
+  "operationOrigins": [
+    "https://en.wikipedia.org"
+  ],
+  "pictureOrigins": [
+    "https://thumb.wikimedia.org",
+    "https://upload.wikimedia.org"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "credit": {
+    "text": "From Wikipedia, the free encyclopedia, under CC BY-SA 4.0",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

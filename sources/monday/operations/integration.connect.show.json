@@ -1,0 +1,50 @@
+{
+  "id": "integration.connect.show",
+  "title": "Show integration sign-in",
+  "description": "Shows a link to start connecting an external integration in monday.com.",
+  "effect": "action",
+  "tool": "show_connect_integration",
+  "input": {
+    "type": "object",
+    "properties": {
+      "appFeatureId": {
+        "description": "monday credentials app-feature id of the integration to authorize. Required unless integrationName is one of the tool's known integrations ('gmail', 'outlook', 'googleCalendar', 'outlookCalendar'), in which case the id is resolved automatically for the running environment. Never guess one — the hosting UI or the user supplies it.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "backToUrl": {
+        "description": "Page the browser tab lands on after consent succeeds, with credentialsId and displayName appended. Omit it to land on a page telling the user to return to the chat.",
+        "type": "string",
+        "format": "uri",
+        "maxLength": 16384
+      },
+      "integrationName": {
+        "description": "e.g. 'gmail', 'googleCalendar', 'slack', 'jira'. Picks the widget's icon, and — for known integrations ('gmail', 'outlook', 'googleCalendar', 'outlookCalendar') — resolves appFeatureId automatically, so it can be omitted for those. Google Calendar and Outlook Calendar are separate connections with separate consent screens, so there is no plain 'calendar'...",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "imageUrl": {
+        "description": "Icon URL to show if integrationName/appFeatureId aren't recognized by the widget's built-in icon map. Ignored otherwise.",
+        "type": "string",
+        "format": "uri",
+        "maxLength": 16384
+      },
+      "boardId": {
+        "description": "With importData, the board to import into - for the calendars the deals/pipeline board, for 'gmail' a contacts board with an email column. Ignored for 'outlook'.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "importData": {
+        "description": "Pass true only after the user explicitly agreed to this import, as its own question. agreeing to connect the account is not agreeing to import. Once they finish OAuth, for 'gmail' the people they emailed with over the last 2 months are imported in the background into boardId, and for the calendars their upcoming meetings with people outside their company...",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

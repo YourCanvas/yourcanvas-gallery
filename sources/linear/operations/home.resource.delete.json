@@ -1,0 +1,33 @@
+{
+  "id": "home.resource.delete",
+  "title": "Remove a home resource",
+  "description": "Removes a pinned resource or section from a team or workspace home.",
+  "effect": "action",
+  "tool": "delete_home_resource",
+  "input": {
+    "type": "object",
+    "properties": {
+      "team": {
+        "description": "Team name or ID. The team whose home to use. Omit to use the workspace home",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "pinId": {
+        "description": "The pin ID to remove",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "section": {
+        "description": "The section ID to delete",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

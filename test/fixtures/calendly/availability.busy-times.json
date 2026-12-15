@@ -1,0 +1,14 @@
+{
+  "collection": [
+    {
+      "type": "calendly",
+      "start_time": "2026-12-14T09:00:00Z",
+      "end_time": "2026-12-14T09:30:00Z",
+      "buffered_start_time": "2026-12-14T09:00:00Z",
+      "buffered_end_time": "2026-12-14T09:30:00Z",
+      "event": {
+        "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666666"
+      }
+    }
+  ]
+}

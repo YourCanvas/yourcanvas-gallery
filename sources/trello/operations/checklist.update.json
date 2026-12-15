@@ -1,0 +1,110 @@
+{
+  "id": "checklist.update",
+  "title": "Change a checklist",
+  "description": "Renames a checklist or moves it on its card.",
+  "effect": "action",
+  "tool": "trelloWriteChecklist",
+  "call": {
+    "action": "update"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "checklistId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "name": {
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
+      "pos": {
+        "anyOf": [
+          {
+            "const": "top",
+            "type": "string"
+          },
+          {
+            "const": "bottom",
+            "type": "string"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      }
+    },
+    "required": [
+      "checklistId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "checkItems": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "due": {},
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "member": {},
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "position": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "state": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "checkItems"
+    ]
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

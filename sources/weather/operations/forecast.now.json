@@ -1,0 +1,58 @@
+{
+  "id": "forecast.now",
+  "title": "The weather now",
+  "description": "The weather at a place now, with temperature, wind, humidity and clouds, and the sky and rain in the coming hour. From MET Norway's forecast.",
+  "effect": "read",
+  "sends": "Your coordinates, cut to four decimals, go to MET Norway's weather service (api.met.no), which keeps them in its log with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "lat": { "type": "number", "minimum": -90, "maximum": 90, "description": "Latitude in degrees, north positive." },
+      "lon": { "type": "number", "minimum": -180, "maximum": 180, "description": "Longitude in degrees, east positive." }
+    },
+    "required": ["lat", "lon"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "at": { "type": "string", "format": "date-time", "description": "The hour this is the weather of." },
+      "updated": { "type": "string", "format": "date-time", "description": "When MET Norway made this forecast." },
+      "temperature": { "type": "number", "description": "Air temperature in degrees Celsius." },
+      "windSpeed": { "type": "number", "description": "Wind speed in metres per second." },
+      "windFrom": { "type": "number", "description": "Where the wind comes from, in degrees (0 is north)." },
+      "humidity": { "type": "number", "description": "Relative humidity in per cent." },
+      "cloud": { "type": ["number", "null"], "description": "Cloud cover in per cent." },
+      "symbol": { "type": ["string", "null"], "description": "MET Norway's symbol for the coming hour, such as lightrain or clearsky_day." },
+      "rain": { "type": ["number", "null"], "description": "Rain in the coming hour, in millimetres." }
+    },
+    "required": ["at", "updated", "temperature", "windSpeed", "windFrom", "humidity", "cloud", "symbol", "rain"],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/weatherapi/locationforecast/2.0/compact",
+      "query": { "lat": { "value": "{input.lat}", "decimals": 4 }, "lon": { "value": "{input.lon}", "decimals": 4 } },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "at": { "path": "properties.timeseries.0.time", "type": "date" },
+        "updated": { "path": "properties.meta.updated_at", "type": "date" },
+        "temperature": { "path": "properties.timeseries.0.data.instant.details.air_temperature", "type": "number" },
+        "windSpeed": { "path": "properties.timeseries.0.data.instant.details.wind_speed", "type": "number" },
+        "windFrom": { "path": "properties.timeseries.0.data.instant.details.wind_from_direction", "type": "number" },
+        "humidity": { "path": "properties.timeseries.0.data.instant.details.relative_humidity", "type": "number" },
+        "cloud": { "path": "properties.timeseries.0.data.instant.details.cloud_area_fraction", "type": "number", "default": null },
+        "symbol": [
+          { "path": "properties.timeseries.0.data.next_1_hours.summary.symbol_code", "type": "text" },
+          { "path": "properties.timeseries.0.data.next_6_hours.summary.symbol_code", "type": "text", "default": null }
+        ],
+        "rain": { "path": "properties.timeseries.0.data.next_1_hours.details.precipitation_amount", "type": "number", "default": null }
+      },
+      "as": "now"
+    }
+  ],
+  "returns": "now",
+  "test": { "input": { "lat": 52.37, "lon": 4.9 } }
+}

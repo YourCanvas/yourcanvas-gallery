@@ -1,0 +1,104 @@
+{
+  "id": "me",
+  "title": "Your Calendly account",
+  "description": "Reads the signed-in Calendly host account and organization address.",
+  "effect": "read",
+  "tool": "users-get_current_user",
+  "input": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "slug": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scheduling_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "time_notation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatar_url": {},
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "current_organization": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "resource"
+    ]
+  },
+  "extract": "structured"
+}

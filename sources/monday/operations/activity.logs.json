@@ -1,0 +1,186 @@
+{
+  "id": "activity.logs",
+  "title": "Activity logs",
+  "description": "Reads activity logs filtered by boards, users, items or event types.",
+  "effect": "read",
+  "tool": "get_activity_logs",
+  "input": {
+    "type": "object",
+    "properties": {
+      "board_ids": {
+        "description": "Board IDs to read activity from. Only boards the user can see return events.",
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "user_ids": {
+        "description": "IDs of the users who performed the actions. Pass the current user's ID for \"what did I do\".",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "correlation_ids": {
+        "description": "Correlation IDs grouping the events of one logical session, e.g. one agent conversation.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "item_ids": {
+        "description": "Narrow to events on these items. Combine with board_ids.",
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "event_types": {
+        "description": "Narrow to these event types, e.g. \"create_pulse\", \"delete_pulse\", \"update_column_value\".",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "entities": {
+        "description": "Narrow to these entity types, e.g. \"pulse\" (item), \"board\", \"update\".",
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "search": {
+        "description": "Free-text prefix search over item names.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "last_hours": {
+        "description": "Only events from the last N hours (max 2136). Use instead of \"from\" when you do not know the current time.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2136
+      },
+      "from": {
+        "description": "ISO 8601 start of the time range, inclusive. At most 90 days ago. Not with last_hours.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "to": {
+        "description": "ISO 8601 end of the time range. Defaults to now.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 25,
+        "description": "Maximum events to return, newest first (default 25, max 200).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "cursor": {
+        "description": "The cursor from a previous response, to fetch the next page with the same filters. It keeps the time window of the first page.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "include_data": {
+        "default": false,
+        "description": "Include each event's data payload (column values, names, before/after). Off by default. Payloads share a 256 KB budget per call. events past it come back with data_truncated - true — re-query those with narrower filters or a smaller limit.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "logs": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "event": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "entity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "user_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "board_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "item_id": {},
+            "correlation_id": {},
+            "triggering_flow_id": {},
+            "triggering_flow_type": {}
+          }
+        }
+      },
+      "count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "has_more": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "cursor": {}
+    },
+    "required": [
+      "logs"
+    ]
+  },
+  "extract": "structured"
+}

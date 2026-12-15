@@ -1,0 +1,61 @@
+{
+  "about": "Lees, orden en beantwoord je mail in Gmail.",
+  "via": "de website",
+  "versions": {
+    "browser": { "about": "Je gewone aanmelding. Kan alles.", "limits": "Trager. Opent voor elke lezing de pagina's van Gmail." },
+    "mcp": { "about": "De eigen server van Google. Leest veel sneller.", "limits": "Google begrenst het aantal verzoeken per dag. Soms laat het mail uit een lijst weg." }
+  },
+  "operations": {
+    "inbox.list": {
+      "title": "Je inbox bekijken"
+    },
+    "mail.open": {
+      "title": "Een mail openen"
+    },
+    "sent.list": {
+      "title": "Je verzonden mail bekijken"
+    },
+    "search.list": {
+      "title": "In je mail zoeken"
+    },
+    "drafts.list": {
+      "title": "Je concepten bekijken"
+    },
+    "mail.send": {
+      "title": "Een mail versturen"
+    },
+    "mail.draft": {
+      "title": "Een concept schrijven"
+    },
+    "mail.reply": {
+      "title": "Op een mail antwoorden"
+    },
+    "mail.reply.draft": {
+      "title": "Een antwoord als concept schrijven"
+    },
+    "mail.forward": {
+      "title": "Een mail doorsturen"
+    },
+    "mail.archive": {
+      "title": "Een mail archiveren"
+    },
+    "mail.trash": {
+      "title": "Een mail naar de prullenbak verplaatsen"
+    },
+    "mail.read": {
+      "title": "Een mail als gelezen markeren"
+    },
+    "mail.unread": {
+      "title": "Een mail als ongelezen markeren"
+    },
+    "mail.star": {
+      "title": "Een mail een ster geven"
+    },
+    "mail.unstar": {
+      "title": "De ster van een mail halen"
+    },
+    "mail.label": {
+      "title": "Een label op een mail zetten of eraf halen"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "about": "Read your Discord servers, channels and direct messages, and send a message.",
+  "via": "the website",
+  "category": "social",
+  "site": "https://discord.com",
+  "origins": [
+    "https://discord.com",
+    "https://cdn.discordapp.com",
+    "https://media.discordapp.net",
+    "https://images-ext-1.discordapp.net",
+    "https://images-ext-2.discordapp.net",
+    "https://gateway.discord.gg",
+    "https://status.discord.com"
+  ],
+  "loginOrigins": [
+    "https://remote-auth-gateway.discord.gg",
+    "https://hcaptcha.com",
+    "https://js.hcaptcha.com",
+    "https://newassets.hcaptcha.com",
+    "https://assets.hcaptcha.com",
+    "https://imgs.hcaptcha.com",
+    "https://api.hcaptcha.com",
+    "https://api2.hcaptcha.com",
+    "https://challenges.cloudflare.com",
+    "https://www.google.com",
+    "https://www.gstatic.com"
+  ],
+  "operationOrigins": [
+    "https://discord.com"
+  ],
+  "login": {
+    "url": "https://discord.com/channels/@me"
+  },
+  "sockets": [
+    {
+      "origin": "wss://gateway.discord.gg",
+      "path": "/"
+    }
+  ],
+  "signedIn": "[data-list-id='guildsnav']",
+  "account": [
+    {
+      "page": "[class*='panelSubtextContainer_'] [class*='hovered_']"
+    },
+    {
+      "page": "[class*='panels_'] [class*='panelTitleContainer_']"
+    }
+  ],
+  "accountResponse": [
+    {
+      "origin": "https://discord.com",
+      "path": "/api/v9/users/@me",
+      "name": {
+        "path": "username"
+      }
+    }
+  ],
+  "signedOut": "form input[name='email'], input[name='password']",
+  "challenge": "iframe[src*='hcaptcha.com'], iframe[src*='challenges.cloudflare.com']",
+  "pacing": {
+    "actionsPerDay": 30,
+    "minActionIntervalMs": 20000
+  }
+}

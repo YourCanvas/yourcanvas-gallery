@@ -1,0 +1,104 @@
+{
+  "id": "file.read",
+  "title": "Read a file's text",
+  "description": "Reads the text of a Google Drive file such as a Google Doc, Sheet, Slides deck, PDF, Office file, text file or image. Set includeComments to also read its comment threads on Docs, Sheets and Slides.",
+  "effect": "read",
+  "tool": "read_file_content",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The file's ID."
+      },
+      "includeComments": {
+        "type": "boolean",
+        "description": "Also include comment threads for Google Docs, Sheets and Slides."
+      }
+    },
+    "required": ["fileId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "title": { "type": "string" },
+      "url": { "type": ["string", "null"] },
+      "content": { "type": "string" },
+      "sharedDriveId": { "type": ["string", "null"] },
+      "textFormattingNotSupported": { "type": "boolean" },
+      "commentsNotSupported": { "type": "boolean" },
+      "comments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "commentId": { "type": "string" },
+            "status": { "type": "string" },
+            "author": { "type": "string" },
+            "content": { "type": "string" },
+            "modifiedTime": { "type": ["string", "null"], "format": "date-time" },
+            "replies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "postId": { "type": "string" },
+                  "author": { "type": "string" },
+                  "content": { "type": "string" },
+                  "modifiedTime": { "type": ["string", "null"], "format": "date-time" }
+                },
+                "required": ["postId", "author", "content", "modifiedTime"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["commentId", "status", "author", "content", "modifiedTime", "replies"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "title",
+      "url",
+      "content",
+      "sharedDriveId",
+      "textFormattingNotSupported",
+      "commentsNotSupported",
+      "comments"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "title": { "path": "title", "type": "text", "default": "" },
+    "url": { "path": "viewUrl", "type": "url", "default": null },
+    "content": { "path": "fileContent", "type": "text", "default": "" },
+    "sharedDriveId": { "path": "sharedDriveId", "type": "text", "default": null },
+    "textFormattingNotSupported": { "path": "textFormattingNotSupported", "default": false },
+    "commentsNotSupported": { "path": "commentsNotSupported", "default": false },
+    "comments": {
+      "path": "commentThreads",
+      "default": [],
+      "each": {
+        "commentId": { "path": "commentId", "type": "text", "default": "" },
+        "status": { "path": "status", "type": "text", "default": "" },
+        "author": { "path": "headPost.authorName", "type": "text", "default": "" },
+        "content": { "path": "headPost.content", "type": "text", "default": "" },
+        "modifiedTime": { "path": "headPost.modifiedTime", "type": "date", "default": null },
+        "replies": {
+          "path": "replies",
+          "default": [],
+          "each": {
+            "postId": { "path": "postId", "type": "text", "default": "" },
+            "author": { "path": "authorName", "type": "text", "default": "" },
+            "content": { "path": "content", "type": "text", "default": "" },
+            "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null }
+          }
+        }
+      }
+    }
+  }
+}

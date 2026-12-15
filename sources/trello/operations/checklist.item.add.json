@@ -1,0 +1,79 @@
+{
+  "id": "checklist.item.add",
+  "title": "Add a checklist item",
+  "description": "Adds an item to a checklist.",
+  "effect": "action",
+  "tool": "trelloWriteChecklist",
+  "call": {
+    "action": "add_item"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "checklistId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "text": {
+        "maxLength": 16384,
+        "minLength": 1,
+        "type": "string"
+      },
+      "pos": {
+        "anyOf": [
+          {
+            "const": "top",
+            "type": "string"
+          },
+          {
+            "const": "bottom",
+            "type": "string"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      }
+    },
+    "required": [
+      "checklistId",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "due": {},
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "member": {},
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "state": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

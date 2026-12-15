@@ -1,0 +1,48 @@
+{
+  "id": "space.tag.create",
+  "title": "Create a space tag",
+  "description": "Creates a new tag in a ClickUp space.",
+  "effect": "action",
+  "tool": "clickup_create_space_tag",
+  "input": {
+    "type": "object",
+    "properties": {
+      "space_id": {
+        "type": "string",
+        "description": "ID of the space to create the tag in. Use clickup_get_workspace_hierarchy to find it, or clickup_get_task (space.id) when you only know a task in that space.",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the tag. ClickUp stores tag names in lowercase, so matching against existing tags is case-insensitive and the returned tag carries the stored (lowercase) name.",
+        "maxLength": 16384
+      },
+      "tag_bg": {
+        "description": "Tag color as #RRGGBB (e.g. \"#FF5733\"). A tag shows one color, so this is also used for tag_fg when tag_fg is omitted. Omit both colors to let ClickUp pick the default.",
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "tag_fg": {
+        "description": "Text color as #RRGGBB. Normally the same as tag_bg; used for tag_bg too when tag_bg is omitted.",
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "space_id",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

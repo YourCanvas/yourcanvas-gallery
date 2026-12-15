@@ -1,0 +1,131 @@
+{
+  "message": "Available skills. Use id when calling manage_agent_skills action:\"add\".",
+  "count": 25,
+  "skills": [
+    {
+      "id": "127337079",
+      "name": "Marketing - On brand creative generation",
+      "description": null
+    },
+    {
+      "id": "18587329",
+      "name": "Project risk insights",
+      "description": "Identify potential risks, bottlenecks, and delays in ongoing work and suggest proactive actions."
+    },
+    {
+      "id": "18583395",
+      "name": "Social post creator",
+      "description": "Create engaging, platform-optimized social media content tailored to a specific audience, goal, and tone."
+    },
+    {
+      "id": "18583805",
+      "name": "HTML Email builder",
+      "description": "Generate well-structured, clean HTML emails with proper formatting, sections, and optional call-to-action elements, and optionally send or save them as a draft using a connected email tool."
+    },
+    {
+      "id": "18576511",
+      "name": "Rewrite and refine ",
+      "description": "Improve and adapt written content to be clearer, more concise, and tailored to a specific audience or tone (e.g., executive, customer-facing, internal team)."
+    },
+    {
+      "id": "18583851",
+      "name": "Meeting actions",
+      "description": "Convert meeting notes or transcripts into structured action items with clear ownership and next steps."
+    },
+    {
+      "id": "127305938",
+      "name": "Marketing - Brief to tasks",
+      "description": "Generates and manages a structured sprint overview for agile teams, including sprint name, duration, goals, team members, backlog, risks, metrics, and review notes. Use when user asks to create, update, or summarize a sprint overview, or mentions 'sprint template', 'sprint summary', or 'agile sprint plan'."
+    },
+    {
+      "id": "18585064",
+      "name": "Weekly team digest",
+      "description": "Generate a weekly summary of team progress, risks, and blockers from relevant work, and send it directly to Slack."
+    },
+    {
+      "id": "18585656",
+      "name": "Executive summary",
+      "description": "Transform raw information into a concise, executive-ready summary highlighting key outcomes, risks, and next steps."
+    },
+    {
+      "id": "18586028",
+      "name": "Feedback insights",
+      "description": "Analyze qualitative or semi-structured input (feedback, notes, data) to extract patterns, themes, and actionable insights."
+    },
+    {
+      "id": "18586358",
+      "name": "Smart web research",
+      "description": "Search the web using structured, high-quality research practices to find reliable, relevant information and synthesize it into clear insights."
+    },
+    {
+      "id": "18587045",
+      "name": "Duplicate finder",
+      "description": "Detect similar existing work items before creating a new one, and suggest linking or updating existing items instead of duplicating work."
+    },
+    {
+      "id": "20637285",
+      "name": "Format monday updates",
+      "description": ""
+    },
+    {
+      "id": "125295295",
+      "name": "Asset Size Formatter",
+      "description": "Use when generating an image from a board item that has an Asset Size value. Converts the size into exact pixel dimensions and aspect ratio for the image generator."
+    },
+    {
+      "id": "125295969",
+      "name": "Lead Enrichment",
+      "description": "Use when a lead or company needs researching before scoring or outreach. Searches the web for company data (industry, size, HQ, funding) and person data (role, background)."
+    },
+    {
+      "id": "125296092",
+      "name": "Escalate Overdue Renewals",
+      "description": "Use when reviewing contract renewals. Finds contracts renewing in 30 days or fewer with no outreach logged, alerts the rep and manager on Slack with the ARR at risk, and posts an update."
+    },
+    {
+      "id": "125295152",
+      "name": "Brand Voice",
+      "description": "Use before writing or editing any copy for the user's company — ads, social posts, emails, landing pages, product copy. Learns the company's brand voice first, then applies it to every draft."
+    },
+    {
+      "id": "125295519",
+      "name": "Prompt Enhancer",
+      "description": "Use before generating an image or visual from a board item. Turns the item's raw Prompt, Style, and Asset Size into a detailed, on-brand generation prompt."
+    },
+    {
+      "id": "125736719",
+      "name": "Ad policy check (Meta + Google)",
+      "description": "Required before any reply that contains ad copy, ad headlines or an ad image for Meta (Facebook, Instagram) or Google Ads, including the first draft and every revision. Also use when the user asks whether an ad complies, will be approved, or breaks a platform rule. A pass/fail checklist of Meta Advertising Standards and Google Ads policies for ad text and creative, with a fix for each failure. Every reply with ads ends with its one-line Policy check result."
+    },
+    {
+      "id": "127311084",
+      "name": "IT Reporting: Layout & In-Place Updates",
+      "description": null
+    },
+    {
+      "id": "127311129",
+      "name": "IT Reporting: Audience-Tailored Report Emails",
+      "description": null
+    },
+    {
+      "id": "127311167",
+      "name": "IT Reporting: Executive Report Builder",
+      "description": null
+    },
+    {
+      "id": "127305128",
+      "name": "Marketing - Assign tasks",
+      "description": "Generates and manages a structured sprint overview for agile teams, including sprint name, duration, goals, team members, backlog, risks, metrics, and review notes. Use when user asks to create, update, or summarize a sprint overview, or mentions 'sprint template', 'sprint summary', or 'agile sprint plan'."
+    },
+    {
+      "id": "127337372",
+      "name": "Marketing - Ad Placement Specs",
+      "description": null
+    },
+    {
+      "id": "127338187",
+      "name": "Marketing - Create Logo from screenshot",
+      "description": null
+    }
+  ]
+}

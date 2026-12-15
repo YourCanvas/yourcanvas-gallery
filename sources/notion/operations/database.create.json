@@ -1,0 +1,68 @@
+{
+  "id": "database.create",
+  "title": "Create a database",
+  "description": "Creates a new Notion database with a defined schema.",
+  "effect": "action",
+  "tool": "notion-create-database",
+  "input": {
+    "type": "object",
+    "properties": {
+      "parent": {
+        "description": "The parent under which to create the new database. If omitted, the database will be created as a private page at the workspace level.",
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "The ID of the parent page, with or without dashes.",
+            "maxLength": 16384
+          },
+          "type": {
+            "description": "Always page_id",
+            "type": "string",
+            "enum": [
+              "page_id"
+            ]
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "additionalProperties": {}
+      },
+      "title": {
+        "description": "The title of the new database.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "The description of the new database.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "is_inline": {
+        "description": "Set to true to create an inline database in the parent page's content. Requires parent.page_id. Defaults to false, which creates a full-page database.",
+        "type": "boolean"
+      },
+      "schema": {
+        "description": "SQL DDL CREATE TABLE statement defining the database schema. Cannot be combined with database_type. Column names must be double-quoted and type options use single quotes. Property type syntax: - Simple: TITLE, RICH_TEXT, DATE, PEOPLE, CHECKBOX, URL, EMAIL, PHONE_NUMBER, FILES - SELECT('opt':color, ...) / MULTI_SELECT('opt':color, ...) - Option names can't contain commas: use '$1000+', not '$1,0...",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "database_type": {
+        "description": "Create a canonical typed database with Notion's required properties and metadata. Supported types: tasks, projects, skills. Example: <example>tasks</example>. Use title \"Tasks\" when needed.",
+        "type": "string",
+        "enum": [
+          "tasks",
+          "projects",
+          "skills"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

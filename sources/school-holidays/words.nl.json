@@ -1,0 +1,11 @@
+{
+  "name": "Schoolvakanties",
+  "about": "Wanneer de schoolvakanties in Nederland zijn, voor jouw regio.",
+  "via": "open data van de Rijksoverheid",
+  "operations": {
+    "holidays.list": {
+      "title": "Schoolvakanties per schooljaar",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt Rijksoverheid.nl (opendata.rijksoverheid.nl) om de landelijke lijst, en die ziet je internetadres."
+    }
+  }
+}

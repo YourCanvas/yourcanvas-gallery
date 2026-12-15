@@ -1,0 +1,25 @@
+{
+  "revisions": [
+    {
+      "id": "rev_11",
+      "mimeType": "application/vnd.google-apps.document",
+      "modifiedTime": "2026-12-10T10:00:00Z",
+      "lastModifyingUserName": "Anna de Vries",
+      "canDownload": true,
+      "pinned": false,
+      "fileEtag": "etag_q4_v8"
+    },
+    {
+      "id": "rev_12",
+      "mimeType": "application/vnd.google-apps.document",
+      "modifiedTime": "2026-12-11T16:40:00Z",
+      "lastModifyingUserName": "Maya Patel",
+      "canDownload": true,
+      "pinned": true,
+      "fileEtag": "etag_q4_v9",
+      "publishMetadata": {
+        "publishedUrl": "https://docs.google.com/document/d/e/1published/pub"
+      }
+    }
+  ]
+}

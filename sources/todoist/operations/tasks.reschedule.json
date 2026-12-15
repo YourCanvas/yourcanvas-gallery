@@ -1,0 +1,53 @@
+{
+  "id": "tasks.reschedule",
+  "title": "Reschedule tasks",
+  "description": "Reschedules tasks to new dates while keeping recurring rules intact.",
+  "effect": "action",
+  "tool": "reschedule-tasks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the task to reschedule.",
+              "maxLength": 16384
+            },
+            "date": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The new date for the task. Use YYYY-MM-DD for date-only, or YYYY-MM-DDTHH:MM:SS for datetime. If date-only is provided and the task already has a specific time, the existing time is preserved.",
+              "maxLength": 16384
+            },
+            "duration": {
+              "description": "Optional new duration, e.g. for time-blocking: \"15m\", \"1h\", \"2h30m\".",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "id",
+            "date"
+          ]
+        },
+        "description": "The tasks to reschedule with their new dates."
+      }
+    },
+    "required": [
+      "tasks"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

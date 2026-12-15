@@ -1,0 +1,11 @@
+{
+  "name": "Wisselkoersen van de euro",
+  "about": "Wat de euro waard is in andere valuta, dag voor dag.",
+  "via": "open data van de ECB",
+  "operations": {
+    "rate.latest": {
+      "title": "De euro tegenover een andere munt",
+      "sends": "De munt die je opvraagt gaat naar de datadienst van de Europese Centrale Bank (data-api.ecb.europa.eu), die hem samen met je internetadres ziet."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "workspace.insights",
+  "title": "Workspace insights",
+  "description": "Health and progress metrics across projects in a workspace.",
+  "effect": "read",
+  "tool": "get-workspace-insights",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspaceIdOrName": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The workspace ID or name. Supports exact ID, exact name match (case-insensitive), or unique partial name match.",
+        "maxLength": 16384
+      },
+      "projectIds": {
+        "description": "Optional list of project IDs to scope insights to specific projects.",
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      }
+    },
+    "required": [
+      "workspaceIdOrName"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

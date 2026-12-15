@@ -1,0 +1,66 @@
+{
+  "id": "attachment.create",
+  "title": "Attach a small file",
+  "description": "Attaches a small base64 file directly to a Linear issue.",
+  "effect": "action",
+  "tool": "create_attachment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "issue": {
+        "type": "string",
+        "description": "Issue ID or identifier (e.g., LIN-123). P-prefixed identifiers (e.g., P-ENG-123) are projects, not issues",
+        "maxLength": 16384
+      },
+      "base64Content": {
+        "type": "string",
+        "description": "Deprecated base64-encoded file content to upload",
+        "maxLength": 16384
+      },
+      "filename": {
+        "type": "string",
+        "description": "Filename for the upload (e.g., 'screenshot.png')",
+        "maxLength": 16384
+      },
+      "contentType": {
+        "type": "string",
+        "description": "MIME type for the upload (e.g., 'image/png', 'application/pdf')",
+        "maxLength": 16384
+      },
+      "size": {
+        "description": "Optional expected decoded file size in bytes. Rejects the upload if it does not match.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-fA-F0-9]{64}$",
+        "description": "Expected SHA-256 hex digest of the decoded file bytes."
+      },
+      "title": {
+        "description": "Optional title for the attachment",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "subtitle": {
+        "description": "Optional subtitle for the attachment",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "issue",
+      "base64Content",
+      "filename",
+      "contentType",
+      "sha256"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,152 @@
+{
+  "id": "doc.pages.get",
+  "title": "Read doc pages",
+  "description": "Retrieves the full content of specific ClickUp document pages.",
+  "effect": "read",
+  "tool": "clickup_get_document_pages",
+  "input": {
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "description": "ID of the document (e.g. 'ad-909705'). In ClickUp doc URLs the path is either /{workspace_id}/docs/{document_id}/{page_id} or /{workspace_id}/v/dc/{document_id}/{page_id}. The document_id is always the first ID after /docs/ or /v/dc/.",
+        "maxLength": 16384
+      },
+      "page_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Array of page IDs to retrieve (e.g. ['ad-2675877']). In ClickUp doc URLs, the page_id is the second ID after /docs/ or /v/dc/. If the URL contains only one ID (e.g. /{workspace_id}/docs/{document_id}), that is the document_id — use list_document_pages to discover page IDs."
+      },
+      "content_format": {
+        "default": "text/plain",
+        "description": "Response content format.",
+        "type": "string",
+        "enum": [
+          "text/plain",
+          "text/md"
+        ]
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "document_id",
+      "page_ids"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "pages": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "doc_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "workspace_id": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "name": {},
+            "date_created": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "date_updated": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "content": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "creator_id": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "deleted": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "date_edited": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "edited_by": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "archived": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "authors": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "protected": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "order_index": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "pages"
+    ]
+  },
+  "extract": "structured"
+}

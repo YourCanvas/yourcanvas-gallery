@@ -1,0 +1,25 @@
+{
+  "id": "meeting.no-show.get",
+  "title": "A no-show record",
+  "description": "Reads a no-show record for a Calendly meeting invitee.",
+  "effect": "read",
+  "tool": "meetings-get_invitee_no_show",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Invitee no-show URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "diff.comment.delete",
+  "title": "Delete a diff comment",
+  "description": "Deletes a comment or draft from a Linear diff.",
+  "effect": "action",
+  "tool": "delete_diff_comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "commentId": {
+        "description": "Submitted diff comment ID to delete",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "draftId": {
+        "description": "Persisted diff comment draft ID to delete",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

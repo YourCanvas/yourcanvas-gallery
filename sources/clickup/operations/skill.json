@@ -1,0 +1,31 @@
+{
+  "id": "skill",
+  "title": "An AI Skill",
+  "description": "Reads one ClickUp AI Skill with its instructions.",
+  "effect": "read",
+  "tool": "clickup_get_skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "skill_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "AI Skill ID from clickup_search_skills, a sub_skills link, or a /ai/skills/<id> URL.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "skill_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

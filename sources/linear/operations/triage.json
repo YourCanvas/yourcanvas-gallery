@@ -1,0 +1,72 @@
+{
+  "id": "triage",
+  "title": "Triage rotation",
+  "description": "Shows who is currently on triage duty for a team.",
+  "effect": "read",
+  "tool": "get_triage_responsibility",
+  "input": {
+    "type": "object",
+    "properties": {
+      "team": {
+        "type": "string",
+        "description": "Team name or ID",
+        "maxLength": 16384
+      },
+      "user": {
+        "description": "Only return shifts of this user: User ID, name, email, or \"me\"",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 10,
+        "description": "Max upcoming shifts to return (default 10, max 50)",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      }
+    },
+    "required": [
+      "team"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "team": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "triageEnabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "currentUser": {}
+    }
+  },
+  "extract": "text-json"
+}

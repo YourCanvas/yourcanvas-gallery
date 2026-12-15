@@ -1,0 +1,61 @@
+{
+  "id": "dashboard.widget.create",
+  "title": "Create a dashboard widget",
+  "description": "Adds a data widget to a monday.com dashboard or board view.",
+  "effect": "action",
+  "tool": "create_widget",
+  "input": {
+    "type": "object",
+    "properties": {
+      "parent_container_id": {
+        "type": "string",
+        "description": "ID of the parent container (dashboard ID or board view ID)",
+        "maxLength": 16384
+      },
+      "parent_container_type": {
+        "type": "string",
+        "enum": [
+          "BOARD_VIEW",
+          "DASHBOARD"
+        ],
+        "description": "Type of parent container - DASHBOARD or BOARD_VIEW"
+      },
+      "widget_kind": {
+        "type": "string",
+        "enum": [
+          "APP_FEATURE",
+          "BATTERY",
+          "CALENDAR",
+          "CHART",
+          "GANTT",
+          "LISTVIEW",
+          "NUMBER"
+        ],
+        "description": "Type of widget to create - i.e CHART, NUMBER, BATTERY"
+      },
+      "widget_name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "description": "Widget display name (1-255 UTF-8 chars)"
+      },
+      "settings": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Widget-specific settings as JSON object conforming to widget schema. Use all_widgets_schema tool to get the required schema for each widget type."
+      }
+    },
+    "required": [
+      "parent_container_id",
+      "parent_container_type",
+      "widget_kind",
+      "widget_name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

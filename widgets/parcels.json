@@ -1,0 +1,424 @@
+{
+  "format": 12,
+  "id": "parcels",
+  "version": 3,
+  "any": {
+    "mail": "mail"
+  },
+  "group": "day",
+  "wall": "city-blue-hour",
+  "name": "Parcels on the way",
+  "line": "Mails from the parcel carriers and shops you pick (PostNL, DHL, DPD, UPS, GLS, bol to start) in your mail, newest first, with the day they came. Not live tracking. Every hour.",
+  "taskName": "Parcel mails of {account.mail}",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "senders": {
+      "kind": "list",
+      "label": "Senders",
+      "default": [
+        "PostNL",
+        "DHL",
+        "DPD",
+        "UPS",
+        "GLS",
+        "bol"
+      ]
+    },
+    "leave-out": {
+      "kind": "list",
+      "label": "Leave out mails with",
+      "default": [],
+      "sample": [
+        "review"
+      ]
+    },
+    "days": {
+      "kind": "number",
+      "label": "Days back",
+      "min": 1,
+      "max": 60,
+      "default": 7
+    }
+  },
+  "steps": [
+    {
+      "id": "mails",
+      "source": "mail",
+      "operation": "search.list",
+      "input": {
+        "query": {
+          "$query": [
+            {
+              "setting": "senders",
+              "prefix": "from:(",
+              "join": " OR ",
+              "suffix": ") ",
+              "quote": true
+            },
+            {
+              "setting": "days",
+              "prefix": "newer_than:",
+              "suffix": "d"
+            },
+            {
+              "setting": "leave-out",
+              "prefix": " -",
+              "join": " -",
+              "quote": true
+            }
+          ]
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "Parcels",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "mails",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No parcel mails lately",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "dot",
+                "tone": "hi",
+                "when": {
+                  "on": {
+                    "$item": "unread"
+                  },
+                  "is": {
+                    "equals": true
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "grow": true,
+                "value": {
+                  "$item": "from"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "receivedAt",
+                  "as": "time"
+                },
+                "slot": "When it came",
+                "priority": "low"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "key": "text",
+            "value": {
+              "$item": "subject"
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "mails",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No parcel mails lately",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "$item": "from"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "receivedAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 2,
+              "value": {
+                "$item": "subject"
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 2,
+              "value": {
+                "$item": "snippet"
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "mail",
+          "operation": "mail.open",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "subject"
+              },
+              "lines": 3
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$open": "from"
+                  },
+                  "lines": 1,
+                  "grow": true
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$open": "sentAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "mails": {
+      "items": [
+        {
+          "id": "19b4a2c1d0e4b601",
+          "from": "DHL Parcel",
+          "fromAddress": "noreply@example.com",
+          "subject": "Your parcel from Zalando arrives today between 13:45 and 15:45",
+          "snippet": "Good news: your parcel is on its way.",
+          "receivedAt": "2026-12-07T06:58:00Z",
+          "unread": true,
+          "messages": 1,
+          "starred": false
+        },
+        {
+          "id": "19b4a2c1d0e4b602",
+          "from": "bol",
+          "fromAddress": "service@example.com",
+          "subject": "Your order has shipped",
+          "snippet": "Order 2045 1187 6603 is on its way and arrives tomorrow.",
+          "receivedAt": "2026-12-06T18:20:00Z",
+          "unread": true,
+          "messages": 1,
+          "starred": false
+        },
+        {
+          "id": "19b4a2c1d0e4b603",
+          "from": "DPD",
+          "fromAddress": "noreply@example.com",
+          "subject": "Your parcel is waiting at a DPD Pickup point: Corner Shop, Mill Road",
+          "snippet": "You can collect it until 14 December.",
+          "receivedAt": "2026-12-05T11:05:00Z",
+          "unread": false,
+          "messages": 1,
+          "starred": false
+        },
+        {
+          "id": "19b4a2c1d0e4b604",
+          "from": "UPS",
+          "fromAddress": "noreply@example.com",
+          "subject": "Delivered",
+          "snippet": "",
+          "receivedAt": "2026-12-04T14:32:00Z",
+          "unread": false,
+          "messages": 1,
+          "starred": false
+        },
+        {
+          "id": "19b4a2c1d0e4b605",
+          "from": "PostNL",
+          "fromAddress": "noreply@example.com",
+          "subject": "We left your parcel with a neighbour (no. 14)",
+          "snippet": "It was handed over at 14 Lombok Street.",
+          "receivedAt": "2026-12-03T16:10:00Z",
+          "unread": false,
+          "messages": 1,
+          "starred": false
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Pakketjes onderweg",
+      "line": "Mails van de pakketbezorgers en winkels die je kiest (eerst PostNL, DHL, DPD, UPS, GLS, bol) in je mail, de nieuwste eerst, met de dag dat ze kwamen. Geen live tracking. Elk uur.",
+      "taskName": "Pakketmails van {account.mail}",
+      "settings": {
+        "senders": {
+          "label": "Afzenders"
+        },
+        "leave-out": {
+          "label": "Laat mails weg met"
+        },
+        "days": {
+          "label": "Dagen terug"
+        }
+      },
+      "tile": {
+        "label": "Pakketjes",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen pakketmails de laatste tijd",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen pakketmails de laatste tijd"
+        }
+      },
+      "sample": {
+        "mails": {
+          "items": [
+            {
+              "id": "19b4a2c1d0e4b601",
+              "from": "PostNL",
+              "fromAddress": "noreply@example.nl",
+              "subject": "Je pakket van Coolblue komt vandaag tussen 13:45 en 15:45",
+              "snippet": "Goed nieuws, je pakket is onderweg.",
+              "receivedAt": "2026-12-07T06:58:00Z",
+              "unread": true,
+              "messages": 1,
+              "starred": false
+            },
+            {
+              "id": "19b4a2c1d0e4b602",
+              "from": "bol",
+              "fromAddress": "service@example.com",
+              "subject": "Je bestelling is verzonden",
+              "snippet": "Je bestelling 2045 1187 6603 is onderweg.",
+              "receivedAt": "2026-12-06T18:20:00Z",
+              "unread": true,
+              "messages": 1,
+              "starred": false
+            },
+            {
+              "id": "19b4a2c1d0e4b603",
+              "from": "DHL eCommerce",
+              "fromAddress": "noreply@example.com",
+              "subject": "Je zending ligt klaar bij een DHL ServicePoint: Primera Twijnstraat",
+              "snippet": "Je kunt je zending ophalen tot en met 14 december.",
+              "receivedAt": "2026-12-05T11:05:00Z",
+              "unread": false,
+              "messages": 1,
+              "starred": false
+            },
+            {
+              "id": "19b4a2c1d0e4b604",
+              "from": "DPD",
+              "fromAddress": "noreply@example.nl",
+              "subject": "Afgeleverd",
+              "snippet": "",
+              "receivedAt": "2026-12-04T14:32:00Z",
+              "unread": false,
+              "messages": 1,
+              "starred": false
+            },
+            {
+              "id": "19b4a2c1d0e4b605",
+              "from": "PostNL",
+              "fromAddress": "noreply@example.nl",
+              "subject": "We hebben je pakket bij de buren bezorgd (nr. 14)",
+              "snippet": "Je pakket is afgegeven op Lombokstraat 14.",
+              "receivedAt": "2026-12-03T16:10:00Z",
+              "unread": false,
+              "messages": 1,
+              "starred": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "issue.unshare",
+  "title": "Unshare an issue",
+  "description": "Removes a member's shared access to an issue.",
+  "effect": "action",
+  "tool": "unshare_issue",
+  "input": {
+    "type": "object",
+    "properties": {
+      "issue": {
+        "type": "string",
+        "description": "Issue ID or identifier (e.g., LIN-123). P-prefixed identifiers (e.g., P-ENG-123) are projects, not issues",
+        "maxLength": 16384
+      },
+      "user": {
+        "type": "string",
+        "description": "User ID, name, email, or \"me\" Must be an email address or UUID.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "issue",
+      "user"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

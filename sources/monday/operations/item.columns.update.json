@@ -1,0 +1,40 @@
+{
+  "id": "item.columns.update",
+  "title": "Update an item's columns",
+  "description": "Updates column values on a single monday.com board item.",
+  "effect": "action",
+  "tool": "change_item_column_values",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The ID of the board that contains the item to be updated"
+      },
+      "itemId": {
+        "type": "number",
+        "description": "The ID of the item to be updated"
+      },
+      "columnValues": {
+        "type": "string",
+        "description": "The new column values for the item. Multiple columns can be changed at once. Pass a JSON object serialized once as a string, keyed by column id — not a JSON string of a JSON string. Column ids and labels must come from get_board_info for this board, people ids from list_users_and_teams, never guessed. Formats by column type - text and numbers - \"value\"...",
+        "maxLength": 16384
+      },
+      "createLabelsIfMissing": {
+        "type": "boolean",
+        "description": "If true, create missing Status/Dropdown labels when setting those columns. Requires permission to change board structure. Omit or false to only use existing labels."
+      }
+    },
+    "required": [
+      "boardId",
+      "itemId",
+      "columnValues"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "attachment.download",
+  "title": "Download a text attachment",
+  "description": "Reads the UTF-8 contents of an attachment created through Notion.",
+  "effect": "read",
+  "tool": "notion-download-attachment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "file_upload_id": {
+        "type": "string",
+        "description": "The FileUpload ID returned by the create-attachment tool.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "file_upload_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

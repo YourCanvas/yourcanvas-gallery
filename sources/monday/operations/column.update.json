@@ -1,0 +1,116 @@
+{
+  "id": "column.update",
+  "title": "Update a column",
+  "description": "Updates the title, description or settings of a board column.",
+  "effect": "action",
+  "tool": "update_column",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The id of the board containing the column"
+      },
+      "columnId": {
+        "type": "string",
+        "description": "The id of the column to update",
+        "maxLength": 16384
+      },
+      "columnType": {
+        "type": "string",
+        "enum": [
+          "auto_number",
+          "board_relation",
+          "button",
+          "checkbox",
+          "color_picker",
+          "country",
+          "creation_log",
+          "date",
+          "dependency",
+          "direct_doc",
+          "doc",
+          "dropdown",
+          "email",
+          "file",
+          "formula",
+          "group",
+          "hour",
+          "integration",
+          "item_assignees",
+          "item_id",
+          "last_updated",
+          "link",
+          "location",
+          "long_text",
+          "mirror",
+          "name",
+          "numbers",
+          "people",
+          "phone",
+          "progress",
+          "rating",
+          "status",
+          "subtasks",
+          "tags",
+          "team",
+          "text",
+          "time_tracking",
+          "timeline",
+          "unsupported",
+          "vote",
+          "week",
+          "world_clock"
+        ],
+        "description": "The type of the column being updated. Must match the existing column type."
+      },
+      "revision": {
+        "type": "string",
+        "description": "The current revision of the column. Get it from get_board_schema (preferred) or get_board_info. Used for optimistic concurrency control — if the column changed since you read it, the request fails and you must re-fetch the latest revision before retrying. After a successful update_column, use the new revision from the response for any further update to...",
+        "maxLength": 16384
+      },
+      "columnTitle": {
+        "type": "string",
+        "description": "The new title of the column. If omitted, the title is unchanged.",
+        "maxLength": 16384
+      },
+      "columnDescription": {
+        "type": "string",
+        "description": "The new description of the column. If omitted, the description is unchanged.",
+        "maxLength": 16384
+      },
+      "columnSettings": {
+        "type": "string",
+        "description": "Type-specific configuration as a JSON string. If omitted, settings are unchanged. Shape depends on columnType — see tool description for how to obtain it.",
+        "maxLength": 16384
+      },
+      "rollupFunction": {
+        "description": "Controls the column rollup (calculated capability), which applies to columns on multi-level boards. Omit to leave it unchanged. Pass a function to turn rollup on or change it, or null to turn it off. Allowed functions per columnType - numbers MIN/MAX/SUM/NONE, date MIN/MAX, timeline MIN_MAX, status COUNT_KEYS, dropdown rollup is not supported by this...",
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "MIN",
+          "MAX",
+          "SUM",
+          "MIN_MAX",
+          "COUNT_KEYS",
+          "NONE"
+        ]
+      }
+    },
+    "required": [
+      "boardId",
+      "columnId",
+      "columnType",
+      "revision"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

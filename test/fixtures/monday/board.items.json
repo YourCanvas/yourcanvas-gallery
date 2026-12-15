@@ -1,0 +1,63 @@
+{
+  "board": {
+    "id": "8001001",
+    "name": "My first project",
+    "hierarchy_type": "classic"
+  },
+  "items": [
+    {
+      "id": "6001001",
+      "name": "Task 1",
+      "url": "https://harbor-studio.monday.com/boards/8001001/pulses/6001001",
+      "created_at": "2026-12-10T19:50:59.912Z",
+      "updated_at": "2026-12-10T19:50:59Z",
+      "column_values": {
+        "project_owner": "Robin van Dijk",
+        "project_status": "Working on it",
+        "date": "2026-12-09"
+      },
+      "group": {
+        "id": "new_group29179",
+        "title": "To-Do"
+      }
+    },
+    {
+      "id": "6001002",
+      "name": "Task 2",
+      "url": "https://harbor-studio.monday.com/boards/8001001/pulses/6001002",
+      "created_at": "2026-12-10T19:51:00.075Z",
+      "updated_at": "2026-12-10T19:51:00Z",
+      "column_values": {
+        "project_owner": null,
+        "project_status": "Done",
+        "date": "2026-12-10"
+      },
+      "group": {
+        "id": "new_group29179",
+        "title": "To-Do"
+      }
+    },
+    {
+      "id": "6001003",
+      "name": "Task 3",
+      "url": "https://harbor-studio.monday.com/boards/8001001/pulses/6001003",
+      "created_at": "2026-12-10T19:51:00.176Z",
+      "updated_at": "2026-12-10T19:51:00Z",
+      "column_values": {
+        "project_owner": null,
+        "project_status": "Stuck",
+        "date": "2026-12-11"
+      },
+      "group": {
+        "id": "new_group29179",
+        "title": "To-Do"
+      }
+    }
+  ],
+  "pagination": {
+    "has_more": false,
+    "nextCursor": null,
+    "count": 3
+  },
+  "source": "query-api"
+}

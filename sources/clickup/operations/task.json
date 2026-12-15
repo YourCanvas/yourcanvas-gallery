@@ -1,0 +1,291 @@
+{
+  "id": "task",
+  "title": "A task",
+  "description": "Retrieves details of one ClickUp task by ID.",
+  "effect": "read",
+  "tool": "clickup_get_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "include": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "attachments",
+            "checklists",
+            "custom_fields",
+            "dependencies",
+            "description",
+            "git_links",
+            "linked_tasks",
+            "subtasks",
+            "watchers"
+          ]
+        },
+        "description": "Sections to return in full. Without this, large sections appear as counts (e.g. custom_fields_count: 3). Available: attachments (metadata only — id, title, extension, mimetype, size, date, source; use clickup_download_task_attachment to get a download URL), checklists (items + completion), custom_fields (fields that have a value, as {id, name, type, value}; dropdown values are resolved to optio..."
+      },
+      "expand_statuses": {
+        "type": "boolean",
+        "description": "When true, returns the full set of statuses configured on the task's list (including any inherited from the parent folder or space) under available_statuses. Use to discover which status values can be assigned via update_task. Off by default to keep responses lean."
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "custom_item_id": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "markdown_description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status_color": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "date_created": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "date_updated": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "creator": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "assignees": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "priority": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "priority": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "due_date": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "time_spent": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "list": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "folder": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "space": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "custom_fields_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "checklists_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "dependencies_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "linked_tasks_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "watchers_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "subtasks_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "attachments_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "task_type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

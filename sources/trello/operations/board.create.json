@@ -1,0 +1,169 @@
+{
+  "id": "board.create",
+  "title": "Add a board",
+  "description": "Adds a board to a workspace. visibility is in capitals: PRIVATE, ORG, PUBLIC or ENTERPRISE.",
+  "effect": "action",
+  "tool": "trelloWriteBoard",
+  "call": {
+    "action": "create"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspaceId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "name": {
+        "maxLength": 500,
+        "type": "string",
+        "minLength": 1
+      },
+      "visibility": {
+        "enum": [
+          "PRIVATE",
+          "ORG",
+          "PUBLIC",
+          "ENTERPRISE"
+        ],
+        "type": "string",
+        "description": "In capitals, such as PRIVATE."
+      },
+      "desc": {
+        "maxLength": 16384,
+        "type": "string"
+      }
+    },
+    "required": [
+      "workspaceId",
+      "name",
+      "visibility"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "__typename": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "prefs": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "background": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "cardCounts": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "comments": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "invitations": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isTemplate": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "permissionLevel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "selfJoin": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "showCompleteStatus": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "voting": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "workspace": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "routing-form.get",
+  "title": "A routing form",
+  "description": "Reads questions and settings of one Calendly routing form.",
+  "effect": "read",
+  "tool": "routing_forms-get_routing_form",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Routing form URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

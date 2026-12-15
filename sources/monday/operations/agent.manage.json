@@ -1,0 +1,142 @@
+{
+  "id": "agent.manage",
+  "title": "Manage a platform agent",
+  "description": "Creates, updates, deletes, switches or runs a monday.com platform agent.",
+  "effect": "action",
+  "tool": "manage_agent",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "create",
+          "create_blank",
+          "get",
+          "update",
+          "delete",
+          "activate",
+          "deactivate",
+          "run"
+        ],
+        "description": "\"create\" — create a new agent via AI (pass prompt). \"create_blank\" — create a new agent manually (pass name/role/etc). \"get\" — fetch one agent by agent_id or list owned agents. \"update\" — modify mutable fields on an existing agent. \"delete\" — permanently delete an agent (irreversible). \"activate\" — transition agent to ACTIVE. \"deactivate\" — transition..."
+      },
+      "agent_id": {
+        "description": "Used with action:\"get\" to fetch a specific agent. Required for action:\"update\", \"delete\", \"activate\", \"deactivate\", \"run\". Omit for action:\"create\", \"create_blank\", or action:\"get\" (to list owned agents).",
+        "type": "string",
+        "pattern": "^\\d+$",
+        "maxLength": 16384
+      },
+      "prompt": {
+        "description": "Required for action:\"create\". Plain-language description of what the agent should do. Platform generates profile, goal, and Identity via AI.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "agent_model": {
+        "description": "Used with action:\"create\" or action:\"update\". Omit unless the user explicitly names a valid monday-supported model.",
+        "type": "string",
+        "enum": [
+          "CLAUDE_SONNET_4_6",
+          "CLAUDE_SONNET_5",
+          "CLAUDE_SONNET_5_5",
+          "CLAUDE_OPUS_4_7",
+          "CLAUDE_OPUS_5",
+          "CLAUDE_OPUS_5_5",
+          "CLAUDE_HAIKU_5_5",
+          "CLAUDE_FABLE_5_2",
+          "CLAUDE_FABLE_5",
+          "GPT_6_2_ASTRA",
+          "GPT_6_ASTRA",
+          "GPT_6_2_SOL",
+          "GPT_6_1_SOL",
+          "GPT_6_1_TERRA",
+          "GPT_6_SOL",
+          "GPT_6_LUNA",
+          "GPT_5_6_SOL",
+          "GPT_5_6",
+          "GPT_5_6_LUNA",
+          "GPT_5_2",
+          "GEMINI_4_NEON",
+          "GEMINI_4_HYDROGEN",
+          "GEMINI_4_CARBON",
+          "GEMINI_4_ARGON",
+          "GEMINI_3_8_FLASH",
+          "GEMINI_3_7_FLASH",
+          "GEMINI_3_5_FLASH_LITE",
+          "GEMINI_2_5_FLASH",
+          "GROK_4_7"
+        ]
+      },
+      "skill_ids": {
+        "description": "Used with action:\"create\". Skill ids from agent_catalog action:\"list_skills\" to attach at creation. Never guess a skill id.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^\\d+$",
+          "maxLength": 16384
+        }
+      },
+      "name": {
+        "description": "Used with action:\"create_blank\" or action:\"update\". Display name of the agent.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "role": {
+        "description": "Used with action:\"create_blank\" or action:\"update\". Short role title (e.g. \"Customer Success Bot\").",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "role_description": {
+        "description": "Used with action:\"create_blank\" or action:\"update\". Detailed description of the agent role.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "avatar_url": {
+        "description": "Used with action:\"create_blank\". HTTPS URL of the avatar on dapulse-res.cloudinary.com, cdn.monday.com, files.monday.com or files-public.monday.com. Omit to get a generated avatar.",
+        "type": "string",
+        "pattern": "^https:\\/\\/(dapulse-res\\.cloudinary\\.com|cdn\\.monday\\.com|files\\.monday\\.com|files-public\\.monday\\.com)\\/",
+        "maxLength": 16384
+      },
+      "gender": {
+        "description": "Used with action:\"create_blank\". Hint for generated avatar/name when profile fields are omitted.",
+        "type": "string",
+        "enum": [
+          "male",
+          "female"
+        ]
+      },
+      "background_color": {
+        "description": "Used with action:\"create_blank\". Lowercase hex, e.g. \"#9450fd\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "plan": {
+        "description": "Legacy alias for identity. Used with action:\"update\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "identity": {
+        "description": "Used with action:\"create\" or action:\"update\" when agent jobs with instructions are enabled. Agent-level Identity, tone, and guardrails in markdown. job-specific work belongs in manage_agent_jobs.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

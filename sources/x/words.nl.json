@@ -1,0 +1,36 @@
+{
+  "about": "Lees je tijdlijn, lijsten, bladwijzers en meldingen op X, of zoek naar berichten.",
+  "via": "de website",
+  "operations": {
+    "home.list": {
+      "title": "Je tijdlijn bekijken"
+    },
+    "profile.posts": {
+      "title": "De nieuwste posts van een profiel bekijken"
+    },
+    "following.list": {
+      "title": "Posts van wie je volgt bekijken"
+    },
+    "search.list": {
+      "title": "Posts zoeken"
+    },
+    "list.posts": {
+      "title": "Een lijst lezen"
+    },
+    "bookmarks.list": {
+      "title": "Je bladwijzers bekijken"
+    },
+    "notifications.list": {
+      "title": "Je meldingen bekijken"
+    },
+    "post.thread": {
+      "title": "Een post met de reacties openen"
+    },
+    "bookmark.add": {
+      "title": "Een bladwijzer zetten"
+    },
+    "bookmark.remove": {
+      "title": "Een bladwijzer weghalen"
+    }
+  }
+}

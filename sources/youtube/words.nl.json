@@ -1,0 +1,14 @@
+{
+  "about": "De nieuwste video's van elk YouTube-kanaal.",
+  "via": "RSS",
+  "operations": {
+    "channel.videos": {
+      "title": "De nieuwste video's van een kanaal",
+      "sends": "De handle van het kanaal gaat naar YouTube (www.youtube.com), dat hem samen met je internetadres ziet."
+    },
+    "channel-id.videos": {
+      "title": "De nieuwste video's van een kanaal, op id",
+      "sends": "Het id van het kanaal gaat naar YouTube (www.youtube.com), dat het samen met je internetadres ziet."
+    }
+  }
+}

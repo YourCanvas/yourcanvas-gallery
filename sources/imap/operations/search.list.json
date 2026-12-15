@@ -1,0 +1,67 @@
+{
+  "id": "search.list",
+  "title": "Search mail",
+  "description": "Searches your mailbox by sender, subject, text, unread or starred state, date and folder, newest first.",
+  "effect": "read",
+  "command": "search.list",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1500,
+        "description": "Words or filters such as sender, subject, unread or recent days."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 50,
+        "description": "At most this many messages, newest first."
+      }
+    },
+    "required": ["query"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "from": { "type": "string" },
+            "fromAddress": { "type": "string" },
+            "subject": { "type": "string" },
+            "snippet": { "type": "string" },
+            "receivedAt": { "type": "string", "format": "date-time", "minLength": 1 },
+            "unread": { "type": "boolean" },
+            "starred": { "type": "boolean" },
+            "messages": { "type": "integer", "minimum": 1 },
+            "labels": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" }
+                },
+                "required": ["name"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["id", "from", "fromAddress", "subject", "snippet", "receivedAt", "unread", "starred", "messages", "labels"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "test": {
+    "input": { "query": "newer_than:30d", "limit": 5 }
+  }
+}

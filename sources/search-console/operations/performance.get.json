@@ -1,0 +1,178 @@
+{
+  "id": "performance.get",
+  "title": "Clicks and impressions of a property",
+  "description": "How a property did on Google Search over the last 7, 28 or 90 days, as Search Console's performance report shows it. It gives the total clicks and impressions, the average click-through rate (in percent) and the average position, and the same per day, newest first, for the trend.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "property": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^(https?://[^\\s]+|sc-domain:[^\\s]+)$",
+        "description": "The property as Search Console names it. That is a web address with its / at the end (https://www.example.nl/), or sc-domain with the domain after it (sc-domain:example.nl)."
+      },
+      "days": {
+        "type": "integer",
+        "enum": [
+          7,
+          28,
+          90
+        ],
+        "description": "The period, the last 7, 28 or 90 days Search Console has data for (it runs two or three days behind)."
+      }
+    },
+    "required": [
+      "property",
+      "days"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "clicks": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "impressions": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "ctr": {
+        "type": "number",
+        "description": "Clicks per impression, in percent."
+      },
+      "position": {
+        "type": "number",
+        "description": "The average position in the results, 1 the first."
+      },
+      "days": {
+        "type": "array",
+        "description": "Per day, newest first.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "format": "date",
+              "minLength": 1
+            },
+            "clicks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "impressions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ctr": {
+              "type": "number",
+              "description": "Clicks per impression, in percent."
+            },
+            "position": {
+              "type": "number",
+              "description": "The average position in the results, 1 the first."
+            }
+          },
+          "required": [
+            "date",
+            "clicks",
+            "impressions",
+            "ctr",
+            "position"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "clicks",
+      "impressions",
+      "ctr",
+      "position",
+      "days"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/search-console/performance/search-analytics",
+      "query": {
+        "resource_id": "{input.property}",
+        "num_of_days": "{input.days}",
+        "breakdown": "date",
+        "hl": "en"
+      }
+    },
+    {
+      "wait": "table:has(th[data-label='DAYS'])"
+    },
+    {
+      "extract": {
+        "clicks": {
+          "css": "div:has(> div > span > span[data-guidedhelpid='toggle_0']) > div:last-child",
+          "get": "@title",
+          "type": "number"
+        },
+        "impressions": {
+          "css": "div:has(> div > span > span[data-guidedhelpid='toggle_1']) > div:last-child",
+          "get": "@title",
+          "type": "number"
+        },
+        "ctr": {
+          "css": "div:has(> div > span > span[data-guidedhelpid='toggle_2']) > div:last-child",
+          "get": "@title",
+          "type": "number"
+        },
+        "position": {
+          "css": "div:has(> div > span > span[data-guidedhelpid='toggle_3']) > div:last-child",
+          "get": "@title",
+          "type": "number"
+        },
+        "days": {
+          "css": "table tbody tr",
+          "each": {
+            "date": {
+              "css": "td[data-label='DAYS']",
+              "get": "@data-string-value",
+              "type": "date"
+            },
+            "clicks": {
+              "css": "td[data-label='CLICKS']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            },
+            "impressions": {
+              "css": "td[data-label='IMPRESSIONS']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            },
+            "ctr": {
+              "css": "td[data-label='CTR']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            },
+            "position": {
+              "css": "td[data-label='POSITION']",
+              "get": "@data-numeric-value",
+              "type": "number"
+            }
+          }
+        }
+      },
+      "as": "performance"
+    }
+  ],
+  "returns": "performance",
+  "test": {
+    "input": {
+      "property": {
+        "$from": "property.current",
+        "path": "property"
+      },
+      "days": 28
+    }
+  }
+}

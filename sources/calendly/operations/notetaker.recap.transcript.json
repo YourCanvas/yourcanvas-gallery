@@ -1,0 +1,31 @@
+{
+  "id": "notetaker.recap.transcript",
+  "title": "A Notetaker transcript",
+  "description": "Reads spoken lines of a Notetaker meeting transcript one page at a time.",
+  "effect": "read",
+  "tool": "notetaker-get_recap_transcript",
+  "input": {
+    "type": "object",
+    "properties": {
+      "offset": {
+        "default": 0,
+        "description": "Character position to start from. Use 0 first, then the next_offset of the previous page.",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "uri": {
+        "description": "Recap URI. not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

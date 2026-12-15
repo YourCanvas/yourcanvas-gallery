@@ -1,0 +1,181 @@
+{
+  "id": "agents.list",
+  "title": "Account platform agents",
+  "description": "Lists all monday.com platform agents in the account.",
+  "effect": "read",
+  "tool": "list_agents_in_account",
+  "input": {
+    "type": "object",
+    "properties": {
+      "ids": {
+        "description": "Look up these agents by agent id, including agents the caller is not a member of.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "agent_user_ids": {
+        "description": "Look up these agents by their agent user id. Combine with ids to narrow to both.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "limit": {
+        "description": "Page size when listing the whole account (1-500, default 50). Ignored with ids.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      },
+      "cursor": {
+        "description": "The next_cursor of the previous page. Agents are listed newest first.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "kinds": {
+        "description": "Only agents of these kinds - personal, account_level or external.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "personal",
+            "account_level",
+            "external"
+          ]
+        }
+      },
+      "include_subscribers": {
+        "description": "Add each agent's subscribers (users and teams with their role). Costs one extra read per 100 agents.",
+        "type": "boolean"
+      },
+      "include_resources": {
+        "description": "Add the boards and docs connected to each agent, as resource_id and type (board or document), without access level. At most 200 per agent. an agent at that limit is flagged resources_truncated. Costs one extra read per 10 agents, so prefer small pages.",
+        "type": "boolean"
+      },
+      "include_risk": {
+        "description": "Add each agent's governance risk - level (High, Medium or Low) and score (0-1). risk is null when no risk was returned for the agent - report it as unknown, never as low. Costs one extra read per 100 agents.",
+        "type": "boolean"
+      },
+      "include_credits_used": {
+        "description": "Add the AI credits each agent consumed as credits_used - in the account's current billing cycle, or between credits_start_date and credits_end_date. credits_used is null when the credits could not be read for the agent - report it as unknown, never as 0. Costs one extra read per 100 agents.",
+        "type": "boolean"
+      },
+      "credits_start_date": {
+        "description": "First day counted in credits_used, as YYYY-MM-DD (UTC). Pass with credits_end_date.",
+        "type": "string",
+        "format": "date",
+        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+        "maxLength": 16384
+      },
+      "credits_end_date": {
+        "description": "Last day counted in credits_used, inclusive, as YYYY-MM-DD (UTC). Pass with credits_start_date.",
+        "type": "string",
+        "format": "date",
+        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "agents": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "state": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "agent_user_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "owner_user_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "goal": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "agents"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,7 @@
+{
+  "results": [
+    { "name": "Anna de Vries", "email": "anna@northwind.example" },
+    { "name": "Anouk Bakker", "email": "anouk@northwind.example" }
+  ],
+  "nextPageToken": "CgwI4ZK7ygYQgL3mzgMSEgoQAAAAAAAAAAAAAAAAAAAAAA"
+}

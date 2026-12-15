@@ -1,0 +1,68 @@
+{
+  "id": "home.pin.save",
+  "title": "Pin a home resource",
+  "description": "Pins or reorders a document on a team or workspace home.",
+  "effect": "action",
+  "tool": "save_home_pin",
+  "input": {
+    "type": "object",
+    "properties": {
+      "team": {
+        "description": "Team name or ID. The team whose home to use. Omit to use the workspace home",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "pinId": {
+        "description": "The pin ID to update, from list_home_resources",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "document": {
+        "description": "The document to pin. Document ID or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "section": {
+        "description": "The section ID to put the pin in. null leaves it outside any section; omit to keep its section",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "keyDocument": {
+        "description": "true shows the document under the home's key documents, false removes it from them",
+        "type": "boolean"
+      },
+      "position": {
+        "description": "Where to place the pin: among the key documents when it is a key document, otherwise among the pins of its section. The other items keep their order",
+        "type": "object",
+        "properties": {
+          "placement": {
+            "type": "string",
+            "enum": [
+              "first",
+              "last",
+              "before",
+              "after"
+            ],
+            "description": "first or last, or directly before or after nextTo"
+          },
+          "nextTo": {
+            "description": "The pin ID of the other resource to place this pin next to: another key document when this pin is a key document, otherwise another pin of its section",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "placement"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

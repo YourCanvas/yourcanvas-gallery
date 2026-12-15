@@ -1,0 +1,241 @@
+{
+  "id": "docs.read",
+  "title": "Read documents",
+  "description": "Reads monday.com documents, their markdown content and comments.",
+  "effect": "read",
+  "tool": "read_docs",
+  "input": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "content",
+          "version_history"
+        ],
+        "default": "content",
+        "description": "The operation mode. \"content\" (default) fetches documents with their markdown content. \"version_history\" fetches the edit history of a single document."
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "ids",
+          "object_ids",
+          "workspace_ids"
+        ],
+        "description": "Query type for content mode - \"ids\", \"object_ids\", or \"workspace_ids\". Required when mode is \"content\", unless board_id is provided. Default to \"object_ids\" — the number in a doc URL is an object_id. Use \"ids\" only for the internal doc id field returned by read_docs, and \"workspace_ids\" only to list all docs in a workspace."
+      },
+      "board_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "For docs that live as a board view - the <board_id> in https://<slug>.monday.com/boards/<board_id>/views/<view_id>. Use this instead of type/ids when all you have is a board view URL. Only used in content mode.",
+        "maxLength": 16384
+      },
+      "view_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "For a doc that lives as a board view - the <view_id> in https://<slug>.monday.com/boards/<board_id>/views/<view_id>. Requires board_id. Omit to read every doc view of the board.",
+        "maxLength": 16384
+      },
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Array of ID values. In content mode - matches the query type (ids/object_ids/workspace_ids). In version_history mode - provide the single document object_id here (e.g., ids - [\"5001466606\"])."
+      },
+      "limit": {
+        "type": "number",
+        "description": "Number of docs per page (default - 25). Only used in content mode."
+      },
+      "order_by": {
+        "type": "string",
+        "enum": [
+          "created_at",
+          "used_at"
+        ],
+        "description": "Order in which to retrieve docs. Only used in content mode."
+      },
+      "page": {
+        "type": "number",
+        "description": "Page number to return (starts at 1). Only used in content mode."
+      },
+      "include_blocks": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, includes the blocks array (block IDs, types, positions, content) in the response. Required when you plan to call update_doc. Defaults to false to reduce response size. Only used in content mode."
+      },
+      "blocks_limit": {
+        "type": "number",
+        "description": "Maximum number of blocks to return per document (default - 25). Only used in content mode when include_blocks is true."
+      },
+      "blocks_page": {
+        "type": "number",
+        "description": "Page number for block pagination, starting at 1. Omit to use the API default. Use with blocks_limit to page through documents with more than 25 blocks. Only used in content mode when include_blocks is true."
+      },
+      "include_comments": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, fetches all comments and replies on the document. Comments are stored at the item level within the doc backing board. Defaults to false. Only used in content mode."
+      },
+      "comments_limit": {
+        "type": "number",
+        "default": 50,
+        "description": "Maximum number of comments (updates) to fetch per item when include_comments is true. Defaults to 50. Only used in content mode."
+      },
+      "version_history_limit": {
+        "type": "number",
+        "description": "Maximum number of restoring points to return. Use this when the user asks for \"last N changes\". Only used in version_history mode."
+      },
+      "since": {
+        "type": "string",
+        "description": "ISO 8601 date string to filter version history from (e.g., \"2026-03-15T00:00:00Z\"). If omitted, returns the full history. Only used in version_history mode.",
+        "maxLength": 16384
+      },
+      "until": {
+        "type": "string",
+        "description": "ISO 8601 date string to filter version history until (e.g., \"2026-03-16T23:59:59Z\"). Defaults to now. Only used in version_history mode.",
+        "maxLength": 16384
+      },
+      "include_diff": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, fetches content diffs between consecutive restoring points. May be slower due to additional API calls. Only used in version_history mode."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "current_page": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "has_more_pages": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "object_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "doc_kind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "created_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "relative_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "workspace": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "workspace_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "doc_folder_id": {},
+            "settings": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "blocks_as_markdown": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

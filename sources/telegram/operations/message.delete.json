@@ -1,0 +1,118 @@
+{
+  "id": "message.delete",
+  "title": "Delete a Telegram message",
+  "description": "Deletes one message you sent, found by its chat and its id, such as a note in Saved Messages. It waits for your approval first. The engine opens the chat, right-clicks your message, and chooses Delete. Before it confirms Delete in Telegram's own question, it reads back the chat and the message's text. It then waits until the message is gone from the chat, and opens the chat again to confirm it is gone. Where Telegram also asks whether to delete it for the other person, it stops before deleting, and the action fails. It cannot delete someone else's message, a message without text, such as a photo alone, or a message in an album.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "chat": {
+        "type": "string",
+        "pattern": "^-?[0-9]{1,20}$",
+        "description": "The chat's id, as the chat list or a search gives it."
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9]{1,20}$",
+        "description": "The message's id, as chat.messages gives it, for a message you sent."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "The message's text exactly as chat.messages gives it, so the right message is deleted."
+      }
+    },
+    "required": [
+      "chat",
+      "id",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "chat": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deleted": {
+        "type": "boolean",
+        "description": "Whether the message is gone from the chat."
+      }
+    },
+    "required": [
+      "chat",
+      "deleted"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/k/#{input.chat}"
+    },
+    {
+      "wait": ".chat-info .peer-title[data-peer-id='{input.chat}']"
+    },
+    {
+      "wait": ".bubbles .bubble.is-out[data-mid='{input.id}']:not(.service):not(.is-sending):not(:has(.grouped-item))"
+    },
+    {
+      "reveal": ".bubbles .bubble.is-out[data-mid='{input.id}']:not(.service):not(.is-sending):not(:has(.grouped-item)) .bubble-content",
+      "by": "right-click"
+    },
+    {
+      "click": "#bubble-contextmenu .btn-menu-item.danger"
+    },
+    {
+      "wait": ".popup-delete-chat .popup-buttons button.danger"
+    },
+    {
+      "click": ".popup-delete-chat:not(:has(.checkbox-field)) .popup-buttons button.danger",
+      "acts": true
+    },
+    {
+      "wait": ".bubbles-inner:not(:has(.bubble[data-mid='{input.id}']))"
+    },
+    {
+      "extract": {
+        "chat": {
+          "page": ".chat-info .peer-title[data-peer-id='{input.chat}']",
+          "get": "@data-peer-id"
+        },
+        "deleted": {
+          "page": ".bubbles-inner:not(:has(.bubble[data-mid='{input.id}']))",
+          "get": "exists"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": ".chat-info .peer-title[data-peer-id='{input.chat}']",
+      "get": "@data-peer-id",
+      "input": "chat"
+    },
+    {
+      "selector": ".bubbles .bubble.is-out[data-mid='{input.id}']:not(.service):not(:has(.grouped-item)) .message",
+      "without": ".time, .reactions, .bubble-name-forwarded, .reply",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "chat.messages",
+    "input": {
+      "chat": "{input.chat}"
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "input": "id"
+      }
+    ],
+    "absent": "last"
+  }
+}

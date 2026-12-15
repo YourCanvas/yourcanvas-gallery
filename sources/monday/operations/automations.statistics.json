@@ -1,0 +1,116 @@
+{
+  "id": "automations.statistics",
+  "title": "Automation statistics",
+  "description": "Reads success and failure totals for automations and workflows.",
+  "effect": "read",
+  "tool": "get_automation_statistics",
+  "input": {
+    "type": "object",
+    "properties": {
+      "breakdown": {
+        "type": "string",
+        "enum": [
+          "totals",
+          "by_entity"
+        ],
+        "description": "totals = success/failure/total counts, by_entity = per automation/workflow"
+      },
+      "boardId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Target a specific board by numeric ID",
+        "maxLength": 16384
+      },
+      "accountWide": {
+        "type": "boolean",
+        "description": "Set true to query account-wide (required if no boardId)"
+      },
+      "userIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "description": "Narrow to specific creator user IDs"
+      },
+      "runStatus": {
+        "type": "string",
+        "enum": [
+          "success",
+          "failure",
+          "exhausted"
+        ],
+        "description": "by_entity - required run status to break down"
+      },
+      "excludeAutomationIds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "description": "by_entity - automation IDs to exclude from breakdown"
+      }
+    },
+    "required": [
+      "breakdown"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scope": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "breakdown": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "statistics": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "success": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "failure": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "statistics"
+    ]
+  },
+  "extract": "structured"
+}

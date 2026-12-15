@@ -1,0 +1,34 @@
+{
+  "id": "workflow.trigger-entities",
+  "title": "Workflow trigger entities",
+  "description": "Lists items, boards or docs that a monday.com workflow can run on once.",
+  "effect": "action",
+  "tool": "get_run_once_trigger_entities",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workflowObjectId": {
+        "type": "number",
+        "description": "The identifier of a workflow object, found in the workflow URL or returned by create_workflow. A workflow object is the entity that is retained across published versions. users can create draft versions related to this workflow object. This is NOT an automation id - the workflowId returned by create_automation identifies a board automation, which these..."
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "live",
+          "draft"
+        ],
+        "description": "live - the published workflow. draft - your own draft of it. it is created from live when you have none."
+      }
+    },
+    "required": [
+      "workflowObjectId",
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

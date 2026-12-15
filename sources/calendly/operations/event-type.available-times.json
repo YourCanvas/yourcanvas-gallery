@@ -1,0 +1,39 @@
+{
+  "id": "event-type.available-times",
+  "title": "Available booking slots",
+  "description": "Lists open bookable time slots for a Calendly booking page within a date range.",
+  "effect": "read",
+  "tool": "event_types-list_event_type_available_times",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "event_type": {
+        "description": "The uri associated with the event type",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "start_time": {
+        "description": "Start time of the requested availability range. Date cannot be in the past.",
+        "format": "date-time",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "end_time": {
+        "description": "End time of the requested availability range. Date must be in the future and no greater than 31 days from start_time.",
+        "format": "date-time",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "event_type",
+      "start_time",
+      "end_time"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

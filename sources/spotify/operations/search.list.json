@@ -1,0 +1,145 @@
+{
+  "id": "search.list",
+  "title": "Search songs",
+  "description": "Searches Spotify for songs, as its own search does, and gives the songs found, the best match first. For each it gives the track's id, title, artists, album, how long it is and whether it is explicit, and whether it is saved (in your Liked Songs or one of your playlists). Nothing is played.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[^\\r\\n/]*\\S[^\\r\\n/]*$",
+        "description": "What to search for, such as a title, an artist or both. One line without a slash."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 20,
+        "description": "At most this many songs. 20 when left out."
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The track's Spotify id, as track.save takes it."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artists": {
+              "type": "string",
+              "description": "The artists as Spotify lists them, comma-separated."
+            },
+            "album": {
+              "type": "string",
+              "description": "The album's name; empty where the page shows none."
+            },
+            "duration": {
+              "type": "string",
+              "description": "How long it is, as Spotify shows it (3:20)."
+            },
+            "explicit": {
+              "type": "boolean"
+            },
+            "saved": {
+              "type": "boolean",
+              "description": "Whether it is saved, in your Liked Songs or in one of your playlists."
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "artists",
+            "album",
+            "duration",
+            "explicit",
+            "saved"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/search/{input.query}/tracks"
+    },
+    {
+      "wait": "[data-testid='infinite-scroll-list'] [data-testid='tracklist-row'] a[href^='/track/'], [data-testid='search-no-results'], main section:has(> h1):has(svg)"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "[data-testid='infinite-scroll-list'] [data-testid='tracklist-row']",
+          "each": {
+            "id": {
+              "css": "a[href^='/track/']",
+              "get": "@href",
+              "after": "/track/"
+            },
+            "title": {
+              "css": "a[href^='/track/']"
+            },
+            "artists": {
+              "css": "div:has(> a[href^='/artist/']), span:has(> a[href^='/artist/'])",
+              "default": ""
+            },
+            "album": {
+              "css": "a[href^='/album/']",
+              "default": ""
+            },
+            "duration": {
+              "css": "[role='gridcell']:last-child div[data-encore-id]",
+              "default": ""
+            },
+            "explicit": {
+              "css": "[role='gridcell'] span[role='img'][title]",
+              "get": "exists"
+            },
+            "saved": {
+              "css": "[role='gridcell']:last-child button[aria-checked='true']",
+              "get": "exists"
+            }
+          }
+        }
+      },
+      "as": "found"
+    }
+  ],
+  "returns": "found",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": ".main-view-container [data-overlayscrollbars-viewport]",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "[data-testid='search-no-results'], main section:has(> h1):has(svg)"
+  },
+  "test": {
+    "input": {
+      "query": "a",
+      "limit": 5
+    }
+  }
+}

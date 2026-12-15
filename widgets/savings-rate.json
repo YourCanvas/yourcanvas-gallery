@@ -1,0 +1,437 @@
+{
+  "format": 7,
+  "id": "savings-rate",
+  "version": 3,
+  "group": "money",
+  "wall": "lake-mcdonald",
+  "name": "Savings rate",
+  "line": "The average rate banks in a euro country pay households on savings at up to three months' notice, the usual savings account, and its line over the past year. About two months behind. Every day.",
+  "taskName": "Savings rate",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=10;BYMINUTE=0"
+  },
+  "settings": {
+    "country": {
+      "kind": "choice",
+      "label": "Country",
+      "options": [
+        {
+          "value": "AT",
+          "label": "Austria"
+        },
+        {
+          "value": "BE",
+          "label": "Belgium"
+        },
+        {
+          "value": "BG",
+          "label": "Bulgaria"
+        },
+        {
+          "value": "HR",
+          "label": "Croatia"
+        },
+        {
+          "value": "CY",
+          "label": "Cyprus"
+        },
+        {
+          "value": "EE",
+          "label": "Estonia"
+        },
+        {
+          "value": "FI",
+          "label": "Finland"
+        },
+        {
+          "value": "FR",
+          "label": "France"
+        },
+        {
+          "value": "DE",
+          "label": "Germany"
+        },
+        {
+          "value": "IE",
+          "label": "Ireland"
+        },
+        {
+          "value": "IT",
+          "label": "Italy"
+        },
+        {
+          "value": "LV",
+          "label": "Latvia"
+        },
+        {
+          "value": "LT",
+          "label": "Lithuania"
+        },
+        {
+          "value": "LU",
+          "label": "Luxembourg"
+        },
+        {
+          "value": "NL",
+          "label": "Netherlands"
+        },
+        {
+          "value": "SK",
+          "label": "Slovakia"
+        },
+        {
+          "value": "SI",
+          "label": "Slovenia"
+        },
+        {
+          "value": "U2",
+          "label": "Euro area",
+          "hint": "All euro countries together"
+        }
+      ],
+      "default": "NL"
+    }
+  },
+  "steps": [
+    {
+      "id": "savings",
+      "source": "savings-rate",
+      "operation": "rate.months",
+      "input": {
+        "country": {
+          "$setting": "country"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Savings rate",
+    "sub": "{country.label}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "wrap": true,
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "savings",
+                "path": "rates",
+                "last": "rate",
+                "as": "number",
+                "unit": "percent"
+              },
+              "key": "value"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "a year",
+              "lines": 1,
+              "key": "label"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+            {
+              "$from": "savings",
+              "path": "rates",
+              "first": "rate",
+              "as": "number",
+              "unit": "percent"
+            },
+            " a year earlier"
+          ],
+          "lines": 1,
+          "priority": "low",
+          "slot": "A year before"
+        },
+        {
+          "type": "spark",
+          "items": {
+            "$from": "savings",
+            "path": "rates"
+          },
+          "value": {
+            "$item": "rate",
+            "as": "number",
+            "unit": "percent"
+          },
+          "grow": true,
+          "priority": "low",
+          "slot": "Line"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$from": "savings",
+                  "path": "rates",
+                  "last": "rate",
+                  "as": "number",
+                  "unit": "percent"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": "a year",
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "type": "spark",
+            "items": {
+              "$from": "savings",
+              "path": "rates"
+            },
+            "value": {
+              "$item": "rate",
+              "as": "number",
+              "unit": "percent"
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              "Thirteen months, from ",
+              {
+                "$from": "savings",
+                "path": "months",
+                "first": "month"
+              },
+              " to ",
+              {
+                "$from": "savings",
+                "path": "months",
+                "last": "month"
+              },
+              ". It was ",
+              {
+                "$from": "savings",
+                "path": "rates",
+                "first": "rate",
+                "as": "number",
+                "unit": "percent"
+              },
+              " a year earlier."
+            ],
+            "lines": 2
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "value": "Households' savings at up to three months' notice, the usual savings account, as banks in that country paid on average. A bank's own rate may be higher or lower.",
+            "lines": 4
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "savings": {
+      "months": [
+        {
+          "month": "2025-10"
+        },
+        {
+          "month": "2025-11"
+        },
+        {
+          "month": "2025-12"
+        },
+        {
+          "month": "2026-01"
+        },
+        {
+          "month": "2026-02"
+        },
+        {
+          "month": "2026-03"
+        },
+        {
+          "month": "2026-04"
+        },
+        {
+          "month": "2026-05"
+        },
+        {
+          "month": "2026-06"
+        },
+        {
+          "month": "2026-07"
+        },
+        {
+          "month": "2026-08"
+        },
+        {
+          "month": "2026-09"
+        },
+        {
+          "month": "2026-10"
+        }
+      ],
+      "rates": [
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.24
+        },
+        {
+          "rate": 1.25
+        },
+        {
+          "rate": 1.25
+        },
+        {
+          "rate": 1.26
+        },
+        {
+          "rate": 1.26
+        },
+        {
+          "rate": 1.3
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Spaarrente",
+      "line": "De gemiddelde rente van banken in een euroland op spaargeld met een opzegtermijn tot drie maanden, de gewone spaarrekening, en de lijn over het jaar. Zo'n twee maanden achter. Elke dag.",
+      "taskName": "Spaarrente",
+      "tile": {
+        "label": "Spaarrente",
+        "sub": "{country.label}",
+        "texts": {
+          "view.children.0.children.1.value": "per jaar",
+          "detail.view.children.0.children.1.value": "per jaar",
+          "detail.view.children.2.parts.0": "Dertien maanden, van ",
+          "detail.view.children.2.parts.2": " tot ",
+          "detail.view.children.2.parts.4": ". Een jaar eerder was het ",
+          "detail.view.children.3.value": "Spaargeld van huishoudens met een opzegtermijn tot drie maanden, de gewone spaarrekening, zoals banken in dat land gemiddeld gaven. De rente van je eigen bank kan hoger of lager zijn.",
+          "view.children.1.parts.1": " een jaar eerder",
+          "detail.view.children.2.parts.6": "."
+        }
+      },
+      "settings": {
+        "country": {
+          "label": "Land",
+          "options": {
+            "AT": {
+              "label": "Oostenrijk"
+            },
+            "BE": {
+              "label": "België"
+            },
+            "BG": {
+              "label": "Bulgarije"
+            },
+            "HR": {
+              "label": "Kroatië"
+            },
+            "CY": {
+              "label": "Cyprus"
+            },
+            "EE": {
+              "label": "Estland"
+            },
+            "FI": {
+              "label": "Finland"
+            },
+            "FR": {
+              "label": "Frankrijk"
+            },
+            "DE": {
+              "label": "Duitsland"
+            },
+            "IE": {
+              "label": "Ierland"
+            },
+            "IT": {
+              "label": "Italië"
+            },
+            "LV": {
+              "label": "Letland"
+            },
+            "LT": {
+              "label": "Litouwen"
+            },
+            "LU": {
+              "label": "Luxemburg"
+            },
+            "NL": {
+              "label": "Nederland"
+            },
+            "SK": {
+              "label": "Slowakije"
+            },
+            "SI": {
+              "label": "Slovenië"
+            },
+            "U2": {
+              "label": "Eurozone",
+              "hint": "Alle eurolanden samen"
+            }
+          }
+        }
+      }
+    }
+  }
+}

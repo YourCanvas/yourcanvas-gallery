@@ -1,0 +1,75 @@
+{
+  "id": "npm.latest",
+  "title": "An npm package's newest version",
+  "description": "The version an npm package's latest tag points at now, with the package's own description. npm's short answer gives no release date.",
+  "effect": "read",
+  "sends": "The package name you pick goes to the npm registry (registry.npmjs.org), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 214,
+        "pattern": "^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$",
+        "description": "The package's name as on npm, with its scope when it has one, such as react or @types/node."
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "The package's name."
+      },
+      "version": {
+        "type": "string",
+        "description": "Its newest version, such as 19.3.1."
+      },
+      "description": {
+        "type": "string",
+        "description": "What the package says it is; empty when it says nothing."
+      }
+    },
+    "required": [
+      "name",
+      "version",
+      "description"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/{input.name}/latest",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "name": {
+          "path": "name",
+          "type": "text"
+        },
+        "version": {
+          "path": "version",
+          "type": "text"
+        },
+        "description": {
+          "path": "description",
+          "type": "text",
+          "default": ""
+        }
+      },
+      "as": "package"
+    }
+  ],
+  "returns": "package",
+  "test": {
+    "input": {
+      "name": "@types/node"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "diff.merge",
+  "title": "Merge a diff",
+  "description": "Merges a Linear diff or adds it to the merge queue.",
+  "effect": "action",
+  "tool": "merge_diff",
+  "input": {
+    "type": "object",
+    "properties": {
+      "urlOrId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Linear review URL, diff slug, pull request ID, Linear full identifier, or GitHub PR URL",
+        "maxLength": 16384
+      },
+      "mergeMethod": {
+        "description": "Merge method; omit to use the repository default",
+        "type": "string",
+        "enum": [
+          "MERGE",
+          "REBASE",
+          "SQUASH"
+        ]
+      }
+    },
+    "required": [
+      "urlOrId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

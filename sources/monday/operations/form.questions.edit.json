@@ -1,0 +1,313 @@
+{
+  "id": "form.questions.edit",
+  "title": "Edit form questions",
+  "description": "Adds, updates or deletes a question in a monday.com WorkForm.",
+  "effect": "action",
+  "tool": "form_questions_editor",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "delete",
+          "update",
+          "create"
+        ],
+        "description": "Action to perform on the question of a form. create requires question. update requires questionId and question with type always included. delete requires questionId."
+      },
+      "formToken": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The bare WorkForm token (e.g. \"abc123\"), as returned by create_form or get_form. Not a URL.",
+        "maxLength": 16384
+      },
+      "questionId": {
+        "type": "string",
+        "description": "Question ID. Required for update/delete.",
+        "maxLength": 16384
+      },
+      "question": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "Boolean",
+              "ConnectedBoards",
+              "Country",
+              "DISPLAY_TEXT",
+              "Date",
+              "DateRange",
+              "Email",
+              "File",
+              "HOUR",
+              "Link",
+              "Location",
+              "LongText",
+              "MultiSelect",
+              "Name",
+              "Number",
+              "PAGE_BLOCK",
+              "People",
+              "Phone",
+              "Rating",
+              "ShortText",
+              "Signature",
+              "SingleSelect",
+              "Subitems",
+              "Updates"
+            ],
+            "description": "Question type. Always required. Cannot be changed after creation — always send the existing type when updating."
+          },
+          "title": {
+            "type": "string",
+            "description": "Question text. Required when creating.",
+            "maxLength": 16384
+          },
+          "description": {
+            "type": "string",
+            "description": "Help text shown under the question.",
+            "maxLength": 16384
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "insert_after_question_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ID to insert after. Omit to append. Null for first position.",
+            "maxLength": 16384
+          },
+          "page_block_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Page block ID to group this question within. Set to null to remove from page block. Omit to leave unchanged.",
+            "maxLength": 16384
+          },
+          "show_if_rules": {
+            "type": "object",
+            "properties": {
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "OR"
+                ]
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "operator": {
+                      "type": "string",
+                      "enum": [
+                        "OR"
+                      ]
+                    },
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "building_block_id": {
+                            "type": "string",
+                            "description": "Question ID to evaluate.",
+                            "maxLength": 16384
+                          },
+                          "operator": {
+                            "type": "string",
+                            "enum": [
+                              "OR"
+                            ]
+                          },
+                          "values": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "description": "Answer values that satisfy the condition."
+                          }
+                        },
+                        "required": [
+                          "building_block_id",
+                          "operator",
+                          "values"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "operator",
+                    "conditions"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "operator",
+              "rules"
+            ],
+            "additionalProperties": false,
+            "description": "Conditional visibility. All operators must be OR."
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Unique identifier for the option. If this option was used in existing submissions, it must keep its original value to preserve data integrity.",
+                  "maxLength": 16384
+                },
+                "visible": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Options for select questions. Always include all options — omitting an existing option will delete it. To update safely, call get_form first to retrieve existing option values, then include all options you want to keep with their original value fields."
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "checkedByDefault": {
+                "type": "boolean",
+                "description": "Boolean question type only."
+              },
+              "defaultCurrentDate": {
+                "type": "boolean",
+                "description": "Date question type only."
+              },
+              "display": {
+                "type": "string",
+                "enum": [
+                  "Dropdown",
+                  "Horizontal",
+                  "Vertical"
+                ],
+                "description": "SingleSelect/MultiSelect only."
+              },
+              "includeTime": {
+                "type": "boolean",
+                "description": "Date only. Adds time picker."
+              },
+              "locationAutofilled": {
+                "type": "boolean",
+                "description": "Location only. Auto-fills current location."
+              },
+              "optionsOrder": {
+                "type": "string",
+                "enum": [
+                  "Alphabetical",
+                  "Custom",
+                  "Random"
+                ],
+                "description": "SingleSelect/MultiSelect only."
+              },
+              "prefixAutofilled": {
+                "type": "boolean",
+                "description": "Phone only. Auto-detects country prefix."
+              },
+              "prefixPredefined": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "prefix": {
+                    "type": "string",
+                    "description": "Country code, e.g. 'US', 'IL'.",
+                    "maxLength": 16384
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "additionalProperties": false,
+                "description": "Phone only. Sets a default country prefix."
+              },
+              "skipValidation": {
+                "type": "boolean",
+                "description": "Link only. Skips URL format validation."
+              },
+              "labelLimitCount": {
+                "type": "integer",
+                "description": "MultiSelect only. Max selections. Pair with labelLimitCountEnabled."
+              },
+              "label_limit_count_enabled": {
+                "type": "boolean",
+                "description": "MultiSelect only. Enables selection limit."
+              },
+              "default_answer": {
+                "type": "string",
+                "description": "ShortText/LongText/Name/Link only. Pre-filled default value.",
+                "maxLength": 16384
+              },
+              "prefill": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "lookup": {
+                    "type": "string",
+                    "description": "Field name (e.g. 'email') or URL param name.",
+                    "maxLength": 16384
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "Account",
+                      "QueryParam"
+                    ]
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "additionalProperties": false,
+                "description": "Auto-populates from account data or URL query params."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Type-specific question settings. Check each field description to see which question type it applies to."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "The question to create or update. Always include type, then only the fields you want to set or change."
+      }
+    },
+    "required": [
+      "action",
+      "formToken"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

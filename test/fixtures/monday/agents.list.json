@@ -1,0 +1,18 @@
+{
+  "message": "Found 1 agent.",
+  "count": 1,
+  "agents": [
+    {
+      "id": "3001001",
+      "name": "Robert",
+      "role": "Workspace Agent @ Main workspace",
+      "kind": "personal",
+      "state": "active",
+      "agent_user_id": "900100211",
+      "owner_user_id": "9001001",
+      "goal": "No goal",
+      "created_at": "2026-12-10T19:50:56.000Z",
+      "updated_at": "2026-12-10T19:51:02.000Z"
+    }
+  ]
+}

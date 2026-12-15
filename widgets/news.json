@@ -1,0 +1,367 @@
+{
+  "format": 6,
+  "id": "news",
+  "version": 5,
+  "group": "follow",
+  "wall": "sea-of-cloud",
+  "name": "News from a feed",
+  "line": "The newest headlines of a news site you choose, with their picture and when they came, every half hour.",
+  "taskName": "News from {feed.host}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "The feed's address",
+      "sample": {
+        "value": "https://example.com/news.xml"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "feed",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 25
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "News",
+    "sub": "{feed.host}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "feed",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No headlines yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "start",
+        "tap": {
+          "link": {
+            "$item": "link"
+          }
+        },
+        "children": [
+          {
+            "type": "col",
+            "gap": "xs",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 3,
+                "key": "text"
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "parts": [
+                  {
+                    "$item": "published",
+                    "as": "relative"
+                  },
+                  " · ",
+                  {
+                    "$item": "author"
+                  }
+                ],
+                "lines": 1,
+                "priority": "low",
+                "slot": "When and who"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "picture": {
+              "$item": "image",
+              "as": "picture"
+            },
+            "fit": "square",
+            "priority": "low",
+            "slot": "Pictures",
+            "when": {
+              "on": {
+                "$item": "image"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "feed",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No headlines yet",
+        "item": {
+          "type": "row",
+          "gap": "md",
+          "align": "start",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "col",
+              "gap": "xs",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "title"
+                  },
+                  "lines": 3
+                },
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "summary"
+                  },
+                  "lines": 3
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "published",
+                      "as": "time"
+                    },
+                    " · ",
+                    {
+                      "$item": "author"
+                    }
+                  ],
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "comments",
+                      "as": "number"
+                    },
+                    " comments"
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "$item": "comments"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "picture": {
+                "$item": "image",
+                "as": "picture"
+              },
+              "fit": "square",
+              "when": {
+                "on": {
+                  "$item": "image"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "feed": {
+      "items": [
+        {
+          "title": "Night trains to Vienna return from December",
+          "published": "2026-12-05T06:35:00Z",
+          "link": "https://example.com/news/1",
+          "summary": "The night train between Amsterdam and Vienna runs again from 14 December, three times a week.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Lucy Hart",
+          "image": "116f54c41d0405dbb10e7b04ebc31e262a5b8c85c1233fcf36eaee344d91ae58",
+          "comments": 12
+        },
+        {
+          "title": "Utrecht opens Europe's longest bike tunnel",
+          "published": "2026-12-05T05:50:00Z",
+          "link": "https://example.com/news/2",
+          "summary": "The tunnel under the station square is 300 metres long and has room for 4,000 bikes an hour.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Ravi Mehta",
+          "image": "94a35fdc30df7d129a447217f9ffade7e4917bdcc90460d7db2f0460c08c0e06",
+          "comments": 48
+        },
+        {
+          "title": "Dutch retailers cut ad spend ahead of the holidays",
+          "published": "2026-12-05T04:22:00Z",
+          "link": "https://example.com/news/3",
+          "summary": "Shops spend less on ads than last year, a survey among 200 retailers finds.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "ECB keeps rates on hold, signals a cut in spring",
+          "published": "2026-12-04T19:30:00Z",
+          "link": "https://example.com/news/4",
+          "summary": "The central bank leaves its rates as they are and hints at a first cut in March.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Sara Lindqvist",
+          "image": "36dacb8a050621b32d39c571953da0100626e21899653672101af90110954522",
+          "comments": 7
+        },
+        {
+          "title": "Storm Bram brings gusts of 100 km/h to the coast",
+          "published": "2026-12-04T16:10:00Z",
+          "link": "https://example.com/news/5",
+          "summary": "The weather service warns of strong winds along the coast on Saturday night.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": "9a105749cfcbac2e07d7640697861f62dfcc7c02bc24519e9c287431bc493f9d",
+          "comments": 3
+        },
+        {
+          "title": "Library cards free for everyone under 25",
+          "published": "2026-12-04T11:00:00Z",
+          "link": "https://example.com/news/6",
+          "summary": "From January young people borrow books without paying, in every library of the province.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Lucy Hart",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "Second Christmas market opens on the Neude",
+          "published": "2026-12-04T08:45:00Z",
+          "link": "https://example.com/news/7",
+          "summary": "Sixty stalls, a skating rink and mulled wine until 23 December.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": "e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8",
+          "comments": 22
+        },
+        {
+          "title": "Museum night sells out in four hours",
+          "published": "2026-12-04T07:30:00Z",
+          "link": "https://example.com/news/8",
+          "summary": "All 12,000 tickets for the museum night in March were gone before noon.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Ravi Mehta",
+          "image": null,
+          "comments": 5
+        },
+        {
+          "title": "New tram line to the science park on time, city says",
+          "published": "2026-12-03T17:15:00Z",
+          "link": "https://example.com/news/9",
+          "summary": "The line opens in the summer as planned, with a tram every five minutes.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Sara Lindqvist",
+          "image": "c2a6bc4a1d176d25080b6ab9eee1f512bb75c484a8890dc5cdb81ab3601576bb",
+          "comments": 9
+        },
+        {
+          "title": "Bakery on the Twijnstraat wins best apple pie of the country",
+          "published": "2026-12-03T12:00:00Z",
+          "link": "https://example.com/news/10",
+          "summary": "The jury praised the crust and the amount of cinnamon.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": "558211ed72b2d6967037419dff6f1e7cfd002d178c8fdeeb1239760d4e4c4059",
+          "comments": 31
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Nieuws uit een feed",
+      "line": "De nieuwste koppen van een nieuwssite die je kiest, met hun plaatje en wanneer ze kwamen, elk halfuur.",
+      "taskName": "Nieuws van {feed.host}",
+      "asks": {
+        "feed": {
+          "label": "Het adres van de feed"
+        }
+      },
+      "tile": {
+        "label": "Nieuws",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen koppen",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen koppen",
+          "detail.view.item.children.0.children.3.parts.1": " reacties"
+        }
+      }
+    }
+  }
+}

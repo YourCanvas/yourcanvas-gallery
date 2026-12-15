@@ -1,0 +1,259 @@
+{
+  "id": "diff.update",
+  "title": "Update a diff",
+  "description": "Updates a diff's title, description, reviewers, linked issues or status.",
+  "effect": "action",
+  "tool": "update_diff",
+  "input": {
+    "type": "object",
+    "properties": {
+      "urlOrId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Linear review URL, diff slug, pull request ID, Linear full identifier, or GitHub PR URL",
+        "maxLength": 16384
+      },
+      "title": {
+        "description": "New diff title",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "New description as Markdown; an empty string clears it. To embed an image or file, upload it with prepare_file_upload and insert the returned markdown",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "addedReviewRequests": {
+        "description": "Request or re-request reviews; existing pending requests are unchanged",
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Workspace user ID, name, email, or \"me\"",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "user"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "externalUserId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "External user ID from get_diff reviewer metadata"
+                }
+              },
+              "required": [
+                "externalUserId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "githubTeamId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "GitHub team ID from get_diff reviewer metadata"
+                }
+              },
+              "required": [
+                "githubTeamId"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "removedReviewRequests": {
+        "description": "Withdraw pending review requests; submitted reviews are preserved",
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "user": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Workspace user ID, name, email, or \"me\"",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "user"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "externalUserId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "External user ID from get_diff reviewer metadata"
+                }
+              },
+              "required": [
+                "externalUserId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "githubTeamId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                  "description": "GitHub team ID from get_diff reviewer metadata"
+                }
+              },
+              "required": [
+                "githubTeamId"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "addedIssueLinks": {
+        "description": "Add issue links or change the relationship of an existing link",
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "issue": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Linear issue identifier or UUID",
+              "maxLength": 16384
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "closes",
+                "contributes",
+                "links",
+                "reopens"
+              ],
+              "description": "Relationship: closes, contributes, links, or reopens"
+            }
+          },
+          "required": [
+            "issue",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "removedIssueLinks": {
+        "description": "Linear issue identifiers or UUIDs to unlink",
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "statusAction": {
+        "description": "Status transition to perform after metadata is updated",
+        "type": "string",
+        "enum": [
+          "markReadyForReview",
+          "convertToDraft",
+          "close",
+          "reopen"
+        ]
+      },
+      "agentStatus": {
+        "description": "Update the authenticated user's agent status on the diff",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "monitoring",
+              "ready",
+              "needsInput"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "agent": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "codex",
+              "linear",
+              "pi",
+              "opencode",
+              "generic"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "status",
+          "message",
+          "agent"
+        ],
+        "additionalProperties": false
+      },
+      "rerunChecks": {
+        "description": "Check URLs from get_diff to rerun; jobs in the same workflow run are rerun together",
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      }
+    },
+    "required": [
+      "urlOrId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

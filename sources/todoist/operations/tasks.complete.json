@@ -1,0 +1,65 @@
+{
+  "id": "tasks.complete",
+  "title": "Complete a task",
+  "description": "Marks one task as completed. Give its title (content) with its ID: the approval shows it, and nothing is sent when the task's title is another.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "complete-tasks",
+  "args": {
+    "ids": [
+      "{input.id}"
+    ]
+  },
+  "before": {
+    "tool": "fetch-object",
+    "args": {
+      "type": "task",
+      "id": "{input.id}"
+    },
+    "extract": "structured",
+    "map": {
+      "id": {
+        "path": "object.id"
+      },
+      "title": {
+        "path": "object.content"
+      }
+    }
+  },
+  "readBack": [
+    {
+      "before": "id",
+      "input": "id"
+    },
+    {
+      "before": "title",
+      "input": "title"
+    }
+  ],
+  "input": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384,
+        "description": "The task's title, its content exactly as tasks or task.get gives it. The approval shows it, and the engine checks it against the task before it acts."
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the task to complete."
+      }
+    },
+    "required": [
+      "title",
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

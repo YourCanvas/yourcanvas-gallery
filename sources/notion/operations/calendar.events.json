@@ -1,0 +1,41 @@
+{
+  "id": "calendar.events",
+  "title": "Calendar events",
+  "description": "Lists events across your Notion Calendar accounts in a time range.",
+  "effect": "read",
+  "tool": "notion-calendar-list-events",
+  "input": {
+    "type": "object",
+    "properties": {
+      "timeMin": {
+        "type": "string",
+        "description": "Start of the time range, as an ISO 8601 date-time.",
+        "maxLength": 16384
+      },
+      "timeMax": {
+        "type": "string",
+        "description": "End of the time range, as an ISO 8601 date-time.",
+        "maxLength": 16384
+      },
+      "timeZone": {
+        "type": "string",
+        "description": "Date-times of returned events will be expressed in this time-zone",
+        "maxLength": 16384
+      },
+      "includeDeclinedInvites": {
+        "description": "Whether to include event invites the user has declined",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "timeMin",
+      "timeMax",
+      "timeZone"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "chat.channels",
+  "title": "Chat channels",
+  "description": "Lists chat channels in your ClickUp workspace.",
+  "effect": "read",
+  "tool": "clickup_get_chat_channels",
+  "input": {
+    "type": "object",
+    "properties": {
+      "cursor": {
+        "description": "Cursor for pagination. Use the next_cursor value from the previous response to fetch the next page of results.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 100,
+        "description": "Maximum number of channels to return (1-100).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "total_count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "has_more": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "next_cursor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "channels": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "visibility": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "creator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "channels"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "events.search",
+  "title": "Search events",
+  "description": "Searches events on your primary Google Calendar by topic or keyword.",
+  "effect": "read",
+  "tool": "search_events",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "What to search for." },
+      "pageSize": { "type": "integer", "minimum": 1, "maximum": 50, "description": "Events per page, at most 50. Twenty when left out." }
+    },
+    "required": ["query"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string" },
+            "start": { "type": "string", "format": "date-time", "minLength": 1 },
+            "end": { "type": "string", "format": "date-time", "minLength": 1 },
+            "where": { "type": "string" },
+            "notes": { "type": "string" },
+            "status": { "type": "string" },
+            "eventType": { "type": "string" },
+            "availability": { "type": "string" },
+            "link": { "type": ["string", "null"] },
+            "organizer": { "type": ["string", "null"] },
+            "organizerEmail": { "type": ["string", "null"] }
+          },
+          "required": ["id", "title", "start", "end", "where", "notes", "status", "eventType", "availability", "link", "organizer", "organizerEmail"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "more": { "from": "nextPageToken", "arg": "pageToken" },
+  "map": {
+    "items": {
+      "path": "events",
+      "default": [],
+      "each": {
+        "id": { "path": "id", "type": "text" },
+        "title": { "path": "summary", "type": "text", "default": "" },
+        "start": [{ "path": "start.dateTime", "type": "date" }, { "path": "start.date", "type": "date" }],
+        "end": [{ "path": "end.dateTime", "type": "date" }, { "path": "end.date", "type": "date" }],
+        "where": { "path": "location", "type": "text", "default": "" },
+        "notes": { "path": "description", "type": "markup", "default": "" },
+        "status": { "path": "status", "type": "text", "default": "confirmed" },
+        "eventType": { "path": "eventType", "type": "text", "default": "DEFAULT" },
+        "availability": { "path": "availability", "type": "text", "default": "AVAILABILITY_BUSY" },
+        "link": [
+          { "path": "conferenceData.videoEntryPoint.uri", "type": "url" },
+          { "path": "htmlLink", "type": "url", "default": null }
+        ],
+        "organizer": [
+          { "path": "organizer.displayName", "type": "text" },
+          { "path": "organizer.email", "type": "text", "default": null }
+        ],
+        "organizerEmail": { "path": "organizer.email", "type": "text", "default": null }
+      }
+    }
+  }
+}

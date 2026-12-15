@@ -1,0 +1,17 @@
+{
+  "events": [
+    {
+      "id": "evt_nordhaven_20261210",
+      "summary": "Nordhaven project review",
+      "start": { "dateTime": "2026-12-10T10:30:00+01:00", "timeZone": "Europe/Amsterdam" },
+      "end": { "dateTime": "2026-12-10T11:30:00+01:00", "timeZone": "Europe/Amsterdam" },
+      "location": "Zuidas, 4.12",
+      "description": "Walk through final sketches.",
+      "status": "confirmed",
+      "eventType": "DEFAULT",
+      "availability": "AVAILABILITY_BUSY",
+      "htmlLink": "https://calendar.google.com/calendar/event?eid=nordhaven1",
+      "organizer": { "displayName": "Mira Holt", "email": "mira.holt@example.com" }
+    }
+  ]
+}

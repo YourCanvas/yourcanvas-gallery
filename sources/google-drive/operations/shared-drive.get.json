@@ -1,0 +1,64 @@
+{
+  "id": "shared-drive.get",
+  "title": "Open a shared drive's details",
+  "description": "Reads the name, creator, capabilities and sharing restrictions of one Google Workspace shared drive.",
+  "effect": "read",
+  "tool": "get_shared_drive_metadata",
+  "input": {
+    "type": "object",
+    "properties": {
+      "sharedDriveId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The shared drive's ID."
+      }
+    },
+    "required": ["sharedDriveId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "name": { "type": "string" },
+      "createdTime": { "type": ["string", "null"], "format": "date-time" },
+      "creator": { "type": ["string", "null"] },
+      "hidden": { "type": "boolean" },
+      "canAddChildren": { "type": "boolean" },
+      "canDownloadFiles": { "type": "boolean" },
+      "copyRequiresWriterPermission": { "type": "boolean" },
+      "domainUsersOnly": { "type": "boolean" },
+      "driveMembersOnly": { "type": "boolean" },
+      "sharingFoldersRequiresOrganizerPermission": { "type": "boolean" }
+    },
+    "required": [
+      "id",
+      "name",
+      "createdTime",
+      "creator",
+      "hidden",
+      "canAddChildren",
+      "canDownloadFiles",
+      "copyRequiresWriterPermission",
+      "domainUsersOnly",
+      "driveMembersOnly",
+      "sharingFoldersRequiresOrganizerPermission"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text" },
+    "name": { "path": "name", "type": "text", "default": "" },
+    "createdTime": { "path": "createTime", "type": "date", "default": null },
+    "creator": { "path": "creator", "type": "text", "default": null },
+    "hidden": { "path": "hidden", "default": false },
+    "canAddChildren": { "path": "capabilities.canAddChildren", "default": false },
+    "canDownloadFiles": { "path": "capabilities.canDownloadFiles", "default": false },
+    "copyRequiresWriterPermission": { "path": "restrictions.copyRequiresWriterPermission", "default": false },
+    "domainUsersOnly": { "path": "restrictions.domainUsersOnly", "default": false },
+    "driveMembersOnly": { "path": "restrictions.driveMembersOnly", "default": false },
+    "sharingFoldersRequiresOrganizerPermission": { "path": "restrictions.sharingFoldersRequiresOrganizerPermission", "default": false }
+  }
+}

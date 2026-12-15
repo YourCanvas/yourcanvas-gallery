@@ -1,0 +1,475 @@
+{
+  "format": 11,
+  "id": "weather-ride-home",
+  "version": 1,
+  "group": "day",
+  "wall": "valley-cloud",
+  "name": "Rain on the ride home",
+  "line": "When it stays dry for your ride in the coming hours, with hourly rain bars and peak wind speed so you know when to leave. Every half hour.",
+  "taskName": "Rain on the ride home",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place",
+      "pick": "Pick where you ride",
+      "sample": {
+        "name": "Utrecht",
+        "region": "Utrecht",
+        "country": "Netherlands",
+        "latitude": 52.09,
+        "longitude": 5.12
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "forecast",
+      "source": "weather",
+      "operation": "forecast.hours",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        },
+        "hours": 24
+      }
+    },
+    {
+      "id": "window",
+      "list": {
+        "from": [
+          {
+            "$from": "forecast",
+            "items": "hours"
+          }
+        ],
+        "where": [
+          {
+            "any": [
+              {
+                "field": "at",
+                "day": "today"
+              },
+              {
+                "field": "at",
+                "before": "now",
+                "days": 0.25
+              }
+            ]
+          }
+        ],
+        "orderBy": {
+          "field": "at",
+          "dir": "asc"
+        },
+        "limit": 8
+      }
+    },
+    {
+      "id": "stats",
+      "list": {
+        "from": [
+          {
+            "$from": "window",
+            "items": "items"
+          }
+        ],
+        "totals": {
+          "wind": {
+            "max": "windSpeed"
+          }
+        },
+        "limit": 8
+      }
+    },
+    {
+      "id": "dry",
+      "list": {
+        "from": [
+          {
+            "$from": "window",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "rain",
+            "below": 0.2
+          }
+        ],
+        "orderBy": {
+          "field": "at",
+          "dir": "asc"
+        },
+        "limit": 8
+      }
+    },
+    {
+      "id": "wet",
+      "list": {
+        "from": [
+          {
+            "$from": "window",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "rain",
+            "above": -1
+          },
+          {
+            "not": {
+              "field": "rain",
+              "below": 0.2
+            }
+          }
+        ],
+        "limit": 8
+      }
+    }
+  ],
+  "tile": {
+    "label": "Ride home",
+    "sub": "{place.name}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "dry",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "lines": 1,
+              "tone": "good",
+              "key": "text",
+              "parts": [
+                "Dry at ",
+                {
+                  "$from": "dry",
+                  "path": "items",
+                  "first": "at",
+                  "as": "time"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "grow": true,
+              "slot": "Wind",
+              "priority": "low",
+              "parts": [
+                "Wind up to ",
+                {
+                  "$from": "stats",
+                  "path": "totals.wind",
+                  "as": "number",
+                  "unit": "meter-per-second",
+                  "decimals": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "col",
+          "gap": "none",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "dry",
+                "path": "items"
+              }
+            },
+            "is": {
+              "equals": 0
+            }
+          },
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "when": {
+                "on": {
+                  "count": {
+                    "$from": "wet",
+                    "path": "items"
+                  }
+                },
+                "is": {
+                  "above": 0
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "role": "head",
+                  "lines": 1,
+                  "tone": "bad",
+                  "key": "text",
+                  "value": "Rain expected"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "grow": true,
+                  "slot": "Wind",
+                  "priority": "low",
+                  "parts": [
+                    "Wind up to ",
+                    {
+                      "$from": "stats",
+                      "path": "totals.wind",
+                      "as": "number",
+                      "unit": "meter-per-second",
+                      "decimals": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 2,
+              "tone": "off",
+              "value": "Rain forecast unavailable",
+              "when": {
+                "on": {
+                  "count": {
+                    "$from": "wet",
+                    "path": "items"
+                  }
+                },
+                "is": {
+                  "equals": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "window",
+            "path": "items"
+          },
+          "value": {
+            "$item": "rain",
+            "as": "number",
+            "unit": "millimeter",
+            "decimals": 1
+          },
+          "label": {
+            "$item": "at",
+            "as": "time"
+          },
+          "labels": true,
+          "limit": 8,
+          "tone": {
+            "bad": {
+              "field": "rain",
+              "above": 2
+            },
+            "hi": {
+              "field": "rain",
+              "above": 0.2
+            }
+          },
+          "slot": "Hourly rain",
+          "grow": true,
+          "when": {
+            "on": {
+              "count": {
+                "$from": "window",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "window",
+          "path": "items"
+        },
+        "divide": true,
+        "empty": "No forecast hours left today",
+        "columns": [
+          {
+            "header": "Hour",
+            "value": {
+              "$item": "at",
+              "as": "time"
+            }
+          },
+          {
+            "header": "Rain",
+            "value": {
+              "$item": "rain",
+              "as": "number",
+              "unit": "millimeter",
+              "decimals": 1
+            },
+            "tone": {
+              "bad": {
+                "field": "rain",
+                "above": 2
+              },
+              "hi": {
+                "field": "rain",
+                "above": 0.2
+              },
+              "good": {
+                "field": "rain",
+                "below": 0.2
+              }
+            }
+          },
+          {
+            "header": "Wind",
+            "value": {
+              "$item": "windSpeed",
+              "as": "number",
+              "unit": "meter-per-second",
+              "decimals": 0
+            }
+          },
+          {
+            "header": "Temp",
+            "value": {
+              "$item": "temperature",
+              "as": "number",
+              "unit": "celsius",
+              "decimals": 0
+            },
+            "priority": "low"
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "forecast": {
+      "hours": [
+        { "at": "2026-12-07T15:00:00.000Z", "temperature": 8, "windSpeed": 6.2, "symbol": "rain", "rain": 1.8 },
+        { "at": "2026-12-07T16:00:00.000Z", "temperature": 8, "windSpeed": 5.8, "symbol": "lightrain", "rain": 0.6 },
+        { "at": "2026-12-07T17:00:00.000Z", "temperature": 7, "windSpeed": 5.0, "symbol": "cloudy", "rain": 0 },
+        { "at": "2026-12-07T18:00:00.000Z", "temperature": 7, "windSpeed": 4.9, "symbol": "cloudy", "rain": 0 },
+        { "at": "2026-12-07T19:00:00.000Z", "temperature": 6, "windSpeed": 5.5, "symbol": "lightrain", "rain": 0.9 },
+        { "at": "2026-12-07T20:00:00.000Z", "temperature": 6, "windSpeed": 6.4, "symbol": "rain", "rain": 2.4 }
+      ]
+    },
+    "window": {
+      "items": [
+        { "at": "2026-12-07T15:00:00.000Z", "temperature": 8, "windSpeed": 6.2, "symbol": "rain", "rain": 1.8 },
+        { "at": "2026-12-07T16:00:00.000Z", "temperature": 8, "windSpeed": 5.8, "symbol": "lightrain", "rain": 0.6 },
+        { "at": "2026-12-07T17:00:00.000Z", "temperature": 7, "windSpeed": 5.0, "symbol": "cloudy", "rain": 0 },
+        { "at": "2026-12-07T18:00:00.000Z", "temperature": 7, "windSpeed": 4.9, "symbol": "cloudy", "rain": 0 },
+        { "at": "2026-12-07T19:00:00.000Z", "temperature": 6, "windSpeed": 5.5, "symbol": "lightrain", "rain": 0.9 },
+        { "at": "2026-12-07T20:00:00.000Z", "temperature": 6, "windSpeed": 6.4, "symbol": "rain", "rain": 2.4 }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "at": "2026-12-07T15:00:00.000Z", "temperature": 8, "windSpeed": 6.2, "symbol": "rain", "rain": 1.8 },
+        { "at": "2026-12-07T16:00:00.000Z", "temperature": 8, "windSpeed": 5.8, "symbol": "lightrain", "rain": 0.6 },
+        { "at": "2026-12-07T17:00:00.000Z", "temperature": 7, "windSpeed": 5.0, "symbol": "cloudy", "rain": 0 },
+        { "at": "2026-12-07T18:00:00.000Z", "temperature": 7, "windSpeed": 4.9, "symbol": "cloudy", "rain": 0 },
+        { "at": "2026-12-07T19:00:00.000Z", "temperature": 6, "windSpeed": 5.5, "symbol": "lightrain", "rain": 0.9 },
+        { "at": "2026-12-07T20:00:00.000Z", "temperature": 6, "windSpeed": 6.4, "symbol": "rain", "rain": 2.4 }
+      ],
+      "totals": {
+        "wind": 6.4
+      }
+    },
+    "dry": {
+      "items": [
+        { "at": "2026-12-07T17:00:00.000Z", "temperature": 7, "windSpeed": 5.0, "symbol": "cloudy", "rain": 0 },
+        { "at": "2026-12-07T18:00:00.000Z", "temperature": 7, "windSpeed": 4.9, "symbol": "cloudy", "rain": 0 }
+      ]
+    },
+    "wet": {
+      "items": [
+        { "at": "2026-12-07T15:00:00.000Z", "temperature": 8, "windSpeed": 6.2, "symbol": "rain", "rain": 1.8 },
+        { "at": "2026-12-07T16:00:00.000Z", "temperature": 8, "windSpeed": 5.8, "symbol": "lightrain", "rain": 0.6 },
+        { "at": "2026-12-07T19:00:00.000Z", "temperature": 6, "windSpeed": 5.5, "symbol": "lightrain", "rain": 0.9 },
+        { "at": "2026-12-07T20:00:00.000Z", "temperature": 6, "windSpeed": 6.4, "symbol": "rain", "rain": 2.4 }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Regen op de rit naar huis",
+      "line": "Wanneer het droog blijft voor je rit in de komende uren, met regen per uur en de sterkste wind zodat je weet wanneer je vertrekt. Elk halfuur.",
+      "taskName": "Regen op de rit naar huis",
+      "settings": {
+        "place": {
+          "label": "Plek",
+          "pick": "Kies waar je fietst"
+        }
+      },
+      "tile": {
+        "label": "Rit naar huis",
+        "texts": {
+          "view.children.0.children.0.parts.0": "Droog om ",
+          "view.children.0.children.1.parts.0": "Wind tot ",
+          "view.children.1.children.0.children.0.value": "Regen verwacht",
+          "view.children.1.children.0.children.1.parts.0": "Wind tot ",
+          "view.children.1.children.1.value": "Regenverwachting niet beschikbaar",
+          "detail.view.empty": "Geen uren meer over vandaag",
+          "detail.view.columns.0.header": "Uur",
+          "detail.view.columns.1.header": "Regen",
+          "detail.view.columns.2.header": "Wind",
+          "detail.view.columns.3.header": "Temp"
+        }
+      }
+    }
+  }
+}

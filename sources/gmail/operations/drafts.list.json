@@ -1,0 +1,128 @@
+{
+  "id": "drafts.list",
+  "title": "List drafts",
+  "description": "Your drafts, newest first, page by page up to the number you ask for, or Gmail's first page of 50 when you ask for none. For each the subject (when there is none, Gmail's pages write \"(no subject)\" in your language, Via MCP it is empty), the start of the text where Gmail gives it, and when it was last saved.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 50,
+        "description": "At most this many conversations, read page by page from the top. Gmail's first page of 50 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subject": {
+              "type": "string"
+            },
+            "snippet": {
+              "type": "string"
+            },
+            "savedAt": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "snippet",
+            "savedAt"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#drafts"
+    },
+    {
+      "wait": "div[role='main'] tr.zA, div[role='main'] td.TC"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "div[role='main'] tr.zA",
+          "each": {
+            "id": [
+              {
+                "css": "[data-legacy-standalone-draft-id]",
+                "get": "@data-legacy-standalone-draft-id"
+              },
+              {
+                "css": "[data-legacy-thread-id]",
+                "get": "@data-legacy-thread-id"
+              }
+            ],
+            "subject": {
+              "css": "span.bog",
+              "default": ""
+            },
+            "snippet": {
+              "css": "span.y2",
+              "after": "-",
+              "default": ""
+            },
+            "savedAt": {
+              "css": "td.xW span[title]",
+              "get": "@title",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "as": "drafts"
+    }
+  ],
+  "returns": "drafts",
+  "limit": "{input.limit}",
+  "more": {
+    "next": "div[role='main'] div[role='button']:has(> img.amJ):not([aria-disabled='true'])",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "div[role='main'] td.TC"
+  },
+  "mcp": {
+    "tool": "list_drafts",
+    "args": { "pageSize": 50, "view": "DRAFT_VIEW_FULL" },
+    "extract": "structured",
+    "more": { "from": "nextPageToken", "arg": "pageToken" },
+    "partial": "omittedContent",
+    "map": {
+      "items": {
+        "path": "drafts",
+        "default": [],
+        "each": {
+          "id": { "path": "threadId" },
+          "subject": { "path": "subject", "default": "" },
+          "snippet": { "path": "snippet", "default": "" },
+          "savedAt": { "path": "date", "type": "date" }
+        }
+      }
+    }
+  }
+}

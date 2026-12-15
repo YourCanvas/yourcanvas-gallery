@@ -1,0 +1,32 @@
+{
+  "id": "organization.invitation.revoke",
+  "title": "Revoke an organization invitation",
+  "description": "Cancels a pending Calendly organization invitation.",
+  "effect": "action",
+  "tool": "organizations-revoke_organization_invitation",
+  "input": {
+    "type": "object",
+    "properties": {
+      "org_uri": {
+        "description": "Organization URI. not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "uri": {
+        "description": "Pending invitation URI. not a browsable link — never show to users.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "org_uri",
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,8 @@
+{
+  "taskLists": [
+    { "id": "~default", "title": "My Tasks", "lastModified": "2026-12-10T08:12:00Z" },
+    { "id": "MTA4NTk2ODQ0MDQ2NTc2NzU2Mzc6MTox", "title": "Groceries", "lastModified": "2026-12-09T17:40:00Z" },
+    { "id": "MTA4NTk2ODQ0MDQ2NTc2NzU2Mzc6Mjox", "title": "Home renovation", "lastModified": "2026-12-01T10:05:00Z" }
+  ],
+  "hasMoreItems": false
+}

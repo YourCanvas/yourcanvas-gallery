@@ -1,0 +1,20 @@
+{
+  "id": "outages",
+  "name": "Power outages",
+  "about": "Power and gas outages and planned work in your postcode area.",
+  "via": "Liander open data",
+  "category": "home",
+  "site": "https://www.liander.nl",
+  "kind": "open",
+  "countries": ["NL"],
+  "operationOrigins": [
+    "https://services1.arcgis.com"
+  ],
+  "credit": {
+    "text": "Outages from Liander",
+    "licence": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "pacing": {
+    "minRefetchMs": 300000
+  }
+}

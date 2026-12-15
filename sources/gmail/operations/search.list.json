@@ -1,0 +1,222 @@
+{
+  "id": "search.list",
+  "title": "Search mail",
+  "description": "Searches your mail as Gmail's search box does and gives the conversations it finds, page by page up to the number you ask for, or Gmail's first page of 50 when you ask for none. The query is plain words, or Gmail's own words such as from:sanne@example.com, subject:invoice, is:unread, in:anywhere or newer_than:7d. For each it gives the sender (Via browser the first person Gmail lists, Via MCP who wrote the latest mail), subject, the start of the text, when it arrived, whether it is unread or starred, how many messages it has, and Via browser its labels.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1500,
+        "description": "What to search for, as you would type it into Gmail's search box."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 50,
+        "description": "At most this many conversations, read page by page from the top. Gmail's first page of 50 when left out."
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "from": {
+              "type": "string"
+            },
+            "fromAddress": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "snippet": {
+              "type": "string"
+            },
+            "receivedAt": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            },
+            "unread": {
+              "type": "boolean"
+            },
+            "starred": {
+              "type": "boolean"
+            },
+            "messages": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "labels": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "description": "The labels Gmail shows on the row, by their names as it shows them: your own, and in a search of everything its Inbox and Bin too. Null Via MCP, whose answer names labels by id.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "from",
+            "fromAddress",
+            "subject",
+            "snippet",
+            "receivedAt",
+            "unread",
+            "starred",
+            "messages",
+            "labels"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#search/{input.query}"
+    },
+    {
+      "wait": "div[role='main'] tr.zA, div[role='main'] td.TC"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "div[role='main'] tr.zA",
+          "each": {
+            "id": {
+              "css": "[data-legacy-thread-id]",
+              "get": "@data-legacy-thread-id"
+            },
+            "from": {
+              "css": "span.zF, span.yP",
+              "get": "@name",
+              "default": ""
+            },
+            "fromAddress": {
+              "css": "span.zF[email], span.yP[email]",
+              "get": "@email",
+              "default": ""
+            },
+            "subject": {
+              "css": "span.bog",
+              "default": ""
+            },
+            "snippet": {
+              "css": "span.y2",
+              "after": "-",
+              "default": ""
+            },
+            "receivedAt": {
+              "css": "td.xW span[title]",
+              "get": "@title",
+              "type": "date"
+            },
+            "unread": {
+              "self": ".zE",
+              "get": "exists"
+            },
+            "starred": {
+              "css": "td.apU span.T-KT:not(.aXw)",
+              "get": "exists"
+            },
+            "messages": {
+              "css": "span.bx0",
+              "type": "number",
+              "default": 1
+            },
+            "labels": {
+              "css": "div.at[title]",
+              "each": {
+                "name": {
+                  "get": "@title"
+                }
+              }
+            }
+          }
+        }
+      },
+      "as": "found"
+    }
+  ],
+  "returns": "found",
+  "limit": "{input.limit}",
+  "more": {
+    "next": "div[role='main'] div[role='button']:has(> img.amJ):not([aria-disabled='true'])",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "div[role='main'] td.TC"
+  },
+  "test": {
+    "input": {
+      "query": "in:inbox",
+      "limit": 5
+    }
+  },
+  "mcp": {
+    "tool": "search_threads",
+    "args": { "query": "{input.query}", "pageSize": 50, "view": "THREAD_VIEW_SUMMARY" },
+    "extract": "structured",
+    "more": { "from": "nextPageToken", "arg": "pageToken" },
+    "partial": "omittedContent",
+    "map": {
+      "items": {
+        "path": "threads",
+        "default": [],
+        "each": {
+          "id": { "path": "id" },
+          "from": [
+            {
+              "path": "messages.-1.addressDisplayNames",
+              "find": { "emailAddress": "messages.-1.sender" },
+              "get": "displayName"
+            },
+            { "path": "messages.-1.sender", "default": "" }
+          ],
+          "fromAddress": { "path": "messages.-1.sender", "default": "" },
+          "subject": { "path": "messages.-1.subject", "default": "" },
+          "snippet": { "path": "messages.-1.snippet", "default": "" },
+          "receivedAt": { "path": "messages.-1.date", "type": "date" },
+          "unread": { "path": "messages.-1.labelIds", "has": "UNREAD", "default": false },
+          "starred": { "path": "messages.-1.labelIds", "has": "STARRED", "default": false },
+          "messages": { "path": "messageCount", "type": "number", "default": 1 },
+          "labels": { "default": null }
+        }
+      }
+    }
+  }
+}

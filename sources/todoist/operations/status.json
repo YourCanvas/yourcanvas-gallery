@@ -1,0 +1,24 @@
+{
+  "id": "status",
+  "title": "Your status",
+  "description": "Your current status message and emoji in Todoist.",
+  "effect": "read",
+  "tool": "get-user-status",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "hasStatus": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,459 @@
+{
+  "format": 7,
+  "id": "youtube-channels",
+  "version": 3,
+  "group": "follow",
+  "wall": "denali",
+  "name": "YouTube channels",
+  "line": "The newest videos of the YouTube channels you list as one list, newest first, each with its channel and thumbnail, Shorts left out, every hour.",
+  "taskName": "YouTube channels",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "channels": {
+      "kind": "list",
+      "label": "Channels, by their handle such as @veritasium",
+      "pick": "Add the channels to follow",
+      "max": 10,
+      "sample": [
+        "@veritasium",
+        "@mkbhd",
+        "@NileRed"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "videos",
+      "source": "youtube",
+      "operation": "channel.videos",
+      "input": {
+        "channel": {
+          "$item": "value"
+        },
+        "limit": 15
+      },
+      "each": {
+        "$setting": "channels",
+        "limit": 10
+      }
+    },
+    {
+      "id": "all",
+      "list": {
+        "from": [
+          {
+            "$from": "videos",
+            "items": "output.items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "link",
+              "contains": "/shorts/"
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "published",
+          "dir": "desc"
+        },
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "YouTube",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "all",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No videos yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "start",
+        "tap": {
+          "link": {
+            "$item": "link"
+          }
+        },
+        "children": [
+          {
+            "type": "col",
+            "gap": "xs",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "parts": [
+                  {
+                    "$item": "channel"
+                  },
+                  " · ",
+                  {
+                    "$item": "published",
+                    "as": "relative"
+                  }
+                ],
+                "lines": 1,
+                "priority": "low",
+                "slot": "Channel and when"
+              },
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 2,
+                "key": "text"
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "picture": {
+              "$item": "thumbnail",
+              "as": "picture"
+            },
+            "fit": "square",
+            "slot": "Thumbnails",
+            "when": {
+              "on": {
+                "$item": "thumbnail"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "all",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No videos yet",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "image",
+              "picture": {
+                "$item": "thumbnail",
+                "as": "picture"
+              },
+              "fit": "wide",
+              "when": {
+                "on": {
+                  "$item": "thumbnail"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "col",
+              "gap": "xs",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "channel"
+                    },
+                    " · ",
+                    {
+                      "$item": "published",
+                      "as": "relative"
+                    }
+                  ],
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "title"
+                  },
+                  "lines": 3
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "videos": [
+      {
+        "item": "@veritasium",
+        "output": {
+          "items": [
+            {
+              "id": "yt:video:aB3dE5fG7hJ",
+              "title": "How to insulate a 1930s house without tearing it apart",
+              "published": "2026-12-06T16:00:00Z",
+              "link": "https://www.youtube.com/watch?v=aB3dE5fG7hJ",
+              "channel": "The Fix-It House",
+              "thumbnail": "3a1f6e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f"
+            },
+            {
+              "id": "yt:video:kL9mN1pQ3rS",
+              "title": "Painting window frames in winter: can you?",
+              "published": "2026-12-03T16:00:00Z",
+              "link": "https://www.youtube.com/watch?v=kL9mN1pQ3rS",
+              "channel": "The Fix-It House",
+              "thumbnail": "9b2c4d6e8f0a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c"
+            },
+            {
+              "id": "yt:video:tU5vW7xY9zA",
+              "title": "Underfloor heating in an existing floor: everything to know before you start",
+              "published": "2026-11-29T16:00:00Z",
+              "link": "https://www.youtube.com/watch?v=tU5vW7xY9zA",
+              "channel": "The Fix-It House",
+              "thumbnail": "c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5"
+            },
+            {
+              "id": "yt:video:sH0rT1aBcDe",
+              "title": "Cutting a skirting board in ten seconds",
+              "published": "2026-11-28T11:00:00Z",
+              "link": "https://www.youtube.com/shorts/sH0rT1aBcDe",
+              "channel": "The Fix-It House",
+              "thumbnail": "e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2"
+            },
+            {
+              "id": "yt:video:bC2dE4fG6hI",
+              "title": "Q&A hour",
+              "published": "2026-11-26T19:00:00Z",
+              "link": "https://www.youtube.com/watch?v=bC2dE4fG6hI",
+              "channel": "The Fix-It House",
+              "thumbnail": "5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f"
+            },
+            {
+              "id": "yt:video:jK8lM0nO2pQ",
+              "title": "A 4 m² bathroom, completely redone",
+              "published": "2026-11-22T16:00:00Z",
+              "link": "https://www.youtube.com/watch?v=jK8lM0nO2pQ",
+              "channel": "The Fix-It House",
+              "thumbnail": null
+            }
+          ]
+        }
+      },
+      {
+        "item": "@mkbhd",
+        "output": {
+          "items": [
+            {
+              "id": "yt:video:kE1sK2oK3eN",
+              "title": "Kale and potato mash the way my grandma made it",
+              "published": "2026-12-06T10:00:00Z",
+              "link": "https://www.youtube.com/watch?v=kE1sK2oK3eN",
+              "channel": "Cooking with Clara",
+              "thumbnail": "7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b"
+            },
+            {
+              "id": "yt:video:kE4sK5oK6eN",
+              "title": "Christmas bread in one afternoon",
+              "published": "2026-12-02T10:00:00Z",
+              "link": "https://www.youtube.com/watch?v=kE4sK5oK6eN",
+              "channel": "Cooking with Clara",
+              "thumbnail": "1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c"
+            }
+          ]
+        }
+      },
+      {
+        "item": "@NileRed",
+        "output": {
+          "items": [
+            {
+              "id": "yt:video:fE1mK2eF3iE",
+              "title": "Cycling to Maastricht in two days, along the Meuse",
+              "published": "2026-12-05T17:30:00Z",
+              "link": "https://www.youtube.com/watch?v=fE1mK2eF3iE",
+              "channel": "Riding with Maya",
+              "thumbnail": "d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3"
+            },
+            {
+              "id": "yt:video:fE4mK5eF6iE",
+              "title": "Winter tyres for your bike: worth it or not?",
+              "published": "2026-12-01T17:30:00Z",
+              "link": "https://www.youtube.com/watch?v=fE4mK5eF6iE",
+              "channel": "Riding with Maya",
+              "thumbnail": "f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "i18n": {
+    "nl": {
+      "name": "YouTube-kanalen",
+      "line": "De nieuwste video's van de YouTube-kanalen die je opgeeft in één lijst, nieuwste eerst, elk met zijn kanaal en thumbnail, zonder Shorts, elk uur.",
+      "taskName": "YouTube-kanalen",
+      "tile": {
+        "label": "YouTube",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen video's",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen video's"
+        }
+      },
+      "sample": {
+        "videos": [
+          {
+            "item": "@veritasium",
+            "output": {
+              "items": [
+                {
+                  "id": "yt:video:aB3dE5fG7hJ",
+                  "title": "Zo isoleer je een jaren-30-woning zonder te slopen",
+                  "published": "2026-12-06T16:00:00Z",
+                  "link": "https://www.youtube.com/watch?v=aB3dE5fG7hJ",
+                  "channel": "De Bouwhoek",
+                  "thumbnail": "3a1f6e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f"
+                },
+                {
+                  "id": "yt:video:kL9mN1pQ3rS",
+                  "title": "Kozijnen schilderen in de winter: kan dat?",
+                  "published": "2026-12-03T16:00:00Z",
+                  "link": "https://www.youtube.com/watch?v=kL9mN1pQ3rS",
+                  "channel": "De Bouwhoek",
+                  "thumbnail": "9b2c4d6e8f0a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c"
+                },
+                {
+                  "id": "yt:video:tU5vW7xY9zA",
+                  "title": "Vloerverwarming in een bestaande vloer frezen: alles wat je moet weten voordat je begint",
+                  "published": "2026-11-29T16:00:00Z",
+                  "link": "https://www.youtube.com/watch?v=tU5vW7xY9zA",
+                  "channel": "De Bouwhoek",
+                  "thumbnail": "c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5"
+                },
+                {
+                  "id": "yt:video:sH0rT1aBcDe",
+                  "title": "Een plint zagen in tien seconden",
+                  "published": "2026-11-28T11:00:00Z",
+                  "link": "https://www.youtube.com/shorts/sH0rT1aBcDe",
+                  "channel": "De Bouwhoek",
+                  "thumbnail": "e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2"
+                },
+                {
+                  "id": "yt:video:bC2dE4fG6hI",
+                  "title": "Vragenuur",
+                  "published": "2026-11-26T19:00:00Z",
+                  "link": "https://www.youtube.com/watch?v=bC2dE4fG6hI",
+                  "channel": "De Bouwhoek",
+                  "thumbnail": "5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f"
+                },
+                {
+                  "id": "yt:video:jK8lM0nO2pQ",
+                  "title": "Badkamer van 4 m² helemaal opnieuw",
+                  "published": "2026-11-22T16:00:00Z",
+                  "link": "https://www.youtube.com/watch?v=jK8lM0nO2pQ",
+                  "channel": "De Bouwhoek",
+                  "thumbnail": null
+                }
+              ]
+            }
+          },
+          {
+            "item": "@mkbhd",
+            "output": {
+              "items": [
+                {
+                  "id": "yt:video:kE1sK2oK3eN",
+                  "title": "Stamppot boerenkool zoals mijn oma hem maakte",
+                  "published": "2026-12-06T10:00:00Z",
+                  "link": "https://www.youtube.com/watch?v=kE1sK2oK3eN",
+                  "channel": "Koken met Kees",
+                  "thumbnail": "7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b"
+                },
+                {
+                  "id": "yt:video:kE4sK5oK6eN",
+                  "title": "Kerstbrood bakken in één middag",
+                  "published": "2026-12-02T10:00:00Z",
+                  "link": "https://www.youtube.com/watch?v=kE4sK5oK6eN",
+                  "channel": "Koken met Kees",
+                  "thumbnail": "1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c"
+                }
+              ]
+            }
+          },
+          {
+            "item": "@NileRed",
+            "output": {
+              "items": [
+                {
+                  "id": "yt:video:fE1mK2eF3iE",
+                  "title": "Met de fiets naar Maastricht in twee dagen, langs de Maas",
+                  "published": "2026-12-05T17:30:00Z",
+                  "link": "https://www.youtube.com/watch?v=fE1mK2eF3iE",
+                  "channel": "Fietsen met Femke",
+                  "thumbnail": "d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3"
+                },
+                {
+                  "id": "yt:video:fE4mK5eF6iE",
+                  "title": "Winterbanden voor je fiets: onzin of niet?",
+                  "published": "2026-12-01T17:30:00Z",
+                  "link": "https://www.youtube.com/watch?v=fE4mK5eF6iE",
+                  "channel": "Fietsen met Femke",
+                  "thumbnail": "f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "settings": {
+        "channels": {
+          "label": "Kanalen, met hun handle zoals @veritasium",
+          "pick": "Voeg de kanalen toe die je volgt"
+        }
+      }
+    }
+  }
+}

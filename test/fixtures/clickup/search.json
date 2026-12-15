@@ -1,0 +1,54 @@
+{
+  "overview": "Found 2 results. Types include: task.",
+  "results": [
+    {
+      "id": "1amrxaynb1q",
+      "type": "task",
+      "name": "Healthcare analytics launch",
+      "url": "https://app.clickup.com/1500590000010875/t/1amrxaynb1q",
+      "hierarchy": {
+        "project": {
+          "id": "1500590000063137",
+          "name": "Marketing"
+        },
+        "subcategory": {
+          "id": "1500590000078989",
+          "name": "Campaigns"
+        }
+      },
+      "dateUpdated": "1796920344412",
+      "status": "in planning",
+      "assignees": [],
+      "taskType": "Campaign",
+      "archived": false
+    },
+    {
+      "id": "1amrxaynb5g",
+      "type": "task",
+      "name": "Finalize Q1 launch timeline",
+      "url": "https://app.clickup.com/1500590000010875/t/1amrxaynb5g",
+      "hierarchy": {
+        "project": {
+          "id": "1500590000063137",
+          "name": "Marketing"
+        },
+        "subcategory": {
+          "id": "1500590000078989",
+          "name": "Campaigns"
+        }
+      },
+      "dateUpdated": "1796920821540",
+      "status": "draft",
+      "assignees": [
+        {
+          "id": 314641518,
+          "email": "robin@harbor.test",
+          "username": "Robin Vale"
+        }
+      ],
+      "taskType": "Campaign",
+      "archived": false
+    }
+  ],
+  "next_cursor": null
+}

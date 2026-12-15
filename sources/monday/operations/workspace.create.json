@@ -1,0 +1,46 @@
+{
+  "id": "workspace.create",
+  "title": "Create a workspace",
+  "description": "Creates a new workspace in your monday.com account.",
+  "effect": "action",
+  "tool": "create_workspace",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "The name of the new workspace to be created",
+        "maxLength": 16384
+      },
+      "workspaceKind": {
+        "type": "string",
+        "enum": [
+          "closed",
+          "open",
+          "template"
+        ],
+        "description": "The kind of workspace to create"
+      },
+      "description": {
+        "type": "string",
+        "description": "The description of the new workspace",
+        "maxLength": 16384
+      },
+      "accountProductId": {
+        "type": "string",
+        "description": "The account product ID associated with the workspace",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "name",
+      "workspaceKind"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

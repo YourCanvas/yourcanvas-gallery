@@ -1,0 +1,22 @@
+{
+  "about": "Berichten en profielen van iedereen op Bluesky, of berichten met een hashtag.",
+  "via": "openbare gegevens van Bluesky",
+  "operations": {
+    "author.posts": {
+      "title": "De posts van iemand",
+      "sends": "De handle van die persoon gaat naar de openbare dienst van Bluesky (public.api.bsky.app), die hem samen met je internetadres ziet. Er wordt niet ingelogd."
+    },
+    "tag.posts": {
+      "title": "Posts met een hashtag",
+      "sends": "De hashtag gaat naar de openbare dienst van Bluesky (api.bsky.app), die hem samen met je internetadres ziet. Er wordt niet ingelogd."
+    },
+    "post.open": {
+      "title": "Een post openen",
+      "sends": "Het adres van de post gaat naar de openbare dienst van Bluesky (public.api.bsky.app), die het samen met je internetadres ziet. Er wordt niet ingelogd."
+    },
+    "profile.about": {
+      "title": "Het profiel van iemand",
+      "sends": "De handle van die persoon gaat naar de openbare dienst van Bluesky (public.api.bsky.app), die hem samen met je internetadres ziet. Er wordt niet ingelogd."
+    }
+  }
+}

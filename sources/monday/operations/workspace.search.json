@@ -1,0 +1,263 @@
+{
+  "id": "workspace.search",
+  "title": "Search monday.com",
+  "description": "Searches boards, items, docs, dashboards, folders, workspaces and updates in monday.com.",
+  "effect": "read",
+  "tool": "search",
+  "input": {
+    "type": "object",
+    "properties": {
+      "searchTerm": {
+        "type": "string",
+        "description": "The search phrase - the words results are matched and ranked against, e.g. a board name, an item title, or keywords. Not an ID.",
+        "maxLength": 16384
+      },
+      "searchType": {
+        "description": "The type of search to perform. Valid values - BOARD, DOCUMENTS, FOLDERS, WORKSPACES, UPDATES, ITEMS, TIMELINE_ITEMS, DASHBOARDS.",
+        "type": "string",
+        "enum": [
+          "BOARD",
+          "DOCUMENTS",
+          "FOLDERS",
+          "WORKSPACES",
+          "UPDATES",
+          "ITEMS",
+          "TIMELINE_ITEMS",
+          "DASHBOARDS"
+        ]
+      },
+      "limit": {
+        "description": "Maximum number of results to return. Default and maximum - 20.",
+        "type": "number"
+      },
+      "strategy": {
+        "description": "Search strategy, trading result quality against latency. SPEED - keyword matching only, no semantic retrieval or reranking. fastest. BALANCED (used when omitted) - keyword and semantic retrieval combined. QUALITY - BALANCED plus AI reranking. slowest. Applies to BOARD, ITEMS, DOCUMENTS, UPDATES, and DASHBOARDS. ignored for other searchTypes.",
+        "type": "string",
+        "enum": [
+          "SPEED",
+          "BALANCED",
+          "QUALITY"
+        ]
+      },
+      "workspaceIds": {
+        "description": "Filter - results in any of these workspaces. Applies to every searchType except WORKSPACES. Example - [12345, 67890].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "boardIds": {
+        "description": "Filter - results on any of these boards (for BOARD, the boards themselves). Applies to BOARD, ITEMS, UPDATES, and TIMELINE_ITEMS. Example - [12345, 67890].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "creatorIds": {
+        "description": "Filter - results created by any of these users - the item creator for ITEMS, the update author for UPDATES, the dashboard creator for DASHBOARDS. Example - [12345, 67890].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "personIds": {
+        "description": "Filter (ITEMS) - items with any of these users assigned in any of their people columns. At most 50 unique IDs in total across personIds and teamIds. Example - [12345, 67890].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "teamIds": {
+        "description": "Filter (ITEMS) - items with any of these teams assigned in any of their people columns. At most 50 unique IDs in total across personIds and teamIds. Example - [12345].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "statusLabels": {
+        "description": "Filter (ITEMS) - items with any of these labels in any of their status columns, including columns titled e.g. \"Label\" or \"Priority\". Whole-label match, ignoring case. At most 10 labels. Example - [\"Done\", \"Stuck\"].",
+        "maxItems": 10,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "tagNames": {
+        "description": "Filter (ITEMS) - items with any of these tags in any of their tags columns. Whole-name match, ignoring case. a leading \"#\" is ignored. At most 10 tags. Example - [\"bug\", \"urgent\"].",
+        "maxItems": 10,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "docIds": {
+        "description": "Filter (DOCUMENTS) - documents with these IDs, as they appear in document URLs. At most 512 IDs. Example - [12345, 67890].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "itemIds": {
+        "description": "Filter (TIMELINE_ITEMS) - timeline entries of these items. Example - [12345, 67890].",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "timelineItemType": {
+        "description": "Filter (TIMELINE_ITEMS) - timeline item type, e.g. \"email\", \"note\", \"meeting\", \"phoneCall\".",
+        "type": "string",
+        "enum": [
+          "email",
+          "googleCalendar",
+          "outlookCalendar",
+          "zoom",
+          "activity",
+          "custom",
+          "note",
+          "videoMeeting",
+          "phoneCall",
+          "chatWindow",
+          "meeting",
+          "aiAssistant",
+          "aiReply",
+          "portal",
+          "demoEmail",
+          "aiSummary",
+          "form",
+          "portfolio_status",
+          "sequencesEmail",
+          "outreachExpertPhoneCall",
+          "outreachExpertPhoneCallV2",
+          "mergedTickets",
+          "customInternalApp",
+          "campaigns"
+        ]
+      },
+      "timelineProductKind": {
+        "description": "Filter (TIMELINE_ITEMS) - the product the timeline item comes from.",
+        "type": "string",
+        "enum": [
+          "crm",
+          "service"
+        ]
+      },
+      "overviewKinds": {
+        "description": "Filter (DASHBOARDS) - dashboard visibility. Example - [\"public\"].",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private"
+          ]
+        }
+      },
+      "dateRange": {
+        "description": "Filter - results created and/or last updated within this window. Bounds are inclusive. omitted bounds are open. Each bound is a UTC datetime in the form YYYY-MM-DDTHH:mm:ssZ, e.g. { \"created_after\" - \"2026-01-01T00:00:00Z\" }. Applies to every searchType except FOLDERS.",
+        "type": "object",
+        "properties": {
+          "created_after": {
+            "description": "Only results created at or after this date. UTC datetime in the form YYYY-MM-DDTHH:mm:ssZ, e.g. 2026-01-31T00:00:00Z.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:Z))$",
+            "maxLength": 16384
+          },
+          "created_before": {
+            "description": "Only results created at or before this date. UTC datetime in the form YYYY-MM-DDTHH:mm:ssZ, e.g. 2026-01-31T00:00:00Z.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:Z))$",
+            "maxLength": 16384
+          },
+          "updated_after": {
+            "description": "Only results last updated at or after this date. UTC datetime in the form YYYY-MM-DDTHH:mm:ssZ, e.g. 2026-01-31T00:00:00Z.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:Z))$",
+            "maxLength": 16384
+          },
+          "updated_before": {
+            "description": "Only results last updated at or before this date. UTC datetime in the form YYYY-MM-DDTHH:mm:ssZ, e.g. 2026-01-31T00:00:00Z.",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:Z))$",
+            "maxLength": 16384
+          }
+        }
+      }
+    },
+    "required": [
+      "searchTerm",
+      "searchType"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "boardId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "workspaceId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

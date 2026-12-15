@@ -1,0 +1,328 @@
+{
+  "format": 6,
+  "id": "search-console-indexing",
+  "version": 3,
+  "group": "work",
+  "wall": "denali",
+  "name": "Pages Google leaves out",
+  "line": "How many pages of your site are not in Google's index, and why, as Search Console's page indexing report gives the reasons. Missing and broken pages are marked red. Every day.",
+  "taskName": "Indexing in Google",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=30"
+  },
+  "settings": {
+    "property": {
+      "kind": "text",
+      "label": "Your property, as Search Console names it",
+      "pick": "Pick your property",
+      "sample": "https://www.rosiesbakery.com/"
+    }
+  },
+  "steps": [
+    {
+      "id": "problems",
+      "source": "search-console",
+      "operation": "indexing.problems",
+      "input": {
+        "property": {
+          "$setting": "property"
+        }
+      }
+    },
+    {
+      "id": "totals",
+      "list": {
+        "from": [
+          {
+            "$from": "problems",
+            "items": "items"
+          }
+        ],
+        "totals": {
+          "pages": {
+            "sum": "pages"
+          }
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Not indexed",
+    "sub": "{property}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "totals",
+                "path": "totals.pages",
+                "as": "number"
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "pages not in Google",
+              "lines": 2,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "problems",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more reasons",
+          "empty": "Every page is in Google",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "start",
+            "children": [
+              {
+                "type": "dot",
+                "tone": {
+                  "bad": {
+                    "field": "reason",
+                    "matches": "\\b(404|5xx|server error|soft 404|403|401)\\b",
+                    "flags": "i"
+                  }
+                }
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "reason"
+                    },
+                    "lines": 2,
+                    "key": "text"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "source"
+                      },
+                      " · ",
+                      {
+                        "$item": "validation"
+                      }
+                    ],
+                    "lines": 1,
+                    "priority": "low",
+                    "slot": "Cause and validation"
+                  }
+                ]
+              },
+              {
+                "type": "badge",
+                "value": {
+                  "$item": "pages",
+                  "as": "number"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "problems",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more reasons",
+        "empty": "Every page is in Google",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "children": [
+            {
+              "type": "dot",
+              "tone": {
+                "bad": {
+                  "field": "reason",
+                  "matches": "\\b(404|5xx|server error|soft 404|403|401)\\b",
+                  "flags": "i"
+                }
+              }
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "reason"
+                  },
+                  "lines": 2,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "source"
+                    },
+                    " · ",
+                    {
+                      "$item": "validation"
+                    }
+                  ],
+                  "lines": 1,
+                  "priority": "low",
+                  "slot": "Cause and validation"
+                }
+              ]
+            },
+            {
+              "type": "badge",
+              "value": {
+                "$item": "pages",
+                "as": "number"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "problems": {
+      "items": [
+        {
+          "reason": "Crawled - currently not indexed",
+          "source": "Google systems",
+          "validation": "Not Started",
+          "pages": 230
+        },
+        {
+          "reason": "Not found (404)",
+          "source": "Website",
+          "validation": "Not Started",
+          "pages": 41
+        },
+        {
+          "reason": "Excluded by ‘noindex’ tag",
+          "source": "Website",
+          "validation": "Passed",
+          "pages": 12
+        },
+        {
+          "reason": "Page with redirect",
+          "source": "Website",
+          "validation": "Not Started",
+          "pages": 8
+        },
+        {
+          "reason": "Blocked by robots.txt",
+          "source": "Website",
+          "validation": "Not Started",
+          "pages": 2
+        }
+      ]
+    },
+    "totals": {
+      "items": [
+        {
+          "reason": "Crawled - currently not indexed",
+          "source": "Google systems",
+          "validation": "Not Started",
+          "pages": 230
+        },
+        {
+          "reason": "Not found (404)",
+          "source": "Website",
+          "validation": "Not Started",
+          "pages": 41
+        },
+        {
+          "reason": "Excluded by ‘noindex’ tag",
+          "source": "Website",
+          "validation": "Passed",
+          "pages": 12
+        },
+        {
+          "reason": "Page with redirect",
+          "source": "Website",
+          "validation": "Not Started",
+          "pages": 8
+        },
+        {
+          "reason": "Blocked by robots.txt",
+          "source": "Website",
+          "validation": "Not Started",
+          "pages": 2
+        }
+      ],
+      "totals": {
+        "pages": 293
+      }
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Pagina's die Google weglaat",
+      "line": "Hoeveel pagina's van je site niet in de index van Google staan, en waarom, met de redenen uit Search Console. Ontbrekende en kapotte pagina's staan in het rood. Elke dag.",
+      "taskName": "Indexering in Google",
+      "settings": {
+        "property": {
+          "label": "Je property, zoals Search Console hem noemt",
+          "pick": "Kies je property"
+        }
+      },
+      "tile": {
+        "label": "Niet geïndexeerd",
+        "texts": {
+          "view.children.0.children.1.value": "pagina's niet in Google",
+          "view.children.1.more": "nog {n} redenen",
+          "view.children.1.empty": "Elke pagina staat in Google",
+          "detail.view.more": "nog {n} redenen",
+          "detail.view.empty": "Elke pagina staat in Google"
+        }
+      }
+    }
+  }
+}

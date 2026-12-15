@@ -1,0 +1,137 @@
+{
+  "id": "users",
+  "title": "Workspace members",
+  "description": "Lists members and guests in your Linear workspace.",
+  "effect": "read",
+  "tool": "list_users",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "query": {
+        "description": "Match part of a name or email. Omit to list users without a name or email filter",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "team": {
+        "description": "Team name, key, or ID. Only return members of this team; omit to search the workspace",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "users": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "displayName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "isAdmin": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "isGuest": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "isActive": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "createdAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "avatarUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "users"
+    ]
+  },
+  "extract": "text-json"
+}

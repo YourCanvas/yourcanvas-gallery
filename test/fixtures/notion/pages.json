@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "type": "page",
+      "url": "https://app.notion.com/p/a6d28d07ef2e83a9988281a9853f5b95?pvs=204",
+      "title": "Getting Started",
+      "icon": "👋"
+    },
+    {
+      "type": "database",
+      "url": "https://app.notion.com/p/bbc28d07ef2e831d97918193fb66e631?pvs=204",
+      "title": "Notepad",
+      "icon": "/icons/clipping_blue.svg"
+    },
+    {
+      "type": "database",
+      "url": "https://app.notion.com/p/90128d07ef2e8208864e0139506c9db5?pvs=204",
+      "title": "Documents",
+      "icon": "/icons/folder_blue.svg"
+    },
+    {
+      "type": "page",
+      "url": "https://app.notion.com/p/43228d07ef2e818fb16dde54f7ee15a8?pvs=204",
+      "title": "Studio Hub"
+    },
+    {
+      "type": "page",
+      "url": "https://app.notion.com/p/43228d07ef2e81b1b916d13ca7a15a06?pvs=204",
+      "title": "Release 3.14 Checklist"
+    }
+  ]
+}

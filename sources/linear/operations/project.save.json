@@ -1,0 +1,364 @@
+{
+  "id": "project.save",
+  "title": "Create or update a project",
+  "description": "Creates a new Linear project or updates an existing one.",
+  "effect": "action",
+  "tool": "save_project",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug. If provided, updates the existing project",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "Project name (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "template": {
+        "description": "Template name or ID. Applied on create only. The template fills in the content, fields, and sub-issues server-side. A description replaces the template body rather than merging with it, but an empty description keeps the template body. Labels merge with the template's own",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "icon": {
+        "description": "Icon name or emoji code (e.g. \"Rocket\" or \":eagle:\"), not a raw Unicode emoji",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "color": {
+        "description": "Hex color",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "summary": {
+        "description": "Short summary (max 255 chars)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. A user written as @displayName (e.g., @johndoe) or as <user id=\"…\" /> is a silent reference: it shows the user but does not notify them. To mention a user and notify them, write <user id=\"…\" notify /> with the user's ID. Do this when asked to mention, tag, ping, or cc the user, not...",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "patch": {
+        "description": "Partial edits applied to the current content, in order and atomically (one failing operation aborts the whole save). Every anchor string must match the current content exactly once. Only valid on update, in place of the full content/description field",
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "replace"
+                },
+                "old_string": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to replace. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "Replacement text. Empty string deletes the match",
+                  "maxLength": 16384
+                },
+                "replace_all": {
+                  "description": "Replace every occurrence instead of requiring a unique match",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "op",
+                "old_string",
+                "new_string"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "insert_before"
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to insert before. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert directly before the anchor. Include separators (e.g. \"\\n\\n\")",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "anchor",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "insert_after"
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to insert after. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert directly after the anchor. Include separators (e.g. \"\\n\\n\")",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "anchor",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "prepend"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert at the very start of the content",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "append"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert at the very end of the content",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "replace_range"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text where the range starts (inclusive). Must match exactly once",
+                  "maxLength": 16384
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text where the range ends (exclusive, stays in place). Must match exactly once after from",
+                  "maxLength": 16384
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "Text replacing the range. Empty string deletes it",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "from",
+                "to",
+                "new_string"
+              ]
+            }
+          ]
+        }
+      },
+      "state": {
+        "description": "Project status name, type, or ID. Names resolve within the lead team's project statuses. If the lead team is unknown, standard labels resolve as status types; custom names require a status ID or leadTeam",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "startDate": {
+        "description": "Start date (ISO format). Pair with startDateResolution to indicate precision (e.g. month, quarter). Null to remove",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "startDateResolution": {
+        "description": "Start date resolution. Null for an exact day. When omitted, the current resolution stays and the date snaps to it",
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "halfYear",
+              "month",
+              "quarter",
+              "year"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "targetDate": {
+        "description": "Target date (ISO format). Pair with targetDateResolution to indicate precision (e.g. month, quarter). Null to remove",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "targetDateResolution": {
+        "description": "Target date resolution. Null for an exact day. When omitted, the current resolution stays and the date snaps to it",
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "halfYear",
+              "month",
+              "quarter",
+              "year"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "priority": {
+        "description": "0=None, 1=Urgent, 2=High, 3=Medium, 4=Low",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4
+      },
+      "addTeams": {
+        "description": "Team name or ID to add",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "removeTeams": {
+        "description": "Team name or ID to remove",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "setTeams": {
+        "description": "Replace all teams with these. Cannot combine with addTeams/removeTeams",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "leadTeam": {
+        "description": "Team that leads the project. Team name or ID. Overrides the default lead team; added to the project's teams when not among them",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "labels": {
+        "description": "Label names or IDs as a JSON array of strings (e.g. [\"Bug\", \"Urgent\"]). Replaces the full label set; existing labels not included are removed. Omit to leave labels unchanged",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "lead": {
+        "description": "User ID, name, email, or \"me\". Null to remove, except on create with a template that names a lead",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "addInitiatives": {
+        "description": "Initiatives to add. Initiative name, ID, identifier (e.g., I-123), or slug",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "removeInitiatives": {
+        "description": "Initiatives to remove. Initiative name, ID, identifier (e.g., I-123), or slug",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "setInitiatives": {
+        "description": "Replace all initiatives with these. Initiative name, ID, identifier (e.g., I-123), or slug. Cannot combine with addInitiatives/removeInitiatives",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "links": {
+        "description": "External resource links to add [{url, title}]. Append-only; existing links are never removed",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 16384
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "url",
+            "title"
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

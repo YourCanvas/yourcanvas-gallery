@@ -1,0 +1,108 @@
+{
+  "id": "folder.update",
+  "title": "Update a folder",
+  "description": "Updates the name or color of a monday.com folder.",
+  "effect": "action",
+  "tool": "update_folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "folderId": {
+        "type": "string",
+        "description": "The ID of the folder to update",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "description": "The new name of the folder",
+        "maxLength": 16384
+      },
+      "color": {
+        "type": "string",
+        "enum": [
+          "AQUAMARINE",
+          "BRIGHT_BLUE",
+          "BRIGHT_GREEN",
+          "CHILI_BLUE",
+          "DARK_ORANGE",
+          "DARK_PURPLE",
+          "DARK_RED",
+          "DONE_GREEN",
+          "INDIGO",
+          "LIPSTICK",
+          "NULL",
+          "PURPLE",
+          "SOFIA_PINK",
+          "STUCK_RED",
+          "SUNSET",
+          "WORKING_ORANGE"
+        ],
+        "description": "The new color of the folder"
+      },
+      "fontWeight": {
+        "type": "string",
+        "enum": [
+          "FONT_WEIGHT_BOLD",
+          "FONT_WEIGHT_LIGHT",
+          "FONT_WEIGHT_NORMAL",
+          "FONT_WEIGHT_VERY_LIGHT",
+          "NULL"
+        ],
+        "description": "The new font weight of the folder"
+      },
+      "customIcon": {
+        "type": "string",
+        "enum": [
+          "FOLDER",
+          "MOREBELOW",
+          "MOREBELOWFILLED",
+          "NULL",
+          "WORK"
+        ],
+        "description": "The new custom icon of the folder"
+      },
+      "parentFolderId": {
+        "type": "string",
+        "description": "The ID of the new parent folder",
+        "maxLength": 16384
+      },
+      "workspaceId": {
+        "type": "string",
+        "description": "The ID of the workspace containing the folder",
+        "maxLength": 16384
+      },
+      "accountProductId": {
+        "type": "string",
+        "description": "The account product ID associated with the folder",
+        "maxLength": 16384
+      },
+      "position_object_id": {
+        "type": "string",
+        "description": "The ID of the object to position the folder relative to. If this parameter is provided, position_object_type must be also provided.",
+        "maxLength": 16384
+      },
+      "position_object_type": {
+        "type": "string",
+        "enum": [
+          "Board",
+          "Folder",
+          "Overview"
+        ],
+        "description": "The type of object to position the folder relative to. If this parameter is provided, position_object_id must be also provided."
+      },
+      "position_is_after": {
+        "type": "boolean",
+        "description": "Whether to position the folder after the object"
+      }
+    },
+    "required": [
+      "folderId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,61 @@
+{
+  "id": "folder.update",
+  "title": "Update a folder",
+  "description": "Updates an existing Notion folder.",
+  "effect": "action",
+  "tool": "notion-update-folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "folder_id": {
+        "type": "string",
+        "description": "The ID of the Folder to update.",
+        "maxLength": 16384
+      },
+      "command": {
+        "type": "string",
+        "enum": [
+          "add_files",
+          "remove_files",
+          "add_subfolder"
+        ],
+        "description": "The Folder update to apply."
+      },
+      "file_upload_ids": {
+        "description": "Required for add_files. One or more file upload IDs returned by the file upload tools.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "file_urls": {
+        "description": "Required for remove_files. The exact file URLs shown in the Folder's latest fetch output.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "title": {
+        "description": "Required for add_subfolder. The new Folder's title.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "folder_id",
+      "command"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

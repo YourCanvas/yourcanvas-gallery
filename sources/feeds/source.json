@@ -1,0 +1,16 @@
+{
+  "id": "feeds",
+  "name": "Feeds",
+  "about": "News and posts from any site's RSS or Atom feed.",
+  "via": "RSS or Atom",
+  "category": "news",
+  "kind": "open",
+  "settings": {
+    "type": "object",
+    "properties": { "feed": { "type": "string", "format": "address", "description": "The feed's address (RSS or Atom), as its site gives it." } },
+    "required": ["feed"],
+    "additionalProperties": false
+  },
+  "operationOrigins": ["{settings.feed}"],
+  "pacing": { "minRefetchMs": 900000 }
+}

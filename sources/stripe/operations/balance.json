@@ -1,0 +1,74 @@
+{
+  "id": "balance",
+  "title": "Balance",
+  "description": "Your balance per currency: what is available to pay out and what is still pending. Amounts are in the smallest unit (cents); livemode is false in a sandbox or test mode.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetBalance"
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "balance"
+      },
+      "available": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+            },
+            "currency": {
+              "type": "string",
+              "description": "Three letters, lower case: eur."
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        }
+      },
+      "pending": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+            },
+            "currency": {
+              "type": "string",
+              "description": "Three letters, lower case: eur."
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        }
+      },
+      "livemode": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "available",
+      "pending",
+      "livemode"
+    ]
+  },
+  "extract": "structured"
+}

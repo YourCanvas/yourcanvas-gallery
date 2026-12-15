@@ -1,0 +1,79 @@
+{
+  "id": "pages",
+  "title": "List pages",
+  "description": "Lists your recently viewed, favorite, shared or private Notion pages.",
+  "effect": "read",
+  "tool": "notion-list-pages",
+  "input": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "enum": [
+          "recent",
+          "favorites",
+          "shared",
+          "private"
+        ],
+        "description": "Which list to return."
+      },
+      "limit": {
+        "description": "Maximum results to return (1-200).",
+        "type": "number"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from the previous response.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "source"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "icon": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "results"
+    ]
+  },
+  "extract": "structured"
+}

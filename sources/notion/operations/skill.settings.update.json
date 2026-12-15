@@ -1,0 +1,61 @@
+{
+  "id": "skill.settings.update",
+  "title": "Update skill settings",
+  "description": "Enables, disables or configures your settings for one Notion skill.",
+  "effect": "action",
+  "tool": "notion-update-skill-settings",
+  "input": {
+    "type": "object",
+    "properties": {
+      "skill_url": {
+        "type": "string",
+        "description": "The URL of an existing Notion Skill in the current workspace.",
+        "maxLength": 16384
+      },
+      "settings": {
+        "description": "Change only the provided settings. Automatic use and placements require enabling the Skill first or in this request. Connected-agent use is independent of Notion Agent installation. Disabling the Skill also clears connected-agent use.",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "Enable or disable this Skill in Notion Agent. Disabling also clears placements and connected-agent use.",
+            "type": "boolean"
+          },
+          "use_automatically": {
+            "description": "Allow agents to use this enabled Skill automatically when relevant. Set false to require explicit invocation without disabling the Skill or changing its placements.",
+            "type": "boolean"
+          },
+          "use_in_connected_agents": {
+            "description": "Make this Skill available to agents connected over MCP, independently of its Notion Agent installation. Requires a non-empty Skill description.",
+            "type": "boolean"
+          },
+          "show_in_chat": {
+            "description": "Show this enabled Skill in the Agent chat menu.",
+            "type": "boolean"
+          },
+          "show_in_editor": {
+            "description": "Show this enabled Skill in the text selection menu.",
+            "type": "boolean"
+          },
+          "show_during_meetings": {
+            "description": "Show this enabled Skill during AI meeting notes.",
+            "type": "boolean"
+          },
+          "show_after_meetings": {
+            "description": "Show this enabled Skill after AI meeting notes.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "skill_url",
+      "settings"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

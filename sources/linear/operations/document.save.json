@@ -1,0 +1,278 @@
+{
+  "id": "document.save",
+  "title": "Create or update a document",
+  "description": "Creates or updates a Linear document.",
+  "effect": "action",
+  "tool": "save_document",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Document ID or slug to update. Omit to create a new document.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "title": {
+        "description": "Document title (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. A user written as @displayName (e.g., @johndoe) or as <user id=\"…\" /> is a silent reference: it shows the user but does not notify them. To mention a user and notify them, write <user id=\"…\" notify /> with the user's ID. Do this when asked to mention, tag, ping, or cc the user, not...",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "patch": {
+        "description": "Partial edits applied to the current content, in order and atomically (one failing operation aborts the whole save). Every anchor string must match the current content exactly once. Only valid on update, in place of the full content/description field",
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "replace"
+                },
+                "old_string": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to replace. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "Replacement text. Empty string deletes the match",
+                  "maxLength": 16384
+                },
+                "replace_all": {
+                  "description": "Replace every occurrence instead of requiring a unique match",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "op",
+                "old_string",
+                "new_string"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "insert_before"
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to insert before. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert directly before the anchor. Include separators (e.g. \"\\n\\n\")",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "anchor",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "insert_after"
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text to insert after. Must match the current content exactly once",
+                  "maxLength": 16384
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert directly after the anchor. Include separators (e.g. \"\\n\\n\")",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "anchor",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "prepend"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert at the very start of the content",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "append"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Text to insert at the very end of the content",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "text"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "const": "replace_range"
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text where the range starts (inclusive). Must match exactly once",
+                  "maxLength": 16384
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Exact text where the range ends (exclusive, stays in place). Must match exactly once after from",
+                  "maxLength": 16384
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "Text replacing the range. Empty string deletes it",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "op",
+                "from",
+                "to",
+                "new_string"
+              ]
+            }
+          ]
+        }
+      },
+      "project": {
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "issue": {
+        "description": "Issue ID or identifier (e.g., LIN-123). P-prefixed identifiers (e.g., P-ENG-123) are projects, not issues",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "initiative": {
+        "description": "Initiative name, ID, identifier (e.g., I-123), or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "cycle": {
+        "description": "Cycle name, number, or ID. When passing a name or number, also pass team to disambiguate.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "team": {
+        "description": "Team name or ID. Attaches the document to the team, unless cycle is also passed, in which case it disambiguates the cycle.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "icon": {
+        "description": "Icon name or emoji code (e.g. \"Rocket\" or \":eagle:\"), not a raw Unicode emoji",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "color": {
+        "description": "Hex color",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "createdAt": {
+        "description": "Creation time to keep when importing, as an ISO DateTime in the past. Only when creating",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "updatedAt": {
+        "description": "Last edit time to keep when importing, as an ISO DateTime in the past, on or after createdAt. Requires createdAt. Only when creating",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "private": {
+        "description": "true creates the document in your private space, where only you and the people you share it with can see it, or moves an existing document there. To move a private document out, pass a parent instead",
+        "type": "boolean"
+      },
+      "parentDocument": {
+        "description": "Creates the document as a page (sub-document) under this document, or moves an existing document there. The page goes in the same place as its parent document. On update, null moves a page out to the top level of its location. Document ID or slug",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "description": "Where to place the page among the pages of its parent document. The other pages keep their relative order. Pass it alone to reorder a page, or with parentDocument to place a new or moved page, which otherwise goes last",
+        "type": "object",
+        "properties": {
+          "placement": {
+            "type": "string",
+            "enum": [
+              "first",
+              "last",
+              "before",
+              "after"
+            ],
+            "description": "first or last among the parent's pages, or directly before or after page"
+          },
+          "page": {
+            "description": "The other page of the same parent document to place this page next to. Document ID or slug",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "placement"
+        ]
+      },
+      "workspace": {
+        "description": "true creates the document at the workspace level, outside any team or project, or moves an existing document there. To move a workspace document out, pass a parent instead",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,151 @@
+{
+  "id": "holidays.year",
+  "title": "Holidays of a year in a country",
+  "description": "All holidays of one country in one calendar year, in date order, from Nager.Holidays (over 200 countries). Each has its date, its English name, whether it holds nationwide or in some regions only, and what kind of day it is.",
+  "effect": "read",
+  "sends": "The country and the year you pick go to Nager.Holidays (nagerholidays.com), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "The country's two-letter ISO 3166-1 code in capitals, such as NL, DE or US."
+      },
+      "year": {
+        "type": "integer",
+        "minimum": 1975,
+        "maximum": 2075,
+        "description": "The calendar year, such as 2027."
+      }
+    },
+    "required": [
+      "country",
+      "year"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "holidays": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "The day, as a date.",
+              "format": "date"
+            },
+            "name": {
+              "type": "string",
+              "description": "The holiday's common name in English, such as Christmas Day."
+            },
+            "national": {
+              "type": "boolean",
+              "description": "Whether it holds in the whole country; false when only some regions keep it (see regions)."
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "Public",
+                "Bank",
+                "School",
+                "Authorities",
+                "Optional",
+                "Observance"
+              ],
+              "description": "What kind of day it is, the first that applies: Public is a public holiday most people have off; Bank, School and Authorities are days off for banks, schools or public offices only; Optional is a day off some may take; Observance is marked but not a day off."
+            },
+            "regions": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "The region's ISO 3166-2 code, such as DE-BY for Bavaria."
+                  }
+                },
+                "required": [
+                  "code"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The regions that keep it, when it is not national; null when it is."
+            }
+          },
+          "required": [
+            "date",
+            "name",
+            "national",
+            "kind",
+            "regions"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The holidays, soonest first."
+      }
+    },
+    "required": [
+      "holidays"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/v4/Holidays/{input.country}/{input.year}",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "holidays": {
+          "each": {
+            "date": {
+              "path": "date",
+              "type": "date"
+            },
+            "name": {
+              "path": "name",
+              "type": "text"
+            },
+            "national": {
+              "path": "nationalHoliday"
+            },
+            "kind": {
+              "path": "holidayTypes.0",
+              "type": "text"
+            },
+            "regions": [
+              {
+                "path": "subdivisionCodes",
+                "each": {
+                  "code": {
+                    "type": "text"
+                  }
+                }
+              },
+              {
+                "path": "subdivisionCodes",
+                "type": "text",
+                "default": null
+              }
+            ]
+          }
+        }
+      },
+      "as": "holidays"
+    }
+  ],
+  "returns": "holidays",
+  "test": {
+    "input": {
+      "country": "DE",
+      "year": 2027
+    }
+  }
+}

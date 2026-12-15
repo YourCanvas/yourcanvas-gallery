@@ -1,0 +1,74 @@
+{
+  "id": "file.permissions",
+  "title": "See who has access",
+  "description": "Lists who has access to a Google Drive file and with what role.",
+  "effect": "read",
+  "tool": "get_file_permissions",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The file's ID."
+      }
+    },
+    "required": ["fileId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "type": { "type": "string" },
+            "role": { "type": "string" },
+            "name": { "type": ["string", "null"] },
+            "email": { "type": ["string", "null"] },
+            "chatSpaceId": { "type": ["string", "null"] },
+            "expirationTime": { "type": ["string", "null"], "format": "date-time" },
+            "pendingOwner": { "type": "boolean" },
+            "view": { "type": ["string", "null"] }
+          },
+          "required": [
+            "id",
+            "type",
+            "role",
+            "name",
+            "email",
+            "chatSpaceId",
+            "expirationTime",
+            "pendingOwner",
+            "view"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "items": {
+      "path": "permissions",
+      "default": [],
+      "each": {
+        "id": { "path": "id", "type": "text", "default": "" },
+        "type": { "path": "type", "type": "text", "default": "" },
+        "role": { "path": "role", "type": "text", "default": "" },
+        "name": { "path": "displayName", "type": "text", "default": null },
+        "email": { "path": "emailAddress", "type": "text", "default": null },
+        "chatSpaceId": { "path": "chatSpaceId", "type": "text", "default": null },
+        "expirationTime": { "path": "expirationTime", "type": "date", "default": null },
+        "pendingOwner": { "path": "pendingOwner", "default": false },
+        "view": { "path": "view", "type": "text", "default": null }
+      }
+    }
+  }
+}

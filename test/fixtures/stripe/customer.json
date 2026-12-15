@@ -1,0 +1,32 @@
+{
+  "id": "cus_VmTW4FEHmOVqKc",
+  "object": "customer",
+  "address": null,
+  "balance": 0,
+  "created": 1796860032,
+  "currency": "eur",
+  "customer_account": null,
+  "default_source": null,
+  "delinquent": false,
+  "description": null,
+  "discount": null,
+  "email": "ana.costa@example.com",
+  "invoice_prefix": "IKN45QR6",
+  "invoice_settings": {
+    "custom_fields": null,
+    "default_payment_method": "pm_1UkuZoPbFSnioIPIpEkGOI6U",
+    "footer": null,
+    "rendering_options": null
+  },
+  "livemode": false,
+  "metadata": {
+    "note": "Prefers invoices by email (made up)",
+    "yc_test": "stripe"
+  },
+  "name": "Ana Costa",
+  "phone": null,
+  "preferred_locales": [],
+  "shipping": null,
+  "tax_exempt": "none",
+  "test_clock": null
+}

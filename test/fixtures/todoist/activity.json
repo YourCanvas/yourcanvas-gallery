@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "id": "2.1723430169541864e+36",
+      "objectType": "project",
+      "objectId": "6j8Vwx3FM3QRH9V8",
+      "eventType": "added",
+      "eventDate": "2026-12-10T16:27:07.377Z",
+      "parentProjectId": "6j8Vwx3FM3QRH9V8",
+      "initiatorId": "61844151",
+      "extraData": {
+        "client": "Chrome 158 (macOS, Todoist v12405)",
+        "name": "Inbox",
+        "noteCount": 0
+      }
+    }
+  ],
+  "hasMore": false,
+  "notes": [
+    "Display event times in Europe/Amsterdam."
+  ]
+}

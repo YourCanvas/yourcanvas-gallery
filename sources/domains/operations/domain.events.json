@@ -1,0 +1,93 @@
+{
+  "id": "domain.events",
+  "title": "A domain's registration",
+  "description": "What the registry of a domain says about its registration (RDAP), through rdap.org. It gives its name, and its events, such as registration, expiration and last changed, each with its date. Not every registry gives an expiration. The Dutch .nl registry (SIDN) gives none, as a .nl domain runs on until it is cancelled. A registry without RDAP, such as .de, .be or .io, gives nothing.",
+  "effect": "read",
+  "sends": "The domain you give goes to rdap.org, which sends the engine on to the domain's registry (such as Verisign for .com or SIDN for .nl). Both see your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 253,
+        "pattern": "^(?=[a-z0-9.-]{3,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$",
+        "description": "The domain, in small letters without www, such as example.com."
+      }
+    },
+    "required": [
+      "domain"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": "string",
+        "description": "The domain as the registry writes it, sometimes in capitals."
+      },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "description": "What happened, as RDAP names it: registration, expiration, last changed, transfer, last update of RDAP database."
+            },
+            "date": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When."
+            }
+          },
+          "required": [
+            "action",
+            "date"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "domain",
+      "events"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/domain/{input.domain}",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "domain": {
+          "path": "ldhName",
+          "type": "text"
+        },
+        "events": {
+          "path": "events",
+          "each": {
+            "action": {
+              "path": "eventAction",
+              "type": "text"
+            },
+            "date": {
+              "path": "eventDate",
+              "type": "date"
+            }
+          }
+        }
+      },
+      "as": "registration"
+    }
+  ],
+  "returns": "registration",
+  "test": {
+    "input": {
+      "domain": "wikipedia.org"
+    }
+  }
+}

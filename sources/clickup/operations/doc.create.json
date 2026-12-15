@@ -1,0 +1,74 @@
+{
+  "id": "doc.create",
+  "title": "Create a document",
+  "description": "Creates a ClickUp document in a space, folder or list.",
+  "effect": "action",
+  "tool": "clickup_create_document",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Name and Title of the document",
+        "maxLength": 16384
+      },
+      "parent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the parent container (space, folder, or list)",
+            "maxLength": 16384
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "4",
+              "5",
+              "6",
+              "7",
+              "12"
+            ],
+            "description": "Type of the parent container ('4'=space, '5'=folder, '6'=list, '7'=everything, '12'=workspace)"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "description": "Parent container information"
+      },
+      "visibility": {
+        "type": "string",
+        "enum": [
+          "PUBLIC",
+          "PRIVATE",
+          "PERSONAL",
+          "HIDDEN"
+        ],
+        "description": "Document visibility setting"
+      },
+      "create_page": {
+        "type": "boolean",
+        "description": "Whether to create an initial blank page"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "name",
+      "parent",
+      "visibility",
+      "create_page"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

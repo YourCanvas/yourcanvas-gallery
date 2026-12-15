@@ -1,0 +1,30 @@
+{
+  "id": "release-note",
+  "title": "A release note",
+  "description": "Retrieves one release note with its markdown content.",
+  "effect": "read",
+  "tool": "get_release_note",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Release notes ID or slug",
+        "maxLength": 16384
+      },
+      "includeReleases": {
+        "default": false,
+        "description": "Include associated releases",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

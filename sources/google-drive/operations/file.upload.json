@@ -1,0 +1,65 @@
+{
+  "id": "file.upload",
+  "title": "Upload a new file version",
+  "description": "Uploads a new content revision for an existing non-Google file in Google Drive. Waits for your approval of exactly this input. Everyone with access to the file sees the new version.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "upload_file_revision",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the file to update with a new revision."
+      },
+      "contentMimeType": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "MIME type of the content being uploaded."
+      },
+      "textContent": {
+        "type": "string",
+        "maxLength": 1000000,
+        "description": "UTF-8 text content to upload. Do not set together with base64Content."
+      },
+      "base64Content": {
+        "type": "string",
+        "maxLength": 2000000,
+        "description": "Base64-encoded binary content to upload. Do not set together with textContent."
+      },
+      "etag": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Exact etag from a prior read to guard against concurrent edits."
+      }
+    },
+    "required": ["fileId", "contentMimeType"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "mimeType": { "type": "string" },
+      "modifiedTime": { "type": ["string", "null"], "format": "date-time" },
+      "modifiedBy": { "type": ["string", "null"] },
+      "fileEtag": { "type": ["string", "null"] },
+      "pinned": { "type": "boolean" }
+    },
+    "required": ["id", "mimeType", "modifiedTime", "modifiedBy", "fileEtag", "pinned"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text" },
+    "mimeType": { "path": "mimeType", "type": "text", "default": "" },
+    "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null },
+    "modifiedBy": { "path": "lastModifyingUserName", "type": "text", "default": null },
+    "fileEtag": { "path": "fileEtag", "type": "text", "default": null },
+    "pinned": { "path": "pinned", "default": false }
+  }
+}

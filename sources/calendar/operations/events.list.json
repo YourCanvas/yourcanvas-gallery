@@ -1,0 +1,69 @@
+{
+  "id": "events.list",
+  "title": "Your events",
+  "description": "The calendar's events from the start of today through the 30 days after, soonest first, a repeating event once each time it falls. Nothing before today or later than that is read. Each has its title, its start and end (a moment in ISO 8601 in UTC, or for an event of whole days a date, the end then its last day), whether it lasts whole days, where it is, its notes as plain text, whether it is confirmed, tentative or cancelled, whether it repeats, its link, who organises it and the calendar's name.",
+  "effect": "read",
+  "sends": "The engine asks the calendar's own address for the calendar, as any calendar app does. That site sees your internet address. The address stays on your machine.",
+  "input": {
+    "type": "object",
+    "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 500, "default": 100, "description": "At most this many events, soonest first. A hundred unless given." } },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "The event's own id (its UID). For one time of a repeating event, its UID, a slash and when that time first was." },
+            "title": { "type": "string", "description": "What the event is called. Empty when it has no title." },
+            "start": { "type": "string", "format": "date-time", "minLength": 1, "description": "When it starts, in ISO 8601 in UTC. For an event of whole days its first day (2026-12-08)." },
+            "end": { "type": "string", "format": "date-time", "minLength": 1, "description": "When it ends, in ISO 8601 in UTC. For an event of whole days its last day." },
+            "allDay": { "type": "boolean", "description": "Whether it lasts whole days." },
+            "where": { "type": "string", "description": "Where it is (its LOCATION). Empty when it says nowhere." },
+            "notes": { "type": "string", "description": "Its notes as plain text, at most 2000 characters. Empty when it has none." },
+            "status": { "enum": ["confirmed", "tentative", "cancelled"], "description": "As the calendar says. Confirmed when it says nothing." },
+            "recurring": { "type": "boolean", "description": "Whether it is one time of a repeating event." },
+            "link": { "type": ["string", "null"], "description": "Its link (URL), such as a video call. Null when it has none." },
+            "organizer": { "type": ["string", "null"], "description": "Who organises it, by name or address. Null when the calendar says no one." },
+            "calendar": { "type": ["string", "null"], "description": "The calendar's own name, the same on every event. Null when it has none." }
+          },
+          "required": ["id", "title", "start", "end", "allDay", "where", "notes", "status", "recurring", "link", "organizer", "calendar"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "steps": [
+    { "fetch": "{settings.calendar}", "body": "ics" },
+    {
+      "extract": {
+        "items": {
+          "path": "events",
+          "each": {
+            "id": { "path": "id", "type": "text" },
+            "title": { "path": "title", "type": "text", "default": "" },
+            "start": { "path": "start", "type": "date" },
+            "end": { "path": "end", "type": "date" },
+            "allDay": { "path": "allDay", "default": false },
+            "where": { "path": "location", "type": "text", "default": "" },
+            "notes": { "path": "description", "type": "text", "default": "" },
+            "status": { "path": "status", "type": "text", "default": "confirmed" },
+            "recurring": { "path": "recurring", "default": false },
+            "link": { "path": "url", "type": "url", "default": null },
+            "organizer": { "path": "organizer", "type": "text", "default": null },
+            "calendar": { "path": "calendar", "type": "text", "default": null }
+          }
+        }
+      },
+      "as": "events"
+    }
+  ],
+  "returns": "events",
+  "limit": "{input.limit}",
+  "test": { "input": { "limit": 5 } }
+}

@@ -1,0 +1,12 @@
+{
+  "about": "Verbindt je assistent met je websites en bezoekersstatistieken in Plausible Analytics.",
+  "note": "Bij het koppelen van Plausible kan Your Canvas de websites en statistieken van je gekozen team lezen.",
+  "operations": {
+    "sites.list": {
+      "title": "Websites"
+    },
+    "stats.query": {
+      "title": "Statistieken opvragen"
+    }
+  }
+}

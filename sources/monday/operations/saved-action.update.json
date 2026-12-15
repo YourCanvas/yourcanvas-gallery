@@ -1,0 +1,96 @@
+{
+  "id": "saved-action.update",
+  "title": "Update a saved script",
+  "description": "Updates the name, code or variables of a saved script.",
+  "effect": "action",
+  "tool": "update_action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Action ID",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "New short, descriptive action name",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "New description — short summary - what data the code accesses (specific boards/items by name or ID, or scope if broad), what processing it performs, and how the result is returned. Max 255 characters.",
+        "type": "string",
+        "maxLength": 255
+      },
+      "output_description": {
+        "description": "New instructions describing what should be done with the execution output, max 2000 characters.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "language": {
+        "description": "New programming language — one of - javascript, typescript, python",
+        "type": "string",
+        "enum": [
+          "javascript",
+          "typescript",
+          "python"
+        ]
+      },
+      "code": {
+        "description": "New source code (max 1 MB)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "vars_schema": {
+        "description": "New variable definitions",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "string",
+                "number",
+                "boolean",
+                "json"
+              ]
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "default": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ],
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "name",
+            "type",
+            "required"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

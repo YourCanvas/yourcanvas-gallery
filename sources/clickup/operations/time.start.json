@@ -1,0 +1,48 @@
+{
+  "id": "time.start",
+  "title": "Start time tracking",
+  "description": "Starts a live time tracker on a ClickUp task.",
+  "effect": "action",
+  "tool": "clickup_start_time_tracking",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "description": {
+        "type": "string",
+        "description": "Description for the time entry. Keep short and simple, or omit for best compatibility.",
+        "maxLength": 16384
+      },
+      "billable": {
+        "type": "boolean",
+        "description": "Whether this time is billable. Default is workspace setting."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Array of tag names to assign to the time entry."
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

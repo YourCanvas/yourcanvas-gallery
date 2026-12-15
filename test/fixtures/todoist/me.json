@@ -1,0 +1,17 @@
+{
+  "type": "user_info",
+  "userId": "61844151",
+  "fullName": "Robin Vale",
+  "timezone": "Europe/Amsterdam",
+  "currentLocalTime": "2026-12-10T17:39:48+01:00",
+  "startDay": 1,
+  "startDayName": "Monday",
+  "weekStartDate": "2026-12-07",
+  "weekEndDate": "2026-12-13",
+  "currentWeekNumber": 50,
+  "completedToday": 1,
+  "dailyGoal": 5,
+  "weeklyGoal": 30,
+  "email": "robin@harbor.test",
+  "plan": "Todoist Free"
+}

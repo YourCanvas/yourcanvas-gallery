@@ -1,0 +1,26 @@
+{
+  "id": "google-contacts",
+  "name": "Google Contacts",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://people.googleapis.com",
+  "about": "Find people in your Google Contacts and in your organisation's directory.",
+  "note": "Needs your own Google app, set up once.",
+  "mcp": {
+    "url": "https://people.googleapis.com/mcp/v1",
+    "tools": {
+      "get_user_profile": "read",
+      "search_contacts": "read",
+      "search_directory_people": "read"
+    },
+    "needs": "own-app",
+    "help": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "scopes": [
+      "https://www.googleapis.com/auth/contacts.readonly",
+      "https://www.googleapis.com/auth/directory.readonly",
+      "https://www.googleapis.com/auth/userinfo.profile"
+    ],
+    "authorize": { "access_type": "offline", "prompt": "consent" },
+    "account": { "claim": "email" }
+  }
+}

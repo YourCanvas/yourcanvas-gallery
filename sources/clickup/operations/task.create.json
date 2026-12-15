@@ -1,0 +1,132 @@
+{
+  "id": "task.create",
+  "title": "Create a task",
+  "description": "Creates a new task in a ClickUp list.",
+  "effect": "action",
+  "tool": "clickup_create_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Task name. Ask the user what they want to name the task.",
+        "maxLength": 16384
+      },
+      "list_id": {
+        "type": "string",
+        "description": "Numeric list ID. Reuse an id already in context; otherwise resolve the list name with clickup_get_list (list_name).",
+        "maxLength": 16384
+      },
+      "markdown_description": {
+        "type": "string",
+        "description": "Task description in markdown format.",
+        "maxLength": 16384
+      },
+      "status": {
+        "type": "string",
+        "description": "Override default status. Omit to use list defaults.",
+        "maxLength": 16384
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "urgent",
+          "high",
+          "normal",
+          "low"
+        ]
+      },
+      "due_date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$",
+        "description": "Due date in YYYY-MM-DD or YYYY-MM-DD HH:MM format. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock."
+      },
+      "start_date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$",
+        "description": "Start date in YYYY-MM-DD or YYYY-MM-DD HH:MM format. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock."
+      },
+      "parent": {
+        "type": "string",
+        "description": "Parent task ID to create as subtask.",
+        "maxLength": 16384
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Tag names. A tag that does not exist in the space yet is created (lowercase)."
+      },
+      "custom_fields": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "ID of the custom field",
+              "maxLength": 16384
+            },
+            "value": {
+              "description": "Value for the custom field. Pass as a string — the format depends on the field type: text/url/email: the value directly. phone: must be a valid phone number in international format (e.g. '+1 234 567 8901'). dropdown: the option UUID. number/money/rating: the number as a string (e.g. '42'). date: a date string in YYYY-MM-DD or YYYY-MM-DD HH:MM format (auto-converted to timestamp). checkbox/butto...",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "id",
+            "value"
+          ]
+        },
+        "description": "Array of custom field values to set on the task. Each object must have an 'id' and 'value' property."
+      },
+      "check_required_custom_fields": {
+        "type": "boolean",
+        "description": "Flag to check if all required custom fields are set before saving the task."
+      },
+      "assignees": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Assignees: \"me\", emails, usernames, user IDs, or AI agent names or IDs, resolved automatically. Fails, writing nothing, if a name or email does not resolve or a name fits more than one user; then use an email or user ID. A name a member has resolves to that member; to pick an AI agent with the same name, use its ID."
+      },
+      "watchers": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Users to add as watchers: user IDs, emails, usernames, or \"me\". Each needs access to the list. The creator and assignees are added automatically."
+      },
+      "time_estimate": {
+        "type": "string",
+        "description": "Time estimate in minutes (e.g., '150' for 2h 30m).",
+        "maxLength": 16384
+      },
+      "task_type": {
+        "type": "string",
+        "description": "Name of the task type (e.g., 'Bug', 'Feature', 'Milestone'). The type must exist in the workspace. If not specified, the default task type will be used.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "name",
+      "list_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

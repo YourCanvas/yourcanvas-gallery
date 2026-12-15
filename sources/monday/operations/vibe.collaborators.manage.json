@@ -1,0 +1,47 @@
+{
+  "id": "vibe.collaborators.manage",
+  "title": "Manage Vibe app collaborators",
+  "description": "Lists, adds or removes collaborators on a monday.com Vibe app.",
+  "effect": "action",
+  "tool": "vibe_collaborators",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id"
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "list",
+          "add",
+          "remove"
+        ],
+        "description": "list = return current collaborators. add = grant a user editor access. remove = revoke a user's access. The app owner cannot be removed. ownership can be transferred from the Vibe app settings in monday."
+      },
+      "user_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Target user id — required for add and remove actions."
+      },
+      "role": {
+        "type": "string",
+        "const": "EDITOR",
+        "description": "Role to grant. Only EDITOR can be granted. ownership is transferred from the Vibe app settings in monday.",
+        "default": "EDITOR"
+      }
+    },
+    "required": [
+      "app_id",
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

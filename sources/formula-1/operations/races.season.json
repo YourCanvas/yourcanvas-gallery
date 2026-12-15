@@ -1,0 +1,150 @@
+{
+  "id": "races.season",
+  "title": "This season's races",
+  "description": "The Formula 1 races of the current season in order, past and coming, with each race's round, name, circuit, place and day, its start time in UTC, and the days of qualifying and of a sprint.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks the Jolpica F1 API (api.jolpi.ca) for the calendar, and it sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "races": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "round": {
+              "type": "integer",
+              "description": "The race's round in the season, from 1."
+            },
+            "name": {
+              "type": "string",
+              "description": "The race's name, such as Monaco Grand Prix."
+            },
+            "circuit": {
+              "type": "string",
+              "description": "The circuit's name."
+            },
+            "locality": {
+              "type": "string",
+              "description": "The town or city of the circuit."
+            },
+            "country": {
+              "type": "string",
+              "description": "The circuit's country, in English."
+            },
+            "date": {
+              "type": "string",
+              "description": "The race day.",
+              "format": "date"
+            },
+            "time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The race's start time in UTC, such as 13:00:00Z; null when not set yet."
+            },
+            "qualifying": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The day of qualifying; null when not given.",
+              "format": "date"
+            },
+            "sprint": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The day of the sprint race, on a sprint weekend; else null.",
+              "format": "date"
+            }
+          },
+          "required": [
+            "round",
+            "name",
+            "circuit",
+            "locality",
+            "country",
+            "date",
+            "time",
+            "qualifying",
+            "sprint"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The season's races, first round first."
+      }
+    },
+    "required": [
+      "races"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/ergast/f1/current.json",
+      "query": {
+        "limit": "100"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "races": {
+          "path": "MRData.RaceTable.Races",
+          "each": {
+            "round": {
+              "path": "round",
+              "type": "number"
+            },
+            "name": {
+              "path": "raceName",
+              "type": "text"
+            },
+            "circuit": {
+              "path": "Circuit.circuitName",
+              "type": "text"
+            },
+            "locality": {
+              "path": "Circuit.Location.locality",
+              "type": "text"
+            },
+            "country": {
+              "path": "Circuit.Location.country",
+              "type": "text"
+            },
+            "date": {
+              "path": "date",
+              "type": "date"
+            },
+            "time": {
+              "path": "time",
+              "type": "text",
+              "default": null
+            },
+            "qualifying": {
+              "path": "Qualifying.date",
+              "type": "date",
+              "default": null
+            },
+            "sprint": {
+              "path": "Sprint.date",
+              "type": "date",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "season"
+    }
+  ],
+  "returns": "season"
+}

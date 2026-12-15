@@ -1,0 +1,11 @@
+{
+  "name": "Goudprijs",
+  "about": "De goudprijs van dit moment, in euro.",
+  "via": "gold-api.com",
+  "operations": {
+    "price.now": {
+      "title": "De goudprijs nu",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt Gold API (api.gold-api.com) om de prijs in euro's, en die ziet je internetadres."
+    }
+  }
+}

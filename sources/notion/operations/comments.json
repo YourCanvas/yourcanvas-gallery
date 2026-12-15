@@ -1,0 +1,53 @@
+{
+  "id": "comments",
+  "title": "Page comments",
+  "description": "Lists comments and discussions on a Notion page.",
+  "effect": "read",
+  "tool": "notion-get-comments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "description": "The page ID, with or without dashes, or a Notion page URL.",
+        "maxLength": 16384
+      },
+      "include_resolved": {
+        "description": "Include resolved discussions in the response. Defaults to false.",
+        "type": "boolean"
+      },
+      "discussion_id": {
+        "description": "Fetch a specific discussion by ID or discussion URL (e.g., discussion://pageId/blockId/discussionId).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "cursor": {
+        "description": "The next-cursor value from a discussion in an earlier response. Returns that discussion's older comments. Requires discussion_id.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "page_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "suggested_edits_status": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

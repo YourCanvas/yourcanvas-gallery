@@ -1,0 +1,60 @@
+{
+  "id": "folder.create",
+  "title": "Create a folder",
+  "description": "Creates an empty Notion folder under a page or database.",
+  "effect": "action",
+  "tool": "notion-create-folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "parent": {
+        "description": "Where to create the Folder.",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "page_id": {
+                "type": "string",
+                "description": "The ID of the page that will own the Folder.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "page_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "folder_id": {
+                "type": "string",
+                "description": "The ID of the Folder that will contain the new Folder.",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "folder_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "title": {
+        "type": "string",
+        "description": "The title of the new Folder.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "parent",
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

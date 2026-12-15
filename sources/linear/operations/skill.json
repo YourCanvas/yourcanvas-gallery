@@ -1,0 +1,25 @@
+{
+  "id": "skill",
+  "title": "An agent skill",
+  "description": "Retrieves one Linear Agent skill by ID.",
+  "effect": "read",
+  "tool": "get_agent_skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Agent skill ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

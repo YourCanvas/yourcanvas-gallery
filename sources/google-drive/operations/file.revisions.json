@@ -1,0 +1,71 @@
+{
+  "id": "file.revisions",
+  "title": "List file versions",
+  "description": "Lists the saved revisions of a Google Drive file, with when each version was changed and by whom.",
+  "effect": "read",
+  "tool": "list_file_revisions",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The file's ID."
+      }
+    },
+    "required": ["fileId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "mimeType": { "type": "string" },
+            "modifiedTime": { "type": ["string", "null"], "format": "date-time" },
+            "modifiedBy": { "type": ["string", "null"] },
+            "canDownload": { "type": "boolean" },
+            "pinned": { "type": "boolean" },
+            "fileEtag": { "type": ["string", "null"] },
+            "publishedUrl": { "type": ["string", "null"] }
+          },
+          "required": [
+            "id",
+            "mimeType",
+            "modifiedTime",
+            "modifiedBy",
+            "canDownload",
+            "pinned",
+            "fileEtag",
+            "publishedUrl"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "items": {
+      "path": "revisions",
+      "default": [],
+      "each": {
+        "id": { "path": "id", "type": "text" },
+        "mimeType": { "path": "mimeType", "type": "text", "default": "" },
+        "modifiedTime": { "path": "modifiedTime", "type": "date", "default": null },
+        "modifiedBy": { "path": "lastModifyingUserName", "type": "text", "default": null },
+        "canDownload": { "path": "canDownload", "default": false },
+        "pinned": { "path": "pinned", "default": false },
+        "fileEtag": { "path": "fileEtag", "type": "text", "default": null },
+        "publishedUrl": { "path": "publishMetadata.publishedUrl", "type": "url", "default": null }
+      }
+    }
+  }
+}

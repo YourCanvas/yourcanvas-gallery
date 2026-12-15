@@ -1,0 +1,47 @@
+{
+  "id": "1amrxaynb5g",
+  "custom_item_id": 1001,
+  "name": "Finalize Q1 launch timeline",
+  "markdown_description": "Confirm milestones with design and marketing leads.",
+  "url": "https://app.clickup.com/t/1amrxaynb5g",
+  "status": "draft",
+  "status_color": "#87909e",
+  "date_created": "1796920815792",
+  "date_updated": "1796920821540",
+  "creator": {
+    "id": 314641518,
+    "username": "Robin Vale"
+  },
+  "assignees": [
+    {
+      "id": 314641518,
+      "username": "Robin Vale",
+      "email": "robin@harbor.test"
+    }
+  ],
+  "priority": {
+    "priority": "high",
+    "color": "#f8ae00"
+  },
+  "due_date": "1796871600000",
+  "time_spent": 2700000,
+  "list": {
+    "id": "1500590000078989",
+    "name": "Campaigns"
+  },
+  "folder": {
+    "id": "1500590000074595",
+    "name": "hidden"
+  },
+  "space": {
+    "id": "1500590000063137"
+  },
+  "custom_fields_count": 1,
+  "checklists_count": 0,
+  "dependencies_count": 0,
+  "linked_tasks_count": 0,
+  "watchers_count": 1,
+  "subtasks_count": 0,
+  "attachments_count": 0,
+  "task_type": "Campaign"
+}

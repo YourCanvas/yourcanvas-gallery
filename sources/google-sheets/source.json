@@ -1,0 +1,33 @@
+{
+  "id": "google-sheets",
+  "name": "Google Sheets",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://sheetsmcp.googleapis.com",
+  "about": "See rows and numbers from your Google Sheets, and fill in or change your spreadsheets.",
+  "note": "Needs your own Google app, set up once.",
+  "mcp": {
+    "url": "https://sheetsmcp.googleapis.com/mcp/v1",
+    "tools": {
+      "append_values": "write",
+      "batch_clear_values": "write",
+      "copy_sheet_to_another_spreadsheet": "write",
+      "get_spreadsheet": "read",
+      "get_values": "read",
+      "insert_dimension": "write",
+      "update_formulas": "write",
+      "update_spreadsheet": "write",
+      "update_values": "write"
+    },
+    "needs": "own-app",
+    "help": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.readonly",
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/spreadsheets.readonly",
+      "https://www.googleapis.com/auth/spreadsheets"
+    ],
+    "authorize": { "access_type": "offline", "prompt": "consent" },
+    "account": { "claim": "email" }
+  }
+}

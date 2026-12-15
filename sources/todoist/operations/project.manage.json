@@ -1,0 +1,37 @@
+{
+  "id": "project.manage",
+  "title": "Archive, unarchive or join a project",
+  "description": "Archives or unarchives a project, or joins a workspace project.",
+  "effect": "action",
+  "tool": "project-management",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "archive",
+          "unarchive",
+          "join"
+        ],
+        "description": "The action to perform on the project."
+      },
+      "projectId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the project.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "action",
+      "projectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

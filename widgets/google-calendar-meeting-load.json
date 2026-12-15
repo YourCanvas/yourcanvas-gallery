@@ -1,0 +1,507 @@
+{
+  "format": 6,
+  "id": "google-calendar-meeting-load",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Meeting load on Google Calendar",
+  "line": "How many busy meetings you have booked per day in Google Calendar over the coming days, as bars. Every hour.",
+  "taskName": "Google Calendar meeting load",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "steps": [
+    {
+      "id": "events",
+      "source": "google-calendar",
+      "operation": "events.list",
+      "input": {
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "meetings",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "field": "availability",
+            "equals": "AVAILABILITY_BUSY"
+          },
+          {
+            "field": "eventType",
+            "equals": "DEFAULT"
+          }
+        ],
+        "totals": {
+          "booked": {
+            "count": true
+          }
+        },
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 50
+      }
+    },
+    {
+      "id": "per-day",
+      "list": {
+        "from": [
+          {
+            "$from": "meetings",
+            "items": "items"
+          }
+        ],
+        "group": {
+          "by": "start",
+          "per": "day"
+        },
+        "totals": {
+          "count": {
+            "count": true
+          }
+        },
+        "orderBy": {
+          "field": "key",
+          "dir": "asc"
+        },
+        "limit": 7
+      }
+    }
+  ],
+  "tile": {
+    "label": "Meeting load",
+    "sub": "Google Calendar",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "slot": "Total booked",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "meetings",
+                "path": "totals.booked",
+                "as": "number"
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "booked",
+              "lines": 1,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "per-day",
+            "path": "items"
+          },
+          "label": {
+            "$item": "key",
+            "as": "time"
+          },
+          "value": {
+            "$item": "count",
+            "as": "number"
+          },
+          "labels": true,
+          "highlight": "max",
+          "grow": true
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "meetings",
+          "path": "items"
+        },
+        "empty": "No meetings booked",
+        "columns": [
+          {
+            "header": "When",
+            "value": {
+              "$item": "start",
+              "as": "time"
+            }
+          },
+          {
+            "header": "Meeting",
+            "value": {
+              "$item": "title"
+            }
+          },
+          {
+            "header": "Where",
+            "value": {
+              "$item": "where"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "events": {
+      "calendar": "Work",
+      "items": [
+        {
+          "id": "m1",
+          "title": "Stand-up",
+          "start": "2026-12-10T08:15:00Z",
+          "end": "2026-12-10T08:30:00Z",
+          "where": "Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m2",
+          "title": "Product review",
+          "start": "2026-12-10T10:00:00Z",
+          "end": "2026-12-10T11:00:00Z",
+          "where": "Room 4.12",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m3",
+          "title": "Client check-in",
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T09:45:00Z",
+          "where": "Zoom",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Sam Porter",
+          "organizerEmail": "sam.porter@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m4",
+          "title": "Sprint planning",
+          "start": "2026-12-14T09:00:00Z",
+          "end": "2026-12-14T10:00:00Z",
+          "where": "Room 2.04",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m5",
+          "title": "Design critique",
+          "start": "2026-12-14T11:00:00Z",
+          "end": "2026-12-14T11:45:00Z",
+          "where": "Studio",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m6",
+          "title": "Release readiness",
+          "start": "2026-12-14T14:00:00Z",
+          "end": "2026-12-14T14:45:00Z",
+          "where": "Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Sam Porter",
+          "organizerEmail": "sam.porter@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m7",
+          "title": "Architecture sync",
+          "start": "2026-12-15T10:00:00Z",
+          "end": "2026-12-15T10:45:00Z",
+          "where": "Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m8",
+          "title": "Customer interview",
+          "start": "2026-12-15T13:30:00Z",
+          "end": "2026-12-15T14:15:00Z",
+          "where": "Zoom",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m9",
+          "title": "Team retro",
+          "start": "2026-12-16T15:00:00Z",
+          "end": "2026-12-16T15:45:00Z",
+          "where": "Room 4.12",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        }
+      ]
+    },
+    "meetings": {
+      "totals": {
+        "booked": 9
+      },
+      "items": [
+        {
+          "id": "m1",
+          "title": "Stand-up",
+          "start": "2026-12-10T08:15:00Z",
+          "end": "2026-12-10T08:30:00Z",
+          "where": "Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m2",
+          "title": "Product review",
+          "start": "2026-12-10T10:00:00Z",
+          "end": "2026-12-10T11:00:00Z",
+          "where": "Room 4.12",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m3",
+          "title": "Client check-in",
+          "start": "2026-12-11T09:00:00Z",
+          "end": "2026-12-11T09:45:00Z",
+          "where": "Zoom",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Sam Porter",
+          "organizerEmail": "sam.porter@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m4",
+          "title": "Sprint planning",
+          "start": "2026-12-14T09:00:00Z",
+          "end": "2026-12-14T10:00:00Z",
+          "where": "Room 2.04",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m5",
+          "title": "Design critique",
+          "start": "2026-12-14T11:00:00Z",
+          "end": "2026-12-14T11:45:00Z",
+          "where": "Studio",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m6",
+          "title": "Release readiness",
+          "start": "2026-12-14T14:00:00Z",
+          "end": "2026-12-14T14:45:00Z",
+          "where": "Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Sam Porter",
+          "organizerEmail": "sam.porter@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m7",
+          "title": "Architecture sync",
+          "start": "2026-12-15T10:00:00Z",
+          "end": "2026-12-15T10:45:00Z",
+          "where": "Meet",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m8",
+          "title": "Customer interview",
+          "start": "2026-12-15T13:30:00Z",
+          "end": "2026-12-15T14:15:00Z",
+          "where": "Zoom",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "m9",
+          "title": "Team retro",
+          "start": "2026-12-16T15:00:00Z",
+          "end": "2026-12-16T15:45:00Z",
+          "where": "Room 4.12",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "DEFAULT",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Lena Brooks",
+          "organizerEmail": "lena.brooks@example.com",
+          "recurringEventId": null
+        }
+      ]
+    },
+    "per-day": {
+      "items": [
+        {
+          "key": "2026-12-10",
+          "count": 2
+        },
+        {
+          "key": "2026-12-11",
+          "count": 1
+        },
+        {
+          "key": "2026-12-14",
+          "count": 3
+        },
+        {
+          "key": "2026-12-15",
+          "count": 2
+        },
+        {
+          "key": "2026-12-16",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Vergaderdruk in Google Calendar",
+      "line": "Hoeveel vergaderingen je per dag hebt staan in Google Calendar de komende dagen, als balken. Elk uur.",
+      "taskName": "Vergaderdruk uit Google Calendar",
+      "tile": {
+        "label": "Vergaderdruk",
+        "texts": {
+          "view.children.0.children.1.value": "gepland",
+          "detail.view.empty": "Geen vergaderingen gepland",
+          "detail.view.columns.0.header": "Wanneer",
+          "detail.view.columns.1.header": "Afspraak",
+          "detail.view.columns.2.header": "Waar"
+        }
+      }
+    }
+  }
+}

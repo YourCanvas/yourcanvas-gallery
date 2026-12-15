@@ -1,0 +1,151 @@
+{
+  "id": "display.table-preview",
+  "title": "Proposed board preview",
+  "description": "Prepares preview data for a proposed monday.com board.",
+  "effect": "read",
+  "tool": "show-table-preview",
+  "input": {
+    "type": "object",
+    "properties": {
+      "board": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the board being proposed",
+            "maxLength": 16384
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "A unique column key, referenced by item values (e.g. \"status\", \"owner\")",
+                  "maxLength": 16384
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The column title shown in the header",
+                  "maxLength": 16384
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "numbers",
+                    "date",
+                    "status",
+                    "dropdown",
+                    "timeline",
+                    "checkbox",
+                    "people"
+                  ],
+                  "description": "The column type"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "description": "The label options, for status and dropdown columns only"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20,
+            "description": "The proposed columns, excluding the item name column, which is always shown first"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The item name",
+                  "maxLength": 16384
+                },
+                "values": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "from": {
+                            "type": "string",
+                            "description": "Start date, YYYY-MM-DD",
+                            "maxLength": 16384
+                          },
+                          "to": {
+                            "type": "string",
+                            "description": "End date, YYYY-MM-DD",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Timeline value"
+                      }
+                    ],
+                    "description": "The cell value, by column type - - text - string - numbers - number - date - \"YYYY-MM-DD\" - status - one label string (should be one of the column's labels), not an array - dropdown - array of label strings - timeline - {from - \"YYYY-MM-DD\", to - \"YYYY-MM-DD\"} - checkbox - boolean - people - array of person names, shown as text"
+                  },
+                  "description": "Cell values keyed by column id. Omit a column to leave its cell empty."
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50,
+            "description": "Example items to show in the proposed board"
+          }
+        },
+        "required": [
+          "name",
+          "columns",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "The proposed board structure and example items"
+      }
+    },
+    "required": [
+      "board"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

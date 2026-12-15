@@ -1,0 +1,1130 @@
+{
+ "format": 14,
+ "id": "trello-due",
+ "version": 2,
+ "group": "work",
+ "wall": "misty-forest",
+ "name": "Due soon on Trello",
+ "line": "The cards on the Trello boards you pick that are due in the next days, soonest first, the late ones in red. Every 30 minutes.",
+ "taskName": "Due soon on Trello",
+ "when": {
+  "rrule": "FREQ=MINUTELY;INTERVAL=30"
+ },
+ "settings": {
+  "boards": {
+   "kind": "list",
+   "label": "Boards",
+   "pick": "Which boards should it show?",
+   "from": {
+    "source": "trello",
+    "operation": "boards",
+    "items": "boards",
+    "value": "url",
+    "label": "name",
+    "hint": "workspace.displayName"
+   },
+   "max": 3,
+   "sample": [
+    "https://trello.com/b/Wr7kQ2pX/website-relaunch",
+    "https://trello.com/b/Hn4sLw9e/studio-admin"
+   ]
+  },
+  "days": {
+   "kind": "number",
+   "label": "Days ahead",
+   "min": 1,
+   "max": 30,
+   "default": 7
+  }
+ },
+ "steps": [
+  {
+   "id": "boards",
+   "source": "trello",
+   "operation": "cards.board",
+   "input": {
+    "boardIdOrUrl": {
+     "$item": "value"
+    },
+    "limit": 50
+   },
+   "each": {
+    "$setting": "boards",
+    "limit": 3
+   }
+  },
+  {
+   "id": "soon",
+   "list": {
+    "from": [
+     {
+      "$from": "boards",
+      "items": "output.lists.cards",
+      "carry": [
+       {
+        "field": "name",
+        "as": "listName"
+       },
+       {
+        "field": "board",
+        "as": "fromBoard"
+       }
+      ]
+     }
+    ],
+    "where": [
+     {
+      "not": {
+       "field": "complete",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "field": "closed",
+       "equals": true
+      }
+     },
+     {
+      "not": {
+       "field": "due.date",
+       "equals": null
+      }
+     },
+     {
+      "field": "due.date",
+      "before": "now",
+      "days": {
+       "$setting": "days"
+      }
+     }
+    ],
+    "orderBy": {
+     "field": "due.date",
+     "dir": "asc"
+    },
+    "limit": 30
+   }
+  }
+ ],
+ "tile": {
+  "label": "Due soon",
+  "view": {
+   "type": "col",
+   "gap": "sm",
+   "children": [
+    {
+     "type": "text",
+     "role": "kicker",
+     "parts": [
+      {
+       "count": {
+        "$from": "soon",
+        "path": "items"
+       }
+      },
+      " due · ",
+      {
+       "count": {
+        "$from": "soon",
+        "path": "items",
+        "where": {
+         "field": "due.date",
+         "before": "now"
+        }
+       }
+      },
+      " late"
+     ],
+     "lines": 1,
+     "key": "value",
+     "slot": "How many"
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "soon",
+      "path": "items"
+     },
+     "fill": true,
+     "divide": true,
+     "more": "{n} more",
+     "empty": "Nothing due soon",
+     "item": {
+      "type": "col",
+      "gap": "none",
+      "tap": "open",
+      "children": [
+       {
+        "type": "text",
+        "role": "title",
+        "value": {
+         "$item": "name"
+        },
+        "lines": 2,
+        "key": "text"
+       },
+       {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+         {
+          "type": "text",
+          "role": "meta",
+          "value": {
+           "$item": "due.date",
+           "as": "time"
+          },
+          "lines": 1,
+          "tone": {
+           "bad": {
+            "field": "due.date",
+            "before": "now"
+           }
+          }
+         },
+         {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+           {
+            "$item": "listName"
+           },
+           " · ",
+           {
+            "$item": "fromBoard.name"
+           }
+          ],
+          "lines": 1,
+          "grow": true,
+          "priority": "low",
+          "slot": "List and board"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "detail": {
+   "view": {
+    "type": "repeat",
+    "items": {
+     "$from": "soon",
+     "path": "items"
+    },
+    "divide": true,
+    "more": "{n} more",
+    "empty": "Nothing due soon",
+    "item": {
+     "type": "col",
+     "gap": "none",
+     "tap": "open",
+     "children": [
+      {
+       "type": "text",
+       "role": "title",
+       "value": {
+        "$item": "name"
+       },
+       "lines": 2,
+       "key": "text"
+      },
+      {
+       "type": "row",
+       "gap": "sm",
+       "align": "base",
+       "children": [
+        {
+         "type": "text",
+         "role": "meta",
+         "value": {
+          "$item": "due.date",
+          "as": "time"
+         },
+         "lines": 1,
+         "tone": {
+          "bad": {
+           "field": "due.date",
+           "before": "now"
+          }
+         }
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          {
+           "$item": "listName"
+          },
+          " · ",
+          {
+           "$item": "fromBoard.name"
+          }
+         ],
+         "lines": 1,
+         "grow": true,
+         "priority": "low",
+         "slot": "List and board"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "open": {
+    "read": {
+     "source": "trello",
+     "operation": "card",
+     "input": {
+      "cardIdOrUrl": {
+       "$item": "id"
+      }
+     }
+    },
+    "view": {
+     "type": "col",
+     "gap": "md",
+     "children": [
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        {
+         "$open": "list.name"
+        },
+        " · ",
+        {
+         "$open": "board.name"
+        }
+       ],
+       "lines": 1
+      },
+      {
+       "type": "text",
+       "role": "head",
+       "value": {
+        "$open": "name"
+       },
+       "lines": 4,
+       "tap": {
+        "link": {
+         "$open": "url"
+        }
+       }
+      },
+      {
+       "type": "col",
+       "gap": "none",
+       "when": {
+        "on": {
+         "$open": "complete"
+        },
+        "is": {
+         "not": {
+          "equals": true
+         }
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Due ",
+          {
+           "$open": "due.date",
+           "as": "time"
+          }
+         ],
+         "lines": 1,
+         "when": {
+          "on": {
+           "$open": "due.date"
+          },
+          "is": {
+           "after": "now"
+          }
+         }
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Was due ",
+          {
+           "$open": "due.date",
+           "as": "time"
+          }
+         ],
+         "lines": 1,
+         "tone": "bad",
+         "when": {
+          "on": {
+           "$open": "due.date"
+          },
+          "is": {
+           "before": "now"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": "Marked done",
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "complete"
+        },
+        "is": {
+         "equals": true
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        "Last activity ",
+        {
+         "$open": "lastActivityAt",
+         "as": "relative"
+        }
+       ],
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "lastActivityAt"
+        },
+        "is": {
+         "not": {
+          "equals": null
+         }
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "body",
+       "value": {
+        "$open": "description"
+       },
+       "when": {
+        "on": {
+         "$open": "description"
+        },
+        "is": {
+         "matches": "\\S"
+        }
+       }
+      },
+      {
+       "type": "repeat",
+       "items": {
+        "$open": "checklists"
+       },
+       "gap": "sm",
+       "empty": "No checklists",
+       "item": {
+        "type": "col",
+        "gap": "xs",
+        "children": [
+         {
+          "type": "text",
+          "role": "kicker",
+          "value": {
+           "$item": "name"
+          },
+          "lines": 1
+         },
+         {
+          "type": "repeat",
+          "items": {
+           "$item": "checkItems"
+          },
+          "empty": "No items",
+          "item": {
+           "type": "row",
+           "gap": "sm",
+           "align": "base",
+           "children": [
+            {
+             "type": "dot",
+             "tone": {
+              "good": {
+               "field": "state",
+               "equals": "COMPLETE"
+              },
+              "off": {
+               "not": {
+                "field": "state",
+                "equals": "COMPLETE"
+               }
+              }
+             }
+            },
+            {
+             "type": "text",
+             "role": "body",
+             "value": {
+              "$item": "name"
+             },
+             "lines": 2,
+             "grow": true
+            },
+            {
+             "type": "text",
+             "role": "meta",
+             "value": "done",
+             "lines": 1,
+             "when": {
+              "on": {
+               "$item": "state"
+              },
+              "is": {
+               "equals": "COMPLETE"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "repeat",
+       "items": {
+        "$open": "comments"
+       },
+       "gap": "sm",
+       "divide": true,
+       "empty": "No comments yet",
+       "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+         {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+           {
+            "$item": "creator.fullName"
+           },
+           " · ",
+           {
+            "$item": "createdAt",
+            "as": "relative"
+           }
+          ],
+          "lines": 1
+         },
+         {
+          "type": "text",
+          "role": "body",
+          "value": {
+           "$item": "text"
+          },
+          "lines": 4
+         }
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": "Open in Trello",
+       "lines": 1,
+       "tap": {
+        "link": {
+         "$open": "url"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "size": {
+  "wide": {
+   "w": 2,
+   "h": 4
+  },
+  "medium": {
+   "w": 3,
+   "h": 6
+  },
+  "narrow": {
+   "w": 4,
+   "h": 8
+  }
+ },
+ "sample": {
+  "boards": [
+   {
+    "item": "https://trello.com/b/Wr7kQ2pX/website-relaunch",
+    "output": {
+     "lists": [
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000002781960072308737844",
+       "name": "Doing",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a21",
+         "name": "Fix the contact form on mobile",
+         "description": "",
+         "url": "https://trello.com/c/Xu0EeFfS/fix-the-contact-form-on-mobile",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T15:20:00.000Z",
+         "due": {
+          "date": "2026-12-04T16:00:00.000Z",
+          "complete": false
+         },
+         "labels": [
+          {
+           "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l1",
+           "name": "Bug",
+           "color": "red"
+          }
+         ],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000003081111279486391537",
+       "name": "Waiting on client",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a23",
+         "name": "Approve the new logo",
+         "description": "",
+         "url": "https://trello.com/c/SOdXw623/approve-the-new-logo",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T15:20:00.000Z",
+         "due": {
+          "date": "2026-12-09T10:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000003588637855535832780",
+       "name": "Backlog",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a24",
+         "name": "Homepage hero copy",
+         "description": "",
+         "url": "https://trello.com/c/IaSzsEcA/homepage-hero-copy",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T15:20:00.000Z",
+         "due": {
+          "date": "2026-12-11T16:00:00.000Z",
+          "complete": false
+         },
+         "labels": [
+          {
+           "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l2",
+           "name": "Copy",
+           "color": "yellow"
+          }
+         ],
+         "members": []
+        }
+       ]
+      }
+     ],
+     "hasNextPage": false,
+     "nextCursor": null,
+     "board": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Website relaunch"
+     }
+    }
+   },
+   {
+    "item": "https://trello.com/b/Hn4sLw9e/studio-admin",
+    "output": {
+     "lists": [
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000002781960072308737844",
+       "name": "Doing",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a22",
+         "name": "Send Q4 invoices",
+         "description": "",
+         "url": "https://trello.com/c/KYoSnddG/send-q4-invoices",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T15:20:00.000Z",
+         "due": {
+          "date": "2026-12-08T13:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000003588637855535832780",
+       "name": "Backlog",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a25",
+         "name": "Book the photographer for the team page",
+         "description": "",
+         "url": "https://trello.com/c/Pq8RtY2w/book-the-photographer-for-the-",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T15:20:00.000Z",
+         "due": {
+          "date": "2026-12-12T09:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      }
+     ],
+     "hasNextPage": false,
+     "nextCursor": null,
+     "board": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Studio admin"
+     }
+    }
+   }
+  ],
+  "soon": {
+   "items": [
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a21",
+     "name": "Fix the contact form on mobile",
+     "description": "",
+     "url": "https://trello.com/c/Xu0EeFfS/fix-the-contact-form-on-mobile",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-05T15:20:00.000Z",
+     "due": {
+      "date": "2026-12-04T16:00:00.000Z",
+      "complete": false
+     },
+     "labels": [
+      {
+       "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l1",
+       "name": "Bug",
+       "color": "red"
+      }
+     ],
+     "members": [],
+     "listName": "Doing",
+     "fromBoard": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Website relaunch"
+     }
+    },
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a22",
+     "name": "Send Q4 invoices",
+     "description": "",
+     "url": "https://trello.com/c/KYoSnddG/send-q4-invoices",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-05T15:20:00.000Z",
+     "due": {
+      "date": "2026-12-08T13:00:00.000Z",
+      "complete": false
+     },
+     "labels": [],
+     "members": [],
+     "listName": "Doing",
+     "fromBoard": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Studio admin"
+     }
+    },
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a23",
+     "name": "Approve the new logo",
+     "description": "",
+     "url": "https://trello.com/c/SOdXw623/approve-the-new-logo",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-05T15:20:00.000Z",
+     "due": {
+      "date": "2026-12-09T10:00:00.000Z",
+      "complete": false
+     },
+     "labels": [],
+     "members": [],
+     "listName": "Waiting on client",
+     "fromBoard": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Website relaunch"
+     }
+    },
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a24",
+     "name": "Homepage hero copy",
+     "description": "",
+     "url": "https://trello.com/c/IaSzsEcA/homepage-hero-copy",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-05T15:20:00.000Z",
+     "due": {
+      "date": "2026-12-11T16:00:00.000Z",
+      "complete": false
+     },
+     "labels": [
+      {
+       "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l2",
+       "name": "Copy",
+       "color": "yellow"
+      }
+     ],
+     "members": [],
+     "listName": "Backlog",
+     "fromBoard": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Website relaunch"
+     }
+    },
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a25",
+     "name": "Book the photographer for the team page",
+     "description": "",
+     "url": "https://trello.com/c/Pq8RtY2w/book-the-photographer-for-the-",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-05T15:20:00.000Z",
+     "due": {
+      "date": "2026-12-12T09:00:00.000Z",
+      "complete": false
+     },
+     "labels": [],
+     "members": [],
+     "listName": "Backlog",
+     "fromBoard": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Studio admin"
+     }
+    }
+   ]
+  }
+ },
+ "i18n": {
+  "nl": {
+   "name": "Binnenkort af op Trello",
+   "line": "De kaarten op de Trello-borden die je kiest die de komende dagen af moeten, de eerste eerst, wat te laat is in rood. Elk halfuur.",
+   "taskName": "Binnenkort af op Trello",
+   "settings": {
+    "boards": {
+     "label": "Borden",
+     "pick": "Welke borden moet hij laten zien?"
+    },
+    "days": {
+     "label": "Dagen vooruit"
+    }
+   },
+   "tile": {
+    "label": "Binnenkort af",
+    "texts": {
+     "detail.open.view.children.2.children.0.parts.0": "Af op ",
+     "detail.open.view.children.2.children.1.parts.0": "Moest af op ",
+     "detail.open.view.children.3.value": "Afgevinkt",
+     "detail.open.view.children.4.parts.0": "Laatste activiteit ",
+     "detail.open.view.children.6.empty": "Geen checklists",
+     "detail.open.view.children.6.item.children.1.empty": "Geen items",
+     "detail.open.view.children.6.item.children.1.item.children.2.value": "klaar",
+     "detail.open.view.children.7.empty": "Nog geen reacties",
+     "detail.open.view.children.8.value": "Openen in Trello",
+     "view.children.0.parts.1": " af · ",
+     "view.children.0.parts.3": " te laat",
+     "view.children.1.more": "nog {n}",
+     "view.children.1.empty": "Niets dat binnenkort af moet",
+     "detail.view.more": "nog {n}",
+     "detail.view.empty": "Niets dat binnenkort af moet"
+    }
+   },
+   "sample": {
+    "boards": [
+     {
+      "item": "https://trello.com/b/Wr7kQ2pX/website-relaunch",
+      "output": {
+       "lists": [
+        {
+         "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000000607939287248621249",
+         "name": "Bezig",
+         "cards": [
+          {
+           "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a21",
+           "name": "Contactformulier op mobiel repareren",
+           "description": "",
+           "url": "https://trello.com/c/Xu0EeFfS/contactformulier-op-mobiel-rep",
+           "closed": false,
+           "complete": false,
+           "lastActivityAt": "2026-12-05T15:20:00.000Z",
+           "due": {
+            "date": "2026-12-04T16:00:00.000Z",
+            "complete": false
+           },
+           "labels": [
+            {
+             "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l1",
+             "name": "Bug",
+             "color": "red"
+            }
+           ],
+           "members": []
+          }
+         ]
+        },
+        {
+         "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000003886012195578583562",
+         "name": "Wacht op klant",
+         "cards": [
+          {
+           "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a23",
+           "name": "Nieuw logo laten goedkeuren",
+           "description": "",
+           "url": "https://trello.com/c/SOdXw623/nieuw-logo-laten-goedkeuren",
+           "closed": false,
+           "complete": false,
+           "lastActivityAt": "2026-12-05T15:20:00.000Z",
+           "due": {
+            "date": "2026-12-09T10:00:00.000Z",
+            "complete": false
+           },
+           "labels": [],
+           "members": []
+          }
+         ]
+        },
+        {
+         "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000000526137537805178023",
+         "name": "Ideeën",
+         "cards": [
+          {
+           "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a24",
+           "name": "Tekst voor de homepage",
+           "description": "",
+           "url": "https://trello.com/c/IaSzsEcA/tekst-voor-de-homepage",
+           "closed": false,
+           "complete": false,
+           "lastActivityAt": "2026-12-05T15:20:00.000Z",
+           "due": {
+            "date": "2026-12-11T16:00:00.000Z",
+            "complete": false
+           },
+           "labels": [
+            {
+             "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l2",
+             "name": "Tekst",
+             "color": "yellow"
+            }
+           ],
+           "members": []
+          }
+         ]
+        }
+       ],
+       "hasNextPage": false,
+       "nextCursor": null,
+       "board": {
+        "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+        "name": "Nieuwe website"
+       }
+      }
+     },
+     {
+      "item": "https://trello.com/b/Hn4sLw9e/studio-admin",
+      "output": {
+       "lists": [
+        {
+         "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000000607939287248621249",
+         "name": "Bezig",
+         "cards": [
+          {
+           "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a22",
+           "name": "Facturen Q4 versturen",
+           "description": "",
+           "url": "https://trello.com/c/KYoSnddG/facturen-q4-versturen",
+           "closed": false,
+           "complete": false,
+           "lastActivityAt": "2026-12-05T15:20:00.000Z",
+           "due": {
+            "date": "2026-12-08T13:00:00.000Z",
+            "complete": false
+           },
+           "labels": [],
+           "members": []
+          }
+         ]
+        },
+        {
+         "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/000000526137537805178023",
+         "name": "Ideeën",
+         "cards": [
+          {
+           "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a25",
+           "name": "Fotograaf boeken voor de teampagina",
+           "description": "",
+           "url": "https://trello.com/c/Pq8RtY2w/fotograaf-boeken-voor-de-teamp",
+           "closed": false,
+           "complete": false,
+           "lastActivityAt": "2026-12-05T15:20:00.000Z",
+           "due": {
+            "date": "2026-12-12T09:00:00.000Z",
+            "complete": false
+           },
+           "labels": [],
+           "members": []
+          }
+         ]
+        }
+       ],
+       "hasNextPage": false,
+       "nextCursor": null,
+       "board": {
+        "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+        "name": "Studio-administratie"
+       }
+      }
+     }
+    ],
+    "soon": {
+     "items": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a21",
+       "name": "Contactformulier op mobiel repareren",
+       "description": "",
+       "url": "https://trello.com/c/Xu0EeFfS/contactformulier-op-mobiel-rep",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T15:20:00.000Z",
+       "due": {
+        "date": "2026-12-04T16:00:00.000Z",
+        "complete": false
+       },
+       "labels": [
+        {
+         "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l1",
+         "name": "Bug",
+         "color": "red"
+        }
+       ],
+       "members": [],
+       "listName": "Bezig",
+       "fromBoard": {
+        "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+        "name": "Nieuwe website"
+       }
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a22",
+       "name": "Facturen Q4 versturen",
+       "description": "",
+       "url": "https://trello.com/c/KYoSnddG/facturen-q4-versturen",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T15:20:00.000Z",
+       "due": {
+        "date": "2026-12-08T13:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": [],
+       "listName": "Bezig",
+       "fromBoard": {
+        "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+        "name": "Studio-administratie"
+       }
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a23",
+       "name": "Nieuw logo laten goedkeuren",
+       "description": "",
+       "url": "https://trello.com/c/SOdXw623/nieuw-logo-laten-goedkeuren",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T15:20:00.000Z",
+       "due": {
+        "date": "2026-12-09T10:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": [],
+       "listName": "Wacht op klant",
+       "fromBoard": {
+        "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+        "name": "Nieuwe website"
+       }
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a24",
+       "name": "Tekst voor de homepage",
+       "description": "",
+       "url": "https://trello.com/c/IaSzsEcA/tekst-voor-de-homepage",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T15:20:00.000Z",
+       "due": {
+        "date": "2026-12-11T16:00:00.000Z",
+        "complete": false
+       },
+       "labels": [
+        {
+         "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/l2",
+         "name": "Tekst",
+         "color": "yellow"
+        }
+       ],
+       "members": [],
+       "listName": "Ideeën",
+       "fromBoard": {
+        "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+        "name": "Nieuwe website"
+       }
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a25",
+       "name": "Fotograaf boeken voor de teampagina",
+       "description": "",
+       "url": "https://trello.com/c/Pq8RtY2w/fotograaf-boeken-voor-de-teamp",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T15:20:00.000Z",
+       "due": {
+        "date": "2026-12-12T09:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": [],
+       "listName": "Ideeën",
+       "fromBoard": {
+        "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+        "name": "Studio-administratie"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

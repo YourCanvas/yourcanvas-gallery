@@ -1,0 +1,39 @@
+{
+  "id": "workflow.run-once",
+  "title": "Run a workflow once",
+  "description": "Runs a monday.com workflow once on a chosen entity.",
+  "effect": "action",
+  "tool": "run_workflow_once",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workflowObjectId": {
+        "type": "number",
+        "description": "The identifier of a workflow object, found in the workflow URL or returned by create_workflow. A workflow object is the entity that is retained across published versions. users can create draft versions related to this workflow object. This is NOT an automation id - the workflowId returned by create_automation identifies a board automation, which these..."
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "live",
+          "draft"
+        ],
+        "description": "live - the published workflow. draft - your own draft of it. it is created from live when you have none."
+      },
+      "triggerPayload": {
+        "description": "The entity the run should be triggered on. Pass the exact \"value\" object of the entity chosen from get_run_once_trigger_entities, unaltered. Omit it only when get_run_once_trigger_entities reported requiresEntity - false.",
+        "type": "object",
+        "additionalProperties": {}
+      }
+    },
+    "required": [
+      "workflowObjectId",
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

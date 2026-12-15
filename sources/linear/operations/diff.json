@@ -1,0 +1,26 @@
+{
+  "id": "diff",
+  "title": "A diff",
+  "description": "Retrieves one Linear diff by URL or ID.",
+  "effect": "read",
+  "tool": "get_diff",
+  "input": {
+    "type": "object",
+    "properties": {
+      "urlOrId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Linear review URL, diff slug, pull request ID, Linear full identifier, or GitHub PR URL",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "urlOrId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

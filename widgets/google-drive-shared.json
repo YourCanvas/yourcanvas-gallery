@@ -1,0 +1,862 @@
+{
+  "format": 6,
+  "id": "google-drive-shared",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Shared with me in Google Drive",
+  "line": "Recently active Google Drive files and folders shared with you, ordered by when each was shared. Every 15 minutes.",
+  "taskName": "Shared with me in Google Drive",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "steps": [
+    {
+      "id": "shared",
+      "source": "google-drive",
+      "operation": "files.search",
+      "input": {
+        "query": "sharedWithMe = true and trashed = false",
+        "orderBy": "modifiedTime desc",
+        "pageSize": 100,
+        "excludeContentSnippets": true,
+        "includeRichMetadata": true
+      }
+    },
+    {
+      "id": "dated",
+      "list": {
+        "from": [
+          { "$from": "shared", "items": "items" }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "sharedTime",
+              "equals": null
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "sharedTime",
+          "dir": "desc"
+        },
+        "limit": 50
+      }
+    },
+    {
+      "id": "undated",
+      "list": {
+        "from": [
+          { "$from": "shared", "items": "items" }
+        ],
+        "where": [
+          {
+            "field": "sharedTime",
+            "equals": null
+          }
+        ],
+        "limit": 50
+      }
+    },
+    {
+      "id": "newest",
+      "list": {
+        "from": [
+          { "$from": "dated", "items": "items" },
+          { "$from": "undated", "items": "items" }
+        ],
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Shared with me",
+    "view": {
+      "type": "repeat",
+      "items": { "$from": "newest", "path": "items" },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "Nothing shared with you yet",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": { "$item": "title" },
+                "lines": 2,
+                "key": "text",
+                "grow": true
+              },
+              {
+                "type": "badge",
+                "priority": "low",
+                "slot": "File type",
+                "value": {
+                  "cases": {
+                    "on": { "$item": "mimeType" },
+                    "when": [
+                      { "is": { "matches": "google-apps\\.document|wordprocessingml|msword" }, "value": "Doc" },
+                      { "is": { "matches": "google-apps\\.spreadsheet|spreadsheetml|ms-excel" }, "value": "Sheet" },
+                      { "is": { "matches": "google-apps\\.presentation|presentationml|ms-powerpoint" }, "value": "Slides" },
+                      { "is": { "equals": "application/vnd.google-apps.folder" }, "value": "Folder" },
+                      { "is": { "equals": "application/vnd.google-apps.form" }, "value": "Form" },
+                      { "is": { "equals": "application/pdf" }, "value": "PDF" },
+                      { "is": { "matches": "^image/" }, "value": "Image" },
+                      { "is": { "matches": "^video/" }, "value": "Video" },
+                      { "is": { "matches": "^text/" }, "value": "Text" }
+                    ],
+                    "otherwise": "File"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "slot": "Owner and time",
+            "parts": [
+              {
+                "cases": {
+                  "on": { "$item": "ownerName" },
+                  "when": [
+                    { "is": { "matches": "\\S" }, "value": { "$item": "ownerName" } }
+                  ],
+                  "otherwise": "Shared"
+                }
+              },
+              " · ",
+              { "$item": "sharedTime", "as": "relative" }
+            ],
+            "when": {
+              "on": { "$item": "sharedTime" },
+              "is": { "not": { "equals": null } }
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "slot": "Owner and time",
+            "parts": [
+              {
+                "cases": {
+                  "on": { "$item": "ownerName" },
+                  "when": [
+                    { "is": { "matches": "\\S" }, "value": { "$item": "ownerName" } }
+                  ],
+                  "otherwise": "Shared"
+                }
+              },
+              " · ",
+              "Shared date unknown"
+            ],
+            "when": {
+              "on": { "$item": "sharedTime" },
+              "is": { "equals": null }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": { "$from": "newest", "path": "items" },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing shared with you yet",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": { "$item": "title" },
+                  "lines": 2,
+                  "key": "text",
+                  "grow": true
+                },
+                {
+                  "type": "badge",
+                  "slot": "File type",
+                  "value": {
+                    "cases": {
+                      "on": { "$item": "mimeType" },
+                      "when": [
+                        { "is": { "matches": "google-apps\\.document|wordprocessingml|msword" }, "value": "Doc" },
+                        { "is": { "matches": "google-apps\\.spreadsheet|spreadsheetml|ms-excel" }, "value": "Sheet" },
+                        { "is": { "matches": "google-apps\\.presentation|presentationml|ms-powerpoint" }, "value": "Slides" },
+                        { "is": { "equals": "application/vnd.google-apps.folder" }, "value": "Folder" },
+                        { "is": { "equals": "application/vnd.google-apps.form" }, "value": "Form" },
+                        { "is": { "equals": "application/pdf" }, "value": "PDF" },
+                        { "is": { "matches": "^image/" }, "value": "Image" },
+                        { "is": { "matches": "^video/" }, "value": "Video" },
+                        { "is": { "matches": "^text/" }, "value": "Text" }
+                      ],
+                      "otherwise": "File"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "slot": "Owner and time",
+              "parts": [
+                {
+                  "cases": {
+                    "on": { "$item": "ownerName" },
+                    "when": [
+                      { "is": { "matches": "\\S" }, "value": { "$item": "ownerName" } }
+                    ],
+                    "otherwise": "Shared"
+                  }
+                },
+                " · ",
+                { "$item": "sharedTime", "as": "relative" }
+              ],
+              "when": {
+                "on": { "$item": "sharedTime" },
+                "is": { "not": { "equals": null } }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "slot": "Owner and time",
+              "parts": [
+                {
+                  "cases": {
+                    "on": { "$item": "ownerName" },
+                    "when": [
+                      { "is": { "matches": "\\S" }, "value": { "$item": "ownerName" } }
+                    ],
+                    "otherwise": "Shared"
+                  }
+                },
+                " · ",
+                "Shared date unknown"
+              ],
+              "when": {
+                "on": { "$item": "sharedTime" },
+                "is": { "equals": null }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "google-drive",
+          "operation": "file.get",
+          "input": {
+            "fileId": { "$item": "id" },
+            "includeRichMetadata": true,
+            "snippetVerbosity": "BRIEF"
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "head",
+                  "value": { "$open": "title" },
+                  "lines": 3,
+                  "grow": true
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "cases": {
+                      "on": { "$open": "mimeType" },
+                      "when": [
+                        { "is": { "matches": "google-apps\\.document|wordprocessingml|msword" }, "value": "Doc" },
+                        { "is": { "matches": "google-apps\\.spreadsheet|spreadsheetml|ms-excel" }, "value": "Sheet" },
+                        { "is": { "matches": "google-apps\\.presentation|presentationml|ms-powerpoint" }, "value": "Slides" },
+                        { "is": { "equals": "application/vnd.google-apps.folder" }, "value": "Folder" },
+                        { "is": { "equals": "application/vnd.google-apps.form" }, "value": "Form" },
+                        { "is": { "equals": "application/pdf" }, "value": "PDF" },
+                        { "is": { "matches": "^image/" }, "value": "Image" },
+                        { "is": { "matches": "^video/" }, "value": "Video" },
+                        { "is": { "matches": "^text/" }, "value": "Text" }
+                      ],
+                      "otherwise": "File"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "parts": [
+                    "Shared ",
+                    { "$open": "sharedTime", "as": "time" }
+                  ],
+                  "when": {
+                    "on": { "$open": "sharedTime" },
+                    "is": { "not": { "equals": null } }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "value": "Shared date unknown",
+                  "when": {
+                    "on": { "$open": "sharedTime" },
+                    "is": { "equals": null }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "parts": [
+                    "Owner ",
+                    { "$open": "ownerName" }
+                  ],
+                  "when": {
+                    "on": { "$open": "ownerName" },
+                    "is": { "matches": "\\S" }
+                  }
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "when": {
+                    "on": { "$open": "modifiedBy" },
+                    "is": { "matches": "\\S" }
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "lines": 1,
+                      "parts": [
+                        "Changed by ",
+                        { "$open": "modifiedBy" },
+                        " · ",
+                        { "$open": "modifiedTime", "as": "time" }
+                      ],
+                      "when": {
+                        "on": { "$open": "modifiedTime" },
+                        "is": { "not": { "equals": null } }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "lines": 1,
+                      "parts": [
+                        "Changed by ",
+                        { "$open": "modifiedBy" }
+                      ],
+                      "when": {
+                        "on": { "$open": "modifiedTime" },
+                        "is": { "equals": null }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": { "$open": "description" },
+              "when": {
+                "on": { "$open": "description" },
+                "is": { "matches": "\\S" }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": { "$open": "snippet" },
+              "lines": 8,
+              "when": {
+                "on": { "$open": "snippet" },
+                "is": { "matches": "\\S" }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Google Drive",
+              "lines": 1,
+              "tap": {
+                "link": { "$open": "url" }
+              },
+              "when": {
+                "on": { "$open": "url" },
+                "is": { "not": { "equals": null } }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": { "w": 4, "h": 4 },
+    "medium": { "w": 6, "h": 6 },
+    "narrow": { "w": 8, "h": 8 }
+  },
+  "sample": {
+    "shared": {
+      "items": [
+        {
+          "id": "gds-1",
+          "title": "Brand Refresh Assets",
+          "mimeType": "application/vnd.google-apps.folder",
+          "url": "https://drive.google.com/drive/folders/gds-1",
+          "ownerName": "Maya Patel",
+          "modifiedBy": "Maya Patel",
+          "modifiedTime": "2026-12-07T06:45:00.000Z",
+          "sharedTime": "2026-12-07T06:50:00.000Z",
+          "description": "Logos, colour specs and launch visuals for Q1."
+        },
+        {
+          "id": "gds-2",
+          "title": "Partner Contract Draft",
+          "mimeType": "application/vnd.google-apps.document",
+          "url": "https://docs.google.com/document/d/gds-2/edit",
+          "ownerName": "David Bakker",
+          "modifiedBy": "David Bakker",
+          "modifiedTime": "2026-12-06T17:10:00.000Z",
+          "sharedTime": "2026-12-06T17:15:00.000Z",
+          "description": "Please check section 4 before Friday."
+        },
+        {
+          "id": "gds-3",
+          "title": "Q1 Marketing Forecast",
+          "mimeType": "application/vnd.google-apps.spreadsheet",
+          "url": "https://docs.google.com/spreadsheets/d/gds-3/edit",
+          "ownerName": "Sophie Vermeulen",
+          "modifiedBy": "Sophie Vermeulen",
+          "modifiedTime": "2026-12-05T11:20:00.000Z",
+          "sharedTime": "2026-12-05T12:00:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gds-4",
+          "title": "Release Keynote Slides",
+          "mimeType": "application/vnd.google-apps.presentation",
+          "url": "https://docs.google.com/presentation/d/gds-4/edit",
+          "ownerName": "Liam Jansen",
+          "modifiedBy": "Liam Jansen",
+          "modifiedTime": "2026-12-04T15:30:00.000Z",
+          "sharedTime": "2026-12-04T15:35:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gds-5",
+          "title": "Security Review Summary.pdf",
+          "mimeType": "application/pdf",
+          "url": "https://drive.google.com/file/d/gds-5/view",
+          "ownerName": "Claire Hendriks",
+          "modifiedBy": "Claire Hendriks",
+          "modifiedTime": "2026-12-03T10:00:00.000Z",
+          "sharedTime": "2026-12-03T10:05:00.000Z",
+          "description": ""
+        }
+      ]
+    },
+    "dated": {
+      "items": [
+        {
+          "id": "gds-1",
+          "title": "Brand Refresh Assets",
+          "mimeType": "application/vnd.google-apps.folder",
+          "url": "https://drive.google.com/drive/folders/gds-1",
+          "ownerName": "Maya Patel",
+          "modifiedBy": "Maya Patel",
+          "modifiedTime": "2026-12-07T06:45:00.000Z",
+          "sharedTime": "2026-12-07T06:50:00.000Z",
+          "description": "Logos, colour specs and launch visuals for Q1."
+        },
+        {
+          "id": "gds-2",
+          "title": "Partner Contract Draft",
+          "mimeType": "application/vnd.google-apps.document",
+          "url": "https://docs.google.com/document/d/gds-2/edit",
+          "ownerName": "David Bakker",
+          "modifiedBy": "David Bakker",
+          "modifiedTime": "2026-12-06T17:10:00.000Z",
+          "sharedTime": "2026-12-06T17:15:00.000Z",
+          "description": "Please check section 4 before Friday."
+        },
+        {
+          "id": "gds-3",
+          "title": "Q1 Marketing Forecast",
+          "mimeType": "application/vnd.google-apps.spreadsheet",
+          "url": "https://docs.google.com/spreadsheets/d/gds-3/edit",
+          "ownerName": "Sophie Vermeulen",
+          "modifiedBy": "Sophie Vermeulen",
+          "modifiedTime": "2026-12-05T11:20:00.000Z",
+          "sharedTime": "2026-12-05T12:00:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gds-4",
+          "title": "Release Keynote Slides",
+          "mimeType": "application/vnd.google-apps.presentation",
+          "url": "https://docs.google.com/presentation/d/gds-4/edit",
+          "ownerName": "Liam Jansen",
+          "modifiedBy": "Liam Jansen",
+          "modifiedTime": "2026-12-04T15:30:00.000Z",
+          "sharedTime": "2026-12-04T15:35:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gds-5",
+          "title": "Security Review Summary.pdf",
+          "mimeType": "application/pdf",
+          "url": "https://drive.google.com/file/d/gds-5/view",
+          "ownerName": "Claire Hendriks",
+          "modifiedBy": "Claire Hendriks",
+          "modifiedTime": "2026-12-03T10:00:00.000Z",
+          "sharedTime": "2026-12-03T10:05:00.000Z",
+          "description": ""
+        }
+      ]
+    },
+    "undated": {
+      "items": []
+    },
+    "newest": {
+      "items": [
+        {
+          "id": "gds-1",
+          "title": "Brand Refresh Assets",
+          "mimeType": "application/vnd.google-apps.folder",
+          "url": "https://drive.google.com/drive/folders/gds-1",
+          "ownerName": "Maya Patel",
+          "modifiedBy": "Maya Patel",
+          "modifiedTime": "2026-12-07T06:45:00.000Z",
+          "sharedTime": "2026-12-07T06:50:00.000Z",
+          "description": "Logos, colour specs and launch visuals for Q1."
+        },
+        {
+          "id": "gds-2",
+          "title": "Partner Contract Draft",
+          "mimeType": "application/vnd.google-apps.document",
+          "url": "https://docs.google.com/document/d/gds-2/edit",
+          "ownerName": "David Bakker",
+          "modifiedBy": "David Bakker",
+          "modifiedTime": "2026-12-06T17:10:00.000Z",
+          "sharedTime": "2026-12-06T17:15:00.000Z",
+          "description": "Please check section 4 before Friday."
+        },
+        {
+          "id": "gds-3",
+          "title": "Q1 Marketing Forecast",
+          "mimeType": "application/vnd.google-apps.spreadsheet",
+          "url": "https://docs.google.com/spreadsheets/d/gds-3/edit",
+          "ownerName": "Sophie Vermeulen",
+          "modifiedBy": "Sophie Vermeulen",
+          "modifiedTime": "2026-12-05T11:20:00.000Z",
+          "sharedTime": "2026-12-05T12:00:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gds-4",
+          "title": "Release Keynote Slides",
+          "mimeType": "application/vnd.google-apps.presentation",
+          "url": "https://docs.google.com/presentation/d/gds-4/edit",
+          "ownerName": "Liam Jansen",
+          "modifiedBy": "Liam Jansen",
+          "modifiedTime": "2026-12-04T15:30:00.000Z",
+          "sharedTime": "2026-12-04T15:35:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gds-5",
+          "title": "Security Review Summary.pdf",
+          "mimeType": "application/pdf",
+          "url": "https://drive.google.com/file/d/gds-5/view",
+          "ownerName": "Claire Hendriks",
+          "modifiedBy": "Claire Hendriks",
+          "modifiedTime": "2026-12-03T10:00:00.000Z",
+          "sharedTime": "2026-12-03T10:05:00.000Z",
+          "description": ""
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Met mij gedeeld in Google Drive",
+      "line": "Recent gewijzigde Google Drive-bestanden en mappen die met je zijn gedeeld, nieuwst gedeeld bovenaan. Elk kwartier.",
+      "taskName": "Met mij gedeeld in Google Drive",
+      "tile": {
+        "label": "Met mij gedeeld",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog niets met je gedeeld",
+          "view.item.children.0.children.1.value.cases.when.0.value": "Document",
+          "view.item.children.0.children.1.value.cases.when.1.value": "Sheet",
+          "view.item.children.0.children.1.value.cases.when.2.value": "Slides",
+          "view.item.children.0.children.1.value.cases.when.3.value": "Map",
+          "view.item.children.0.children.1.value.cases.when.4.value": "Formulier",
+          "view.item.children.0.children.1.value.cases.when.5.value": "PDF",
+          "view.item.children.0.children.1.value.cases.when.6.value": "Beeld",
+          "view.item.children.0.children.1.value.cases.when.7.value": "Video",
+          "view.item.children.0.children.1.value.cases.when.8.value": "Tekst",
+          "view.item.children.0.children.1.value.cases.otherwise": "Bestand",
+          "view.item.children.1.parts.0.cases.otherwise": "Gedeeld",
+          "view.item.children.2.parts.0.cases.otherwise": "Gedeeld",
+          "view.item.children.2.parts.2": "Deeldatum onbekend",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog niets met je gedeeld",
+          "detail.view.item.children.0.children.1.value.cases.when.0.value": "Document",
+          "detail.view.item.children.0.children.1.value.cases.when.1.value": "Sheet",
+          "detail.view.item.children.0.children.1.value.cases.when.2.value": "Slides",
+          "detail.view.item.children.0.children.1.value.cases.when.3.value": "Map",
+          "detail.view.item.children.0.children.1.value.cases.when.4.value": "Formulier",
+          "detail.view.item.children.0.children.1.value.cases.when.5.value": "PDF",
+          "detail.view.item.children.0.children.1.value.cases.when.6.value": "Beeld",
+          "detail.view.item.children.0.children.1.value.cases.when.7.value": "Video",
+          "detail.view.item.children.0.children.1.value.cases.when.8.value": "Tekst",
+          "detail.view.item.children.0.children.1.value.cases.otherwise": "Bestand",
+          "detail.view.item.children.1.parts.0.cases.otherwise": "Gedeeld",
+          "detail.view.item.children.2.parts.0.cases.otherwise": "Gedeeld",
+          "detail.view.item.children.2.parts.2": "Deeldatum onbekend",
+          "detail.open.view.children.0.children.1.value.cases.when.0.value": "Document",
+          "detail.open.view.children.0.children.1.value.cases.when.1.value": "Sheet",
+          "detail.open.view.children.0.children.1.value.cases.when.2.value": "Slides",
+          "detail.open.view.children.0.children.1.value.cases.when.3.value": "Map",
+          "detail.open.view.children.0.children.1.value.cases.when.4.value": "Formulier",
+          "detail.open.view.children.0.children.1.value.cases.when.5.value": "PDF",
+          "detail.open.view.children.0.children.1.value.cases.when.6.value": "Beeld",
+          "detail.open.view.children.0.children.1.value.cases.when.7.value": "Video",
+          "detail.open.view.children.0.children.1.value.cases.when.8.value": "Tekst",
+          "detail.open.view.children.0.children.1.value.cases.otherwise": "Bestand",
+          "detail.open.view.children.1.children.0.parts.0": "Gedeeld ",
+          "detail.open.view.children.1.children.1.value": "Deeldatum onbekend",
+          "detail.open.view.children.1.children.2.parts.0": "Eigenaar ",
+          "detail.open.view.children.1.children.3.children.0.parts.0": "Gewijzigd door ",
+          "detail.open.view.children.1.children.3.children.1.parts.0": "Gewijzigd door ",
+          "detail.open.view.children.4.value": "Openen in Google Drive"
+        }
+      },
+      "sample": {
+        "shared": {
+          "items": [
+            {
+              "id": "gds-1",
+              "title": "Huisstijl en beeldmateriaal",
+              "mimeType": "application/vnd.google-apps.folder",
+              "url": "https://drive.google.com/drive/folders/gds-1",
+              "ownerName": "Maya Patel",
+              "modifiedBy": "Maya Patel",
+              "modifiedTime": "2026-12-07T06:45:00.000Z",
+              "sharedTime": "2026-12-07T06:50:00.000Z",
+              "description": "Logo's, kleuren en lanceringsbeelden voor Q1."
+            },
+            {
+              "id": "gds-2",
+              "title": "Concept partnercontract",
+              "mimeType": "application/vnd.google-apps.document",
+              "url": "https://docs.google.com/document/d/gds-2/edit",
+              "ownerName": "David Bakker",
+              "modifiedBy": "David Bakker",
+              "modifiedTime": "2026-12-06T17:10:00.000Z",
+              "sharedTime": "2026-12-06T17:15:00.000Z",
+              "description": "Kijk voor vrijdag naar artikel 4."
+            },
+            {
+              "id": "gds-3",
+              "title": "Marketingprognose Q1",
+              "mimeType": "application/vnd.google-apps.spreadsheet",
+              "url": "https://docs.google.com/spreadsheets/d/gds-3/edit",
+              "ownerName": "Sophie Vermeulen",
+              "modifiedBy": "Sophie Vermeulen",
+              "modifiedTime": "2026-12-05T11:20:00.000Z",
+              "sharedTime": "2026-12-05T12:00:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gds-4",
+              "title": "Presentatie productlancering",
+              "mimeType": "application/vnd.google-apps.presentation",
+              "url": "https://docs.google.com/presentation/d/gds-4/edit",
+              "ownerName": "Liam Jansen",
+              "modifiedBy": "Liam Jansen",
+              "modifiedTime": "2026-12-04T15:30:00.000Z",
+              "sharedTime": "2026-12-04T15:35:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gds-5",
+              "title": "Samenvatting beveiligingscheck.pdf",
+              "mimeType": "application/pdf",
+              "url": "https://drive.google.com/file/d/gds-5/view",
+              "ownerName": "Claire Hendriks",
+              "modifiedBy": "Claire Hendriks",
+              "modifiedTime": "2026-12-03T10:00:00.000Z",
+              "sharedTime": "2026-12-03T10:05:00.000Z",
+              "description": ""
+            }
+          ]
+        },
+        "dated": {
+          "items": [
+            {
+              "id": "gds-1",
+              "title": "Huisstijl en beeldmateriaal",
+              "mimeType": "application/vnd.google-apps.folder",
+              "url": "https://drive.google.com/drive/folders/gds-1",
+              "ownerName": "Maya Patel",
+              "modifiedBy": "Maya Patel",
+              "modifiedTime": "2026-12-07T06:45:00.000Z",
+              "sharedTime": "2026-12-07T06:50:00.000Z",
+              "description": "Logo's, kleuren en lanceringsbeelden voor Q1."
+            },
+            {
+              "id": "gds-2",
+              "title": "Concept partnercontract",
+              "mimeType": "application/vnd.google-apps.document",
+              "url": "https://docs.google.com/document/d/gds-2/edit",
+              "ownerName": "David Bakker",
+              "modifiedBy": "David Bakker",
+              "modifiedTime": "2026-12-06T17:10:00.000Z",
+              "sharedTime": "2026-12-06T17:15:00.000Z",
+              "description": "Kijk voor vrijdag naar artikel 4."
+            },
+            {
+              "id": "gds-3",
+              "title": "Marketingprognose Q1",
+              "mimeType": "application/vnd.google-apps.spreadsheet",
+              "url": "https://docs.google.com/spreadsheets/d/gds-3/edit",
+              "ownerName": "Sophie Vermeulen",
+              "modifiedBy": "Sophie Vermeulen",
+              "modifiedTime": "2026-12-05T11:20:00.000Z",
+              "sharedTime": "2026-12-05T12:00:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gds-4",
+              "title": "Presentatie productlancering",
+              "mimeType": "application/vnd.google-apps.presentation",
+              "url": "https://docs.google.com/presentation/d/gds-4/edit",
+              "ownerName": "Liam Jansen",
+              "modifiedBy": "Liam Jansen",
+              "modifiedTime": "2026-12-04T15:30:00.000Z",
+              "sharedTime": "2026-12-04T15:35:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gds-5",
+              "title": "Samenvatting beveiligingscheck.pdf",
+              "mimeType": "application/pdf",
+              "url": "https://drive.google.com/file/d/gds-5/view",
+              "ownerName": "Claire Hendriks",
+              "modifiedBy": "Claire Hendriks",
+              "modifiedTime": "2026-12-03T10:00:00.000Z",
+              "sharedTime": "2026-12-03T10:05:00.000Z",
+              "description": ""
+            }
+          ]
+        },
+        "undated": {
+          "items": []
+        },
+        "newest": {
+          "items": [
+            {
+              "id": "gds-1",
+              "title": "Huisstijl en beeldmateriaal",
+              "mimeType": "application/vnd.google-apps.folder",
+              "url": "https://drive.google.com/drive/folders/gds-1",
+              "ownerName": "Maya Patel",
+              "modifiedBy": "Maya Patel",
+              "modifiedTime": "2026-12-07T06:45:00.000Z",
+              "sharedTime": "2026-12-07T06:50:00.000Z",
+              "description": "Logo's, kleuren en lanceringsbeelden voor Q1."
+            },
+            {
+              "id": "gds-2",
+              "title": "Concept partnercontract",
+              "mimeType": "application/vnd.google-apps.document",
+              "url": "https://docs.google.com/document/d/gds-2/edit",
+              "ownerName": "David Bakker",
+              "modifiedBy": "David Bakker",
+              "modifiedTime": "2026-12-06T17:10:00.000Z",
+              "sharedTime": "2026-12-06T17:15:00.000Z",
+              "description": "Kijk voor vrijdag naar artikel 4."
+            },
+            {
+              "id": "gds-3",
+              "title": "Marketingprognose Q1",
+              "mimeType": "application/vnd.google-apps.spreadsheet",
+              "url": "https://docs.google.com/spreadsheets/d/gds-3/edit",
+              "ownerName": "Sophie Vermeulen",
+              "modifiedBy": "Sophie Vermeulen",
+              "modifiedTime": "2026-12-05T11:20:00.000Z",
+              "sharedTime": "2026-12-05T12:00:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gds-4",
+              "title": "Presentatie productlancering",
+              "mimeType": "application/vnd.google-apps.presentation",
+              "url": "https://docs.google.com/presentation/d/gds-4/edit",
+              "ownerName": "Liam Jansen",
+              "modifiedBy": "Liam Jansen",
+              "modifiedTime": "2026-12-04T15:30:00.000Z",
+              "sharedTime": "2026-12-04T15:35:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gds-5",
+              "title": "Samenvatting beveiligingscheck.pdf",
+              "mimeType": "application/pdf",
+              "url": "https://drive.google.com/file/d/gds-5/view",
+              "ownerName": "Claire Hendriks",
+              "modifiedBy": "Claire Hendriks",
+              "modifiedTime": "2026-12-03T10:00:00.000Z",
+              "sharedTime": "2026-12-03T10:05:00.000Z",
+              "description": ""
+            }
+          ]
+        }
+      }
+    }
+  }
+}

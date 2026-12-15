@@ -1,0 +1,89 @@
+{
+  "id": "calendar.resources",
+  "title": "Meeting rooms and resources",
+  "description": "Lists available rooms or calendar resources for given time slots.",
+  "effect": "read",
+  "tool": "notion-calendar-list-calendar-resources",
+  "input": {
+    "type": "object",
+    "properties": {
+      "timeSlots": {
+        "description": "Specific time slots to check. Returns available resources for each time slot independently.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "startAt": {
+              "type": "string",
+              "description": "Start of the time slot to check, as an ISO 8601 date-time.",
+              "maxLength": 16384
+            },
+            "endAt": {
+              "type": "string",
+              "description": "End of the time slot to check, as an ISO 8601 date-time.",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "startAt",
+            "endAt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "minCapacity": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "description": "Minimum room capacity (number of people). MUST include the meeting organizer/user themselves in the count. For a 1-on-1, pass 2. For a meeting with N invitees besides the user, pass N+1."
+      },
+      "maxCount": {
+        "description": "Maximum number of resources to return per time slot (default: 20, max: 40)",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 40
+      },
+      "ignoreWorkingLocation": {
+        "description": "If true, do not narrow rooms to the user's working-location building for this day. Set this when the user is explicitly asking about rooms in a different office (e.g. for a visiting team).",
+        "type": "boolean"
+      },
+      "timeZone": {
+        "type": "string",
+        "description": "Date-times of returned events will be expressed in this time-zone",
+        "maxLength": 16384
+      },
+      "calendar": {
+        "description": "Calendar of the event the rooms will be attached to. Rooms are scoped to a single account.",
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "Account that owns the target calendar.",
+            "maxLength": 16384
+          },
+          "calendarId": {
+            "type": "string",
+            "description": "Target calendar identifier within the account.",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "accountId",
+          "calendarId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "timeSlots",
+      "minCapacity",
+      "timeZone"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

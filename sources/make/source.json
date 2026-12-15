@@ -1,0 +1,11 @@
+{
+  "id": "make",
+  "name": "Make",
+  "kind": "mcp",
+  "category": "tools",
+  "site": "https://www.make.com",
+  "about": "Connects your assistant to your Make scenarios and automations.",
+  "costs": "Uses credits from your Make plan.",
+  "note": "When you connect Make, you choose which organization and scopes it may use. Scenario runs work on any plan, and management tools need a paid plan.",
+  "mcp": { "url": "https://mcp.make.com/v2" }
+}

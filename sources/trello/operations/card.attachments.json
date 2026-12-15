@@ -1,0 +1,64 @@
+{
+  "id": "card.attachments",
+  "title": "A card's attachments",
+  "description": "The files and links attached to a card.",
+  "effect": "read",
+  "tool": "trelloReadCard",
+  "call": {
+    "action": "list_attachments"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardIdOrUrl": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "The card's ARI, or its link (https://trello.com/c/…)."
+      },
+      "limit": {
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      }
+    },
+    "required": [
+      "cardIdOrUrl"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "attachments": {
+        "type": "array",
+        "items": {}
+      },
+      "pageInfo": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "endCursor": {},
+          "hasNextPage": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "attachments"
+    ]
+  },
+  "extract": "text-json"
+}

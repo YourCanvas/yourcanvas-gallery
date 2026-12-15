@@ -1,0 +1,245 @@
+{
+  "id": "share.create",
+  "title": "Create a custom share link",
+  "description": "Creates a single-use Calendly share link with custom overrides.",
+  "effect": "action",
+  "tool": "shares-create_share",
+  "inputAt": "create_share_request",
+  "input": {
+    "description": "(required)",
+    "properties": {
+      "event_type": {
+        "type": "string",
+        "maxLength": 16384
+      },
+      "name": {
+        "default": null,
+        "maxLength": 55,
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "duration": {
+        "default": null,
+        "description": "Must be one of the provided duration options. If duration options aren't provided then duration must be one of the duration options inherited from the event type.",
+        "maximum": 720,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "duration_options": {
+        "default": null,
+        "description": "A maximum of 4 unique options is allowed. Each option must be >= 1 and <= 720.",
+        "items": {
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "period_type": {
+        "default": null,
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "start_date": {
+        "default": null,
+        "description": "is required when period_type is 'fixed' Format - YYYY-MM-DD",
+        "format": "date",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "end_date": {
+        "default": null,
+        "description": "is required when period_type is 'fixed' Format - YYYY-MM-DD",
+        "format": "date",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "max_booking_time": {
+        "default": null,
+        "description": "is required when period_type is 'moving' or 'available_moving'",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "hide_location": {
+        "default": null,
+        "description": "determines if a location is hidden until invitee books a spot, only respected when there is a single custom location configured",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "location_configurations": {
+        "default": null,
+        "items": {
+          "description": "CreateShareRequestLocationConfigurationsInner",
+          "properties": {
+            "location": {
+              "default": null,
+              "description": "is only supported when kind is 'physical', 'custom' or 'ask_invitee'",
+              "maxLength": 255,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "additional_info": {
+              "default": null,
+              "description": "is only supported when kind is 'physical' or 'inbound_call'",
+              "maxLength": 255,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "phone_number": {
+              "default": null,
+              "description": "is required when kind is 'inbound_call'",
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 16384
+            },
+            "position": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "kind": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 16384
+            }
+          },
+          "type": "object"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "availability_rule": {
+        "default": null,
+        "description": "CreateShareRequestAvailabilityRule",
+        "properties": {
+          "rules": {
+            "default": null,
+            "description": "are required when an availability rule is provided",
+            "items": {
+              "description": "CreateShareRequestAvailabilityRuleRulesInner",
+              "properties": {
+                "type": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 16384
+                },
+                "wday": {
+                  "default": null,
+                  "description": "is required when type is 'wday'",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 16384
+                },
+                "date": {
+                  "default": null,
+                  "description": "is required when type is 'date' Format - YYYY-MM-DD",
+                  "format": "date",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 16384
+                },
+                "intervals": {
+                  "default": null,
+                  "items": {
+                    "description": "CreateShareRequestAvailabilityRuleRulesInnerIntervalsInner",
+                    "properties": {
+                      "from": {
+                        "default": null,
+                        "description": "Format - \"hh:mm\"",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 16384
+                      },
+                      "to": {
+                        "default": null,
+                        "description": "Format - \"hh:mm\"",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 16384
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "timezone": {
+            "default": null,
+            "description": "is required when an availability rule is provided",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "event_type"
+    ],
+    "type": "object",
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

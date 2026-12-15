@@ -1,0 +1,55 @@
+{
+  "logs": [
+    {
+      "id": "11111111-1111-4111-8111-111111111101",
+      "created_at": "2026-12-10T20:02:09.551Z",
+      "event": "board_workspace_id_changed",
+      "entity": "board",
+      "user_id": "9001001",
+      "board_id": "8001002",
+      "item_id": null,
+      "correlation_id": null,
+      "triggering_flow_id": null,
+      "triggering_flow_type": null
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111102",
+      "created_at": "2026-12-10T20:02:09.523Z",
+      "event": "update_board_name",
+      "entity": "board",
+      "user_id": "9001001",
+      "board_id": "8001002",
+      "item_id": null,
+      "correlation_id": null,
+      "triggering_flow_id": null,
+      "triggering_flow_type": null
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111103",
+      "created_at": "2026-12-10T20:02:09.516Z",
+      "event": "create_column",
+      "entity": "board",
+      "user_id": "9001001",
+      "board_id": "8001002",
+      "item_id": null,
+      "correlation_id": null,
+      "triggering_flow_id": null,
+      "triggering_flow_type": null
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111104",
+      "created_at": "2026-12-10T20:02:09.509Z",
+      "event": "create_group",
+      "entity": "board",
+      "user_id": "9001001",
+      "board_id": "8001002",
+      "item_id": null,
+      "correlation_id": null,
+      "triggering_flow_id": null,
+      "triggering_flow_type": null
+    }
+  ],
+  "count": 4,
+  "has_more": false,
+  "cursor": null
+}

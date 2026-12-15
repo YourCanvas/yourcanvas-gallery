@@ -1,0 +1,32 @@
+{
+  "id": "comment.update",
+  "title": "Edit a comment",
+  "description": "Replaces the text of a comment you wrote on Notion.",
+  "effect": "action",
+  "tool": "notion-update-comment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "The comment ID, with or without dashes. Use the id of a <comment> from get_comments, or the id returned by create_comment.",
+        "maxLength": 16384
+      },
+      "markdown": {
+        "type": "string",
+        "description": "The full replacement text for the comment, as inline Markdown. It replaces the whole comment, so include any text you want to keep. Use the same inline syntax as create_comment. Lists, headings, and other block-level Markdown are not supported in comments.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "comment_id",
+      "markdown"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

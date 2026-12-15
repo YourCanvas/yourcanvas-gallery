@@ -1,0 +1,478 @@
+{
+  "format": 6,
+  "id": "github-hotfix",
+  "version": 1,
+  "group": "work",
+  "wall": "denali",
+  "name": "Hotfix tracker",
+  "line": "Open hotfix pull requests on GitHub with their check status and any failed hotfix workflow runs, by the search you set. Every 15 minutes.",
+  "taskName": "Hotfix tracker on GitHub",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "search": {
+      "kind": "text",
+      "label": "Hotfix pull requests, in GitHub's search words",
+      "default": "label:hotfix"
+    }
+  },
+  "steps": [
+    {
+      "id": "prs",
+      "source": "github",
+      "operation": "reviews.list",
+      "input": {
+        "query": {
+          "$setting": "search"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "id": "failed",
+      "source": "github",
+      "operation": "runs.failed",
+      "input": {
+        "limit": 25
+      }
+    },
+    {
+      "id": "broken",
+      "list": {
+        "from": [
+          {
+            "$from": "failed",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "any": [
+              {
+                "field": "branch",
+                "contains": "hotfix"
+              },
+              {
+                "field": "title",
+                "contains": "hotfix"
+              }
+            ]
+          }
+        ],
+        "limit": 10
+      }
+    }
+  ],
+  "tile": {
+    "label": "Hotfix",
+    "sub": "{search}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "broken",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          },
+          "children": [
+            {
+              "type": "dot",
+              "tone": "bad"
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "lines": 1,
+              "grow": true,
+              "parts": [
+                {
+                  "count": {
+                    "$from": "broken",
+                    "path": "items"
+                  }
+                },
+                " failed hotfix runs"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "broken",
+                "path": "items"
+              }
+            },
+            "is": {
+              "equals": 0
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "lines": 1,
+              "grow": true,
+              "parts": [
+                {
+                  "count": {
+                    "$from": "prs",
+                    "path": "items"
+                  }
+                },
+                " open hotfixes"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "prs",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No open hotfix pull requests",
+          "item": {
+            "type": "col",
+            "gap": "none",
+            "tap": {
+              "link": {
+                "$item": "link"
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 2,
+                "key": "text",
+                "value": {
+                  "$item": "title"
+                }
+              },
+              {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "lines": 1,
+                    "grow": true,
+                    "priority": "low",
+                    "slot": "Repository and author",
+                    "parts": [
+                      "#",
+                      {
+                        "$item": "number"
+                      },
+                      " · ",
+                      {
+                        "$item": "repo"
+                      },
+                      " · ",
+                      {
+                        "$item": "author"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "badge",
+                    "slot": "Checks",
+                    "value": {
+                      "cases": {
+                        "on": {
+                          "$item": "checks"
+                        },
+                        "when": [
+                          {
+                            "is": {
+                              "equals": ""
+                            },
+                            "value": "Pending"
+                          }
+                        ],
+                        "otherwise": {
+                          "$item": "checks"
+                        }
+                      }
+                    },
+                    "tone": {
+                      "bad": {
+                        "field": "checks",
+                        "contains": "failing"
+                      },
+                      "hi": {
+                        "field": "checks",
+                        "equals": ""
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "prs",
+              "path": "items"
+            },
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No open hotfix pull requests",
+            "item": {
+              "type": "col",
+              "gap": "none",
+              "tap": {
+                "link": {
+                  "$item": "link"
+                }
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "base",
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "lines": 2,
+                      "grow": true,
+                      "value": {
+                        "$item": "title"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "$item": "opened",
+                        "as": "relative"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "parts": [
+                    "#",
+                    {
+                      "$item": "number"
+                    },
+                    " · ",
+                    {
+                      "$item": "repo"
+                    },
+                    " · ",
+                    {
+                      "$item": "author"
+                    },
+                    " · ",
+                    {
+                      "$item": "checks"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "broken",
+              "path": "items"
+            },
+            "divide": true,
+            "more": "{n} more failed runs",
+            "empty": "No failed hotfix runs",
+            "item": {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "tap": {
+                "link": {
+                  "$item": "link"
+                }
+              },
+              "children": [
+                {
+                  "type": "dot",
+                  "tone": "bad"
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "grow": true,
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "body",
+                      "lines": 1,
+                      "value": {
+                        "$item": "branch"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "lines": 1,
+                      "parts": [
+                        {
+                          "$item": "workflow"
+                        },
+                        " · ",
+                        {
+                          "$item": "repo"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "at",
+                    "as": "relative"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "prs": {
+      "items": [
+        {
+          "id": "https://github.com/northwind/checkout/pull/1184",
+          "repo": "northwind/checkout",
+          "number": 1184,
+          "title": "Fix order total rounding on VAT",
+          "author": "junpark",
+          "opened": "2026-12-07T06:20:00.000Z",
+          "draft": false,
+          "checks": "3/3 checks passing",
+          "comments": 2,
+          "link": "https://github.com/northwind/checkout/pull/1184"
+        },
+        {
+          "id": "https://github.com/northwind/api/pull/912",
+          "repo": "northwind/api",
+          "number": 912,
+          "title": "Hotfix webhook retry backoff",
+          "author": "aino",
+          "opened": "2026-12-07T05:10:00.000Z",
+          "draft": false,
+          "checks": "2/3 checks passing",
+          "comments": 1,
+          "link": "https://github.com/northwind/api/pull/912"
+        }
+      ]
+    },
+    "failed": {
+      "items": [
+        {
+          "id": "run-501",
+          "repo": "northwind/api",
+          "workflow": "Deploy staging",
+          "run": 501,
+          "branch": "hotfix/webhook-retry",
+          "title": "Hotfix webhook retry backoff",
+          "at": "2026-12-07T07:12:00.000Z",
+          "unread": true,
+          "link": "https://github.com/northwind/api/actions/runs/501"
+        }
+      ]
+    },
+    "broken": {
+      "items": [
+        {
+          "id": "run-501",
+          "repo": "northwind/api",
+          "workflow": "Deploy staging",
+          "run": 501,
+          "branch": "hotfix/webhook-retry",
+          "title": "Hotfix webhook retry backoff",
+          "at": "2026-12-07T07:12:00.000Z",
+          "unread": true,
+          "link": "https://github.com/northwind/api/actions/runs/501"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Hotfix-tracker",
+      "line": "Open hotfix-pull-requests op GitHub met hun checkstatus en mislukte hotfix-workflows, op de zoekopdracht die je instelt. Elk kwartier.",
+      "taskName": "Hotfix-tracker op GitHub",
+      "settings": {
+        "search": {
+          "label": "Hotfix-pull-requests, in zoekwoorden van GitHub"
+        }
+      },
+      "tile": {
+        "label": "Hotfix",
+        "texts": {
+          "view.children.0.children.1.parts.1": " mislukte hotfix-runs",
+          "view.children.1.children.0.parts.1": " open hotfixes",
+          "view.children.2.more": "Nog {n}",
+          "view.children.2.empty": "Geen open hotfix-pull-requests",
+          "view.children.2.item.children.1.children.1.value.cases.when.0.value": "Bezig",
+          "detail.view.children.0.more": "Nog {n}",
+          "detail.view.children.0.empty": "Geen open hotfix-pull-requests",
+          "detail.view.children.1.more": "Nog {n} mislukte runs",
+          "detail.view.children.1.empty": "Geen mislukte hotfix-runs"
+        }
+      }
+    }
+  }
+}

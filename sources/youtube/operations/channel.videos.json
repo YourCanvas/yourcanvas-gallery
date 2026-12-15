@@ -1,0 +1,143 @@
+{
+  "id": "channel.videos",
+  "title": "A channel's newest videos",
+  "description": "The newest videos of one YouTube channel by its handle (@name, as on the channel's page), newest first, at most 15. Each has its title, when it was put online, link, the channel's name and thumbnail. Shorts are included (their link has /shorts/). YouTube's feed gives no views and no description. The engine reads the channel's page only until the link to its feed (with ucbcb=1, which skips the cookie question YouTube asks in Europe), then reads that feed. A handle YouTube does not know fails with service-error (404).",
+  "effect": "read",
+  "sends": "The channel's handle goes to YouTube (www.youtube.com), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "channel": {
+        "type": "string",
+        "description": "The channel's handle, with its @, such as @mkbhd. Letters of any script.",
+        "pattern": "^@[\\p{L}\\p{M}\\p{N}._·-]{1,30}$"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 15,
+        "description": "At most this many videos. Fifteen unless given."
+      }
+    },
+    "required": [
+      "channel"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "The video's id as the feed gives it: yt:video: and the 11 characters of its address.",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "title": {
+              "type": "string",
+              "description": "The video's title.",
+              "minLength": 1
+            },
+            "published": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1,
+              "description": "When it was put online."
+            },
+            "link": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri",
+              "description": "The video's page on YouTube; a Short's address has /shorts/ in it."
+            },
+            "channel": {
+              "type": "string",
+              "description": "The channel's name, as it calls itself."
+            },
+            "thumbnail": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The video's thumbnail, from i.ytimg.com or i1 to i4.ytimg.com. As a picture's id the app shows; null when there is none."
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "published",
+            "link",
+            "channel",
+            "thumbnail"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/{input.channel}",
+      "query": {
+        "ucbcb": "1"
+      },
+      "body": "page"
+    },
+    {
+      "extract": {
+        "items": {
+          "path": "items",
+          "each": {
+            "id": {
+              "path": "id",
+              "type": "text"
+            },
+            "title": {
+              "path": "title",
+              "type": "text"
+            },
+            "published": {
+              "path": "published",
+              "type": "date"
+            },
+            "link": {
+              "path": "link",
+              "type": "url",
+              "default": null
+            },
+            "channel": {
+              "path": "author",
+              "type": "text",
+              "default": ""
+            },
+            "thumbnail": {
+              "path": "image",
+              "type": "picture",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "videos"
+    }
+  ],
+  "returns": "videos",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "channel": "@YouTube",
+      "limit": 5
+    }
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "format": 6,
+  "id": "crypto-watchlist",
+  "version": 1,
+  "group": "money",
+  "wall": "city-blue-hour",
+  "name": "Crypto watchlist",
+  "line": "The coins you follow side by side, each with its price now and how it moved in 24 hours. Every half hour.",
+  "taskName": "Crypto watchlist",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "pairs": {
+      "kind": "list",
+      "label": "Coins",
+      "pick": "Pick your coins",
+      "options": [
+        {
+          "value": "BTC/EUR",
+          "label": "Bitcoin in euros"
+        },
+        {
+          "value": "ETH/EUR",
+          "label": "Ethereum in euros"
+        },
+        {
+          "value": "SOL/EUR",
+          "label": "Solana in euros"
+        },
+        {
+          "value": "XRP/EUR",
+          "label": "XRP in euros"
+        },
+        {
+          "value": "ADA/EUR",
+          "label": "Cardano in euros"
+        },
+        {
+          "value": "DOGE/EUR",
+          "label": "Dogecoin in euros"
+        },
+        {
+          "value": "LINK/EUR",
+          "label": "Chainlink in euros"
+        },
+        {
+          "value": "LTC/EUR",
+          "label": "Litecoin in euros"
+        },
+        {
+          "value": "DOT/EUR",
+          "label": "Polkadot in euros"
+        },
+        {
+          "value": "AVAX/EUR",
+          "label": "Avalanche in euros"
+        },
+        {
+          "value": "BTC/USD",
+          "label": "Bitcoin in dollars"
+        },
+        {
+          "value": "ETH/USD",
+          "label": "Ethereum in dollars"
+        },
+        {
+          "value": "SOL/USD",
+          "label": "Solana in dollars"
+        },
+        {
+          "value": "XRP/USD",
+          "label": "XRP in dollars"
+        },
+        {
+          "value": "ADA/USD",
+          "label": "Cardano in dollars"
+        },
+        {
+          "value": "DOGE/USD",
+          "label": "Dogecoin in dollars"
+        },
+        {
+          "value": "LINK/USD",
+          "label": "Chainlink in dollars"
+        },
+        {
+          "value": "LTC/USD",
+          "label": "Litecoin in dollars"
+        },
+        {
+          "value": "DOT/USD",
+          "label": "Polkadot in dollars"
+        },
+        {
+          "value": "AVAX/USD",
+          "label": "Avalanche in dollars"
+        }
+      ],
+      "max": 20,
+      "sample": [
+        "BTC/EUR",
+        "ETH/EUR",
+        "SOL/EUR",
+        "XRP/EUR",
+        "DOGE/EUR"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "prices",
+      "source": "crypto-prices",
+      "operation": "prices.all"
+    },
+    {
+      "id": "watched",
+      "list": {
+        "from": [
+          {
+            "$from": "prices",
+            "items": "pairs"
+          }
+        ],
+        "where": [
+          {
+            "field": "pair",
+            "in": [
+              {
+                "$setting": "pairs"
+              }
+            ]
+          }
+        ],
+        "orderBy": {
+          "field": "pair",
+          "dir": "asc"
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "Watchlist",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "watched",
+        "path": "items"
+      },
+      "divide": true,
+      "fill": true,
+      "more": "{n} more",
+      "empty": "Pick the coins to follow",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 1,
+            "grow": true,
+            "value": {
+              "$item": "pair"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "lines": 1,
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "pair"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "matches": "/EUR$"
+                    },
+                    "value": {
+                      "$item": "last",
+                      "as": "amount",
+                      "currency": "EUR"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/USD$"
+                    },
+                    "value": {
+                      "$item": "last",
+                      "as": "amount",
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/GBP$"
+                    },
+                    "value": {
+                      "$item": "last",
+                      "as": "amount",
+                      "currency": "GBP"
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "$item": "last",
+                  "as": "number"
+                }
+              }
+            }
+          },
+          {
+            "type": "delta",
+            "value": {
+              "$item": "change",
+              "as": "number",
+              "unit": "percent"
+            },
+            "priority": "low",
+            "slot": "Change"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "watched",
+          "path": "items"
+        },
+        "divide": true,
+        "empty": "Pick the coins to follow",
+        "columns": [
+          {
+            "header": "Coin",
+            "value": {
+              "$item": "pair"
+            }
+          },
+          {
+            "header": "Price",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "pair"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "matches": "/EUR$"
+                    },
+                    "value": {
+                      "$item": "last",
+                      "as": "amount",
+                      "currency": "EUR"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/USD$"
+                    },
+                    "value": {
+                      "$item": "last",
+                      "as": "amount",
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/GBP$"
+                    },
+                    "value": {
+                      "$item": "last",
+                      "as": "amount",
+                      "currency": "GBP"
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "$item": "last",
+                  "as": "number"
+                }
+              }
+            }
+          },
+          {
+            "header": "24 hours",
+            "value": {
+              "$item": "change",
+              "as": "number",
+              "unit": "percent"
+            }
+          },
+          {
+            "header": "High",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "pair"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "matches": "/EUR$"
+                    },
+                    "value": {
+                      "$item": "high",
+                      "as": "amount",
+                      "currency": "EUR"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/USD$"
+                    },
+                    "value": {
+                      "$item": "high",
+                      "as": "amount",
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/GBP$"
+                    },
+                    "value": {
+                      "$item": "high",
+                      "as": "amount",
+                      "currency": "GBP"
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "$item": "high",
+                  "as": "number"
+                }
+              }
+            }
+          },
+          {
+            "header": "Low",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "pair"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "matches": "/EUR$"
+                    },
+                    "value": {
+                      "$item": "low",
+                      "as": "amount",
+                      "currency": "EUR"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/USD$"
+                    },
+                    "value": {
+                      "$item": "low",
+                      "as": "amount",
+                      "currency": "USD"
+                    }
+                  },
+                  {
+                    "is": {
+                      "matches": "/GBP$"
+                    },
+                    "value": {
+                      "$item": "low",
+                      "as": "amount",
+                      "currency": "GBP"
+                    }
+                  }
+                ],
+                "otherwise": {
+                  "$item": "low",
+                  "as": "number"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "prices": {
+      "pairs": [
+        {
+          "pair": "BTC/EUR",
+          "last": 44036.82,
+          "change": -5.35,
+          "high": 46238.661,
+          "low": 43596.4518,
+          "volume": 1000.0
+        },
+        {
+          "pair": "ETH/EUR",
+          "last": 1254.3,
+          "change": -3.9,
+          "high": 1317.015,
+          "low": 1241.7569999999998,
+          "volume": 1000.0
+        },
+        {
+          "pair": "SOL/EUR",
+          "last": 92.41,
+          "change": -6.8,
+          "high": 97.0305,
+          "low": 91.4859,
+          "volume": 1000.0
+        },
+        {
+          "pair": "XRP/EUR",
+          "last": 0.74021,
+          "change": -2.59,
+          "high": 0.7772205000000001,
+          "low": 0.7328079000000001,
+          "volume": 1000.0
+        },
+        {
+          "pair": "DOGE/EUR",
+          "last": 0.0742,
+          "change": 1.2,
+          "high": 0.07791000000000001,
+          "low": 0.073458,
+          "volume": 1000.0
+        },
+        {
+          "pair": "BTC/USD",
+          "last": 47522.79,
+          "change": -6.06,
+          "high": 51085.8,
+          "low": 47260.0,
+          "volume": 3286.98
+        }
+      ]
+    },
+    "watched": {
+      "items": [
+        {
+          "pair": "BTC/EUR",
+          "last": 44036.82,
+          "change": -5.35,
+          "high": 46238.661,
+          "low": 43596.4518,
+          "volume": 1000.0
+        },
+        {
+          "pair": "DOGE/EUR",
+          "last": 0.0742,
+          "change": 1.2,
+          "high": 0.07791000000000001,
+          "low": 0.073458,
+          "volume": 1000.0
+        },
+        {
+          "pair": "ETH/EUR",
+          "last": 1254.3,
+          "change": -3.9,
+          "high": 1317.015,
+          "low": 1241.7569999999998,
+          "volume": 1000.0
+        },
+        {
+          "pair": "SOL/EUR",
+          "last": 92.41,
+          "change": -6.8,
+          "high": 97.0305,
+          "low": 91.4859,
+          "volume": 1000.0
+        },
+        {
+          "pair": "XRP/EUR",
+          "last": 0.74021,
+          "change": -2.59,
+          "high": 0.7772205000000001,
+          "low": 0.7328079000000001,
+          "volume": 1000.0
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Crypto-volglijst",
+      "line": "De munten die je volgt naast elkaar, elk met zijn koers nu en hoe hij in 24 uur bewoog. Elk half uur.",
+      "taskName": "Crypto-volglijst",
+      "settings": {
+        "pairs": {
+          "label": "Munten",
+          "pick": "Kies je munten",
+          "options": {
+            "BTC/EUR": {
+              "label": "Bitcoin in euro"
+            },
+            "ETH/EUR": {
+              "label": "Ethereum in euro"
+            },
+            "SOL/EUR": {
+              "label": "Solana in euro"
+            },
+            "XRP/EUR": {
+              "label": "XRP in euro"
+            },
+            "ADA/EUR": {
+              "label": "Cardano in euro"
+            },
+            "DOGE/EUR": {
+              "label": "Dogecoin in euro"
+            },
+            "LINK/EUR": {
+              "label": "Chainlink in euro"
+            },
+            "LTC/EUR": {
+              "label": "Litecoin in euro"
+            },
+            "DOT/EUR": {
+              "label": "Polkadot in euro"
+            },
+            "AVAX/EUR": {
+              "label": "Avalanche in euro"
+            },
+            "BTC/USD": {
+              "label": "Bitcoin in dollar"
+            },
+            "ETH/USD": {
+              "label": "Ethereum in dollar"
+            },
+            "SOL/USD": {
+              "label": "Solana in dollar"
+            },
+            "XRP/USD": {
+              "label": "XRP in dollar"
+            },
+            "ADA/USD": {
+              "label": "Cardano in dollar"
+            },
+            "DOGE/USD": {
+              "label": "Dogecoin in dollar"
+            },
+            "LINK/USD": {
+              "label": "Chainlink in dollar"
+            },
+            "LTC/USD": {
+              "label": "Litecoin in dollar"
+            },
+            "DOT/USD": {
+              "label": "Polkadot in dollar"
+            },
+            "AVAX/USD": {
+              "label": "Avalanche in dollar"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Volglijst",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Kies de munten die je wilt volgen",
+          "detail.view.empty": "Kies de munten die je wilt volgen",
+          "detail.view.columns.0.header": "Munt",
+          "detail.view.columns.1.header": "Koers",
+          "detail.view.columns.2.header": "24 uur",
+          "detail.view.columns.3.header": "Hoog",
+          "detail.view.columns.4.header": "Laag"
+        }
+      }
+    }
+  }
+}

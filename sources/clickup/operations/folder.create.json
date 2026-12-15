@@ -1,0 +1,41 @@
+{
+  "id": "folder.create",
+  "title": "Create a folder",
+  "description": "Creates a folder inside a ClickUp space.",
+  "effect": "action",
+  "tool": "clickup_create_folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Name of the folder.",
+        "maxLength": 16384
+      },
+      "space_id": {
+        "description": "ID of the space to create the folder in (preferred). Provide this instead of space_name if you already have it.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "space_name": {
+        "description": "Name of the space to create the folder in. Use this when space_id is not available.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

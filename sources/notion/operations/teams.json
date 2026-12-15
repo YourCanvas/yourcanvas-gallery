@@ -1,0 +1,76 @@
+{
+  "id": "teams",
+  "title": "Teamspaces",
+  "description": "Lists teamspaces in your Notion workspace.",
+  "effect": "read",
+  "tool": "notion-get-teams",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "description": "Optional search query to filter teams by name (case-insensitive).",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "joinedTeams": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "in_trash": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "otherTeams": {
+        "type": "array",
+        "items": {}
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "structured"
+}

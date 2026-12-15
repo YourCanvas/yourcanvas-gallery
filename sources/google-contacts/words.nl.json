@@ -1,0 +1,9 @@
+{
+  "about": "Vind mensen in je Google-contacten en in de adreslijst van je organisatie.",
+  "note": "Werkt met je eigen Google-app, één keer ingesteld.",
+  "operations": {
+    "contacts.search": { "title": "Je contacten doorzoeken" },
+    "directory.search": { "title": "De adreslijst van je organisatie doorzoeken" },
+    "profile.get": { "title": "Je eigen naam en e-mailadres bekijken" }
+  }
+}

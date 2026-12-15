@@ -1,0 +1,40 @@
+{
+  "drafts": [
+    {
+      "id": "r-4630127759310624512",
+      "threadId": "19b0c9a1f37e2b64",
+      "messageId": "19b0c9a1f37e2b64",
+      "subject": "Quote for the kitchen shelves",
+      "snippet": "Hi Mira, could you send a quote for three oak shelves?",
+      "sender": "sam.porter@example.com",
+      "toRecipients": ["mira.holt@example.com"],
+      "date": "2026-12-10T11:05:31Z",
+      "labelIds": ["DRAFT"],
+      "htmlBody": "<div dir=\"ltr\">Hi Mira, could you send a quote for three oak shelves?</div>",
+      "viewUrl": "https://mail.google.com/mail/u/0/#drafts?compose=19b0c9a1f37e2b64"
+    },
+    {
+      "id": "r8812046613087745291",
+      "threadId": "19b07e52c90d1a3f",
+      "messageId": "19b07e52c90d1a3f",
+      "subject": "Notes from Tuesday",
+      "sender": "sam.porter@example.com",
+      "toRecipients": [],
+      "date": "2026-12-08T20:44:09Z",
+      "labelIds": ["DRAFT"],
+      "htmlBody": "<div dir=\"ltr\">The three things we agreed on.</div>",
+      "viewUrl": "https://mail.google.com/mail/u/0/#drafts?compose=19b07e52c90d1a3f"
+    },
+    {
+      "id": "s:-1984420763519830541",
+      "threadId": "19aff0d27b63e915",
+      "messageId": "19aff0d27b63e915",
+      "sender": "sam.porter@example.com",
+      "toRecipients": ["lena.brooks@example.com"],
+      "date": "2026-12-07T08:12:55Z",
+      "labelIds": ["DRAFT"],
+      "htmlBody": "<div dir=\"ltr\"><br></div>",
+      "viewUrl": "https://mail.google.com/mail/u/0/#drafts?compose=19aff0d27b63e915"
+    }
+  ]
+}

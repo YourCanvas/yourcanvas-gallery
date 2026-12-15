@@ -1,0 +1,45 @@
+{
+  "id": "19b0c4e2a7d35f18",
+  "messageCount": 2,
+  "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0c4e2a7d35f18",
+  "messages": [
+    {
+      "id": "19b0c4e2a7d35f18",
+      "threadId": "19b0c4e2a7d35f18",
+      "subject": "Plans for the garden on Saturday",
+      "snippet": "Shall we start at ten? The beds by the fence need the most work.",
+      "sender": "sam.porter@example.com",
+      "toRecipients": ["lena.brooks@example.com"],
+      "addressDisplayNames": [
+        { "displayName": "Lena Brooks", "emailAddress": "lena.brooks@example.com" },
+        { "displayName": "Sam Porter", "emailAddress": "sam.porter@example.com" }
+      ],
+      "date": "2026-12-09T18:30:02Z",
+      "labelIds": ["SENT"],
+      "plaintextBody": "Shall we start at ten? The beds by the fence need the most work.\n\nSam\n",
+      "historyId": "4127215",
+      "internalDate": "1797013802000",
+      "sizeEstimate": 4210,
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0c4e2a7d35f18"
+    },
+    {
+      "id": "19b0c7f41e2a9d03",
+      "threadId": "19b0c4e2a7d35f18",
+      "subject": "Re: Plans for the garden on Saturday",
+      "snippet": "Saturday works for me. I will bring the seedlings and the long ladder.",
+      "sender": "lena.brooks@example.com",
+      "toRecipients": ["sam.porter@example.com"],
+      "addressDisplayNames": [
+        { "displayName": "Sam Porter", "emailAddress": "sam.porter@example.com" },
+        { "displayName": "Lena Brooks", "emailAddress": "lena.brooks@example.com" }
+      ],
+      "date": "2026-12-10T13:42:05Z",
+      "labelIds": ["UNREAD", "IMPORTANT", "CATEGORY_PERSONAL", "INBOX"],
+      "plaintextBody": "Saturday works for me. I will bring the seedlings and the long ladder.\n\nLena\n",
+      "historyId": "4127730",
+      "internalDate": "1797079373000",
+      "sizeEstimate": 8411,
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0c7f41e2a9d03"
+    }
+  ]
+}

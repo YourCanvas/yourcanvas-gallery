@@ -1,0 +1,175 @@
+{
+  "id": "event-type.update",
+  "title": "Update a booking page",
+  "description": "Updates fields such as name, duration or description on a Calendly booking page.",
+  "effect": "action",
+  "tool": "event_types-update_event_type",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Event type URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      },
+      "update_event_type_request": {
+        "additionalProperties": true,
+        "description": "Patch fields for the event type.",
+        "properties": {
+          "active": {
+            "default": null,
+            "description": "Indicates if the event type is active or not",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "default": null,
+            "description": "The event type name",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "color": {
+            "default": null,
+            "description": "The hexadecimal color value of the event type's scheduling page",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "description": {
+            "default": null,
+            "description": "The event type description",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "duration": {
+            "default": null,
+            "description": "The length of sessions booked with this event type. Must be one of the duration options if they're provided.",
+            "maximum": 720,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration_options": {
+            "default": null,
+            "description": "A maximum of 4 unique options is allowed. Each option must be >= 1 and <= 720.",
+            "items": {
+              "type": "integer"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "locale": {
+            "default": null,
+            "description": "The locale on the event type, used to determine the language of the event type's scheduling page",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16384
+          },
+          "locations": {
+            "default": null,
+            "description": "Configuration information for each possible location for this Event Type",
+            "items": {
+              "additionalProperties": true,
+              "description": "A configuration for an EventType's location.",
+              "properties": {
+                "additional_info": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 16384
+                },
+                "kind": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 16384
+                },
+                "location": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 16384
+                },
+                "phone_number": {
+                  "default": null,
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 16384
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "before_buffer": {
+            "default": null,
+            "description": "Minutes blocked before each meeting. One of 0, 5, 10, 15, 30, 45, 60, 90, 120, 150, or 180. When omitted, the current value is kept.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "after_buffer": {
+            "default": null,
+            "description": "Minutes blocked after each meeting. One of 0, 5, 10, 15, 30, 45, 60, 90, 120, 150, or 180. When omitted, the current value is kept.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "start_time_increment": {
+            "default": null,
+            "description": "How often available start times are offered, in minutes. A whole number from 5 to 720. When omitted, the current value is kept.",
+            "maximum": 720,
+            "minimum": 5,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "uri",
+      "update_event_type_request"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

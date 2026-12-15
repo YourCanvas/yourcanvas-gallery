@@ -1,0 +1,99 @@
+{
+  "id": "servers.list",
+  "title": "Your servers",
+  "description": "The Discord servers you are in, in the order of your server list. For each it gives its id, its name, and whether it has unread messages. Nothing is opened or marked read.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 50,
+        "description": "At most this many servers. 50 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The server's id, as channels.list takes it."
+            },
+            "name": {
+              "type": "string"
+            },
+            "unread": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "unread"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/channels/@me"
+    },
+    {
+      "wait": "[data-list-id='guildsnav'] [class*='listItem_'] svg, nav[class*='privateChannels_'] ul[role='list'] li"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "[data-list-id='guildsnav'] [data-list-item-id^='guildsnav___']:not([data-list-item-id$='___home']):not([data-list-item-id*='-']):not([data-list-item-id*='folder'])",
+          "each": {
+            "id": {
+              "get": "@data-list-item-id",
+              "after": "guildsnav___"
+            },
+            "name": {
+              "up": "[data-dnd-name]",
+              "get": "@data-dnd-name",
+              "default": ""
+            },
+            "unread": {
+              "up": "[class*='listItem_']",
+              "css": "[class*='pill_'] [class*='item_']",
+              "get": "exists"
+            }
+          }
+        }
+      },
+      "as": "servers"
+    }
+  ],
+  "returns": "servers",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "[data-list-id='guildsnav'] [class*='scroller_']",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "[data-list-id='guildsnav']:not(:has([data-dnd-name]))"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

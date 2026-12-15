@@ -1,0 +1,18 @@
+{
+  "about": "Waar de Tweede Kamer over debatteert en stemt, en hoe elke partij stemde.",
+  "via": "open data van de Tweede Kamer",
+  "operations": {
+    "agenda.list": {
+      "title": "Wat er op de agenda staat",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de opendatadienst van de Tweede Kamer (gegevensmagazijn.tweedekamer.nl), die je internetadres ziet."
+    },
+    "votes.list": {
+      "title": "De nieuwste stemmingen",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de opendatadienst van de Tweede Kamer (gegevensmagazijn.tweedekamer.nl), die je internetadres ziet."
+    },
+    "votes.agenda": {
+      "title": "Waar de Kamer over stemt, vandaag en deze week",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt de opendatadienst van de Tweede Kamer (gegevensmagazijn.tweedekamer.nl), die je internetadres ziet."
+    }
+  }
+}

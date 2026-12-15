@@ -1,0 +1,459 @@
+{
+  "format": 6,
+  "id": "outages",
+  "version": 1,
+  "group": "day",
+  "wall": "denali",
+  "name": "Power and gas outages",
+  "line": "Active and recent electricity or gas outages and planned work on Liander's network in the Netherlands for your four-digit postcode. Every half hour.",
+  "taskName": "Power and gas outages",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "postcode": {
+      "kind": "text",
+      "label": "Postcode (4 digits)",
+      "pick": "Enter your four-digit postcode",
+      "sample": "6811"
+    }
+  },
+  "steps": [
+    {
+      "id": "outages",
+      "source": "outages",
+      "operation": "outages.list",
+      "input": {
+        "postcode": {
+          "$setting": "postcode"
+        },
+        "limit": 10
+      }
+    },
+    {
+      "id": "active",
+      "list": {
+        "from": [
+          {
+            "$from": "outages",
+            "items": "outages"
+          }
+        ],
+        "where": [
+          {
+            "field": "ended",
+            "equals": null
+          }
+        ],
+        "limit": 10
+      }
+    }
+  ],
+  "tile": {
+    "label": "Outages",
+    "sub": "{postcode}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "active",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          },
+          "children": [
+            {
+              "type": "dot",
+              "tone": "bad"
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "lines": 1,
+              "grow": true,
+              "key": "text",
+              "parts": [
+                {
+                  "count": {
+                    "$from": "active",
+                    "path": "items"
+                  }
+                },
+                " active now"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "active",
+                "path": "items"
+              }
+            },
+            "is": {
+              "equals": 0
+            }
+          },
+          "children": [
+            {
+              "type": "dot",
+              "tone": "good"
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "lines": 1,
+              "grow": true,
+              "key": "text",
+              "value": "No active outage"
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "outages",
+            "path": "outages"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No outages or planned work in the past year",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "start",
+            "tap": "open",
+            "children": [
+              {
+                "type": "dot",
+                "tone": {
+                  "bad": {
+                    "all": [
+                      {
+                        "field": "ended",
+                        "equals": null
+                      },
+                      {
+                        "field": "kind",
+                        "equals": "S"
+                      }
+                    ]
+                  },
+                  "hi": {
+                    "field": "ended",
+                    "equals": null
+                  },
+                  "good": {
+                    "not": {
+                      "field": "ended",
+                      "equals": null
+                    }
+                  }
+                }
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "lines": 1,
+                    "parts": [
+                      {
+                        "cases": {
+                          "on": {
+                            "$item": "energy"
+                          },
+                          "when": [
+                            {
+                              "is": {
+                                "equals": "Elektriciteit"
+                              },
+                              "value": "Power"
+                            },
+                            {
+                              "is": {
+                                "equals": "Gas"
+                              },
+                              "value": "Gas"
+                            }
+                          ],
+                          "otherwise": "Network"
+                        }
+                      },
+                      " · ",
+                      {
+                        "cases": {
+                          "on": {
+                            "$item": "kind"
+                          },
+                          "when": [
+                            {
+                              "is": {
+                                "equals": "S"
+                              },
+                              "value": "Outage"
+                            },
+                            {
+                              "is": {
+                                "equals": "P"
+                              },
+                              "value": "Planned work"
+                            }
+                          ],
+                          "otherwise": "Notice"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "lines": 1,
+                    "priority": "low",
+                    "slot": "Details",
+                    "parts": [
+                      {
+                        "$item": "places"
+                      },
+                      " · ",
+                      {
+                        "$item": "customers"
+                      },
+                      " homes"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "reported",
+                  "as": "time"
+                },
+                "slot": "Reported"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "outages",
+          "path": "outages"
+        },
+        "divide": true,
+        "empty": "No outages or planned work in the past year",
+        "columns": [
+          {
+            "header": "Kind",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "kind"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "equals": "S"
+                    },
+                    "value": "Outage"
+                  },
+                  {
+                    "is": {
+                      "equals": "P"
+                    },
+                    "value": "Planned"
+                  }
+                ],
+                "otherwise": "Notice"
+              }
+            }
+          },
+          {
+            "header": "State",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "ended"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "equals": null
+                    },
+                    "value": "Active"
+                  }
+                ],
+                "otherwise": "Resolved"
+              }
+            },
+            "tone": {
+              "bad": {
+                "field": "ended",
+                "equals": null
+              },
+              "good": {
+                "not": {
+                  "field": "ended",
+                  "equals": null
+                }
+              }
+            }
+          },
+          {
+            "header": "Homes",
+            "value": {
+              "$item": "customers"
+            },
+            "priority": "low"
+          },
+          {
+            "header": "Reported",
+            "value": {
+              "$item": "reported",
+              "as": "time"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "outages": {
+      "outages": [
+        {
+          "number": 8546997,
+          "kind": "S",
+          "energy": "Elektriciteit",
+          "status": "technician on the way",
+          "cause": "Cable fault",
+          "reported": "2026-12-07T06:52:00.000Z",
+          "expectedEnd": "2026-12-07T11:30:00.000Z",
+          "ended": null,
+          "customers": "140",
+          "places": "ARNHEM",
+          "postcodes": "6811AN"
+        },
+        {
+          "number": 8510231,
+          "kind": "P",
+          "energy": "Elektriciteit",
+          "status": "resolved",
+          "cause": "Planned maintenance",
+          "reported": "2026-11-28T08:00:00.000Z",
+          "expectedEnd": "2026-11-28T12:00:00.000Z",
+          "ended": "2026-11-28T11:40:00.000Z",
+          "customers": "< 25",
+          "places": "ARNHEM",
+          "postcodes": "6811BA"
+        },
+        {
+          "number": 8489012,
+          "kind": "S",
+          "energy": "Gas",
+          "status": "resolved",
+          "cause": "Fault",
+          "reported": "2026-10-14T14:20:00.000Z",
+          "expectedEnd": null,
+          "ended": "2026-10-14T16:15:00.000Z",
+          "customers": "35",
+          "places": "ARNHEM",
+          "postcodes": "6811CD"
+        }
+      ]
+    },
+    "active": {
+      "items": [
+        {
+          "number": 8546997,
+          "kind": "S",
+          "energy": "Elektriciteit",
+          "status": "technician on the way",
+          "cause": "Cable fault",
+          "reported": "2026-12-07T06:52:00.000Z",
+          "expectedEnd": "2026-12-07T11:30:00.000Z",
+          "ended": null,
+          "customers": "140",
+          "places": "ARNHEM",
+          "postcodes": "6811AN"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Stroom- en gasstoringen",
+      "line": "Lopende en recente stroom- of gasstoringen en geplande werkzaamheden op het net van Liander voor je viercijferige postcode. Elk halfuur.",
+      "taskName": "Stroom- en gasstoringen",
+      "settings": {
+        "postcode": {
+          "label": "Postcode (4 cijfers)",
+          "pick": "Vul je viercijferige postcode in"
+        }
+      },
+      "tile": {
+        "label": "Storingen",
+        "texts": {
+          "view.children.0.children.1.parts.1": " actief",
+          "view.children.1.children.1.value": "Geen actieve storing",
+          "view.children.2.more": "Nog {n}",
+          "view.children.2.empty": "Geen storingen of werk in het afgelopen jaar",
+          "view.children.2.item.children.1.children.0.parts.0.cases.when.0.value": "Stroom",
+          "view.children.2.item.children.1.children.0.parts.0.cases.when.1.value": "Gas",
+          "view.children.2.item.children.1.children.0.parts.0.cases.otherwise": "Net",
+          "view.children.2.item.children.1.children.0.parts.2.cases.when.0.value": "Storing",
+          "view.children.2.item.children.1.children.0.parts.2.cases.when.1.value": "Gepland werk",
+          "view.children.2.item.children.1.children.0.parts.2.cases.otherwise": "Melding",
+          "view.children.2.item.children.1.children.1.parts.3": " adressen",
+          "detail.view.empty": "Geen storingen of werk in het afgelopen jaar",
+          "detail.view.columns.0.header": "Soort",
+          "detail.view.columns.0.value.cases.when.0.value": "Storing",
+          "detail.view.columns.0.value.cases.when.1.value": "Gepland",
+          "detail.view.columns.0.value.cases.otherwise": "Melding",
+          "detail.view.columns.1.header": "Status",
+          "detail.view.columns.1.value.cases.when.0.value": "Actief",
+          "detail.view.columns.1.value.cases.otherwise": "Opgelost",
+          "detail.view.columns.2.header": "Adressen",
+          "detail.view.columns.3.header": "Gemeld"
+        }
+      }
+    }
+  }
+}

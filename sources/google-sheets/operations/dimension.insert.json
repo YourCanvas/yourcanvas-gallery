@@ -1,0 +1,79 @@
+{
+  "id": "dimension.insert",
+  "title": "Insert rows or columns",
+  "description": "Inserts empty rows or columns into one sheet of a Google Sheets spreadsheet, moving the rest down or right. The sheet is named by its ID, which the spreadsheet's details give. Waits for your approval.",
+  "effect": "action",
+  "tool": "insert_dimension",
+  "input": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The spreadsheet's ID, the part of its address between /d/ and the next slash."
+      },
+      "sheetId": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "description": "The sheet's ID (0 for the first sheet of a new spreadsheet)."
+      },
+      "dimension": {
+        "enum": [
+          "ROWS",
+          "COLUMNS"
+        ],
+        "description": "Rows or columns."
+      },
+      "startIndex": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10000000,
+        "description": "Where the first new one goes, counted from 0: 0 is row 1 or column A."
+      },
+      "endIndex": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000000,
+        "description": "One past the last new one: startIndex 2 and endIndex 4 insert two."
+      },
+      "inheritFromBefore": {
+        "type": "boolean",
+        "description": "Take the format of the row or column before them, else of the one after."
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "sheetId",
+      "dimension",
+      "startIndex",
+      "endIndex"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "spreadsheetId"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "spreadsheetId": {
+      "path": "content.spreadsheetId",
+      "type": "text",
+      "default": null
+    }
+  }
+}

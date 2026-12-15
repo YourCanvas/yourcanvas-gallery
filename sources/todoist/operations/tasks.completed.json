@@ -1,0 +1,201 @@
+{
+  "id": "tasks.completed",
+  "title": "Completed tasks",
+  "description": "Lists tasks completed within a date range.",
+  "effect": "read",
+  "tool": "find-completed-tasks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "getBy": {
+        "default": "completion",
+        "description": "\"completion\" finds tasks by when they were completed, \"due\" by when they were due. since to until spans at most 92 days for \"completion\" and 42 for \"due\", both included.",
+        "type": "string",
+        "enum": [
+          "completion",
+          "due"
+        ]
+      },
+      "since": {
+        "description": "Optional start date for completed tasks. Format: YYYY-MM-DD. Defaults to 6 days before until (or today if until is omitted), resulting in a 7-day window.",
+        "type": "string",
+        "format": "date",
+        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+      },
+      "until": {
+        "description": "Optional end date for completed tasks. Format: YYYY-MM-DD. Defaults to 6 days after since (or today if since is omitted), resulting in a 7-day window.",
+        "type": "string",
+        "format": "date",
+        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+      },
+      "workspaceId": {
+        "description": "The ID of the workspace to get the tasks for.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "projectId": {
+        "description": "The ID of the project to get the tasks for. Project ID should be an ID string, or the text \"inbox\", for inbox tasks.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "sectionId": {
+        "description": "The ID of the section to get the tasks for.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "parentId": {
+        "description": "The ID of the parent task to get the tasks for.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "responsibleUser": {
+        "description": "Filter completed tasks assigned to this user. User ID, name, or email. For personal queries (summaries, plans, reports), set to the current user's ID to exclude collaborators. Defaults to all collaborators.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 30,
+        "description": "The maximum number of tasks to return.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "cursor": {
+        "description": "The cursor to get the next page of tasks (cursor is obtained from the previous call to this tool, with the same parameters).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "labels": {
+        "description": "The labels to filter the tasks by",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "labelsOperator": {
+        "description": "The operator to use when filtering by labels. This will dictate whether a task has all labels, or some of them. Default is \"or\".",
+        "type": "string",
+        "enum": [
+          "and",
+          "or"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "content": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dueDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "priority": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "projectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "checked": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "completedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "appliedFilters": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "getBy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "limit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "notes": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "required": [
+      "tasks"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,180 @@
+{
+  "id": "mail.send",
+  "title": "Send a mail",
+  "description": "Sends a new mail from your Gmail, with to, cc and bcc (at most ten addresses each), a subject and a text. It waits for your approval first. Via browser the engine types it into Gmail's own window, reads back every recipient, the subject and the text, and only then clicks Send, and Gmail's Undo send still works for a few seconds after. Via MCP Google's server sends it at once, with no Undo send.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who it goes to. One to ten mail addresses, separated by commas, each a bare address (sanne@example.com)."
+      },
+      "cc": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a copy, written as for to. Leave it out for none."
+      },
+      "bcc": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a blind copy, written as for to. Leave it out for none."
+      },
+      "subject": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "The mail's text, plain text with line breaks. Your Gmail signature stays below it."
+      }
+    },
+    "required": [
+      "to",
+      "subject",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "notice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      }
+    },
+    "required": [
+      "notice"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/mail/u/0/#inbox?compose=new"
+    },
+    {
+      "wait": "div[role='dialog'] div[name='to'] input"
+    },
+    {
+      "click": "div[role='dialog'] span.pE[role='link']"
+    },
+    {
+      "click": "div[role='dialog'] span.pB[role='link']"
+    },
+    {
+      "fill": "div[role='dialog'] div[name='to'] input",
+      "value": "{input.to}",
+      "press": "Enter",
+      "entries": true
+    },
+    {
+      "fill": "div[role='dialog'] div[name='cc'] input",
+      "value": "{input.cc}",
+      "press": "Enter",
+      "entries": true
+    },
+    {
+      "fill": "div[role='dialog'] div[name='bcc'] input",
+      "value": "{input.bcc}",
+      "press": "Enter",
+      "entries": true
+    },
+    {
+      "fill": "div[role='dialog'] input[name='subjectbox']",
+      "value": "{input.subject}"
+    },
+    {
+      "fill": "div[role='dialog'] div[role='textbox'][contenteditable='true'] > div:first-child, div[role='dialog'] div[role='textbox'][contenteditable='true']:not(:has(> div))",
+      "value": "{input.text}"
+    },
+    {
+      "click": "div[role='dialog'] div.T-I.aoO[role='button']",
+      "acts": true
+    },
+    {
+      "wait": "div.vh #link_vsm"
+    },
+    {
+      "extract": {
+        "notice": {
+          "page": "div.vh span.bAq"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "div[role='dialog'] div[name='to']",
+      "entries": "div[role='option']",
+      "get": "@data-hovercard-id",
+      "input": "to"
+    },
+    {
+      "selector": "div[role='dialog'] div[name='cc']",
+      "entries": "div[role='option']",
+      "get": "@data-hovercard-id",
+      "input": "cc"
+    },
+    {
+      "selector": "div[role='dialog'] div[name='bcc']",
+      "entries": "div[role='option']",
+      "get": "@data-hovercard-id",
+      "input": "bcc"
+    },
+    {
+      "selector": "div[role='dialog'] input[name='subjectbox']",
+      "input": "subject"
+    },
+    {
+      "selector": "div[role='dialog'] div[role='textbox'][contenteditable='true']",
+      "without": ".gmail_signature, .gmail_signature_prefix, .gmail_quote",
+      "input": "text"
+    }
+  ],
+  "sendsOut": true,
+  "mcp": {
+    "tool": "send_message",
+    "args": {
+      "to": { "$split": "{input.to}" },
+      "cc": { "$split": "{input.cc}" },
+      "bcc": { "$split": "{input.bcc}" },
+      "subject": "{input.subject}",
+      "body": "{input.text}",
+      "includeSignature": true
+    },
+    "extract": "answer",
+    "map": { "notice": { "default": null } }
+  },
+  "confirm": {
+    "operation": "search.list",
+    "input": {
+      "query": "in:sent subject:\"{input.subject}\"",
+      "limit": 100
+    },
+    "pairs": [
+      {
+        "row": "subject",
+        "input": "subject"
+      },
+      {
+        "row": "snippet",
+        "input": "text"
+      }
+    ]
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "format": 6,
+  "id": "kamer-votes",
+  "version": 2,
+  "group": "follow",
+  "wall": "sea-of-cloud",
+  "name": "Recent votes in the Kamer",
+  "line": "The Tweede Kamer's newest decisions by vote. For each motion, bill or amendment you see whether it was adopted. Party votes come in a day or two after the vote. Every three hours.",
+  "taskName": "Recent votes in the Kamer",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "steps": [
+    {
+      "id": "votes",
+      "source": "parliament",
+      "operation": "votes.list"
+    }
+  ],
+  "tile": {
+    "label": "Votes",
+    "sub": "decided",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "votes",
+        "path": "votes"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No votes recorded yet",
+      "item": {
+        "type": "col",
+        "gap": "xs",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "center",
+            "children": [
+              {
+                "type": "badge",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$item": "outcome"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "matches": "^Aangenomen"
+                        },
+                        "value": "Adopted"
+                      },
+                      {
+                        "is": {
+                          "matches": "^Verworpen"
+                        },
+                        "value": "Rejected"
+                      }
+                    ],
+                    "otherwise": {
+                      "$item": "outcome"
+                    }
+                  }
+                },
+                "tone": {
+                  "good": {
+                    "field": "outcome",
+                    "matches": "^Aangenomen"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "grow": true,
+                "parts": [
+                  {
+                    "$item": "caseKind"
+                  },
+                  " · ",
+                  {
+                    "$item": "decided",
+                    "as": "time"
+                  }
+                ],
+                "priority": "low",
+                "slot": "Kind and day"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 3,
+            "value": {
+              "$item": "subject"
+            },
+            "key": "text"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "votes",
+          "path": "votes"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No votes recorded yet",
+        "columns": [
+          {
+            "header": "Decision",
+            "value": {
+              "$item": "subject"
+            }
+          },
+          {
+            "header": "Outcome",
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "outcome"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "matches": "^Aangenomen"
+                    },
+                    "value": "Adopted"
+                  },
+                  {
+                    "is": {
+                      "matches": "^Verworpen"
+                    },
+                    "value": "Rejected"
+                  }
+                ],
+                "otherwise": {
+                  "$item": "outcome"
+                }
+              }
+            },
+            "tone": {
+              "good": {
+                "field": "outcome",
+                "matches": "^Aangenomen"
+              }
+            }
+          },
+          {
+            "header": "Kind",
+            "value": {
+              "$item": "caseKind"
+            },
+            "priority": "low"
+          },
+          {
+            "header": "Day",
+            "value": {
+              "$item": "decided",
+              "as": "time"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "votes": {
+      "votes": [
+        {
+          "decided": "2026-12-03T22:23:38Z",
+          "outcome": "Verworpen.",
+          "kind": "Votes - rejected",
+          "how": "By show of hands",
+          "number": "2026Z21543",
+          "caseKind": "Motion",
+          "subject": "Motion by member De Roon on keeping the frigate out of the EU operation",
+          "parties": [
+            {
+              "party": "PVV",
+              "vote": "Against",
+              "seats": 26,
+              "mistake": false
+            },
+            {
+              "party": "GroenLinks-PvdA",
+              "vote": "For",
+              "seats": 20,
+              "mistake": false
+            },
+            {
+              "party": "VVD",
+              "vote": "Against",
+              "seats": 22,
+              "mistake": false
+            },
+            {
+              "party": "CDA",
+              "vote": "For",
+              "seats": 18,
+              "mistake": false
+            }
+          ]
+        },
+        {
+          "decided": "2026-12-03T13:24:34Z",
+          "outcome": "Aangenomen.",
+          "kind": "Votes - adopted",
+          "how": "By show of hands",
+          "number": "2026Z21410",
+          "caseKind": "Motion",
+          "subject": "Motion by member Vervuurt on setting shared goals with the Heart Foundation",
+          "parties": [
+            {
+              "party": "PVV",
+              "vote": "For",
+              "seats": 26,
+              "mistake": false
+            },
+            {
+              "party": "GroenLinks-PvdA",
+              "vote": "For",
+              "seats": 20,
+              "mistake": false
+            },
+            {
+              "party": "VVD",
+              "vote": "For",
+              "seats": 22,
+              "mistake": false
+            },
+            {
+              "party": "CDA",
+              "vote": "For",
+              "seats": 18,
+              "mistake": false
+            }
+          ]
+        },
+        {
+          "decided": "2026-12-01T15:15:08Z",
+          "outcome": "Aangenomen.",
+          "kind": "Votes - adopted",
+          "how": "By show of hands",
+          "number": "36800-K",
+          "caseKind": "Legislation",
+          "subject": "Amendment of the 2026 budget of the Defence Equipment Fund",
+          "parties": [
+            {
+              "party": "PVV",
+              "vote": "For",
+              "seats": 26,
+              "mistake": false
+            },
+            {
+              "party": "GroenLinks-PvdA",
+              "vote": "For",
+              "seats": 20,
+              "mistake": false
+            },
+            {
+              "party": "VVD",
+              "vote": "For",
+              "seats": 22,
+              "mistake": false
+            },
+            {
+              "party": "CDA",
+              "vote": "For",
+              "seats": 18,
+              "mistake": false
+            }
+          ]
+        },
+        {
+          "decided": "2026-12-01T15:15:01Z",
+          "outcome": "Verworpen.",
+          "kind": "Votes - rejected",
+          "how": "By show of hands",
+          "number": "2026Z20988",
+          "caseKind": "Motion",
+          "subject": "Motion by member Dobbe on an independent inquiry into waiting lists in youth care",
+          "parties": [
+            {
+              "party": "PVV",
+              "vote": "Against",
+              "seats": 26,
+              "mistake": false
+            },
+            {
+              "party": "GroenLinks-PvdA",
+              "vote": "For",
+              "seats": 20,
+              "mistake": false
+            },
+            {
+              "party": "VVD",
+              "vote": "Against",
+              "seats": 22,
+              "mistake": false
+            },
+            {
+              "party": "CDA",
+              "vote": "For",
+              "seats": 18,
+              "mistake": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Recente stemmingen in de Kamer",
+      "line": "De nieuwste besluiten van de Tweede Kamer na een stemming. Bij elke motie, wet of amendement zie je of die is aangenomen. Hoe partijen stemden volgt een dag of twee later. Elke drie uur.",
+      "taskName": "Recente stemmingen in de Kamer",
+      "tile": {
+        "label": "Stemmingen",
+        "sub": "besloten",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen stemmingen vastgelegd",
+          "view.item.children.0.children.0.value.cases.when.0.value": "Aangenomen",
+          "view.item.children.0.children.0.value.cases.when.1.value": "Verworpen",
+          "view.item.children.0.children.1.parts.1": " · ",
+          "detail.view.columns.0.header": "Besluit",
+          "detail.view.columns.1.header": "Uitslag",
+          "detail.view.columns.1.value.cases.when.0.value": "Aangenomen",
+          "detail.view.columns.1.value.cases.when.1.value": "Verworpen",
+          "detail.view.columns.2.header": "Soort",
+          "detail.view.columns.3.header": "Dag",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen stemmingen vastgelegd"
+        }
+      },
+      "sample": {
+        "votes": {
+          "votes": [
+            {
+              "decided": "2026-12-03T22:23:38Z",
+              "outcome": "Verworpen.",
+              "kind": "Stemmen - verworpen",
+              "how": "Met handopsteken",
+              "number": "2026Z21543",
+              "caseKind": "Motie",
+              "subject": "Motie van het lid De Roon over het fregat niet laten deelnemen aan de EU-operatie",
+              "parties": [
+                {
+                  "party": "PVV",
+                  "vote": "Tegen",
+                  "seats": 26,
+                  "mistake": false
+                },
+                {
+                  "party": "GroenLinks-PvdA",
+                  "vote": "Voor",
+                  "seats": 20,
+                  "mistake": false
+                },
+                {
+                  "party": "VVD",
+                  "vote": "Tegen",
+                  "seats": 22,
+                  "mistake": false
+                },
+                {
+                  "party": "CDA",
+                  "vote": "Voor",
+                  "seats": 18,
+                  "mistake": false
+                }
+              ]
+            },
+            {
+              "decided": "2026-12-03T13:24:34Z",
+              "outcome": "Aangenomen.",
+              "kind": "Stemmen - aangenomen",
+              "how": "Met handopsteken",
+              "number": "2026Z21410",
+              "caseKind": "Motie",
+              "subject": "Motie van het lid Vervuurt over samen met de Hartstichting gezamenlijke ambities en doelen formuleren",
+              "parties": [
+                {
+                  "party": "PVV",
+                  "vote": "Voor",
+                  "seats": 26,
+                  "mistake": false
+                },
+                {
+                  "party": "GroenLinks-PvdA",
+                  "vote": "Voor",
+                  "seats": 20,
+                  "mistake": false
+                },
+                {
+                  "party": "VVD",
+                  "vote": "Voor",
+                  "seats": 22,
+                  "mistake": false
+                },
+                {
+                  "party": "CDA",
+                  "vote": "Voor",
+                  "seats": 18,
+                  "mistake": false
+                }
+              ]
+            },
+            {
+              "decided": "2026-12-01T15:15:08Z",
+              "outcome": "Aangenomen.",
+              "kind": "Stemmen - aangenomen",
+              "how": "Met handopsteken",
+              "number": "36800-K",
+              "caseKind": "Wetgeving",
+              "subject": "Wijziging van de begrotingsstaat van het Defensiematerieelbegrotingsfonds voor het jaar 2026",
+              "parties": [
+                {
+                  "party": "PVV",
+                  "vote": "Voor",
+                  "seats": 26,
+                  "mistake": false
+                },
+                {
+                  "party": "GroenLinks-PvdA",
+                  "vote": "Voor",
+                  "seats": 20,
+                  "mistake": false
+                },
+                {
+                  "party": "VVD",
+                  "vote": "Voor",
+                  "seats": 22,
+                  "mistake": false
+                },
+                {
+                  "party": "CDA",
+                  "vote": "Voor",
+                  "seats": 18,
+                  "mistake": false
+                }
+              ]
+            },
+            {
+              "decided": "2026-12-01T15:15:01Z",
+              "outcome": "Verworpen.",
+              "kind": "Stemmen - verworpen",
+              "how": "Met handopsteken",
+              "number": "2026Z20988",
+              "caseKind": "Motie",
+              "subject": "Motie van het lid Dobbe over een onafhankelijk onderzoek naar de wachtlijsten in de jeugdzorg",
+              "parties": [
+                {
+                  "party": "PVV",
+                  "vote": "Tegen",
+                  "seats": 26,
+                  "mistake": false
+                },
+                {
+                  "party": "GroenLinks-PvdA",
+                  "vote": "Voor",
+                  "seats": 20,
+                  "mistake": false
+                },
+                {
+                  "party": "VVD",
+                  "vote": "Tegen",
+                  "seats": 22,
+                  "mistake": false
+                },
+                {
+                  "party": "CDA",
+                  "vote": "Voor",
+                  "seats": 18,
+                  "mistake": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

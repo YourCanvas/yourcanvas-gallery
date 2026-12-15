@@ -1,0 +1,89 @@
+{
+  "id": "dms.list",
+  "title": "Direct messages",
+  "description": "Your direct message conversations and group chats on Discord, the latest first. For each it gives its id and its name. Nothing is opened or marked read.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 30,
+        "description": "At most this many conversations. 30 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The conversation's id, as channel.messages takes it with server @me."
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/channels/@me"
+    },
+    {
+      "wait": "nav[class*='privateChannels_'] a[href^='/channels/@me/'][data-list-item-id^='private-channels-'], nav[class*='privateChannels_'] ul[role='list'] > svg[class*='empty_']"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "nav[class*='privateChannels_'] a[href^='/channels/@me/'][data-list-item-id^='private-channels-']",
+          "each": {
+            "id": {
+              "get": "@href",
+              "after": "/channels/@me/"
+            },
+            "name": {
+              "css": "[class*='name_'] [class*='overflow_'], [class*='name_']",
+              "default": ""
+            }
+          }
+        }
+      },
+      "as": "dms"
+    }
+  ],
+  "returns": "dms",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "[class*='privateChannels_'] [class*='scroller_']",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "nav[class*='privateChannels_'] ul[role='list'] > svg[class*='empty_']"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

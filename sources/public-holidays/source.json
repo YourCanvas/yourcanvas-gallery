@@ -1,0 +1,16 @@
+{
+  "id": "public-holidays",
+  "name": "Public holidays",
+  "about": "The public holidays of over 200 countries, so you can plan the days off ahead.",
+  "via": "Nager.Holidays",
+  "category": "government",
+  "site": "https://nagerholidays.com",
+  "kind": "open",
+  "operationOrigins": [
+    "https://nagerholidays.com"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "pacing": {
+    "minRefetchMs": 86400000
+  }
+}

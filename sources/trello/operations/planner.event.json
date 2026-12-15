@@ -1,0 +1,40 @@
+{
+  "id": "planner.event",
+  "title": "A calendar event",
+  "description": "One event of a planner calendar.",
+  "effect": "read",
+  "tool": "trelloReadPlanner",
+  "call": {
+    "action": "get_event"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "eventId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "providerAccountId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "plannerCalendarId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "eventId",
+      "providerAccountId",
+      "plannerCalendarId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

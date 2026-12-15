@@ -1,0 +1,44 @@
+{
+  "id": "object.delete",
+  "title": "Delete a Todoist item",
+  "description": "Permanently deletes a project, section, task, comment, label, filter, folder or reminder.",
+  "effect": "action",
+  "tool": "delete-object",
+  "input": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "project",
+          "section",
+          "task",
+          "comment",
+          "label",
+          "filter",
+          "folder",
+          "reminder",
+          "location_reminder",
+          "template"
+        ],
+        "description": "The type of entity to delete."
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the entity to delete.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "type",
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

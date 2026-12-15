@@ -1,0 +1,624 @@
+{
+  "format": 6,
+  "id": "linear-my-issues",
+  "version": 1,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "My issues on Linear",
+  "line": "Your open Linear issues with their status and priority, ready to open in one tap. Every 30 minutes.",
+  "taskName": "My open Linear issues",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "order": {
+      "kind": "choice",
+      "label": "Order by",
+      "options": [
+        {
+          "value": "updatedAt",
+          "label": "Recently updated"
+        },
+        {
+          "value": "createdAt",
+          "label": "Newest first"
+        }
+      ],
+      "default": "updatedAt"
+    }
+  },
+  "steps": [
+    {
+      "id": "assigned",
+      "source": "linear",
+      "operation": "issues",
+      "input": {
+        "assignee": "me",
+        "orderBy": {
+          "$setting": "order"
+        },
+        "limit": 50
+      }
+    },
+    {
+      "id": "open",
+      "list": {
+        "from": [
+          {
+            "$from": "assigned",
+            "items": "issues"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "statusType",
+              "equals": "completed"
+            }
+          },
+          {
+            "not": {
+              "field": "statusType",
+              "equals": "canceled"
+            }
+          }
+        ],
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "My issues",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "open",
+                "path": "items"
+              }
+            },
+            " open · ",
+            {
+              "count": {
+                "$from": "open",
+                "path": "items",
+                "where": {
+                  "field": "priority.value",
+                  "in": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            },
+            " high priority"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "open",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No open issues for you",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": "open",
+            "children": [
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "value": {
+                      "$item": "title"
+                    },
+                    "lines": 2,
+                    "key": "text"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "id"
+                      },
+                      " · ",
+                      {
+                        "$item": "status"
+                      }
+                    ],
+                    "lines": 1,
+                    "priority": "low",
+                    "slot": "ID and status"
+                  }
+                ]
+              },
+              {
+                "type": "badge",
+                "value": {
+                  "$item": "priority.name"
+                },
+                "tone": {
+                  "bad": {
+                    "field": "priority.value",
+                    "equals": 1
+                  },
+                  "hi": {
+                    "field": "priority.value",
+                    "equals": 2
+                  }
+                },
+                "priority": "low",
+                "slot": "Priority",
+                "when": {
+                  "on": {
+                    "$item": "priority.value"
+                  },
+                  "is": {
+                    "in": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "open",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No open issues for you",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "tap": "open",
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "title"
+                  },
+                  "lines": 2,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "id"
+                    },
+                    " · ",
+                    {
+                      "$item": "status"
+                    }
+                  ],
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "badge",
+              "value": {
+                "$item": "priority.name"
+              },
+              "tone": {
+                "bad": {
+                  "field": "priority.value",
+                  "equals": 1
+                },
+                "hi": {
+                  "field": "priority.value",
+                  "equals": 2
+                }
+              },
+              "when": {
+                "on": {
+                  "$item": "priority.value"
+                },
+                "is": {
+                  "in": [
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "linear",
+          "operation": "issue",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "id"
+                },
+                " · ",
+                {
+                  "$open": "status"
+                }
+              ],
+              "lines": 1
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "priority.name"
+                },
+                " · ",
+                {
+                  "$open": "project"
+                }
+              ],
+              "lines": 1,
+              "when": {
+                "on": {
+                  "$open": "project"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "description"
+              },
+              "when": {
+                "on": {
+                  "$open": "description"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Linear",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "assigned": {
+      "issues": [
+        {
+          "id": "HAR-12",
+          "title": "Fix currency rounding on EUR refunds",
+          "status": "In Progress",
+          "statusType": "started",
+          "priority": {
+            "value": 1,
+            "name": "Urgent"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-12"
+        },
+        {
+          "id": "HAR-18",
+          "title": "Add Apple Pay fallback on web",
+          "status": "In Progress",
+          "statusType": "started",
+          "priority": {
+            "value": 2,
+            "name": "High"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-18"
+        },
+        {
+          "id": "HAR-21",
+          "title": "Update receipt email subject line",
+          "status": "Todo",
+          "statusType": "unstarted",
+          "priority": {
+            "value": 3,
+            "name": "Medium"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-21"
+        },
+        {
+          "id": "HAR-24",
+          "title": "Document webhook retry headers",
+          "status": "Backlog",
+          "statusType": "backlog",
+          "priority": {
+            "value": 4,
+            "name": "Low"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-24"
+        },
+        {
+          "id": "HAR-9",
+          "title": "Audit keyboard focus order",
+          "status": "Done",
+          "statusType": "completed",
+          "priority": {
+            "value": 2,
+            "name": "High"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-9"
+        }
+      ],
+      "hasNextPage": false
+    },
+    "open": {
+      "items": [
+        {
+          "id": "HAR-12",
+          "title": "Fix currency rounding on EUR refunds",
+          "status": "In Progress",
+          "statusType": "started",
+          "priority": {
+            "value": 1,
+            "name": "Urgent"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-12"
+        },
+        {
+          "id": "HAR-18",
+          "title": "Add Apple Pay fallback on web",
+          "status": "In Progress",
+          "statusType": "started",
+          "priority": {
+            "value": 2,
+            "name": "High"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-18"
+        },
+        {
+          "id": "HAR-21",
+          "title": "Update receipt email subject line",
+          "status": "Todo",
+          "statusType": "unstarted",
+          "priority": {
+            "value": 3,
+            "name": "Medium"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-21"
+        },
+        {
+          "id": "HAR-24",
+          "title": "Document webhook retry headers",
+          "status": "Backlog",
+          "statusType": "backlog",
+          "priority": {
+            "value": 4,
+            "name": "Low"
+          },
+          "url": "https://linear.app/harbor-studio/issue/HAR-24"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Mijn issues op Linear",
+      "line": "Je open Linear-issues met status en prioriteit, met een tik te openen. Elk halfuur.",
+      "taskName": "Mijn open Linear-issues",
+      "settings": {
+        "order": {
+          "label": "Sorteren op",
+          "options": {
+            "updatedAt": {
+              "label": "Laatst bijgewerkt"
+            },
+            "createdAt": {
+              "label": "Nieuwste eerst"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Mijn issues",
+        "texts": {
+          "view.children.0.parts.1": " open · ",
+          "view.children.0.parts.3": " hoge prioriteit",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen open issues voor jou",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen open issues voor jou",
+          "detail.open.view.children.4.value": "Open in Linear"
+        }
+      },
+      "sample": {
+        "assigned": {
+          "issues": [
+            {
+              "id": "HAR-12",
+              "title": "Afronding op EUR-terugbetalingen oplossen",
+              "status": "In Progress",
+              "statusType": "started",
+              "priority": {
+                "value": 1,
+                "name": "Urgent"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-12"
+            },
+            {
+              "id": "HAR-18",
+              "title": "Apple Pay-terugval op web toevoegen",
+              "status": "In Progress",
+              "statusType": "started",
+              "priority": {
+                "value": 2,
+                "name": "High"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-18"
+            },
+            {
+              "id": "HAR-21",
+              "title": "Onderwerp van betaalbewijs bijwerken",
+              "status": "Todo",
+              "statusType": "unstarted",
+              "priority": {
+                "value": 3,
+                "name": "Medium"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-21"
+            },
+            {
+              "id": "HAR-24",
+              "title": "Webhook-headers documenteren",
+              "status": "Backlog",
+              "statusType": "backlog",
+              "priority": {
+                "value": 4,
+                "name": "Low"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-24"
+            },
+            {
+              "id": "HAR-9",
+              "title": "Focusvolgorde toetsenbord controleren",
+              "status": "Done",
+              "statusType": "completed",
+              "priority": {
+                "value": 2,
+                "name": "High"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-9"
+            }
+          ],
+          "hasNextPage": false
+        },
+        "open": {
+          "items": [
+            {
+              "id": "HAR-12",
+              "title": "Afronding op EUR-terugbetalingen oplossen",
+              "status": "In Progress",
+              "statusType": "started",
+              "priority": {
+                "value": 1,
+                "name": "Urgent"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-12"
+            },
+            {
+              "id": "HAR-18",
+              "title": "Apple Pay-terugval op web toevoegen",
+              "status": "In Progress",
+              "statusType": "started",
+              "priority": {
+                "value": 2,
+                "name": "High"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-18"
+            },
+            {
+              "id": "HAR-21",
+              "title": "Onderwerp van betaalbewijs bijwerken",
+              "status": "Todo",
+              "statusType": "unstarted",
+              "priority": {
+                "value": 3,
+                "name": "Medium"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-21"
+            },
+            {
+              "id": "HAR-24",
+              "title": "Webhook-headers documenteren",
+              "status": "Backlog",
+              "statusType": "backlog",
+              "priority": {
+                "value": 4,
+                "name": "Low"
+              },
+              "url": "https://linear.app/harbor-studio/issue/HAR-24"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

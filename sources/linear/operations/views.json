@@ -1,0 +1,75 @@
+{
+  "id": "views",
+  "title": "Saved views",
+  "description": "Lists saved issue, project and initiative views.",
+  "effect": "read",
+  "tool": "list_custom_views",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "query": {
+        "description": "Search custom view names",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "type": {
+        "description": "Entity type displayed by the view",
+        "type": "string",
+        "enum": [
+          "Issue",
+          "Project",
+          "Initiative"
+        ]
+      },
+      "team": {
+        "description": "Team name or ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "shared": {
+        "description": "True for shared views, false for personal views",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "customViews": {
+        "type": "array",
+        "items": {}
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "customViews"
+    ]
+  },
+  "extract": "text-json"
+}

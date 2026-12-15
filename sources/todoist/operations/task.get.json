@@ -1,0 +1,98 @@
+{
+  "id": "task.get",
+  "title": "A task",
+  "description": "Fetches one Todoist task by its ID.",
+  "effect": "read",
+  "tool": "fetch-object",
+  "call": {
+    "type": "task"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^\\s*(?:[A-Za-z0-9_\\-]+|[Hh][Tt][Tt][Pp][Ss]:\\/\\/(?:[A-Za-z0-9\\-]+\\.)*[Tt][Oo][Dd][Oo][Ii][Ss][Tt]\\.[Cc][Oo][Mm](?:\\/\\S*)?)\\s*$",
+        "description": "The unique ID of the object to fetch. For a template, also a gallery slug (\"product-launch\") or a Todoist template URL."
+      },
+      "includeChildren": {
+        "description": "Also return the direct children of the object: subtasks for a task, sub-projects for a project. Returns childCount plus a compact list, flagging each child that has children of its own. Use this to check whether a task has subtasks. Ignored for comments, sections and templates.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "object": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dueDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "priority": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "projectId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "addedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

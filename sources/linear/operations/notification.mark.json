@@ -1,0 +1,42 @@
+{
+  "id": "notification.mark",
+  "title": "Mark or snooze a notification",
+  "description": "Marks a Linear inbox notification as read or unread, or snoozes it.",
+  "effect": "action",
+  "tool": "mark_notification",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Notification ID",
+        "maxLength": 16384
+      },
+      "read": {
+        "description": "Whether the notification should be marked as read",
+        "type": "boolean"
+      },
+      "snoozedUntilAt": {
+        "description": "ISO-8601 time to snooze until, or null to unsnooze",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

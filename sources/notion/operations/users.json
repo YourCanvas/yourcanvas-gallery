@@ -1,0 +1,87 @@
+{
+  "id": "users",
+  "title": "Workspace members",
+  "description": "Lists members and guests in your Notion workspace.",
+  "effect": "read",
+  "tool": "notion-get-users",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "description": "Optional search query to filter users by name or email (case-insensitive).",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "start_cursor": {
+        "description": "Cursor for pagination. Use the next_cursor value from the previous response to get the next page.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "page_size": {
+        "description": "Number of users to return per page (1–100; default 100).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "user_id": {
+        "description": "Return only the user matching this ID. Pass \"self\" to fetch the current user.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "has_more": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "results"
+    ]
+  },
+  "extract": "structured"
+}

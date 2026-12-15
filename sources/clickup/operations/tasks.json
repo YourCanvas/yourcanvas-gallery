@@ -1,0 +1,286 @@
+{
+  "id": "tasks",
+  "title": "Filter tasks",
+  "description": "Lists tasks filtered by list, folder, space, status, assignee, tag or due date.",
+  "effect": "read",
+  "tool": "clickup_filter_tasks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "view_id": {
+        "description": "Saved view ID, from a view URL such as .../v/l/<view_id> (.../v/li/<id> is a list). Returns the tasks the view shows, its saved filters applied. Combine only with page and fields.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "fields": {
+        "description": "Task fields to return besides id, name and url. Omit for all.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "custom_id",
+            "status",
+            "priority",
+            "assignees",
+            "tags",
+            "due_date",
+            "date_updated",
+            "date_closed",
+            "list"
+          ]
+        }
+      },
+      "tags": {
+        "description": "Filter by tag names.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "list_ids": {
+        "description": "Filter by List IDs.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "folder_ids": {
+        "description": "Filter by Folder IDs.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "space_ids": {
+        "description": "Filter by Space IDs.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "statuses": {
+        "description": "Filter by task status names.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "assignees": {
+        "description": "Filter by assignee. Accepts \"me\", emails, usernames, user IDs, or AI agent names or IDs, resolved automatically. A name that fits more than one user fails the call; use an email or user ID. A name a member has resolves to that member; to pick an AI agent with the same name, use its ID.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "include_closed": {
+        "description": "Include closed tasks in results. Defaults to true when date_closed_from or date_closed_to is set; pass false to leave them out.",
+        "type": "boolean"
+      },
+      "due_date_from": {
+        "description": "Due date on or after (YYYY-MM-DD).",
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+      },
+      "due_date_to": {
+        "description": "Due date on or before (YYYY-MM-DD or YYYY-MM-DD HH:MM). A date alone includes that whole day.",
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+      },
+      "date_closed_from": {
+        "description": "Completed on or after (YYYY-MM-DD). Includes closed tasks unless include_closed is false.",
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+      },
+      "date_closed_to": {
+        "description": "Completed on or before (YYYY-MM-DD or YYYY-MM-DD HH:MM). A date alone includes that whole day. Includes closed tasks unless include_closed is false.",
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+      },
+      "order_by": {
+        "description": "Sort results by field. Default direction is descending — newest first for created/updated. Set reverse: true for ascending (oldest first).",
+        "type": "string",
+        "enum": [
+          "id",
+          "created",
+          "updated",
+          "due_date"
+        ]
+      },
+      "reverse": {
+        "description": "Sort ascending (oldest first) instead of the default descending (newest first). Leave unset/false to get the most recently created/updated tasks first.",
+        "type": "boolean"
+      },
+      "page": {
+        "description": "0-indexed page number. Each call returns about 100 tasks. When a response has has_more=true, request the next page using its next_page value, and keep going until has_more=false to retrieve every matching task.",
+        "type": "number"
+      },
+      "subtasks": {
+        "default": true,
+        "description": "Include subtasks in results (default: true)",
+        "type": "boolean"
+      },
+      "custom_fields": {
+        "description": "Filter by custom field values. Entries combine with AND (and with all other filters).",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "field_id": {
+              "type": "string",
+              "description": "Custom field ID. Discover fields with clickup_get_custom_fields — one unrecognized field_id makes the API silently drop ALL custom field filters in the call and return unfiltered results. Formula, location, button, votes, signature, rollup, progress, and app fields cannot be filtered at all (any operator errors).",
+              "maxLength": 16384
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "=",
+                "==",
+                "<",
+                "<=",
+                ">",
+                ">=",
+                "!=",
+                "!==",
+                "IS NULL",
+                "IS NOT NULL",
+                "RANGE",
+                "ANY",
+                "ALL",
+                "NOT ANY",
+                "NOT ALL"
+              ],
+              "description": "On text fields '=' means contains and '==' exact match; on single-value non-text fields (number, money, date, rating, checkbox, dropdown) use '=' or '!=' (exact) — '==' and '!==' only work on text fields. <, <=, >, >=, RANGE order numbers/dates. Multi-value fields (labels, people, relationships) require ANY/ALL/NOT ANY/NOT ALL, with a non-empty JSON array value. IS NULL/IS NOT NULL match unset/..."
+            },
+            "value": {
+              "description": "Filter value as a string. Omit for IS NULL/IS NOT NULL. Formats: text as-is; dropdown: option UUID, or the option's orderindex when the field's type_config.options is present (those legacy dropdowns store numeric values); number/money/rating: '42'; date: YYYY-MM-DD or YYYY-MM-DD HH:MM (auto-converted to a timestamp for <, <=, >, >=, RANGE; date-only values resolve to 00:00 in your timezone); RA...",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "field_id",
+            "operator"
+          ]
+        }
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "priority": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "assignees": {
+              "type": "array",
+              "items": {}
+            },
+            "due_date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "date_updated": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "list": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "page": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "has_more": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "next_page": {}
+    },
+    "required": [
+      "tasks"
+    ]
+  },
+  "extract": "structured"
+}

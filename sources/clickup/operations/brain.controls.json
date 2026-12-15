@@ -1,0 +1,42 @@
+{
+  "id": "brain.controls",
+  "title": "Brain controls",
+  "description": "Reads available ClickUp Brain models and workspace restrictions.",
+  "effect": "read",
+  "tool": "clickup_get_brain_controls",
+  "input": {
+    "type": "object",
+    "properties": {
+      "thread": {
+        "type": "object",
+        "properties": {
+          "room_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "root_comment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "room_id",
+          "root_comment_id"
+        ],
+        "additionalProperties": false
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

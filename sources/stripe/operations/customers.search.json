@@ -1,0 +1,107 @@
+{
+  "id": "customers.search",
+  "title": "Search customers",
+  "description": "Customers that match a query in Stripe's search language, such as name~'Costa' or email:'ana@example.com'.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetCustomersSearch"
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "description": "Stripe's search query language, such as status:'failed' AND amount>1000. Search can lag about a minute behind."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "How many, newest first: 10 when left out, at most 100."
+      },
+      "page": {
+        "type": "string",
+        "maxLength": 1000,
+        "description": "next_page of the answer before."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "query"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "search_result"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "object": {
+              "const": "customer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created": {
+              "type": "integer",
+              "description": "Unix seconds."
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "livemode": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object",
+            "id",
+            "livemode"
+          ]
+        }
+      },
+      "has_more": {
+        "type": "boolean"
+      },
+      "next_page": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "object",
+      "data",
+      "has_more"
+    ]
+  },
+  "extract": "structured"
+}

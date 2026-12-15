@@ -1,0 +1,280 @@
+{
+  "format": 6,
+  "id": "picture-of-the-day",
+  "version": 1,
+  "group": "follow",
+  "wall": "sea-of-cloud",
+  "name": "Picture of the day",
+  "line": "Today's featured photo from NASA Image of the Day or any daily picture RSS feed, with its caption. Open it to browse recent days. Every three hours.",
+  "taskName": "Picture of the day from {feed.host}",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "Picture of the day feed (RSS)",
+      "sample": {
+        "value": "https://www.nasa.gov/feeds/iotd-feed/"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "feed",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 20
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Picture of the day",
+    "sub": "{feed.host}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "tap": "open",
+      "children": [
+        {
+          "type": "text",
+          "role": "body",
+          "tone": "off",
+          "value": "No picture in the feed yet",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "feed",
+                "path": "items"
+              }
+            },
+            "is": {
+              "equals": 0
+            }
+          }
+        },
+        {
+          "type": "image",
+          "picture": {
+            "$from": "feed",
+            "path": "items",
+            "first": "image",
+            "as": "picture"
+          },
+          "fit": "fill",
+          "grow": true,
+          "slot": "Photo",
+          "when": {
+            "on": {
+              "$from": "feed",
+              "path": "items",
+              "first": "image"
+            },
+            "is": {
+              "not": {
+                "equals": null
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "title",
+          "lines": 2,
+          "key": "text",
+          "value": {
+            "$from": "feed",
+            "path": "items",
+            "first": "title"
+          },
+          "when": {
+            "on": {
+              "count": {
+                "$from": "feed",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "lines": 2,
+          "priority": "low",
+          "slot": "Caption",
+          "value": {
+            "$from": "feed",
+            "path": "items",
+            "first": "summary"
+          },
+          "when": {
+            "on": {
+              "$from": "feed",
+              "path": "items",
+              "first": "summary"
+            },
+            "is": {
+              "not": {
+                "equals": ""
+              }
+            }
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "feed",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No picture in the feed yet",
+        "item": {
+          "type": "col",
+          "gap": "sm",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "image",
+              "picture": {
+                "$item": "image",
+                "as": "picture"
+              },
+              "fit": "wide",
+              "when": {
+                "on": {
+                  "$item": "image"
+                },
+                "is": {
+                  "not": {
+                    "equals": null
+                  }
+                }
+              }
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "lines": 2,
+                  "grow": true,
+                  "value": {
+                    "$item": "title"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "published",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 4,
+              "value": {
+                "$item": "summary"
+              },
+              "when": {
+                "on": {
+                  "$item": "summary"
+                },
+                "is": {
+                  "not": {
+                    "equals": ""
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 6
+    }
+  },
+  "sample": {
+    "feed": {
+      "items": [
+        {
+          "title": "A Colorful View from the International Space Station",
+          "published": "2026-12-07T06:00:00.000Z",
+          "link": "https://www.nasa.gov/image-detail/iss075e0292191/",
+          "summary": "The colorful lights of fishing boats and cities across Southeast Asia illuminate this long exposure photograph from the International Space Station.",
+          "feed": "NASA Image of the Day",
+          "host": "nasa.gov",
+          "author": null,
+          "image": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "comments": null
+        },
+        {
+          "title": "Webb Near-Infrared View of the Carina Nebula",
+          "published": "2026-12-06T17:10:00.000Z",
+          "link": "https://www.nasa.gov/image-detail/carina-nebula/",
+          "summary": "A misty panorama of newborn stars 7,500 light-years away in the constellation Carina.",
+          "feed": "NASA Image of the Day",
+          "host": "nasa.gov",
+          "author": null,
+          "image": "b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1",
+          "comments": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Foto van de dag",
+      "line": "De foto van vandaag van NASA Image of the Day of een andere dagelijkse fotofeed via RSS, met bijschrift. Open hem voor recente dagen. Elke drie uur.",
+      "taskName": "Foto van de dag van {feed.host}",
+      "asks": {
+        "feed": {
+          "label": "Feed voor de foto van de dag (RSS)"
+        }
+      },
+      "tile": {
+        "label": "Foto van de dag",
+        "texts": {
+          "view.children.0.value": "Nog geen foto in de feed",
+          "detail.view.more": "Nog {n}",
+          "detail.view.empty": "Nog geen foto in de feed"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1250 @@
+{
+ "format": 14,
+ "id": "trello-board",
+ "version": 2,
+ "group": "work",
+ "wall": "misty-forest",
+ "name": "A Trello board at a glance",
+ "line": "One Trello board's lists side by side, each with how many cards it holds and the cards on top. Every 30 minutes.",
+ "taskName": "Trello board at a glance",
+ "when": {
+  "rrule": "FREQ=MINUTELY;INTERVAL=30"
+ },
+ "settings": {
+  "board": {
+   "kind": "choice",
+   "label": "Board",
+   "pick": "Which board should it show?",
+   "from": {
+    "source": "trello",
+    "operation": "boards",
+    "items": "boards",
+    "value": "url",
+    "label": "name",
+    "hint": "workspace.displayName"
+   },
+   "sample": "https://trello.com/b/Wr7kQ2pX/website-relaunch"
+  },
+  "hide": {
+   "kind": "list",
+   "label": "Lists to leave out",
+   "max": 10,
+   "default": [],
+   "sample": [
+    "Done"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "board",
+   "source": "trello",
+   "operation": "cards.board",
+   "input": {
+    "boardIdOrUrl": {
+     "$setting": "board"
+    },
+    "limit": 20
+   }
+  },
+  {
+   "id": "lists",
+   "list": {
+    "from": [
+     {
+      "$from": "board",
+      "items": "lists"
+     }
+    ],
+    "where": [
+     {
+      "not": {
+       "field": "name",
+       "in": {
+        "$setting": "hide"
+       }
+      }
+     }
+    ],
+    "limit": 8
+   }
+  }
+ ],
+ "tile": {
+  "label": "Board",
+  "view": {
+   "type": "repeat",
+   "items": {
+    "$from": "lists",
+    "path": "items"
+   },
+   "columns": 3,
+   "gap": "md",
+   "more": "{n} more lists",
+   "empty": "This board has no lists",
+   "item": {
+    "type": "col",
+    "gap": "xs",
+    "children": [
+     {
+      "type": "row",
+      "gap": "sm",
+      "align": "base",
+      "children": [
+       {
+        "type": "text",
+        "role": "kicker",
+        "value": {
+         "$item": "name"
+        },
+        "lines": 1,
+        "grow": true
+       },
+       {
+        "type": "badge",
+        "value": {
+         "count": {
+          "$item": "cards"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "repeat",
+      "items": {
+       "$item": "cards"
+      },
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No cards",
+      "item": {
+       "type": "col",
+       "gap": "none",
+       "tap": "open",
+       "children": [
+        {
+         "type": "text",
+         "role": "body",
+         "value": {
+          "$item": "name"
+         },
+         "lines": 2,
+         "key": "text"
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "value": {
+          "$item": "due.date",
+          "as": "time"
+         },
+         "lines": 1,
+         "priority": "low",
+         "slot": "Due dates",
+         "tone": {
+          "bad": {
+           "all": [
+            {
+             "field": "due.date",
+             "before": "now"
+            },
+            {
+             "not": {
+              "field": "complete",
+              "equals": true
+             }
+            }
+           ]
+          }
+         },
+         "when": {
+          "on": {
+           "$item": "due.date"
+          },
+          "is": {
+           "not": {
+            "equals": null
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "detail": {
+   "open": {
+    "read": {
+     "source": "trello",
+     "operation": "card",
+     "input": {
+      "cardIdOrUrl": {
+       "$item": "id"
+      }
+     }
+    },
+    "view": {
+     "type": "col",
+     "gap": "md",
+     "children": [
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        {
+         "$open": "list.name"
+        },
+        " · ",
+        {
+         "$open": "board.name"
+        }
+       ],
+       "lines": 1
+      },
+      {
+       "type": "text",
+       "role": "head",
+       "value": {
+        "$open": "name"
+       },
+       "lines": 4,
+       "tap": {
+        "link": {
+         "$open": "url"
+        }
+       }
+      },
+      {
+       "type": "col",
+       "gap": "none",
+       "when": {
+        "on": {
+         "$open": "complete"
+        },
+        "is": {
+         "not": {
+          "equals": true
+         }
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Due ",
+          {
+           "$open": "due.date",
+           "as": "time"
+          }
+         ],
+         "lines": 1,
+         "when": {
+          "on": {
+           "$open": "due.date"
+          },
+          "is": {
+           "after": "now"
+          }
+         }
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Was due ",
+          {
+           "$open": "due.date",
+           "as": "time"
+          }
+         ],
+         "lines": 1,
+         "tone": "bad",
+         "when": {
+          "on": {
+           "$open": "due.date"
+          },
+          "is": {
+           "before": "now"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": "Marked done",
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "complete"
+        },
+        "is": {
+         "equals": true
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        "Last activity ",
+        {
+         "$open": "lastActivityAt",
+         "as": "relative"
+        }
+       ],
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "lastActivityAt"
+        },
+        "is": {
+         "not": {
+          "equals": null
+         }
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "body",
+       "value": {
+        "$open": "description"
+       },
+       "when": {
+        "on": {
+         "$open": "description"
+        },
+        "is": {
+         "matches": "\\S"
+        }
+       }
+      },
+      {
+       "type": "repeat",
+       "items": {
+        "$open": "checklists"
+       },
+       "gap": "sm",
+       "empty": "No checklists",
+       "item": {
+        "type": "col",
+        "gap": "xs",
+        "children": [
+         {
+          "type": "text",
+          "role": "kicker",
+          "value": {
+           "$item": "name"
+          },
+          "lines": 1
+         },
+         {
+          "type": "repeat",
+          "items": {
+           "$item": "checkItems"
+          },
+          "empty": "No items",
+          "item": {
+           "type": "row",
+           "gap": "sm",
+           "align": "base",
+           "children": [
+            {
+             "type": "dot",
+             "tone": {
+              "good": {
+               "field": "state",
+               "equals": "COMPLETE"
+              },
+              "off": {
+               "not": {
+                "field": "state",
+                "equals": "COMPLETE"
+               }
+              }
+             }
+            },
+            {
+             "type": "text",
+             "role": "body",
+             "value": {
+              "$item": "name"
+             },
+             "lines": 2,
+             "grow": true
+            },
+            {
+             "type": "text",
+             "role": "meta",
+             "value": "done",
+             "lines": 1,
+             "when": {
+              "on": {
+               "$item": "state"
+              },
+              "is": {
+               "equals": "COMPLETE"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "repeat",
+       "items": {
+        "$open": "comments"
+       },
+       "gap": "sm",
+       "divide": true,
+       "empty": "No comments yet",
+       "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+         {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+           {
+            "$item": "creator.fullName"
+           },
+           " · ",
+           {
+            "$item": "createdAt",
+            "as": "relative"
+           }
+          ],
+          "lines": 1
+         },
+         {
+          "type": "text",
+          "role": "body",
+          "value": {
+           "$item": "text"
+          },
+          "lines": 4
+         }
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": "Open in Trello",
+       "lines": 1,
+       "tap": {
+        "link": {
+         "$open": "url"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "size": {
+  "wide": {
+   "w": 4,
+   "h": 4
+  },
+  "medium": {
+   "w": 6,
+   "h": 6
+  },
+  "narrow": {
+   "w": 8,
+   "h": 8
+  }
+ },
+ "sample": {
+  "board": {
+   "lists": [
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c01",
+     "name": "Backlog",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b01",
+       "name": "Pick photos for the team page",
+       "description": "",
+       "url": "https://trello.com/c/Bd01xYz9/1",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b02",
+       "name": "Write the About page",
+       "description": "",
+       "url": "https://trello.com/c/Bd02xYz9/2",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b03",
+       "name": "Homepage hero copy",
+       "description": "",
+       "url": "https://trello.com/c/Bd03xYz9/3",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-11T16:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      }
+     ]
+    },
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c02",
+     "name": "Doing",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b04",
+       "name": "Send Q4 invoices",
+       "description": "",
+       "url": "https://trello.com/c/Bd04xYz9/4",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-08T13:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b05",
+       "name": "Fix the contact form on mobile",
+       "description": "",
+       "url": "https://trello.com/c/Bd05xYz9/5",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-04T16:00:00.000Z",
+        "complete": false
+       },
+       "labels": [
+        {
+         "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/lBug",
+         "name": "Bug",
+         "color": "red"
+        }
+       ],
+       "members": []
+      }
+     ]
+    },
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c03",
+     "name": "Waiting on client",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b06",
+       "name": "Approve the new logo",
+       "description": "",
+       "url": "https://trello.com/c/Bd06xYz9/6",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-09T10:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b07",
+       "name": "Sign-off on the price page",
+       "description": "",
+       "url": "https://trello.com/c/Bd07xYz9/7",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      }
+     ]
+    },
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c04",
+     "name": "Done",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b08",
+       "name": "Kick-off call notes",
+       "description": "",
+       "url": "https://trello.com/c/Bd08xYz9/8",
+       "closed": false,
+       "complete": true,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-02T09:00:00.000Z",
+        "complete": true
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b09",
+       "name": "Sitemap",
+       "description": "",
+       "url": "https://trello.com/c/Bd09xYz9/9",
+       "closed": false,
+       "complete": true,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": true
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b10",
+       "name": "Moodboard",
+       "description": "",
+       "url": "https://trello.com/c/Bd10xYz9/10",
+       "closed": false,
+       "complete": true,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": true
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b11",
+       "name": "Hosting chosen",
+       "description": "",
+       "url": "https://trello.com/c/Bd11xYz9/11",
+       "closed": false,
+       "complete": true,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": true
+       },
+       "labels": [],
+       "members": []
+      }
+     ]
+    }
+   ],
+   "hasNextPage": false,
+   "nextCursor": null,
+   "board": {
+    "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+    "name": "Website relaunch"
+   }
+  },
+  "lists": {
+   "items": [
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c01",
+     "name": "Backlog",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b01",
+       "name": "Pick photos for the team page",
+       "description": "",
+       "url": "https://trello.com/c/Bd01xYz9/1",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b02",
+       "name": "Write the About page",
+       "description": "",
+       "url": "https://trello.com/c/Bd02xYz9/2",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b03",
+       "name": "Homepage hero copy",
+       "description": "",
+       "url": "https://trello.com/c/Bd03xYz9/3",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-11T16:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      }
+     ]
+    },
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c02",
+     "name": "Doing",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b04",
+       "name": "Send Q4 invoices",
+       "description": "",
+       "url": "https://trello.com/c/Bd04xYz9/4",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-08T13:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b05",
+       "name": "Fix the contact form on mobile",
+       "description": "",
+       "url": "https://trello.com/c/Bd05xYz9/5",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-04T16:00:00.000Z",
+        "complete": false
+       },
+       "labels": [
+        {
+         "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/lBug",
+         "name": "Bug",
+         "color": "red"
+        }
+       ],
+       "members": []
+      }
+     ]
+    },
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c03",
+     "name": "Waiting on client",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b06",
+       "name": "Approve the new logo",
+       "description": "",
+       "url": "https://trello.com/c/Bd06xYz9/6",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": "2026-12-09T10:00:00.000Z",
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b07",
+       "name": "Sign-off on the price page",
+       "description": "",
+       "url": "https://trello.com/c/Bd07xYz9/7",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "i18n": {
+  "nl": {
+   "name": "Een Trello-bord in één blik",
+   "line": "De lijsten van één Trello-bord naast elkaar, elk met hoeveel kaarten erop staan en de bovenste kaarten. Elk halfuur.",
+   "taskName": "Trello-bord in één blik",
+   "settings": {
+    "board": {
+     "label": "Bord",
+     "pick": "Welk bord moet hij laten zien?"
+    },
+    "hide": {
+     "label": "Lijsten die je weglaat"
+    }
+   },
+   "tile": {
+    "label": "Bord",
+    "texts": {
+     "detail.open.view.children.2.children.0.parts.0": "Af op ",
+     "detail.open.view.children.2.children.1.parts.0": "Moest af op ",
+     "detail.open.view.children.3.value": "Afgevinkt",
+     "detail.open.view.children.4.parts.0": "Laatste activiteit ",
+     "detail.open.view.children.6.empty": "Geen checklists",
+     "detail.open.view.children.6.item.children.1.empty": "Geen items",
+     "detail.open.view.children.6.item.children.1.item.children.2.value": "klaar",
+     "detail.open.view.children.7.empty": "Nog geen reacties",
+     "detail.open.view.children.8.value": "Openen in Trello",
+     "view.more": "nog {n} lijsten",
+     "view.empty": "Dit bord heeft geen lijsten",
+     "view.item.children.1.more": "nog {n}",
+     "view.item.children.1.empty": "Geen kaarten"
+    }
+   },
+   "sample": {
+    "board": {
+     "lists": [
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c01",
+       "name": "Ideeën",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b01",
+         "name": "Foto's kiezen voor de teampagina",
+         "description": "",
+         "url": "https://trello.com/c/Bd01xYz9/1",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b02",
+         "name": "Over-ons-pagina schrijven",
+         "description": "",
+         "url": "https://trello.com/c/Bd02xYz9/2",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b03",
+         "name": "Tekst voor de homepage",
+         "description": "",
+         "url": "https://trello.com/c/Bd03xYz9/3",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-11T16:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c02",
+       "name": "Bezig",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b04",
+         "name": "Facturen Q4 versturen",
+         "description": "",
+         "url": "https://trello.com/c/Bd04xYz9/4",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-08T13:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b05",
+         "name": "Contactformulier op mobiel repareren",
+         "description": "",
+         "url": "https://trello.com/c/Bd05xYz9/5",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-04T16:00:00.000Z",
+          "complete": false
+         },
+         "labels": [
+          {
+           "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/lBug",
+           "name": "Bug",
+           "color": "red"
+          }
+         ],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c03",
+       "name": "Wacht op klant",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b06",
+         "name": "Nieuw logo laten goedkeuren",
+         "description": "",
+         "url": "https://trello.com/c/Bd06xYz9/6",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-09T10:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b07",
+         "name": "Akkoord op de prijzenpagina",
+         "description": "",
+         "url": "https://trello.com/c/Bd07xYz9/7",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c04",
+       "name": "Klaar",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b08",
+         "name": "Notities van de kick-off",
+         "description": "",
+         "url": "https://trello.com/c/Bd08xYz9/8",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-02T09:00:00.000Z",
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b09",
+         "name": "Sitemap",
+         "description": "",
+         "url": "https://trello.com/c/Bd09xYz9/9",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b10",
+         "name": "Moodboard",
+         "description": "",
+         "url": "https://trello.com/c/Bd10xYz9/10",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b11",
+         "name": "Hosting gekozen",
+         "description": "",
+         "url": "https://trello.com/c/Bd11xYz9/11",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      }
+     ],
+     "hasNextPage": false,
+     "nextCursor": null,
+     "board": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Nieuwe website"
+     }
+    },
+    "lists": {
+     "items": [
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c01",
+       "name": "Ideeën",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b01",
+         "name": "Foto's kiezen voor de teampagina",
+         "description": "",
+         "url": "https://trello.com/c/Bd01xYz9/1",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b02",
+         "name": "Over-ons-pagina schrijven",
+         "description": "",
+         "url": "https://trello.com/c/Bd02xYz9/2",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b03",
+         "name": "Tekst voor de homepage",
+         "description": "",
+         "url": "https://trello.com/c/Bd03xYz9/3",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-11T16:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c02",
+       "name": "Bezig",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b04",
+         "name": "Facturen Q4 versturen",
+         "description": "",
+         "url": "https://trello.com/c/Bd04xYz9/4",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-08T13:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b05",
+         "name": "Contactformulier op mobiel repareren",
+         "description": "",
+         "url": "https://trello.com/c/Bd05xYz9/5",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-04T16:00:00.000Z",
+          "complete": false
+         },
+         "labels": [
+          {
+           "id": "ari:cloud:trello::label/workspace/5f0a9c2e1b7d4a8e3c6f0b12/lBug",
+           "name": "Bug",
+           "color": "red"
+          }
+         ],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c03",
+       "name": "Wacht op klant",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b06",
+         "name": "Nieuw logo laten goedkeuren",
+         "description": "",
+         "url": "https://trello.com/c/Bd06xYz9/6",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-09T10:00:00.000Z",
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b07",
+         "name": "Akkoord op de prijzenpagina",
+         "description": "",
+         "url": "https://trello.com/c/Bd07xYz9/7",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0c04",
+       "name": "Klaar",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b08",
+         "name": "Notities van de kick-off",
+         "description": "",
+         "url": "https://trello.com/c/Bd08xYz9/8",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": "2026-12-02T09:00:00.000Z",
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b09",
+         "name": "Sitemap",
+         "description": "",
+         "url": "https://trello.com/c/Bd09xYz9/9",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b10",
+         "name": "Moodboard",
+         "description": "",
+         "url": "https://trello.com/c/Bd10xYz9/10",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0b11",
+         "name": "Hosting gekozen",
+         "description": "",
+         "url": "https://trello.com/c/Bd11xYz9/11",
+         "closed": false,
+         "complete": true,
+         "lastActivityAt": "2026-12-05T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": true
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

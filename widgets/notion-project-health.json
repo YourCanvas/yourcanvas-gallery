@@ -1,0 +1,476 @@
+{
+  "format": 6,
+  "id": "notion-project-health",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Project health on Notion",
+  "line": "Every project in your Notion database (Project, Status, Owner and Target columns) with its health status and target date. Every 30 minutes.",
+  "taskName": "Notion project health",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "database": {
+      "kind": "text",
+      "label": "Projects data source address",
+      "pick": "Paste the database collection address",
+      "sample": "collection://43228d07-ef2e-815a-8b64-000b84aa845b"
+    },
+    "status": {
+      "kind": "list",
+      "label": "Statuses to show",
+      "options": [
+        {
+          "value": "On track",
+          "label": "On track"
+        },
+        {
+          "value": "At risk",
+          "label": "At risk"
+        },
+        {
+          "value": "Blocked",
+          "label": "Blocked"
+        }
+      ],
+      "default": [
+        "On track",
+        "At risk",
+        "Blocked"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "rows",
+      "source": "notion",
+      "operation": "database.rows",
+      "input": {
+        "data_source_url": {
+          "$setting": "database"
+        },
+        "limit": 50
+      }
+    },
+    {
+      "id": "projects",
+      "list": {
+        "from": [
+          {
+            "$from": "rows",
+            "items": "results"
+          }
+        ],
+        "where": [
+          {
+            "field": "Status",
+            "in": {
+              "$setting": "status"
+            }
+          }
+        ],
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "Projects",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "projects",
+                "path": "items"
+              }
+            },
+            " projects · ",
+            {
+              "count": {
+                "$from": "projects",
+                "path": "items",
+                "where": {
+                  "field": "Status",
+                  "in": [
+                    "At risk",
+                    "Blocked"
+                  ]
+                }
+              }
+            },
+            " need attention"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "table",
+          "items": {
+            "$from": "projects",
+            "path": "items"
+          },
+          "grow": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No projects found",
+          "tap": "open",
+          "columns": [
+            {
+              "header": "Project",
+              "value": {
+                "$item": "Project"
+              }
+            },
+            {
+              "header": "Status",
+              "value": {
+                "$item": "Status"
+              },
+              "tone": {
+                "good": {
+                  "field": "Status",
+                  "equals": "On track"
+                },
+                "hi": {
+                  "field": "Status",
+                  "equals": "At risk"
+                },
+                "bad": {
+                  "field": "Status",
+                  "equals": "Blocked"
+                }
+              }
+            },
+            {
+              "header": "Owner",
+              "value": {
+                "$item": "Owner"
+              },
+              "priority": "low"
+            },
+            {
+              "header": "Target",
+              "value": {
+                "$item": "date:Target:start",
+                "as": "time"
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "projects",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No projects found",
+        "tap": "open",
+        "columns": [
+          {
+            "header": "Project",
+            "value": {
+              "$item": "Project"
+            }
+          },
+          {
+            "header": "Status",
+            "value": {
+              "$item": "Status"
+            },
+            "tone": {
+              "good": {
+                "field": "Status",
+                "equals": "On track"
+              },
+              "hi": {
+                "field": "Status",
+                "equals": "At risk"
+              },
+              "bad": {
+                "field": "Status",
+                "equals": "Blocked"
+              }
+            }
+          },
+          {
+            "header": "Owner",
+            "value": {
+              "$item": "Owner"
+            }
+          },
+          {
+            "header": "Target",
+            "value": {
+              "$item": "date:Target:start",
+              "as": "time"
+            }
+          }
+        ]
+      },
+      "open": {
+        "read": {
+          "source": "notion",
+          "operation": "page",
+          "input": {
+            "id": {
+              "$item": "url"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              },
+              "when": {
+                "on": {
+                  "$open": "text"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Notion",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "rows": {
+      "results": [
+        {
+          "Project": "Lumen Health service design",
+          "Status": "On track",
+          "Owner": "Nora",
+          "date:Target:start": "2026-12-18",
+          "url": "https://app.notion.com/p/43228d07ef2e812790d5db353fde5c04"
+        },
+        {
+          "Project": "Nordhaven rollout",
+          "Status": "At risk",
+          "Owner": "Bram",
+          "date:Target:start": "2026-12-12",
+          "url": "https://app.notion.com/p/43228d07ef2e815f945bc02d9dd1e578"
+        },
+        {
+          "Project": "Hollandse Bouw data audit",
+          "Status": "Blocked",
+          "Owner": "Sander",
+          "date:Target:start": "2026-12-15",
+          "url": "https://app.notion.com/p/43228d07ef2e8129b4a0cc0d2789475c"
+        },
+        {
+          "Project": "Atelier Nord brand audit",
+          "Status": "On track",
+          "Owner": "Mila",
+          "date:Target:start": "2026-12-22",
+          "url": "https://app.notion.com/p/43228d07ef2e81b0b936ed4c9d4f456a"
+        }
+      ],
+      "has_more": false
+    },
+    "projects": {
+      "items": [
+        {
+          "Project": "Lumen Health service design",
+          "Status": "On track",
+          "Owner": "Nora",
+          "date:Target:start": "2026-12-18",
+          "url": "https://app.notion.com/p/43228d07ef2e812790d5db353fde5c04"
+        },
+        {
+          "Project": "Nordhaven rollout",
+          "Status": "At risk",
+          "Owner": "Bram",
+          "date:Target:start": "2026-12-12",
+          "url": "https://app.notion.com/p/43228d07ef2e815f945bc02d9dd1e578"
+        },
+        {
+          "Project": "Hollandse Bouw data audit",
+          "Status": "Blocked",
+          "Owner": "Sander",
+          "date:Target:start": "2026-12-15",
+          "url": "https://app.notion.com/p/43228d07ef2e8129b4a0cc0d2789475c"
+        },
+        {
+          "Project": "Atelier Nord brand audit",
+          "Status": "On track",
+          "Owner": "Mila",
+          "date:Target:start": "2026-12-22",
+          "url": "https://app.notion.com/p/43228d07ef2e81b0b936ed4c9d4f456a"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Projectstatus op Notion",
+      "line": "Elk project uit je Notion-database (kolommen Project, Status, Owner en Target) met status en streefdatum. Elk halfuur.",
+      "taskName": "Notion-projectstatus",
+      "settings": {
+        "database": {
+          "label": "Adres van de projectdatabase",
+          "pick": "Plak het collection-adres"
+        },
+        "status": {
+          "label": "Statussen om te tonen",
+          "options": {
+            "On track": {
+              "label": "Op schema"
+            },
+            "At risk": {
+              "label": "Risico"
+            },
+            "Blocked": {
+              "label": "Geblokkeerd"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Projecten",
+        "texts": {
+          "view.children.0.parts.1": " projecten · ",
+          "view.children.0.parts.3": " vragen aandacht",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen projecten gevonden",
+          "view.children.1.columns.0.header": "Project",
+          "view.children.1.columns.1.header": "Status",
+          "view.children.1.columns.2.header": "Eigenaar",
+          "view.children.1.columns.3.header": "Streefdatum",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen projecten gevonden",
+          "detail.view.columns.0.header": "Project",
+          "detail.view.columns.1.header": "Status",
+          "detail.view.columns.2.header": "Eigenaar",
+          "detail.view.columns.3.header": "Streefdatum",
+          "detail.open.view.children.2.value": "Open in Notion"
+        }
+      },
+      "sample": {
+        "rows": {
+          "results": [
+            {
+              "Project": "Lumen Health serviceontwerp",
+              "Status": "On track",
+              "Owner": "Nora",
+              "date:Target:start": "2026-12-18",
+              "url": "https://app.notion.com/p/43228d07ef2e812790d5db353fde5c04"
+            },
+            {
+              "Project": "Uitrol Nordhaven",
+              "Status": "At risk",
+              "Owner": "Bram",
+              "date:Target:start": "2026-12-12",
+              "url": "https://app.notion.com/p/43228d07ef2e815f945bc02d9dd1e578"
+            },
+            {
+              "Project": "Data-audit Hollandse Bouw",
+              "Status": "Blocked",
+              "Owner": "Sander",
+              "date:Target:start": "2026-12-15",
+              "url": "https://app.notion.com/p/43228d07ef2e8129b4a0cc0d2789475c"
+            },
+            {
+              "Project": "Merkaudit Atelier Nord",
+              "Status": "On track",
+              "Owner": "Mila",
+              "date:Target:start": "2026-12-22",
+              "url": "https://app.notion.com/p/43228d07ef2e81b0b936ed4c9d4f456a"
+            }
+          ],
+          "has_more": false
+        },
+        "projects": {
+          "items": [
+            {
+              "Project": "Lumen Health serviceontwerp",
+              "Status": "On track",
+              "Owner": "Nora",
+              "date:Target:start": "2026-12-18",
+              "url": "https://app.notion.com/p/43228d07ef2e812790d5db353fde5c04"
+            },
+            {
+              "Project": "Uitrol Nordhaven",
+              "Status": "At risk",
+              "Owner": "Bram",
+              "date:Target:start": "2026-12-12",
+              "url": "https://app.notion.com/p/43228d07ef2e815f945bc02d9dd1e578"
+            },
+            {
+              "Project": "Data-audit Hollandse Bouw",
+              "Status": "Blocked",
+              "Owner": "Sander",
+              "date:Target:start": "2026-12-15",
+              "url": "https://app.notion.com/p/43228d07ef2e8129b4a0cc0d2789475c"
+            },
+            {
+              "Project": "Merkaudit Atelier Nord",
+              "Status": "On track",
+              "Owner": "Mila",
+              "date:Target:start": "2026-12-22",
+              "url": "https://app.notion.com/p/43228d07ef2e81b0b936ed4c9d4f456a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

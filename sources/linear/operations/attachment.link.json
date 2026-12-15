@@ -1,0 +1,43 @@
+{
+  "id": "attachment.link",
+  "title": "Link an uploaded attachment",
+  "description": "Links an uploaded asset URL to an issue as an attachment.",
+  "effect": "action",
+  "tool": "create_attachment_from_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "issue": {
+        "type": "string",
+        "description": "Issue ID or identifier (e.g., LIN-123). P-prefixed identifiers (e.g., P-ENG-123) are projects, not issues",
+        "maxLength": 16384
+      },
+      "assetUrl": {
+        "type": "string",
+        "format": "uri",
+        "description": "Linear upload assetUrl returned by prepare_attachment_upload",
+        "maxLength": 16384
+      },
+      "title": {
+        "description": "Attachment title. Defaults to filename or asset URL",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "subtitle": {
+        "description": "Optional attachment subtitle",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "issue",
+      "assetUrl"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

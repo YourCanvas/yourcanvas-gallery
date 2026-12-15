@@ -1,0 +1,110 @@
+{
+  "id": "task.comments",
+  "title": "Task comments",
+  "description": "Lists comments on a ClickUp task.",
+  "effect": "read",
+  "tool": "clickup_get_task_comments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "start": {
+        "description": "Timestamp (in milliseconds) to start retrieving comments from, as a number or as the date text returned on a comment. Used for pagination.",
+        "type": [
+          "number",
+          "string"
+        ]
+      },
+      "start_id": {
+        "type": "string",
+        "description": "Comment ID to start from. Used together with start for pagination.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "comments": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "comment_text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "user": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "assignee": {},
+            "assigned_by": {},
+            "reply_count": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "comments"
+    ]
+  },
+  "extract": "structured"
+}

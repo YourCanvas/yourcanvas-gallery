@@ -1,0 +1,16 @@
+{
+  "calendars": [
+    {
+      "id": "lena.brooks@example.com",
+      "summary": "Work",
+      "description": "Primary work calendar",
+      "timeZone": "Europe/Amsterdam"
+    },
+    {
+      "id": "team-ooo@group.calendar.google.com",
+      "summary": "Team availability",
+      "description": "Vacations and out of office",
+      "timeZone": "Europe/Amsterdam"
+    }
+  ]
+}

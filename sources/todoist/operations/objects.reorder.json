@@ -1,0 +1,62 @@
+{
+  "id": "objects.reorder",
+  "title": "Reorder projects or sections",
+  "description": "Reorders projects or sections, or moves personal projects under a new parent.",
+  "effect": "action",
+  "tool": "reorder-objects",
+  "input": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "project",
+          "section"
+        ],
+        "description": "\"project\": personal projects among the siblings under their parent, or workspace projects within their folder. \"section\": sections within their project."
+      },
+      "items": {
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the entity.",
+              "maxLength": 16384
+            },
+            "order": {
+              "description": "0-based position among its siblings after the reorder: 0 is first, past the end is last. Unlisted siblings keep their relative order.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "parentId": {
+              "description": "Move a personal project under this parent project ID, or \"root\" for the top level. Personal projects only.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "description": "Up to 50 items per call. Each item needs order and/or parentId. Moves happen first, so order is a position under the new parent."
+      }
+    },
+    "required": [
+      "type",
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

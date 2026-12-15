@@ -1,0 +1,46 @@
+{
+  "id": "chat.react",
+  "title": "React to a chat message",
+  "description": "Adds or removes your emoji reaction on a ClickUp chat message.",
+  "effect": "action",
+  "tool": "clickup_react_to_chat_message",
+  "input": {
+    "type": "object",
+    "properties": {
+      "message_id": {
+        "type": "string",
+        "description": "ID of the chat message or reply to react to. Find it via clickup_get_chat_channel_messages or clickup_get_chat_message_replies.",
+        "maxLength": 16384
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "add",
+          "remove"
+        ],
+        "description": "'add' puts the authenticated user's reaction on the message; 'remove' takes it off."
+      },
+      "reaction": {
+        "type": "string",
+        "description": "Primary emoji shortcode, lowercase, e.g. \"+1\", \"heart\", \"eyes\". Aliases such as \"thumbsup\" are not accepted.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "message_id",
+      "action",
+      "reaction"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

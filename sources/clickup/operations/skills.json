@@ -1,0 +1,78 @@
+{
+  "id": "skills",
+  "title": "AI Skills",
+  "description": "Searches ClickUp AI Skills readable in your workspace.",
+  "effect": "read",
+  "tool": "clickup_search_skills",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "description": "Case-insensitive substring match on name and summary, e.g. \"e2e test case\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "category": {
+        "description": "Workspace category name without its leading emoji, case-insensitive, e.g. \"Code & Development\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "status": {
+        "description": "Omit for all three. draft returns only your own drafts.",
+        "type": "string",
+        "enum": [
+          "draft",
+          "active",
+          "disabled"
+        ]
+      },
+      "creator_id": {
+        "description": "Only AI Skills created by this user ID.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "cursor": {
+        "description": "next_cursor from the previous page.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 50,
+        "description": "AI Skills per page.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "skills": {
+        "type": "array",
+        "items": {}
+      },
+      "has_more": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "next_cursor": {}
+    },
+    "required": [
+      "skills"
+    ]
+  },
+  "extract": "structured"
+}

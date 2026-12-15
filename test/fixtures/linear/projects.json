@@ -1,0 +1,91 @@
+{
+  "projects": [
+    {
+      "id": "P-HAR-2",
+      "uuid": "e87cfc02-89b2-4fbc-ae57-7460a477c63b",
+      "icon": null,
+      "color": "#bec2c8",
+      "name": "Design system",
+      "summary": "Shared typography and spacing tokens.",
+      "description": "",
+      "url": "https://linear.app/harbor-studio/project/design-system-55d515e7584a",
+      "createdAt": "2026-12-10T16:39:57.312Z",
+      "updatedAt": "2026-12-10T16:39:57.312Z",
+      "startedAt": null,
+      "completedAt": null,
+      "canceledAt": null,
+      "startDate": null,
+      "startDateResolution": null,
+      "targetDate": "2027-01-15",
+      "targetDateResolution": null,
+      "priority": {
+        "value": 0,
+        "name": "No priority"
+      },
+      "labels": [],
+      "initiatives": [],
+      "lead": {},
+      "leadTeam": {
+        "id": "9c04a81b-4a3c-4bbf-959f-e0e2f657a0cd",
+        "name": "Harbor Studio",
+        "key": "HAR"
+      },
+      "status": {
+        "id": "d8b28e57-93c8-4e2a-82e2-5dce72071c86",
+        "name": "Planned",
+        "type": "planned"
+      },
+      "teams": [
+        {
+          "id": "9c04a81b-4a3c-4bbf-959f-e0e2f657a0cd",
+          "name": "Harbor Studio",
+          "key": "HAR"
+        }
+      ]
+    },
+    {
+      "id": "P-HAR-1",
+      "uuid": "296378d9-4a3e-4a4c-b962-04f3ffea89f7",
+      "icon": null,
+      "color": "#f2994a",
+      "name": "Mobile checkout",
+      "summary": "One-tap checkout flow on iOS and Android.",
+      "description": "",
+      "url": "https://linear.app/harbor-studio/project/mobile-checkout-89c3f5941a9c",
+      "createdAt": "2026-12-10T16:39:56.840Z",
+      "updatedAt": "2026-12-10T16:39:56.840Z",
+      "startedAt": "2026-12-10T16:39:56.856Z",
+      "completedAt": null,
+      "canceledAt": null,
+      "startDate": "2026-12-01",
+      "startDateResolution": null,
+      "targetDate": "2026-12-20",
+      "targetDateResolution": null,
+      "priority": {
+        "value": 0,
+        "name": "No priority"
+      },
+      "labels": [],
+      "initiatives": [],
+      "lead": {},
+      "leadTeam": {
+        "id": "9c04a81b-4a3c-4bbf-959f-e0e2f657a0cd",
+        "name": "Harbor Studio",
+        "key": "HAR"
+      },
+      "status": {
+        "id": "883bb06e-df0e-4476-ad5f-9478b80ee4b9",
+        "name": "In Progress",
+        "type": "started"
+      },
+      "teams": [
+        {
+          "id": "9c04a81b-4a3c-4bbf-959f-e0e2f657a0cd",
+          "name": "Harbor Studio",
+          "key": "HAR"
+        }
+      ]
+    }
+  ],
+  "hasNextPage": false
+}

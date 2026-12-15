@@ -1,0 +1,32 @@
+{
+  "hierarchy": {
+    "root": {
+      "id": "1500590000010875",
+      "name": "Workspace",
+      "children": [
+        {
+          "id": "1500590000063137",
+          "name": "Marketing",
+          "type": "space",
+          "children": [
+            {
+              "id": "1500590000078989",
+              "name": "Campaigns",
+              "type": "list",
+              "children": []
+            },
+            {
+              "id": "1500590000078990",
+              "name": "Content",
+              "type": "list",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "next_cursor": null,
+  "has_more": false,
+  "total_spaces": 1
+}

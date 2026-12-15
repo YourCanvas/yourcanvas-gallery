@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "id": "1docQ4BudgetNotes",
+      "title": "Q4 Launch Plan",
+      "mimeType": "application/vnd.google-apps.document",
+      "viewUrl": "https://docs.google.com/document/d/1docQ4BudgetNotes/edit",
+      "owner": "anna@northwind.example",
+      "ownerName": "Anna de Vries",
+      "lastModifyingUserName": "Maya Patel",
+      "lastModifyingUserEmail": "maya@northwind.example",
+      "modifiedTime": "2026-12-11T16:40:00Z",
+      "createdTime": "2026-11-12T09:15:00Z",
+      "viewedByMeTime": "2026-12-11T17:10:00Z",
+      "description": "Milestones, owners and launch checklist for Q4.",
+      "parentId": "0folderProjects",
+      "starred": true,
+      "trashed": false,
+      "readOnly": false,
+      "visibility": "PRIVATE",
+      "etag": "etag_q4_v9"
+    },
+    {
+      "id": "1slidesBoardDeck",
+      "title": "December Board Update",
+      "mimeType": "application/vnd.google-apps.presentation",
+      "viewUrl": "https://docs.google.com/presentation/d/1slidesBoardDeck/edit",
+      "owner": "david@northwind.example",
+      "ownerName": "David Bakker",
+      "lastModifyingUserName": "David Bakker",
+      "lastModifyingUserEmail": "david@northwind.example",
+      "modifiedTime": "2026-12-11T13:15:00Z",
+      "createdTime": "2026-12-08T10:00:00Z",
+      "viewedByMeTime": "2026-12-11T14:00:00Z",
+      "sharedWithMeTime": "2026-12-11T11:30:00Z",
+      "starred": false,
+      "trashed": false,
+      "readOnly": false,
+      "visibility": "UNLISTED_TO_DOMAIN",
+      "etag": "etag_deck_v3"
+    },
+    {
+      "id": "1sheetBudget2027",
+      "title": "2027 Team Budget",
+      "mimeType": "application/vnd.google-apps.spreadsheet",
+      "viewUrl": "https://docs.google.com/spreadsheets/d/1sheetBudget2027/edit",
+      "owner": "maya@northwind.example",
+      "modifiedTime": "2026-12-10T18:05:00Z",
+      "createdTime": "2026-10-01T08:00:00Z",
+      "viewedByMeTime": "2026-12-10T18:30:00Z",
+      "sharedWithMeTime": "2026-12-10T15:00:00Z",
+      "starred": false,
+      "trashed": false,
+      "readOnly": false,
+      "etag": "etag_budget_v4"
+    }
+  ],
+  "nextPageToken": "search_page_2"
+}

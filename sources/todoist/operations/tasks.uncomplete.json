@@ -1,0 +1,32 @@
+{
+  "id": "tasks.uncomplete",
+  "title": "Reopen tasks",
+  "description": "Reopens one or more completed tasks.",
+  "effect": "action",
+  "tool": "uncomplete-tasks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "ids": {
+        "minItems": 1,
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "description": "The IDs of the tasks to uncomplete."
+      }
+    },
+    "required": [
+      "ids"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,48 @@
+{
+  "id": "milestone.save",
+  "title": "Create or update a milestone",
+  "description": "Creates or updates a milestone in a Linear project.",
+  "effect": "action",
+  "tool": "save_milestone",
+  "input": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string",
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug",
+        "maxLength": 16384
+      },
+      "id": {
+        "description": "Milestone name or ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "Milestone name (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. A user written as @displayName (e.g., @johndoe) or as <user id=\"…\" /> is a silent reference: it shows the user but does not notify them. To mention a user and notify them, write <user id=\"…\" notify /> with the user's ID. Do this when asked to mention, tag, ping, or cc the user, not...",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "targetDate": {
+        "description": "Target completion date (ISO format, null to remove)",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "project"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

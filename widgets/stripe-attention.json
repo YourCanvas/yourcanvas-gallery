@@ -1,0 +1,1117 @@
+{
+ "format": 10,
+ "id": "stripe-attention",
+ "version": 2,
+ "group": "money",
+ "wall": "valley-cloud",
+ "name": "What needs you on Stripe",
+ "line": "Disputes to answer, invoices past their due date and payments that failed this week, the most urgent first. Every 30 minutes.",
+ "taskName": "What needs you on Stripe",
+ "when": {
+  "rrule": "FREQ=MINUTELY;INTERVAL=30"
+ },
+ "steps": [
+  {
+   "id": "balance",
+   "source": "stripe",
+   "operation": "balance"
+  },
+  {
+   "id": "disputes",
+   "source": "stripe",
+   "operation": "disputes",
+   "input": {
+    "limit": 20
+   }
+  },
+  {
+   "id": "invoices",
+   "source": "stripe",
+   "operation": "invoices",
+   "input": {
+    "status": "open",
+    "limit": 30
+   }
+  },
+  {
+   "id": "failed",
+   "source": "stripe",
+   "operation": "payments.failed",
+   "input": {
+    "limit": 20
+   }
+  },
+  {
+   "id": "disputes-open",
+   "list": {
+    "from": [
+     {
+      "$from": "disputes",
+      "items": "data"
+     }
+    ],
+    "where": [
+     {
+      "field": "status",
+      "in": [
+       "needs_response",
+       "warning_needs_response"
+      ]
+     }
+    ],
+    "orderBy": {
+     "field": "evidence_details.due_by",
+     "dir": "asc"
+    },
+    "limit": 10
+   }
+  },
+  {
+   "id": "overdue",
+   "list": {
+    "from": [
+     {
+      "$from": "invoices",
+      "items": "data"
+     }
+    ],
+    "where": [
+     {
+      "not": {
+       "field": "due_date",
+       "equals": null
+      }
+     },
+     {
+      "field": "due_date",
+      "before": "now"
+     }
+    ],
+    "orderBy": {
+     "field": "due_date",
+     "dir": "asc"
+    },
+    "limit": 10
+   }
+  },
+  {
+   "id": "failed-week",
+   "list": {
+    "from": [
+     {
+      "$from": "failed",
+      "items": "data"
+     }
+    ],
+    "where": [
+     {
+      "field": "created",
+      "after": "now",
+      "days": -7
+     }
+    ],
+    "orderBy": {
+     "field": "created",
+     "dir": "desc"
+    },
+    "limit": 10
+   }
+  }
+ ],
+ "tile": {
+  "label": "Needs you",
+  "view": {
+   "type": "col",
+   "gap": "md",
+   "children": [
+    {
+     "type": "row",
+     "gap": "sm",
+     "align": "base",
+     "children": [
+      {
+       "type": "text",
+       "role": "kicker",
+       "parts": [
+        "Disputes",
+        " · ",
+        {
+         "count": {
+          "$from": "disputes-open",
+          "path": "items"
+         }
+        }
+       ],
+       "lines": 1,
+       "grow": true
+      },
+      {
+       "type": "badge",
+       "value": "Test",
+       "tone": "off",
+       "when": {
+        "on": {
+         "$from": "balance",
+         "path": "livemode"
+        },
+        "is": {
+         "equals": false
+        }
+       }
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "disputes-open",
+      "path": "items"
+     },
+     "limit": 3,
+     "divide": true,
+     "empty": "No open disputes",
+     "item": {
+      "type": "col",
+      "gap": "none",
+      "children": [
+       {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+         {
+          "type": "text",
+          "role": "title",
+          "value": {
+           "$item": "charge.customer.name"
+          },
+          "lines": 1,
+          "grow": true,
+          "key": "text"
+         },
+         {
+          "type": "text",
+          "role": "body",
+          "value": {
+           "$item": "amount",
+           "as": "amount",
+           "currency": {
+            "$item": "currency"
+           },
+           "minor": true
+          },
+          "lines": 1
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "parts": [
+         "Respond by ",
+         {
+          "$item": "evidence_details.due_by",
+          "as": "time"
+         }
+        ],
+        "lines": 1,
+        "tone": {
+         "bad": {
+          "field": "evidence_details.due_by",
+          "before": "now",
+          "days": 3
+         }
+        },
+        "slot": "Respond by"
+       }
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "role": "kicker",
+     "parts": [
+      "Overdue",
+      " · ",
+      {
+       "count": {
+        "$from": "overdue",
+        "path": "items"
+       }
+      }
+     ],
+     "lines": 1
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "overdue",
+      "path": "items"
+     },
+     "limit": 3,
+     "divide": true,
+     "empty": "No overdue invoices",
+     "item": {
+      "type": "col",
+      "gap": "none",
+      "tap": {
+       "link": {
+        "$item": "hosted_invoice_url"
+       }
+      },
+      "children": [
+       {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+         {
+          "type": "text",
+          "role": "title",
+          "value": {
+           "$item": "customer_name"
+          },
+          "lines": 1,
+          "grow": true
+         },
+         {
+          "type": "text",
+          "role": "body",
+          "value": {
+           "$item": "amount_remaining",
+           "as": "amount",
+           "currency": {
+            "$item": "currency"
+           },
+           "minor": true
+          },
+          "lines": 1
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "parts": [
+         "Was due ",
+         {
+          "$item": "due_date",
+          "as": "relative"
+         }
+        ],
+        "lines": 1,
+        "tone": "bad"
+       }
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "role": "kicker",
+     "parts": [
+      "Failed",
+      " · ",
+      {
+       "count": {
+        "$from": "failed-week",
+        "path": "items"
+       }
+      }
+     ],
+     "lines": 1
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "failed-week",
+      "path": "items"
+     },
+     "limit": 3,
+     "divide": true,
+     "empty": "No failed payments this week",
+     "item": {
+      "type": "col",
+      "gap": "none",
+      "children": [
+       {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+         {
+          "type": "text",
+          "role": "title",
+          "value": {
+           "$item": "customer.name"
+          },
+          "lines": 1,
+          "grow": true
+         },
+         {
+          "type": "text",
+          "role": "body",
+          "value": {
+           "$item": "amount",
+           "as": "amount",
+           "currency": {
+            "$item": "currency"
+           },
+           "minor": true
+          },
+          "lines": 1
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "value": {
+         "$item": "failure_message"
+        },
+        "lines": 1,
+        "priority": "low",
+        "slot": "Why it failed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "detail": {
+   "view": {
+    "type": "col",
+    "gap": "md",
+    "children": [
+     {
+      "type": "text",
+      "role": "kicker",
+      "value": "Disputes",
+      "lines": 1
+     },
+     {
+      "type": "repeat",
+      "items": {
+       "$from": "disputes-open",
+       "path": "items"
+      },
+      "limit": 10,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No open disputes",
+      "item": {
+       "type": "col",
+       "gap": "none",
+       "children": [
+        {
+         "type": "row",
+         "gap": "sm",
+         "align": "base",
+         "children": [
+          {
+           "type": "text",
+           "role": "title",
+           "value": {
+            "$item": "charge.customer.name"
+           },
+           "lines": 1,
+           "grow": true,
+           "key": "text"
+          },
+          {
+           "type": "text",
+           "role": "body",
+           "value": {
+            "$item": "amount",
+            "as": "amount",
+            "currency": {
+             "$item": "currency"
+            },
+            "minor": true
+           },
+           "lines": 1
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Respond by ",
+          {
+           "$item": "evidence_details.due_by",
+           "as": "time"
+          }
+         ],
+         "lines": 1,
+         "tone": {
+          "bad": {
+           "field": "evidence_details.due_by",
+           "before": "now",
+           "days": 3
+          }
+         },
+         "slot": "Respond by"
+        }
+       ]
+      }
+     },
+     {
+      "type": "text",
+      "role": "kicker",
+      "value": "Overdue invoices",
+      "lines": 1
+     },
+     {
+      "type": "repeat",
+      "items": {
+       "$from": "overdue",
+       "path": "items"
+      },
+      "limit": 10,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No overdue invoices",
+      "item": {
+       "type": "col",
+       "gap": "none",
+       "tap": {
+        "link": {
+         "$item": "hosted_invoice_url"
+        }
+       },
+       "children": [
+        {
+         "type": "row",
+         "gap": "sm",
+         "align": "base",
+         "children": [
+          {
+           "type": "text",
+           "role": "title",
+           "value": {
+            "$item": "customer_name"
+           },
+           "lines": 1,
+           "grow": true
+          },
+          {
+           "type": "text",
+           "role": "body",
+           "value": {
+            "$item": "amount_remaining",
+            "as": "amount",
+            "currency": {
+             "$item": "currency"
+            },
+            "minor": true
+           },
+           "lines": 1
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Was due ",
+          {
+           "$item": "due_date",
+           "as": "relative"
+          }
+         ],
+         "lines": 1,
+         "tone": "bad"
+        }
+       ]
+      }
+     },
+     {
+      "type": "text",
+      "role": "kicker",
+      "value": "Failed this week",
+      "lines": 1
+     },
+     {
+      "type": "repeat",
+      "items": {
+       "$from": "failed-week",
+       "path": "items"
+      },
+      "limit": 10,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No failed payments this week",
+      "item": {
+       "type": "col",
+       "gap": "none",
+       "children": [
+        {
+         "type": "row",
+         "gap": "sm",
+         "align": "base",
+         "children": [
+          {
+           "type": "text",
+           "role": "title",
+           "value": {
+            "$item": "customer.name"
+           },
+           "lines": 1,
+           "grow": true
+          },
+          {
+           "type": "text",
+           "role": "body",
+           "value": {
+            "$item": "amount",
+            "as": "amount",
+            "currency": {
+             "$item": "currency"
+            },
+            "minor": true
+           },
+           "lines": 1
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "value": {
+          "$item": "failure_message"
+         },
+         "lines": 1,
+         "priority": "low",
+         "slot": "Why it failed"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "size": {
+  "wide": {
+   "w": 2,
+   "h": 4
+  },
+  "medium": {
+   "w": 3,
+   "h": 6
+  },
+  "narrow": {
+   "w": 4,
+   "h": 8
+  }
+ },
+ "sample": {
+  "balance": {
+   "object": "balance",
+   "available": [
+    {
+     "amount": 482050,
+     "currency": "eur"
+    }
+   ],
+   "pending": [
+    {
+     "amount": 96400,
+     "currency": "eur"
+    }
+   ],
+   "livemode": true
+  },
+  "disputes": {
+   "object": "list",
+   "has_more": false,
+   "data": [
+    {
+     "id": "du_1Pq1Example",
+     "object": "dispute",
+     "amount": 7350,
+     "currency": "eur",
+     "status": "needs_response",
+     "reason": "product_not_received",
+     "created": 1795874400,
+     "livemode": true,
+     "charge": {
+      "id": "ch_3Pq91Example",
+      "object": "charge",
+      "customer": {
+       "id": "cus_Pq4LarsBerg",
+       "object": "customer",
+       "name": "Lars Berg",
+       "email": "lars.berg@example.com"
+      }
+     },
+     "evidence_details": {
+      "due_by": 1796652000,
+      "past_due": false,
+      "has_evidence": false
+     }
+    },
+    {
+     "id": "du_1Pq2Example",
+     "object": "dispute",
+     "amount": 2450,
+     "currency": "eur",
+     "status": "under_review",
+     "reason": "fraudulent",
+     "created": 1796738400,
+     "livemode": true,
+     "charge": {
+      "id": "ch_3Pq92Example",
+      "object": "charge",
+      "customer": {
+       "id": "cus_Pq2GrahamHall",
+       "object": "customer",
+       "name": "Graham Hall",
+       "email": "graham.hall@example.com"
+      }
+     },
+     "evidence_details": {
+      "due_by": 1797516000,
+      "past_due": false,
+      "has_evidence": false
+     }
+    }
+   ]
+  },
+  "invoices": {
+   "object": "list",
+   "has_more": false,
+   "data": [
+    {
+     "id": "in_1Pq1Example",
+     "object": "invoice",
+     "number": "PLANT-0041",
+     "status": "open",
+     "customer": "cus_Pq5SofiaRossi",
+     "customer_name": "Sofia Rossi",
+     "customer_email": "sofia.rossi@example.com",
+     "amount_due": 24500,
+     "amount_paid": 0,
+     "amount_remaining": 24500,
+     "total": 24500,
+     "currency": "eur",
+     "due_date": 1795960800,
+     "created": 1794751200,
+     "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1PlantShopExample/test_Example1",
+     "collection_method": "send_invoice",
+     "livemode": true
+    },
+    {
+     "id": "in_1Pq2Example",
+     "object": "invoice",
+     "number": "PLANT-0042",
+     "status": "open",
+     "customer": "cus_Pq6NoahJansen",
+     "customer_name": "Noah Jansen",
+     "customer_email": "noah.jansen@example.com",
+     "amount_due": 12900,
+     "amount_paid": 0,
+     "amount_remaining": 12900,
+     "total": 12900,
+     "currency": "eur",
+     "due_date": 1797170400,
+     "created": 1795960800,
+     "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1PlantShopExample/test_Example2",
+     "collection_method": "send_invoice",
+     "livemode": true
+    }
+   ]
+  },
+  "failed": {
+   "object": "search_result",
+   "has_more": false,
+   "next_page": null,
+   "data": [
+    {
+     "id": "ch_3Pq3Example",
+     "object": "charge",
+     "amount": 900,
+     "amount_captured": 0,
+     "amount_refunded": 0,
+     "currency": "eur",
+     "created": 1796482800,
+     "status": "failed",
+     "paid": false,
+     "refunded": false,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq3MeiTanaka",
+      "object": "customer",
+      "name": "Mei Tanaka",
+      "email": "mei.tanaka@example.com"
+     },
+     "description": "Plant care plan",
+     "failure_message": "Your card was declined.",
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example3",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq3Example",
+     "livemode": true
+    }
+   ]
+  },
+  "disputes-open": {
+   "items": [
+    {
+     "id": "du_1Pq1Example",
+     "object": "dispute",
+     "amount": 7350,
+     "currency": "eur",
+     "status": "needs_response",
+     "reason": "product_not_received",
+     "created": 1795874400,
+     "livemode": true,
+     "charge": {
+      "id": "ch_3Pq91Example",
+      "object": "charge",
+      "customer": {
+       "id": "cus_Pq4LarsBerg",
+       "object": "customer",
+       "name": "Lars Berg",
+       "email": "lars.berg@example.com"
+      }
+     },
+     "evidence_details": {
+      "due_by": 1796652000,
+      "past_due": false,
+      "has_evidence": false
+     }
+    }
+   ]
+  },
+  "overdue": {
+   "items": [
+    {
+     "id": "in_1Pq1Example",
+     "object": "invoice",
+     "number": "PLANT-0041",
+     "status": "open",
+     "customer": "cus_Pq5SofiaRossi",
+     "customer_name": "Sofia Rossi",
+     "customer_email": "sofia.rossi@example.com",
+     "amount_due": 24500,
+     "amount_paid": 0,
+     "amount_remaining": 24500,
+     "total": 24500,
+     "currency": "eur",
+     "due_date": 1795960800,
+     "created": 1794751200,
+     "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1PlantShopExample/test_Example1",
+     "collection_method": "send_invoice",
+     "livemode": true
+    }
+   ]
+  },
+  "failed-week": {
+   "items": [
+    {
+     "id": "ch_3Pq3Example",
+     "object": "charge",
+     "amount": 900,
+     "amount_captured": 0,
+     "amount_refunded": 0,
+     "currency": "eur",
+     "created": 1796482800,
+     "status": "failed",
+     "paid": false,
+     "refunded": false,
+     "disputed": false,
+     "customer": {
+      "id": "cus_Pq3MeiTanaka",
+      "object": "customer",
+      "name": "Mei Tanaka",
+      "email": "mei.tanaka@example.com"
+     },
+     "description": "Plant care plan",
+     "failure_message": "Your card was declined.",
+     "receipt_url": "https://pay.stripe.com/receipts/payment/Example3",
+     "billing_details": {
+      "name": null,
+      "email": null
+     },
+     "payment_intent": "pi_3Pq3Example",
+     "livemode": true
+    }
+   ]
+  }
+ },
+ "i18n": {
+  "nl": {
+   "name": "Wat je aandacht vraagt op Stripe",
+   "line": "Geschillen om op te reageren, facturen over hun vervaldatum en betalingen die deze week mislukten, de dringendste eerst. Elk half uur.",
+   "taskName": "Wat je aandacht vraagt op Stripe",
+   "tile": {
+    "label": "Vraagt je aandacht",
+    "texts": {
+     "view.children.0.children.0.parts.0": "Geschillen",
+     "view.children.0.children.0.parts.1": " · ",
+     "view.children.0.children.1.value": "Test",
+     "view.children.1.empty": "Geen open geschillen",
+     "view.children.1.item.children.1.parts.0": "Reageren voor ",
+     "view.children.2.parts.0": "Te laat",
+     "view.children.2.parts.1": " · ",
+     "view.children.3.empty": "Geen achterstallige facturen",
+     "view.children.3.item.children.1.parts.0": "Moest betaald zijn ",
+     "view.children.4.parts.0": "Mislukt",
+     "view.children.4.parts.1": " · ",
+     "view.children.5.empty": "Deze week geen mislukte betalingen",
+     "detail.view.children.0.value": "Geschillen",
+     "detail.view.children.1.more": "nog {n}",
+     "detail.view.children.1.empty": "Geen open geschillen",
+     "detail.view.children.1.item.children.1.parts.0": "Reageren voor ",
+     "detail.view.children.2.value": "Achterstallige facturen",
+     "detail.view.children.3.more": "nog {n}",
+     "detail.view.children.3.empty": "Geen achterstallige facturen",
+     "detail.view.children.3.item.children.1.parts.0": "Moest betaald zijn ",
+     "detail.view.children.4.value": "Mislukt deze week",
+     "detail.view.children.5.more": "nog {n}",
+     "detail.view.children.5.empty": "Deze week geen mislukte betalingen"
+    }
+   },
+   "sample": {
+    "balance": {
+     "object": "balance",
+     "available": [
+      {
+       "amount": 482050,
+       "currency": "eur"
+      }
+     ],
+     "pending": [
+      {
+       "amount": 96400,
+       "currency": "eur"
+      }
+     ],
+     "livemode": true
+    },
+    "disputes": {
+     "object": "list",
+     "has_more": false,
+     "data": [
+      {
+       "id": "du_1Pq1Example",
+       "object": "dispute",
+       "amount": 7350,
+       "currency": "eur",
+       "status": "needs_response",
+       "reason": "product_not_received",
+       "created": 1795874400,
+       "livemode": true,
+       "charge": {
+        "id": "ch_3Pq91Example",
+        "object": "charge",
+        "customer": {
+         "id": "cus_Pq4LarsBerg",
+         "object": "customer",
+         "name": "Lars Berg",
+         "email": "lars.berg@example.com"
+        }
+       },
+       "evidence_details": {
+        "due_by": 1796652000,
+        "past_due": false,
+        "has_evidence": false
+       }
+      },
+      {
+       "id": "du_1Pq2Example",
+       "object": "dispute",
+       "amount": 2450,
+       "currency": "eur",
+       "status": "under_review",
+       "reason": "fraudulent",
+       "created": 1796738400,
+       "livemode": true,
+       "charge": {
+        "id": "ch_3Pq92Example",
+        "object": "charge",
+        "customer": {
+         "id": "cus_Pq2GrahamHall",
+         "object": "customer",
+         "name": "Graham Hall",
+         "email": "graham.hall@example.com"
+        }
+       },
+       "evidence_details": {
+        "due_by": 1797516000,
+        "past_due": false,
+        "has_evidence": false
+       }
+      }
+     ]
+    },
+    "invoices": {
+     "object": "list",
+     "has_more": false,
+     "data": [
+      {
+       "id": "in_1Pq1Example",
+       "object": "invoice",
+       "number": "PLANT-0041",
+       "status": "open",
+       "customer": "cus_Pq5SofiaRossi",
+       "customer_name": "Sofia Rossi",
+       "customer_email": "sofia.rossi@example.com",
+       "amount_due": 24500,
+       "amount_paid": 0,
+       "amount_remaining": 24500,
+       "total": 24500,
+       "currency": "eur",
+       "due_date": 1795960800,
+       "created": 1794751200,
+       "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1PlantShopExample/test_Example1",
+       "collection_method": "send_invoice",
+       "livemode": true
+      },
+      {
+       "id": "in_1Pq2Example",
+       "object": "invoice",
+       "number": "PLANT-0042",
+       "status": "open",
+       "customer": "cus_Pq6NoahJansen",
+       "customer_name": "Noah Jansen",
+       "customer_email": "noah.jansen@example.com",
+       "amount_due": 12900,
+       "amount_paid": 0,
+       "amount_remaining": 12900,
+       "total": 12900,
+       "currency": "eur",
+       "due_date": 1797170400,
+       "created": 1795960800,
+       "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1PlantShopExample/test_Example2",
+       "collection_method": "send_invoice",
+       "livemode": true
+      }
+     ]
+    },
+    "failed": {
+     "object": "search_result",
+     "has_more": false,
+     "next_page": null,
+     "data": [
+      {
+       "id": "ch_3Pq3Example",
+       "object": "charge",
+       "amount": 900,
+       "amount_captured": 0,
+       "amount_refunded": 0,
+       "currency": "eur",
+       "created": 1796482800,
+       "status": "failed",
+       "paid": false,
+       "refunded": false,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq3MeiTanaka",
+        "object": "customer",
+        "name": "Mei Tanaka",
+        "email": "mei.tanaka@example.com"
+       },
+       "description": "Plantenzorgplan",
+       "failure_message": "Je kaart is geweigerd.",
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example3",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq3Example",
+       "livemode": true
+      }
+     ]
+    },
+    "disputes-open": {
+     "items": [
+      {
+       "id": "du_1Pq1Example",
+       "object": "dispute",
+       "amount": 7350,
+       "currency": "eur",
+       "status": "needs_response",
+       "reason": "product_not_received",
+       "created": 1795874400,
+       "livemode": true,
+       "charge": {
+        "id": "ch_3Pq91Example",
+        "object": "charge",
+        "customer": {
+         "id": "cus_Pq4LarsBerg",
+         "object": "customer",
+         "name": "Lars Berg",
+         "email": "lars.berg@example.com"
+        }
+       },
+       "evidence_details": {
+        "due_by": 1796652000,
+        "past_due": false,
+        "has_evidence": false
+       }
+      }
+     ]
+    },
+    "overdue": {
+     "items": [
+      {
+       "id": "in_1Pq1Example",
+       "object": "invoice",
+       "number": "PLANT-0041",
+       "status": "open",
+       "customer": "cus_Pq5SofiaRossi",
+       "customer_name": "Sofia Rossi",
+       "customer_email": "sofia.rossi@example.com",
+       "amount_due": 24500,
+       "amount_paid": 0,
+       "amount_remaining": 24500,
+       "total": 24500,
+       "currency": "eur",
+       "due_date": 1795960800,
+       "created": 1794751200,
+       "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1PlantShopExample/test_Example1",
+       "collection_method": "send_invoice",
+       "livemode": true
+      }
+     ]
+    },
+    "failed-week": {
+     "items": [
+      {
+       "id": "ch_3Pq3Example",
+       "object": "charge",
+       "amount": 900,
+       "amount_captured": 0,
+       "amount_refunded": 0,
+       "currency": "eur",
+       "created": 1796482800,
+       "status": "failed",
+       "paid": false,
+       "refunded": false,
+       "disputed": false,
+       "customer": {
+        "id": "cus_Pq3MeiTanaka",
+        "object": "customer",
+        "name": "Mei Tanaka",
+        "email": "mei.tanaka@example.com"
+       },
+       "description": "Plantenzorgplan",
+       "failure_message": "Je kaart is geweigerd.",
+       "receipt_url": "https://pay.stripe.com/receipts/payment/Example3",
+       "billing_details": {
+        "name": null,
+        "email": null
+       },
+       "payment_intent": "pi_3Pq3Example",
+       "livemode": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

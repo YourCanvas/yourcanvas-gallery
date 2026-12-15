@@ -1,0 +1,216 @@
+{
+  "id": "outages.list",
+  "title": "Outages and work in your postcode area",
+  "description": "The newest outages and planned work on Liander's electricity and gas network that touch a postcode area (its four digits), newest first, over the past twelve months. Each says what it is, its state, when it was reported and when it is expected to end or ended. Only Liander's network (much of Gelderland, Noord-Holland, Flevoland and Friesland). Elsewhere the list stays empty. From Liander.",
+  "effect": "read",
+  "sends": "The four digits of your postcode go to Liander's map service, hosted by Esri (services1.arcgis.com), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "postcode": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{3}$",
+        "description": "The four digits of the postcode, such as 6811."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "description": "At most this many. Ten unless given."
+      }
+    },
+    "required": [
+      "postcode"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "outages": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "integer",
+              "description": "Liander's number for it."
+            },
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "S for an outage, P for planned work, as Liander writes it."
+            },
+            "energy": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Elektriciteit or Gas, as Liander writes it."
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Its state in Liander's words, such as monteur onderweg or opgelost."
+            },
+            "cause": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The cause in Liander's words, such as Spontane storing or Geplande werkzaamheden."
+            },
+            "reported": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "When it was reported or the work began."
+            },
+            "expectedEnd": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "When Liander expects it to end, if it says."
+            },
+            "ended": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "When it ended; null while it lasts."
+            },
+            "customers": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "How many connections it touches, as Liander writes it, such as < 50."
+            },
+            "places": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The places it touches, in capitals."
+            },
+            "postcodes": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The full postcodes it touches, separated by semicolons."
+            }
+          },
+          "required": [
+            "number",
+            "kind",
+            "energy",
+            "status",
+            "cause",
+            "reported",
+            "expectedEnd",
+            "ended",
+            "customers",
+            "places",
+            "postcodes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "outages"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/v6W5HAVrpgSg3vts/ArcGIS/rest/services/IStoringen_Productie_V7/FeatureServer/0/query",
+      "query": {
+        "where": "STORING_GETROFFEN_POSTCODES LIKE '%{input.postcode}%'",
+        "outFields": "STORING_NUMMER,STORING_TYPE,STORING_ENERGIESOORT,STORING_STATUS,STORING_OORZAAK,STORING_DATUM_GEMELD,STORING_DATUM_SCHATTING,STORING_DATUM_EIND,STORING_GETROFFEN_KLANTEN,STORING_GETROFFEN_PLAATSEN,STORING_GETROFFEN_POSTCODES",
+        "orderByFields": "STORING_DATUM_GEMELD DESC",
+        "resultRecordCount": "10",
+        "returnGeometry": "false",
+        "f": "json"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "outages": {
+          "path": "features",
+          "each": {
+            "number": {
+              "path": "attributes.STORING_NUMMER",
+              "type": "number"
+            },
+            "kind": {
+              "path": "attributes.STORING_TYPE",
+              "type": "text",
+              "default": null
+            },
+            "energy": {
+              "path": "attributes.STORING_ENERGIESOORT",
+              "type": "text",
+              "default": null
+            },
+            "status": {
+              "path": "attributes.STORING_STATUS",
+              "type": "text",
+              "default": null
+            },
+            "cause": {
+              "path": "attributes.STORING_OORZAAK",
+              "type": "text",
+              "default": null
+            },
+            "reported": {
+              "path": "attributes.STORING_DATUM_GEMELD",
+              "type": "date",
+              "default": null
+            },
+            "expectedEnd": {
+              "path": "attributes.STORING_DATUM_SCHATTING",
+              "type": "date",
+              "default": null
+            },
+            "ended": {
+              "path": "attributes.STORING_DATUM_EIND",
+              "type": "date",
+              "default": null
+            },
+            "customers": {
+              "path": "attributes.STORING_GETROFFEN_KLANTEN",
+              "type": "text",
+              "default": null
+            },
+            "places": {
+              "path": "attributes.STORING_GETROFFEN_PLAATSEN",
+              "type": "text",
+              "default": null
+            },
+            "postcodes": {
+              "path": "attributes.STORING_GETROFFEN_POSTCODES",
+              "type": "text",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "outages"
+    }
+  ],
+  "returns": "outages",
+  "limit": "{input.limit}",
+  "test": { "input": { "postcode": "3511", "limit": 5 } }
+}

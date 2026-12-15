@@ -1,0 +1,56 @@
+{
+  "collection": [
+    {
+      "active": true,
+      "admin_managed": false,
+      "booking_method": "instant",
+      "color": "#8247f5",
+      "created_at": "2026-12-10T19:59:20.719437Z",
+      "custom_questions": [
+        {
+          "name": "Please share anything that will help prepare for our meeting.",
+          "type": "text",
+          "position": 0,
+          "enabled": true,
+          "required": false,
+          "answer_choices": [],
+          "include_other": false
+        }
+      ],
+      "deleted_at": null,
+      "description_html": "30-minute intro call to discuss scope and next steps.",
+      "description_plain": "30-minute intro call to discuss scope and next steps.",
+      "duration": 30,
+      "duration_options": null,
+      "start_time_increment": 30,
+      "before_buffer": 0,
+      "after_buffer": 0,
+      "internal_note": null,
+      "is_paid": false,
+      "kind": "solo",
+      "locale": "en",
+      "locations": null,
+      "name": "Project Intro Call",
+      "pooling_type": null,
+      "position": 0,
+      "profile": {
+        "type": "User",
+        "name": "Robin van Dijk",
+        "owner": "https://api.calendly.com/users/11111111-1111-4111-8111-111111111111"
+      },
+      "scheduling_url": "https://calendly.com/harbor-studio/project-intro-call",
+      "secret": false,
+      "slug": "project-intro-call",
+      "type": "StandardEventType",
+      "updated_at": "2026-12-10T19:59:21.854774Z",
+      "uri": "https://api.calendly.com/event_types/55555555-5555-4555-8555-555555555555"
+    }
+  ],
+  "pagination": {
+    "count": 1,
+    "next_page": null,
+    "previous_page": null,
+    "next_page_token": null,
+    "previous_page_token": null
+  }
+}

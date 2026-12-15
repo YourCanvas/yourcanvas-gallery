@@ -1,0 +1,44 @@
+{
+  "collection": [
+    {
+      "kind": "physical",
+      "connected": null
+    },
+    {
+      "kind": "ask_invitee",
+      "connected": null
+    },
+    {
+      "kind": "custom",
+      "connected": null
+    },
+    {
+      "kind": "outbound_call",
+      "connected": null
+    },
+    {
+      "kind": "inbound_call",
+      "connected": null
+    },
+    {
+      "kind": "zoom_conference",
+      "connected": false
+    },
+    {
+      "kind": "gotomeeting_conference",
+      "connected": false
+    },
+    {
+      "kind": "google_conference",
+      "connected": false
+    },
+    {
+      "kind": "microsoft_teams_conference",
+      "connected": false
+    },
+    {
+      "kind": "webex_conference",
+      "connected": false
+    }
+  ]
+}

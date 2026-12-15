@@ -1,0 +1,275 @@
+{
+  "format": 6,
+  "id": "wikipedia-featured",
+  "version": 1,
+  "group": "follow",
+  "wall": "lake-mcdonald",
+  "name": "Wikipedia featured article",
+  "line": "Today's featured article on the English Wikipedia, with its lead paragraph and picture when it has one. Tap to read it on Wikipedia. Every morning.",
+  "taskName": "Wikipedia featured article",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "steps": [
+    {
+      "id": "article",
+      "source": "wikipedia",
+      "operation": "featured.today"
+    }
+  ],
+  "tile": {
+    "label": "Featured article",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "tap": "open",
+      "children": [
+        {
+          "type": "text",
+          "role": "body",
+          "tone": "off",
+          "value": "No featured article for today",
+          "when": {
+            "on": {
+              "$from": "article",
+              "path": "title"
+            },
+            "is": {
+              "equals": null
+            }
+          }
+        },
+        {
+          "type": "image",
+          "picture": {
+            "$from": "article",
+            "path": "image",
+            "as": "picture"
+          },
+          "fit": "wide",
+          "slot": "Picture",
+          "priority": "low",
+          "when": {
+            "on": {
+              "$from": "article",
+              "path": "image"
+            },
+            "is": {
+              "not": {
+                "equals": null
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "head",
+          "lines": 2,
+          "key": "text",
+          "value": {
+            "$from": "article",
+            "path": "title"
+          },
+          "when": {
+            "on": {
+              "$from": "article",
+              "path": "title"
+            },
+            "is": {
+              "not": {
+                "equals": null
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "lines": 1,
+          "value": {
+            "$from": "article",
+            "path": "description"
+          },
+          "slot": "Subtitle",
+          "priority": "low",
+          "when": {
+            "on": {
+              "$from": "article",
+              "path": "description"
+            },
+            "is": {
+              "not": {
+                "equals": null
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "role": "body",
+          "lines": 4,
+          "grow": true,
+          "value": {
+            "$from": "article",
+            "path": "summary"
+          },
+          "slot": "Summary",
+          "when": {
+            "on": {
+              "$from": "article",
+              "path": "summary"
+            },
+            "is": {
+              "not": {
+                "equals": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "text",
+            "role": "body",
+            "tone": "off",
+            "value": "No featured article for today",
+            "when": {
+              "on": {
+                "$from": "article",
+                "path": "title"
+              },
+              "is": {
+                "equals": null
+              }
+            }
+          },
+          {
+            "type": "image",
+            "picture": {
+              "$from": "article",
+              "path": "image",
+              "as": "picture"
+            },
+            "fit": "wide",
+            "when": {
+              "on": {
+                "$from": "article",
+                "path": "image"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "head",
+            "value": {
+              "$from": "article",
+              "path": "title"
+            },
+            "tap": {
+              "link": {
+                "$from": "article",
+                "path": "link"
+              }
+            },
+            "when": {
+              "on": {
+                "$from": "article",
+                "path": "title"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": {
+              "$from": "article",
+              "path": "description"
+            },
+            "when": {
+              "on": {
+                "$from": "article",
+                "path": "description"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "value": {
+              "$from": "article",
+              "path": "summary"
+            },
+            "when": {
+              "on": {
+                "$from": "article",
+                "path": "summary"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "article": {
+      "title": "Voyager Golden Record",
+      "description": "Phonograph records aboard the Voyager spacecraft",
+      "summary": "The Voyager Golden Records are two phonograph records included aboard both Voyager spacecraft launched in 1977. They contain sounds and images selected to portray the diversity of life and culture on Earth.",
+      "link": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+      "image": null
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Uitgelicht op Wikipedia",
+      "line": "Het uitgelichte artikel van vandaag op de Engelse Wikipedia, met de inleiding en een afbeelding als die er is. Tik om het op Wikipedia te lezen. Elke ochtend.",
+      "taskName": "Uitgelicht op Wikipedia",
+      "tile": {
+        "label": "Uitgelicht",
+        "texts": {
+          "view.children.0.value": "Geen uitgelicht artikel voor vandaag",
+          "detail.view.children.0.value": "Geen uitgelicht artikel voor vandaag"
+        }
+      }
+    }
+  }
+}

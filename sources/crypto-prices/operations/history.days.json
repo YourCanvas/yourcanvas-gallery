@@ -1,0 +1,146 @@
+{
+  "id": "history.days",
+  "title": "A coin's price per day",
+  "description": "A coin's price per day in one currency on Bitstamp, oldest first, up to today, with the pair's name (BTC/EUR). Each day has its open, high, low and close and its volume. Today's close is the price now.",
+  "effect": "read",
+  "sends": "The coin and currency you pick go to Bitstamp (www.bitstamp.net), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "base": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{2,10}$",
+        "description": "The coin's code in small letters, such as btc, eth or sol."
+      },
+      "quote": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{2,10}$",
+        "description": "The currency it is priced in, in small letters, such as eur or usd."
+      },
+      "days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "description": "How many days back, today included, such as 30."
+      }
+    },
+    "required": [
+      "base",
+      "quote",
+      "days"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "pair": {
+        "type": "string",
+        "description": "The pair, the coin then the currency, such as BTC/EUR."
+      },
+      "days": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "time": {
+              "type": "integer",
+              "description": "The day's start, in seconds since 1 January 1970 (UTC)."
+            },
+            "open": {
+              "type": "number",
+              "description": "The price at the day's start."
+            },
+            "high": {
+              "type": "number",
+              "description": "The day's highest price."
+            },
+            "low": {
+              "type": "number",
+              "description": "The day's lowest price."
+            },
+            "close": {
+              "type": "number",
+              "description": "The price at the day's end, or now for today."
+            },
+            "volume": {
+              "type": "number",
+              "description": "How many coins changed hands that day."
+            }
+          },
+          "required": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The days, oldest first."
+      }
+    },
+    "required": [
+      "pair",
+      "days"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/v2/ohlc/{input.base}{input.quote}/",
+      "query": {
+        "step": "86400",
+        "limit": "{input.days}"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "pair": {
+          "path": "data.pair",
+          "type": "text"
+        },
+        "days": {
+          "path": "data.ohlc",
+          "each": {
+            "time": {
+              "path": "timestamp",
+              "type": "number"
+            },
+            "open": {
+              "path": "open",
+              "type": "number"
+            },
+            "high": {
+              "path": "high",
+              "type": "number"
+            },
+            "low": {
+              "path": "low",
+              "type": "number"
+            },
+            "close": {
+              "path": "close",
+              "type": "number"
+            },
+            "volume": {
+              "path": "volume",
+              "type": "number"
+            }
+          }
+        }
+      },
+      "as": "history"
+    }
+  ],
+  "returns": "history",
+  "test": {
+    "input": {
+      "base": "btc",
+      "quote": "eur",
+      "days": 7
+    }
+  }
+}

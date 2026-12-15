@@ -1,0 +1,45 @@
+{
+  "id": "property.current",
+  "title": "The property Search Console opens",
+  "description": "The property Search Console opens with, as its property picker shows it. That is a web address with its / at the end (https://www.example.nl/), or sc-domain with the domain after it (sc-domain:example.nl). The other reads of this source take a property in this form.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "property": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "property"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/search-console",
+      "query": {
+        "hl": "en"
+      }
+    },
+    {
+      "wait": "input[role='combobox'][data-initial-value]"
+    },
+    {
+      "extract": {
+        "property": {
+          "css": "input[role='combobox'][data-initial-value]",
+          "get": "@data-initial-value"
+        }
+      },
+      "as": "current"
+    }
+  ],
+  "returns": "current"
+}

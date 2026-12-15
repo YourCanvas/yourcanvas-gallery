@@ -1,0 +1,57 @@
+{
+  "id": "status",
+  "title": "An issue status",
+  "description": "Retrieves details of one issue status in a team.",
+  "effect": "read",
+  "tool": "get_issue_status",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Status ID",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "description": "Status name",
+        "maxLength": 16384
+      },
+      "team": {
+        "type": "string",
+        "description": "Team name or ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "team"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "extract": "text-json"
+}

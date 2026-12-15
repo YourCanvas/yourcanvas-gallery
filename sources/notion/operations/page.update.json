@@ -1,0 +1,271 @@
+{
+  "id": "page.update",
+  "title": "Update a page",
+  "description": "Updates a Notion page's properties, content, icon or cover.",
+  "effect": "action",
+  "tool": "notion-update-page",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "description": "The page ID, with or without dashes, or a Notion page URL.",
+        "maxLength": 16384
+      },
+      "command": {
+        "type": "string",
+        "enum": [
+          "update_properties",
+          "update_content",
+          "replace_content",
+          "insert_content",
+          "apply_template",
+          "update_verification"
+        ],
+        "description": "The update command to execute."
+      },
+      "properties": {
+        "description": "Used by the \"update_properties\" command, and required unless \"icon\", \"cover\", \"is_skill\", \"full_width\", or \"small_text\" is set. A JSON object that updates the page's properties. For pages in a database, fetch the page or its data source first and use the exact property names and SQLite schema definition shown in <database>. For page titles outside a database, use \"title\" in inline Markdown. For...",
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 16384
+            },
+            {
+              "type": "number"
+            },
+            {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "file_upload"
+                        ],
+                        "description": "Always file_upload"
+                      },
+                      "file_upload": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "ID of a file upload returned by create_file_upload or create_attachment.",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": {},
+                        "description": "The uploaded file to attach to the Files property."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "file_upload"
+                    ],
+                    "additionalProperties": {}
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "full_width": {
+        "description": "With command update_properties, set a page to full width or the default width. For database pages, overrides the database layout for this page only.",
+        "type": "boolean"
+      },
+      "small_text": {
+        "description": "With command update_properties, enable or disable small text on a page, including an individual database page.",
+        "type": "boolean"
+      },
+      "new_str": {
+        "description": "Required for \"replace_content\" command. The new content string to replace the entire page content with. Preserve child pages and databases with their exact fetched <page url=\"...\"> or <database url=\"...\"> tags. For people and dates, use user and date mentions rather than plain text; notion://docs/notion-flavored-markdown-spec gives the syntax.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "Required for \"insert_content\" command. The markdown content to insert into the page. It adds whole blocks; to add text within a line or add table rows, use \"update_content\". For people and dates, use user and date mentions rather than plain text; notion://docs/notion-flavored-markdown-spec gives the syntax.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content_updates": {
+        "description": "Required for \"update_content\" command. An array of search-and-replace operations, each with old_str (content to find) and new_str (replacement content). Operations that match are applied, and each one that matches nothing is reported in \"warnings\". The call fails only when no operation that changes content matches.",
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "old_str": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The existing content string to find and replace. Must exactly match the page content.",
+              "maxLength": 16384
+            },
+            "new_str": {
+              "type": "string",
+              "description": "The new content string to replace old_str with. For people and dates, use user and date mentions rather than plain text; notion://docs/notion-flavored-markdown-spec gives the syntax.",
+              "maxLength": 16384
+            },
+            "replace_all_matches": {
+              "description": "If true, replaces all occurrences of old_str. If false (default), the operation fails if there are multiple matches.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "old_str",
+            "new_str"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "position": {
+        "description": "Optional for \"insert_content\" command. Omit to append. {\"type\":\"start\"} and {\"type\":\"end\"} insert at the top or bottom of the page. {\"type\":\"after_content\",\"anchor\":\"...\"} inserts after the block where the anchor ends, and {\"type\":\"before_content\",\"anchor\":\"...\"} inserts before the block where the anchor starts. To insert after a block and everything nested in it, anchor after_content on only t...",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "start"
+                ],
+                "description": "Insert the content at the start of the page."
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "end"
+                ],
+                "description": "Insert the content at the end of the page."
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "after_content"
+                ],
+                "description": "Insert the content after the block where the anchor ends, at that block's nesting level, so anchoring on a parent block inserts after its children."
+              },
+              "anchor": {
+                "type": "string",
+                "description": "Text copied exactly from the page, starting at the beginning of a line with its leading syntax, such as ## or - , and keeping its inline formatting and escapes. It doesn't need the whole line, only enough to match exactly one place on the page. If the target's text repeats, extend the anchor without moving its end for after_content or its start for before_content: start after_content at an earl...",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "anchor"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "before_content"
+                ],
+                "description": "Insert the content before the block where the anchor starts, at that block's nesting level."
+              },
+              "anchor": {
+                "type": "string",
+                "description": "Text copied exactly from the page, starting at the beginning of a line with its leading syntax, such as ## or - , and keeping its inline formatting and escapes. It doesn't need the whole line, only enough to match exactly one place on the page. If the target's text repeats, extend the anchor without moving its end for after_content or its start for before_content: start after_content at an earl...",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "type",
+              "anchor"
+            ],
+            "additionalProperties": {}
+          }
+        ]
+      },
+      "allow_deleting_content": {
+        "description": "Optional for \"replace_content\" and \"update_content\" commands. Set to true to allow deletion of child pages and databases that are not referenced in the new content. If false or omitted, the operation will fail with an error listing the pages/databases that would be deleted. Show that list and ask the user for confirmation before retrying with true.",
+        "type": "boolean"
+      },
+      "template_id": {
+        "description": "Required for \"apply_template\" command. The ID of a template to apply to this page; any page ID can be used as a template. Template content is appended to any existing page content asynchronously.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "verification_status": {
+        "description": "Required for \"update_verification\" command. Set to \"verified\" to mark the page as verified, or \"unverified\" to remove verification. Requires a Business or Enterprise plan unless the page is in a wiki. When updating verification, the owner will be automatically set to the authenticated actor.",
+        "type": "string",
+        "enum": [
+          "verified",
+          "unverified"
+        ]
+      },
+      "verification_expiry_days": {
+        "description": "Optional for \"update_verification\" command when verification_status is \"verified\". Number of days until verification expires (e.g. 7, 30, 90). Omit for indefinite verification.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "icon": {
+        "description": "An emoji character (e.g. \"🚀\"), a custom emoji by name (e.g. \":rocket_ship:\"), a Notion icon identifier as returned by fetch (e.g. \"icons/pizza_blue\"), or an external image URL. Use \"none\" to remove the icon. Omit to leave unchanged. Can be set alongside any command. To change only the icon, use \"update_properties\" and omit \"properties\". Keep the title free of a duplicate leading emoji because...",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "cover": {
+        "description": "An external image URL for the page cover. Use \"none\" to remove the cover. Omit to leave unchanged. Can be set alongside any command. To change only the cover, use \"update_properties\" and omit \"properties\".",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "is_skill": {
+        "description": "Set to true to mark this page as a skill, or false to remove the skill designation. Can be set alongside any command. To change only skill status, use \"update_properties\" and omit \"properties\". Before creating a skill, read the MCP resource notion://docs/skills through your MCP client's resource-reading interface. If your client does not support reading MCP resources, call the Notion \"fetch\" to...",
+        "type": "boolean"
+      },
+      "allow_async": {
+        "description": "Default to true for page updates. Set to false only when the next step needs the updated page immediately, or when async execution rejects the request as too large. When this update operation is accepted for background execution, it returns an async_task result. Use get_async_task to wait for a succeeded status before taking a dependent action on the page. For apply_template, a succeeded status...",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "page_id",
+      "command"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,12 @@
+{
+  "workspace": {
+    "id": "df528d07-ef2e-81fb-aeb8-00030da7aff1",
+    "name": "Harbor Studio Space"
+  },
+  "user": {
+    "type": "person",
+    "id": "432d872b-594c-81df-bdc4-0002f348e789",
+    "name": "Robin Vale",
+    "email": "robin@harbor.test"
+  }
+}

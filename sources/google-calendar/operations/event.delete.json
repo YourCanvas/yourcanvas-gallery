@@ -1,0 +1,30 @@
+{
+  "id": "event.delete",
+  "title": "Delete an event",
+  "description": "Deletes an event from Google Calendar and notifies attendees unless notificationLevel is NONE.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "delete_event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "eventId": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "The event's ID to delete." },
+      "calendarId": { "type": "string", "minLength": 1, "maxLength": 320, "description": "Calendar ID (email address). Primary calendar when left out." },
+      "notificationLevel": { "enum": ["NONE", "EXTERNAL_ONLY", "ALL"], "description": "Who receives a cancellation email. All attendees when left out." }
+    },
+    "required": ["eventId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "deleted": { "type": "boolean" }
+    },
+    "required": ["deleted"],
+    "additionalProperties": false
+  },
+  "extract": "answer",
+  "map": {
+    "deleted": { "default": true }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Certificaten",
+  "about": "Wanneer het HTTPS-certificaat van een site verloopt, zodat je het op tijd kunt vernieuwen.",
+  "via": "openbare certificaatlogs",
+  "operations": {
+    "certificates.list": {
+      "title": "De certificaten van een domein",
+      "sends": "Het domein dat je geeft gaat naar Cert Spotter van SSLMate (api.certspotter.com), met je internetadres."
+    }
+  }
+}

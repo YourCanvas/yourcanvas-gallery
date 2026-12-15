@@ -1,0 +1,47 @@
+{
+  "id": "status.set",
+  "title": "Set your status",
+  "description": "Sets or clears the status message shown beside your name in Todoist.",
+  "effect": "action",
+  "tool": "set-user-status",
+  "input": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "description": "Omit for an emoji-only status.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "emoji": {
+        "description": "A Unicode emoji, such as 🏝️.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "activeUntil": {
+        "description": "When it ends: a future ISO 8601 timestamp with Z or an offset, e.g. 2026-11-10T00:00:00+00:00. Omit for no end.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "pauseNotifications": {
+        "description": "Hold back Comms notifications while active. They are not sent later.",
+        "type": "boolean"
+      },
+      "pauseActivity": {
+        "description": "Pause Karma and streaks while active.",
+        "type": "boolean"
+      },
+      "clear": {
+        "description": "Remove the status. Use alone.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

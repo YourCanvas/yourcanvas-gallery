@@ -1,0 +1,292 @@
+{
+  "id": "search",
+  "title": "Search ClickUp",
+  "description": "Searches across tasks, docs, dashboards, chat and more in ClickUp.",
+  "effect": "read",
+  "tool": "clickup_search",
+  "input": {
+    "type": "object",
+    "properties": {
+      "keywords": {
+        "description": "Search query string. Use specific keywords to find items",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "sort": {
+        "description": "Sort criteria for results. Can specify multiple sort fields in priority order",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "updated_at"
+              ],
+              "description": "The field to sort by (created_at or updated_at)"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "description": "Sort order (asc for ascending, desc for descending)"
+            }
+          },
+          "required": [
+            "field",
+            "direction"
+          ],
+          "description": "Single sort criteria"
+        }
+      },
+      "filters": {
+        "description": "Filters to refine search results by various criteria",
+        "type": "object",
+        "properties": {
+          "assignees": {
+            "description": "Assignees: \"me\", emails, usernames, user IDs, or AI agent names or IDs, resolved automatically with no separate lookup. A name that fits more than one user fails the call; use an email or user ID. A name a member has resolves to that member; to pick an AI agent with the same name, use its ID.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "creators": {
+            "description": "Creators: \"me\", emails, usernames, user IDs, or AI agent names or IDs, resolved automatically with no separate lookup. A name that fits more than one user fails the call; use an email or user ID. A name a member has resolves to that member; to pick an AI agent with the same name, use its ID.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "task_statuses": {
+            "description": "Filter tasks by their status (unstarted, active, done, closed, or archived)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "unstarted",
+                "active",
+                "done",
+                "closed",
+                "archived"
+              ],
+              "description": "Task status filter values"
+            }
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "projects": {
+                "description": "Filter by Space IDs. Returns items from these Spaces",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "categories": {
+                "description": "Filter by Folder IDs. Returns items from these Folders",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "subcategories": {
+                "description": "Filter by List IDs. Returns items from these Lists",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              }
+            },
+            "description": "Location filters for hierarchical organization (Spaces, Folders, Lists)"
+          },
+          "asset_types": {
+            "description": "Filter by asset types (task, doc, whiteboard, dashboard, attachment, or chat)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "task",
+                "doc",
+                "whiteboard",
+                "dashboard",
+                "attachment",
+                "chat"
+              ],
+              "description": "Type of ClickUp asset to search for"
+            }
+          },
+          "created_date_from": {
+            "description": "Filter items created on or after this date. Format: YYYY-MM-DD or YYYY-MM-DD HH:MM (e.g., \"2025-01-01\" or \"2025-01-01 09:00\"). For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+          },
+          "created_date_to": {
+            "description": "Filter items created on or before this date. Format: YYYY-MM-DD or YYYY-MM-DD HH:MM (e.g., \"2025-12-31\" or \"2025-12-31 23:59\"). A date alone includes that whole day. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+          },
+          "due_date_from": {
+            "description": "Filter items with due date on or after this date. Format: YYYY-MM-DD or YYYY-MM-DD HH:MM (e.g., \"2025-01-01\" or \"2025-01-01 09:00\"). For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+          },
+          "due_date_to": {
+            "description": "Filter items with due date on or before this date. Format: YYYY-MM-DD or YYYY-MM-DD HH:MM (e.g., \"2025-12-31\" or \"2025-12-31 23:59\"). A date alone includes that whole day. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$"
+          }
+        }
+      },
+      "count": {
+        "description": "Maximum number of results to return per page (for pagination)",
+        "type": "number"
+      },
+      "cursor": {
+        "description": "Pagination cursor from previous response. Use to fetch next page of results",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "overview": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "results": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "hierarchy": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "project": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "subcategory": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "dateUpdated": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "assignees": {
+              "type": "array",
+              "items": {}
+            },
+            "taskType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "archived": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "next_cursor": {}
+    },
+    "required": [
+      "results"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,26 @@
+{
+  "message": "Search results",
+  "data": [
+    {
+      "id": "6001001",
+      "title": "Task 1",
+      "url": "/projects/6001001",
+      "boardId": "8001001",
+      "workspaceId": "7001001"
+    },
+    {
+      "id": "6001002",
+      "title": "Task 2",
+      "url": "/projects/6001002",
+      "boardId": "8001001",
+      "workspaceId": "7001001"
+    },
+    {
+      "id": "6001003",
+      "title": "Task 3",
+      "url": "/projects/6001003",
+      "boardId": "8001001",
+      "workspaceId": "7001001"
+    }
+  ]
+}

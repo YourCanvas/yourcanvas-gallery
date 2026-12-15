@@ -1,0 +1,40 @@
+name: Submit a source
+description: Share a source you made, for the team to review.
+title: "Source: "
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing. Open a pull request with your source first, as the README says under [Proposing a source](https://github.com/YourCanvas/yourcanvas-gallery#proposing-a-source).
+        A source runs in people's signed-in browsers, so the team reviews each one before it merges.
+  - type: input
+    id: pull-request
+    attributes:
+      label: Your pull request or fork
+      placeholder: https://github.com/YourCanvas/yourcanvas-gallery/pull/123
+    validations:
+      required: true
+  - type: textarea
+    id: reads
+    attributes:
+      label: What it reads and does
+      description: Each read and each action, whether it needs an account, and the addresses it reaches.
+    validations:
+      required: true
+  - type: textarea
+    id: tested
+    attributes:
+      label: How you tested it
+      description: Whether `pnpm check` passes, and which reads you tried live, on which release.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Sharing it
+      options:
+        - label: I made it, or have the right to share it under MIT.
+          required: true
+        - label: Every commit is signed off with `git commit -s`.
+          required: true

@@ -1,0 +1,114 @@
+{
+  "id": "message.delete",
+  "title": "Delete a Discord message",
+  "description": "Deletes one message, found by its channel and its id, such as one you sent. It waits for your approval first. The engine opens the channel, right-clicks the message, and chooses Delete Message. Before it confirms Delete in Discord's own question, it reads back the message's text. It then waits until the message is gone from the channel, and opens the channel again to confirm it is gone. It deletes only a message Discord lets you delete, and only one the channel shows when it opens, not an older one further up. Opening the channel marks it read.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "server": {
+        "type": "string",
+        "pattern": "^(@me|[0-9]{15,22})$",
+        "description": "The server's id as servers.list gives it, or @me for a direct message."
+      },
+      "channel": {
+        "type": "string",
+        "pattern": "^[0-9]{15,22}$",
+        "description": "The channel's id, as channels.list or dms.list gives it."
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9]{15,22}$",
+        "description": "The message's id, as channel.messages gives it."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000,
+        "description": "The message's text exactly as channel.messages gives it, so the right message is deleted."
+      }
+    },
+    "required": [
+      "server",
+      "channel",
+      "id",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "deleted": {
+        "type": "boolean",
+        "description": "Whether the message is gone from the channel."
+      }
+    },
+    "required": [
+      "deleted"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/channels/{input.server}/{input.channel}"
+    },
+    {
+      "wait": "main[class*='chatContent_'] ol[data-list-id='chat-messages']"
+    },
+    {
+      "wait": "[class*='elected'] a[href='/channels/{input.server}/{input.channel}'], a[href='/channels/{input.server}/{input.channel}'][class*='elected']"
+    },
+    {
+      "wait": "ol[data-list-id='chat-messages'] > li[id='chat-messages-{input.channel}-{input.id}'] [id='message-content-{input.id}']:not([id^='message-reply-context-'] *)"
+    },
+    {
+      "reveal": "ol[data-list-id='chat-messages'] > li[id='chat-messages-{input.channel}-{input.id}'] [id='message-content-{input.id}']:not([id^='message-reply-context-'] *)",
+      "by": "right-click"
+    },
+    {
+      "click": "[role='menu']#message [role='menuitem']#message-delete"
+    },
+    {
+      "wait": "[role='dialog']:has([id='message-content-{input.id}']) button[type='submit']"
+    },
+    {
+      "click": "[role='dialog']:has([id='message-content-{input.id}']) button[type='submit']",
+      "acts": true
+    },
+    {
+      "wait": "ol[data-list-id='chat-messages']:not(:has(> li[id='chat-messages-{input.channel}-{input.id}']))"
+    },
+    {
+      "extract": {
+        "deleted": {
+          "page": "ol[data-list-id='chat-messages']:not(:has(> li[id='chat-messages-{input.channel}-{input.id}']))",
+          "get": "exists"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "ol[data-list-id='chat-messages'] > li[id='chat-messages-{input.channel}-{input.id}'] [id='message-content-{input.id}']:not([id^='message-reply-context-'] *)",
+      "without": "[class*='timestamp_'], [class*='edited_']",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "channel.messages",
+    "input": {
+      "server": "{input.server}",
+      "channel": "{input.channel}"
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "input": "id"
+      }
+    ],
+    "absent": "last"
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "format": 6,
+  "id": "todoist-today",
+  "version": 1,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Today's tasks on Todoist",
+  "line": "Your Todoist tasks due today, with overdue ones marked in red. Every 15 minutes.",
+  "taskName": "Todoist tasks for today",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "overdue": {
+      "kind": "choice",
+      "label": "Overdue tasks",
+      "options": [
+        {
+          "value": "include-overdue",
+          "label": "Today and overdue"
+        },
+        {
+          "value": "exclude-overdue",
+          "label": "Today only"
+        },
+        {
+          "value": "overdue-only",
+          "label": "Overdue only"
+        }
+      ],
+      "default": "include-overdue"
+    }
+  },
+  "steps": [
+    {
+      "id": "today",
+      "source": "todoist",
+      "operation": "tasks.by-date",
+      "input": {
+        "startDate": "today",
+        "overdueOption": {
+          "$setting": "overdue"
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Today",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "today",
+                "path": "tasks"
+              }
+            },
+            " tasks · ",
+            {
+              "count": {
+                "$from": "today",
+                "path": "tasks",
+                "where": {
+                  "all": [
+                    {
+                      "field": "dueDate",
+                      "before": "now"
+                    },
+                    {
+                      "not": {
+                        "field": "dueDate",
+                        "day": "today"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            " late"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "today",
+            "path": "tasks"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "All clear for today",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": "open",
+            "children": [
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "value": {
+                      "$item": "content"
+                    },
+                    "lines": 2,
+                    "key": "text"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "$item": "dueDate",
+                      "as": "time"
+                    },
+                    "lines": 1,
+                    "tone": {
+                      "bad": {
+                        "all": [
+                          {
+                            "field": "dueDate",
+                            "before": "now"
+                          },
+                          {
+                            "not": {
+                              "field": "dueDate",
+                              "day": "today"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "when": {
+                      "on": {
+                        "$item": "dueDate"
+                      },
+                      "is": {
+                        "not": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "badge",
+                "value": {
+                  "$item": "priority"
+                },
+                "tone": {
+                  "bad": {
+                    "field": "priority",
+                    "equals": "p1"
+                  },
+                  "hi": {
+                    "field": "priority",
+                    "equals": "p2"
+                  }
+                },
+                "priority": "low",
+                "slot": "Priority",
+                "when": {
+                  "on": {
+                    "$item": "priority"
+                  },
+                  "is": {
+                    "in": [
+                      "p1",
+                      "p2"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "today",
+          "path": "tasks"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "All clear for today",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "tap": "open",
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "content"
+                  },
+                  "lines": 2,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "dueDate",
+                    "as": "time"
+                  },
+                  "lines": 1,
+                  "tone": {
+                    "bad": {
+                      "all": [
+                        {
+                          "field": "dueDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "dueDate",
+                            "day": "today"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "when": {
+                    "on": {
+                      "$item": "dueDate"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "badge",
+              "value": {
+                "$item": "priority"
+              },
+              "tone": {
+                "bad": {
+                  "field": "priority",
+                  "equals": "p1"
+                },
+                "hi": {
+                  "field": "priority",
+                  "equals": "p2"
+                }
+              },
+              "when": {
+                "on": {
+                  "$item": "priority"
+                },
+                "is": {
+                  "in": [
+                    "p1",
+                    "p2"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "todoist",
+          "operation": "task.get",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "object.content"
+              },
+              "lines": 4
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Due ",
+                    {
+                      "$open": "object.dueDate",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "$open": "object.dueDate"
+                    },
+                    "is": {
+                      "any": [
+                        {
+                          "day": "today"
+                        },
+                        {
+                          "after": "now"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Was due ",
+                    {
+                      "$open": "object.dueDate",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "tone": "bad",
+                  "when": {
+                    "on": {
+                      "$open": "object.dueDate"
+                    },
+                    "is": {
+                      "all": [
+                        {
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "day": "today"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "$open": "object.priority"
+                  },
+                  "tone": "bad",
+                  "when": {
+                    "on": {
+                      "$open": "object.priority"
+                    },
+                    "is": {
+                      "equals": "p1"
+                    }
+                  }
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "$open": "object.priority"
+                  },
+                  "tone": "hi",
+                  "when": {
+                    "on": {
+                      "$open": "object.priority"
+                    },
+                    "is": {
+                      "equals": "p2"
+                    }
+                  }
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "$open": "object.priority"
+                  },
+                  "when": {
+                    "on": {
+                      "$open": "object.priority"
+                    },
+                    "is": {
+                      "equals": "p3"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "object.description"
+              },
+              "when": {
+                "on": {
+                  "$open": "object.description"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "today": {
+      "tasks": [
+        {
+          "id": "td-1",
+          "content": "Approve homepage wireframe",
+          "dueDate": "2026-12-05",
+          "priority": "p1",
+          "projectId": "p-web"
+        },
+        {
+          "id": "td-2",
+          "content": "Send December retainer invoices",
+          "dueDate": "2026-12-06",
+          "priority": "p1",
+          "projectId": "p-admin"
+        },
+        {
+          "id": "td-3",
+          "content": "Fix mobile header contrast",
+          "dueDate": "2026-12-07",
+          "priority": "p2",
+          "projectId": "p-web"
+        },
+        {
+          "id": "td-4",
+          "content": "Draft release notes for v2",
+          "dueDate": "2026-12-07",
+          "priority": "p3",
+          "projectId": "p-web"
+        },
+        {
+          "id": "td-5",
+          "content": "Renew domain certificates",
+          "dueDate": "2026-12-07",
+          "priority": "p4",
+          "projectId": "p-admin"
+        }
+      ],
+      "hasMore": false
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Taken van vandaag op Todoist",
+      "line": "Je Todoist-taken voor vandaag, met te late taken in het rood. Elk kwartier.",
+      "taskName": "Todoist-taken voor vandaag",
+      "settings": {
+        "overdue": {
+          "label": "Te late taken",
+          "options": {
+            "include-overdue": {
+              "label": "Vandaag en te laat"
+            },
+            "exclude-overdue": {
+              "label": "Alleen vandaag"
+            },
+            "overdue-only": {
+              "label": "Alleen te laat"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Vandaag",
+        "texts": {
+          "view.children.0.parts.1": " taken · ",
+          "view.children.0.parts.3": " te laat",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Alles klaar voor vandaag",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Alles klaar voor vandaag",
+          "detail.open.view.children.1.children.0.parts.0": "Deadline ",
+          "detail.open.view.children.1.children.1.parts.0": "Was gepland "
+        }
+      },
+      "sample": {
+        "today": {
+          "tasks": [
+            {
+              "id": "td-1",
+              "content": "Wireframe startpagina goedkeuren",
+              "dueDate": "2026-12-05",
+              "priority": "p1",
+              "projectId": "p-web"
+            },
+            {
+              "id": "td-2",
+              "content": "Maandfacturen december versturen",
+              "dueDate": "2026-12-06",
+              "priority": "p1",
+              "projectId": "p-admin"
+            },
+            {
+              "id": "td-3",
+              "content": "Contrast mobiele koptekst verbeteren",
+              "dueDate": "2026-12-07",
+              "priority": "p2",
+              "projectId": "p-web"
+            },
+            {
+              "id": "td-4",
+              "content": "Release-opmerkingen voor v2 schrijven",
+              "dueDate": "2026-12-07",
+              "priority": "p3",
+              "projectId": "p-web"
+            },
+            {
+              "id": "td-5",
+              "content": "Domeincertificaten verlengen",
+              "dueDate": "2026-12-07",
+              "priority": "p4",
+              "projectId": "p-admin"
+            }
+          ],
+          "hasMore": false
+        }
+      }
+    }
+  }
+}

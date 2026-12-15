@@ -1,0 +1,71 @@
+{
+  "id": "place.lookup",
+  "title": "Look up a place",
+  "description": "The places that go by a name, at most five, each with its region, country and coordinates (cut to four decimals, as a weather read takes them). Ask once for each name the person fills in and submits, never while they type. From Photon by komoot, on OpenStreetMap's data.",
+  "effect": "read",
+  "sends": "The name you fill in goes to Photon by komoot (photon.komoot.io), which sees it with your internet address. Nothing else goes with it.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S", "description": "The place's name as the person writes it, such as Utrecht." },
+      "language": { "enum": ["en", "de", "fr"], "description": "The language of the names given back, one of English, German or French, as Photon's service offers them. Without it, each place's own name, as it is written there." }
+    },
+    "required": ["name"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "places": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "description": "The place's name." },
+            "region": { "type": ["string", "null"], "description": "The province, state or county it lies in, if any." },
+            "country": { "type": ["string", "null"], "description": "The country it lies in." },
+            "latitude": { "type": "number", "minimum": -90, "maximum": 90, "description": "Latitude in degrees, north positive, at most four decimals." },
+            "longitude": { "type": "number", "minimum": -180, "maximum": 180, "description": "Longitude in degrees, east positive, at most four decimals." }
+          },
+          "required": ["name", "region", "country", "latitude", "longitude"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["places"],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api",
+      "query": { "q": "{input.name}", "limit": "5", "lang": "{input.language}" },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "places": {
+          "path": "features",
+          "each": {
+            "name": [
+              { "path": "properties.name", "type": "text" },
+              { "path": "properties.street", "type": "text" },
+              { "path": "properties.city", "type": "text" }
+            ],
+            "region": [
+              { "path": "properties.state", "type": "text" },
+              { "path": "properties.county", "type": "text", "default": null }
+            ],
+            "country": { "path": "properties.country", "type": "text", "default": null },
+            "latitude": { "path": "geometry.coordinates.1", "type": "number", "decimals": 4 },
+            "longitude": { "path": "geometry.coordinates.0", "type": "number", "decimals": 4 }
+          }
+        }
+      },
+      "as": "places"
+    }
+  ],
+  "returns": "places",
+  "limit": 5,
+  "test": { "input": { "name": "Utrecht" } }
+}

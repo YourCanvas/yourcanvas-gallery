@@ -1,0 +1,117 @@
+{
+  "id": "tasks.update",
+  "title": "Update tasks",
+  "description": "Updates task content, dates, priorities, labels or assignees.",
+  "effect": "action",
+  "tool": "update-tasks",
+  "input": {
+    "type": "object",
+    "properties": {
+      "tasks": {
+        "minItems": 1,
+        "maxItems": 25,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the task to update.",
+              "maxLength": 16384
+            },
+            "content": {
+              "description": "The new task name/title. Should be concise and actionable (e.g., \"Review PR #123\", \"Call dentist\"). For longer content, use the description field instead. Supports Markdown.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "description": {
+              "description": "New additional details, notes, or context for the task. Use this for longer content rather than putting it in the task name. Supports Markdown.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "projectId": {
+              "description": "Move the task to this project ID, or the text \"inbox\" for the inbox. Omit unless the project should change: moving a task to a project also lifts it out of its section and out from under its parent.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "sectionId": {
+              "description": "Move the task to this section ID. Omit unless the section should change: moving a task to a section also lifts it out from under its parent.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "parentId": {
+              "description": "Make the task a subtask of this task ID. Omit unless the parent should change.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "order": {
+              "description": "The new order of the task within its parent/section.",
+              "type": "number"
+            },
+            "priority": {
+              "description": "Task priority as a string: \"p1\" (highest), \"p2\" (high), \"p3\" (medium), or \"p4\" (lowest/default). Integers like 1, 2, 3, or 4 are not accepted.",
+              "type": "string",
+              "enum": [
+                "p1",
+                "p2",
+                "p3",
+                "p4"
+              ]
+            },
+            "dueString": {
+              "type": "string",
+              "description": "The new due date for the task in natural language (e.g., \"tomorrow at 5pm\"). Use \"remove\" to clear the due date. Replaces any recurrence, so it is refused on a recurring task unless replaceRecurrence is true.",
+              "maxLength": 16384
+            },
+            "replaceRecurrence": {
+              "description": "True only when the user asks to change or drop a recurring task's recurrence rule.",
+              "type": "boolean"
+            },
+            "deadlineDate": {
+              "type": "string",
+              "description": "The new deadline date for the task in ISO 8601 format (YYYY-MM-DD, e.g., \"2025-12-31\"). Deadlines are immovable constraints shown with a different indicator than due dates. Use \"remove\" to clear the deadline.",
+              "maxLength": 16384
+            },
+            "duration": {
+              "description": "The duration of the task. Use format: \"2h\" (hours), \"90m\" (minutes), \"2h30m\" (combined), \"1.5h\" (decimal hours), or \"3d\" (whole days; days cannot be combined with hours or minutes). Todoist apps only display durations under 24 hours: a longer or day-based duration is stored and reported by this server, but the apps show the task as having no duration.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "responsibleUser": {
+              "description": "Change task assignment. Use \"unassign\" to remove assignment. Can be \"me\" (assigns to current user), a user ID, name, or email. User must be a project collaborator.",
+              "type": "string",
+              "maxLength": 16384
+            },
+            "labels": {
+              "description": "The new labels for the task. Replaces all existing labels.",
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "isUncompletable": {
+              "description": "Whether this task should be uncompletable (organizational header). Tasks with isUncompletable: true appear as organizational headers and cannot be completed.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "description": "The tasks to update (max 25)."
+      }
+    },
+    "required": [
+      "tasks"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

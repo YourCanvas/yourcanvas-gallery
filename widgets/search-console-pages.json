@@ -1,0 +1,255 @@
+{
+  "format": 6,
+  "id": "search-console-pages",
+  "version": 3,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Your best pages in Google",
+  "line": "The pages of your site that Google Search sends the most people to in the last 28 days, with their clicks and average position, from Search Console, every morning.",
+  "taskName": "Best pages in Google",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "settings": {
+    "property": {
+      "kind": "text",
+      "label": "Your property, as Search Console names it",
+      "pick": "Pick your property",
+      "sample": "https://www.rosiesbakery.com/"
+    }
+  },
+  "steps": [
+    {
+      "id": "pages",
+      "source": "search-console",
+      "operation": "pages.list",
+      "input": {
+        "property": {
+          "$setting": "property"
+        },
+        "days": 28,
+        "limit": 25
+      }
+    }
+  ],
+  "tile": {
+    "label": "Best pages",
+    "sub": "{property}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "pages",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No pages in Google yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "start",
+        "tap": {
+          "link": {
+            "$item": "page"
+          }
+        },
+        "children": [
+          {
+            "type": "col",
+            "gap": "none",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "body",
+                "value": {
+                  "$item": "page"
+                },
+                "lines": 2,
+                "key": "text"
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "parts": [
+                  "Position ",
+                  {
+                    "$item": "position",
+                    "as": "number"
+                  },
+                  " · ",
+                  {
+                    "$item": "impressions",
+                    "as": "number"
+                  },
+                  " shown"
+                ],
+                "lines": 1,
+                "priority": "low",
+                "slot": "Position and impressions"
+              }
+            ]
+          },
+          {
+            "type": "badge",
+            "value": {
+              "$item": "clicks",
+              "as": "number"
+            },
+            "slot": "Clicks"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "pages",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No pages in Google yet",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": {
+            "link": {
+              "$item": "page"
+            }
+          },
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "page"
+                  },
+                  "lines": 2,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Position ",
+                    {
+                      "$item": "position",
+                      "as": "number"
+                    },
+                    " · ",
+                    {
+                      "$item": "impressions",
+                      "as": "number"
+                    },
+                    " shown"
+                  ],
+                  "lines": 1,
+                  "priority": "low",
+                  "slot": "Position and impressions"
+                }
+              ]
+            },
+            {
+              "type": "badge",
+              "value": {
+                "$item": "clicks",
+                "as": "number"
+              },
+              "slot": "Clicks"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "pages": {
+      "items": [
+        {
+          "page": "https://www.rosiesbakery.com/doughnuts/",
+          "clicks": 70,
+          "impressions": 1210,
+          "ctr": 5.8,
+          "position": 3.2
+        },
+        {
+          "page": "https://www.rosiesbakery.com/",
+          "clicks": 48,
+          "impressions": 520,
+          "ctr": 9.2,
+          "position": 1.4
+        },
+        {
+          "page": "https://www.rosiesbakery.com/order/",
+          "clicks": 21,
+          "impressions": 700,
+          "ctr": 3,
+          "position": 6
+        },
+        {
+          "page": "https://www.rosiesbakery.com/christmas/stollen/",
+          "clicks": 9,
+          "impressions": 1880,
+          "ctr": 0.5,
+          "position": 12.3
+        },
+        {
+          "page": "https://www.rosiesbakery.com/about/",
+          "clicks": 3,
+          "impressions": 95,
+          "ctr": 3.2,
+          "position": 7.7
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Je beste pagina's in Google",
+      "line": "De pagina's van je site waar Google Zoeken de afgelopen 28 dagen de meeste mensen heen stuurde, met hun klikken en gemiddelde positie, uit Search Console, elke ochtend.",
+      "taskName": "Beste pagina's in Google",
+      "settings": {
+        "property": {
+          "label": "Je property, zoals Search Console hem noemt",
+          "pick": "Kies je property"
+        }
+      },
+      "tile": {
+        "label": "Beste pagina's",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen pagina's in Google",
+          "view.item.children.0.children.1.parts.0": "Positie ",
+          "view.item.children.0.children.1.parts.4": " getoond",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen pagina's in Google",
+          "detail.view.item.children.0.children.1.parts.0": "Positie ",
+          "detail.view.item.children.0.children.1.parts.4": " getoond"
+        }
+      }
+    }
+  }
+}

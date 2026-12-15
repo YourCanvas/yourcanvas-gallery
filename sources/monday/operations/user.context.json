@@ -1,0 +1,222 @@
+{
+  "id": "user.context",
+  "title": "Your account context",
+  "description": "Reads the signed-in user, account plan and relevant boards, docs and people.",
+  "effect": "read",
+  "tool": "get_user_context",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "user": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "account": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "tier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "active_members_count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "is_during_trial": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "kind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tier": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "favorites": {
+        "type": "array",
+        "items": {}
+      },
+      "relevantBoards": {
+        "type": "array",
+        "items": {}
+      },
+      "relevantDocs": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "relevantPeople": {
+        "type": "array",
+        "items": {}
+      },
+      "notetaker": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_access": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "reason": {},
+          "calendar_connected": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "setup_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "auto_join": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "self_hosted": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "invited": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "locked": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "self_hosted": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "invited": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "user"
+    ]
+  },
+  "extract": "structured"
+}

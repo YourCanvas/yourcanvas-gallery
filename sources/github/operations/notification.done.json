@@ -1,0 +1,82 @@
+{
+ "id": "notification.done",
+ "title": "Mark a notification done",
+ "description": "Marks one notification Done on GitHub. It leaves your inbox and stays under Done, where you can move it back. It waits for your approval first. The engine opens the notification's own bar on GitHub, as following it from the inbox does, which marks it read, and checks it is that notification before it clicks Done there.",
+ "effect": "action",
+ "input": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^NT_[A-Za-z0-9_-]{1,200}$",
+    "description": "The notification's id, as releases.list, alerts.list or runs.failed gives it."
+   },
+   "repo": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9-]{1,39}/[A-Za-z0-9_.-]{1,100}$",
+    "description": "Its repository as owner/name, exactly as the notification reads give it. Shown on the approval."
+   },
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 1000,
+    "description": "Its title, exactly as the notification reads give it. Shown on the approval."
+   }
+  },
+  "required": [
+   "id",
+   "repo",
+   "title"
+  ],
+  "additionalProperties": false
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "left": {
+    "type": "integer",
+    "const": 0,
+    "description": "How many bars of this notification the page still shows: none once it is done."
+   }
+  },
+  "required": [
+   "left"
+  ],
+  "additionalProperties": false
+ },
+ "steps": [
+  {
+   "goto": "/issues/assigned",
+   "query": {
+    "notification_referrer_id": "{input.id}"
+   }
+  },
+  {
+   "wait": "#notification-shelf div[data-notification-id='{input.id}']"
+  },
+  {
+   "click": "#notification-shelf form[action='/notifications/beta/archive?shelf_bar=true'] button[aria-label='Done']",
+   "acts": true
+  },
+  {
+   "wait": "body:not(:has(#notification-shelf div[data-notification-id='{input.id}']))"
+  },
+  {
+   "extract": {
+    "left": {
+     "page": "#notification-shelf div[data-notification-id='{input.id}']",
+     "get": "count"
+    }
+   },
+   "as": "receipt"
+  }
+ ],
+ "returns": "receipt",
+ "readBack": [
+  {
+   "selector": "#notification-shelf div[data-notification-id='{input.id}']",
+   "get": "@data-notification-id",
+   "input": "id"
+  }
+ ]
+}

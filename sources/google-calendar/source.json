@@ -1,0 +1,31 @@
+{
+  "id": "google-calendar",
+  "name": "Google Calendar",
+  "kind": "mcp",
+  "category": "work",
+  "site": "https://calendarmcp.googleapis.com",
+  "about": "Read, search and manage your Google Calendar events and invitations.",
+  "note": "Needs your own Google app, set up once.",
+  "mcp": {
+    "url": "https://calendarmcp.googleapis.com/mcp/v1",
+    "tools": {
+      "create_event": "write",
+      "delete_event": "write",
+      "get_event": "read",
+      "list_calendars": "read",
+      "list_events": "read",
+      "respond_to_event": "write",
+      "search_events": "read",
+      "suggest_time": "read",
+      "update_event": "write"
+    },
+    "needs": "own-app",
+    "help": "https://developers.google.com/workspace/guides/configure-mcp-servers",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar",
+      "https://www.googleapis.com/auth/calendar.events"
+    ],
+    "authorize": { "access_type": "offline", "prompt": "consent" },
+    "account": { "claim": "email" }
+  }
+}

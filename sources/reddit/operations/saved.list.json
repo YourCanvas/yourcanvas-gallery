@@ -1,0 +1,191 @@
+{
+  "id": "saved.list",
+  "title": "List what you saved",
+  "description": "The posts and comments you saved on Reddit, the most recently saved first, through old.reddit.com. For each it gives its title (a comment's post's), author, subreddit, a comment's text, points, when it was posted and its link. It reads on, page by page, until it has as many as you asked for.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      }
+    },
+    "required": [
+      "limit"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^t[13]_[a-z0-9]{4,12}$",
+              "description": "Its full id: t3_ for a post, t1_ for a comment."
+            },
+            "type": {
+              "enum": [
+                "link",
+                "comment"
+              ],
+              "description": "link for a post, comment for a comment."
+            },
+            "post": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{4,12}$",
+              "description": "The post's id as post.comments, item.save and item.unsave take it: the id without t3_."
+            },
+            "comment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-z0-9]{4,12}$",
+              "description": "For a comment, its id without t1_, as item.save and item.unsave take it; null for a post."
+            },
+            "title": {
+              "type": "string",
+              "description": "The post's title; for a comment, the title of the post it is on."
+            },
+            "author": {
+              "type": "string",
+              "description": "Who wrote it, without u/; [deleted] when it is gone."
+            },
+            "subreddit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "description": "A comment's text, as plain text in paragraphs; empty for a post (post.comments reads a post's text)."
+            },
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Its points; null when Reddit hides them."
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            },
+            "permalink": {
+              "type": "string",
+              "pattern": "^https://old\\.reddit\\.com/"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "post",
+            "comment",
+            "title",
+            "author",
+            "subreddit",
+            "text",
+            "score",
+            "created",
+            "permalink"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/user/me/saved/"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "#siteTable > div.thing",
+          "only": "[data-fullname^='t1_'], [data-fullname^='t3_']",
+          "skip": ".promoted",
+          "each": {
+            "id": {
+              "get": "@data-fullname"
+            },
+            "type": {
+              "get": "@data-type"
+            },
+            "post": {
+              "get": "@data-permalink",
+              "after": "/comments/",
+              "before": "/"
+            },
+            "comment": {
+              "self": "[data-fullname^='t1_']",
+              "get": "@data-fullname",
+              "after": "t1_",
+              "default": null
+            },
+            "title": {
+              "css": ":scope > div.entry p.title a.title, :scope > p.parent a.title"
+            },
+            "author": {
+              "get": "@data-author",
+              "default": ""
+            },
+            "subreddit": {
+              "get": "@data-subreddit"
+            },
+            "text": {
+              "css": ":scope > div.entry div.usertext-body div.md",
+              "default": ""
+            },
+            "score": [
+              {
+                "get": "@data-score",
+                "type": "number"
+              },
+              {
+                "css": ":scope > div.entry p.tagline span.score.unvoted",
+                "get": "@title",
+                "type": "number",
+                "default": null
+              }
+            ],
+            "created": {
+              "css": ":scope > div.entry p.tagline time:not(.edited-timestamp)",
+              "get": "@datetime",
+              "type": "date"
+            },
+            "permalink": {
+              "get": "@data-permalink",
+              "type": "url"
+            }
+          }
+        }
+      },
+      "as": "items"
+    }
+  ],
+  "returns": "items",
+  "limit": "{input.limit}",
+  "more": {
+    "next": "#siteTable span.next-button > a",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "#noresults"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

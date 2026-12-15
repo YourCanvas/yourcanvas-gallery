@@ -1,0 +1,126 @@
+{
+  "id": "event.create",
+  "title": "Create an event",
+  "description": "Creates a new event on Google Calendar and sends invitations if attendees are added.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "create_event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "summary": { "type": "string", "minLength": 1, "maxLength": 500, "description": "Title of the event." },
+      "startTime": { "type": "string", "minLength": 10, "maxLength": 64, "description": "Start time as ISO 8601 local time without Z (for example 2026-12-10T10:00:00)." },
+      "endTime": { "type": "string", "minLength": 10, "maxLength": 64, "description": "End time as ISO 8601 local time without Z." },
+      "calendarId": { "type": "string", "minLength": 1, "maxLength": 320, "description": "Calendar ID (email address). Primary calendar when left out." },
+      "allDay": { "type": "boolean", "description": "Whether the event lasts whole days (startTime on the first day, endTime on the day after the last day)." },
+      "timeZone": { "type": "string", "minLength": 1, "maxLength": 64, "description": "IANA time zone for the event. Your calendar's own zone when left out." },
+      "description": { "type": "string", "maxLength": 8000, "description": "Notes for the event." },
+      "location": { "type": "string", "maxLength": 500, "description": "Where the event takes place." },
+      "attendees": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "type": "object",
+          "properties": {
+            "email": { "type": "string", "minLength": 3, "maxLength": 320 },
+            "displayName": { "type": "string", "maxLength": 200 },
+            "optionalAttendee": { "type": "boolean" },
+            "resource": { "type": "boolean" },
+            "additionalGuests": { "type": "integer", "minimum": 0, "maximum": 50 },
+            "responseStatus": { "enum": ["needsAction", "declined", "tentative", "accepted"] }
+          },
+          "required": ["email"],
+          "additionalProperties": false
+        },
+        "description": "People invited to the event."
+      },
+      "addGoogleMeetUrl": { "type": "boolean", "description": "Create and attach a Google Meet video call link." },
+      "googleMeetUrl": { "type": "string", "maxLength": 500, "description": "Existing Google Meet link or meeting code to attach." },
+      "eventType": { "enum": ["DEFAULT", "OUT_OF_OFFICE", "FOCUS_TIME", "WORKING_LOCATION", "BIRTHDAY"] },
+      "availability": { "enum": ["AVAILABILITY_BUSY", "AVAILABILITY_FREE"] },
+      "visibility": { "enum": ["default", "public", "private"] },
+      "notificationLevel": { "enum": ["NONE", "EXTERNAL_ONLY", "ALL"] },
+      "colorId": { "type": "string", "minLength": 1, "maxLength": 16 },
+      "recurrenceData": { "type": "array", "maxItems": 10, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+      "useDefaultReminders": { "type": "boolean" },
+      "overrideReminders": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "type": "object",
+          "properties": {
+            "method": { "enum": ["email", "popup"] },
+            "minutes": { "type": "integer", "minimum": 0, "maximum": 40320 }
+          },
+          "required": ["method", "minutes"],
+          "additionalProperties": false
+        }
+      },
+      "guestPermissions": {
+        "type": "object",
+        "properties": {
+          "guestsCanInviteOthers": { "type": "boolean" },
+          "guestsCanModify": { "type": "boolean" },
+          "guestsCanSeeGuests": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      },
+      "attachments": {
+        "type": "array",
+        "maxItems": 10,
+        "items": {
+          "type": "object",
+          "properties": {
+            "fileUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+            "title": { "type": "string", "maxLength": 200 }
+          },
+          "required": ["fileUrl"],
+          "additionalProperties": false
+        }
+      },
+      "workingLocationProperties": {
+        "type": "object",
+        "properties": {
+          "type": { "enum": ["HOME_OFFICE", "CUSTOM_LOCATION", "OFFICE_LOCATION"] },
+          "customLocationLabel": { "type": "string", "maxLength": 200 },
+          "officeLocation": {
+            "type": "object",
+            "properties": {
+              "buildingId": { "type": "string", "maxLength": 200 },
+              "deskId": { "type": "string", "maxLength": 200 },
+              "floorId": { "type": "string", "maxLength": 200 },
+              "floorSectionId": { "type": "string", "maxLength": 200 },
+              "label": { "type": "string", "maxLength": 200 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": ["summary", "startTime", "endTime"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": ["string", "null"] },
+      "title": { "type": ["string", "null"] },
+      "start": { "type": ["string", "null"] },
+      "end": { "type": ["string", "null"] },
+      "link": { "type": ["string", "null"] },
+      "status": { "type": ["string", "null"] }
+    },
+    "required": ["id", "title", "start", "end", "link", "status"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text", "default": null },
+    "title": { "path": "summary", "type": "text", "default": null },
+    "start": [{ "path": "start.dateTime", "type": "date" }, { "path": "start.date", "type": "date", "default": null }],
+    "end": [{ "path": "end.dateTime", "type": "date" }, { "path": "end.date", "type": "date", "default": null }],
+    "link": { "path": "htmlLink", "type": "url", "default": null },
+    "status": { "path": "status", "type": "text", "default": null }
+  }
+}

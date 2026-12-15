@@ -1,0 +1,23 @@
+{
+  "name": "Pakketversies",
+  "about": "Nieuwe versies van de npm- en PyPI-pakketten en Docker-images die je gebruikt.",
+  "via": "npm, PyPI en Docker Hub",
+  "operations": {
+    "npm.latest": {
+      "title": "De nieuwste versie van een npm-pakket",
+      "sends": "De pakketnaam die je kiest gaat naar het npm-register (registry.npmjs.org), dat hem samen met je internetadres ziet."
+    },
+    "pypi.latest": {
+      "title": "De nieuwste release van een PyPI-project",
+      "sends": "De projectnaam die je kiest gaat naar PyPI (pypi.org), dat hem samen met je internetadres ziet."
+    },
+    "pypi.releases": {
+      "title": "De releases van een PyPI-project",
+      "sends": "De projectnaam die je kiest gaat naar PyPI (pypi.org), dat hem samen met je internetadres ziet."
+    },
+    "docker.tags": {
+      "title": "De nieuwste tags van een Docker-image",
+      "sends": "De image die je kiest gaat naar Docker Hub (hub.docker.com), dat hem samen met je internetadres ziet."
+    }
+  }
+}

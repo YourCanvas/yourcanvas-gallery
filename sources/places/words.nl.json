@@ -1,0 +1,11 @@
+{
+  "name": "Plaatsen",
+  "about": "Vindt adressen en plekken op de kaart.",
+  "via": "OpenStreetMap",
+  "operations": {
+    "place.lookup": {
+      "title": "Een plaats opzoeken",
+      "sends": "De naam die je invult gaat naar Photon van komoot (photon.komoot.io), dat hem samen met je internetadres ziet. Verder gaat er niets mee."
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "diffs",
+  "title": "Diffs",
+  "description": "Lists Linear diff pull requests visible to you.",
+  "effect": "read",
+  "tool": "list_diffs",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "query": {
+        "description": "Broad search by title, branch, PR number, or bare slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "owner": {
+        "description": "Filter returned diffs by repository owner",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "repo": {
+        "description": "Filter returned diffs by repository name",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "status": {
+        "description": "Filter returned diffs by pull request status",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "author": {
+        "description": "Filter by author ID, name, email, or \"me\"",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "reviewer": {
+        "description": "Filter by reviewer ID, name, email, or \"me\"",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "reviewState": {
+        "description": "Reviewer state; requires reviewer and defaults to pending when reviewer is set",
+        "type": "string",
+        "enum": [
+          "pending",
+          "approved",
+          "changesRequested",
+          "commented",
+          "dismissed"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "diffs": {
+        "type": "array",
+        "items": {}
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "diffs"
+    ]
+  },
+  "extract": "text-json"
+}

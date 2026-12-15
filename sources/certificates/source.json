@@ -1,0 +1,15 @@
+{
+  "id": "certificates",
+  "name": "Certificates",
+  "about": "When a site's HTTPS certificate runs out, so you can renew it in time.",
+  "via": "public certificate logs",
+  "category": "tools",
+  "site": "https://sslmate.com",
+  "kind": "open",
+  "operationOrigins": [
+    "https://api.certspotter.com"
+  ],
+  "pacing": {
+    "minRefetchMs": 14400000
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "gold-price",
+  "name": "Gold price",
+  "about": "The price of gold right now, in euros.",
+  "via": "gold-api.com",
+  "category": "money",
+  "kind": "open",
+  "operationOrigins": [
+    "https://api.gold-api.com"
+  ],
+  "pacing": {
+    "minRefetchMs": 300000
+  }
+}

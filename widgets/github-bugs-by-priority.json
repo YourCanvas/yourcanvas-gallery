@@ -1,0 +1,629 @@
+{
+  "format": 6,
+  "id": "github-bugs-by-priority",
+  "version": 3,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Open bugs per priority",
+  "line": "How many issues are open on GitHub for the search you give, such as your team's bugs, and how many of the last updated carry each priority label you name. Every hour.",
+  "taskName": "Open bugs by priority",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "search": {
+      "kind": "text",
+      "label": "Which issues, in GitHub's search words",
+      "pick": "Add your search",
+      "sample": "org:northwind label:bug"
+    },
+    "labels": {
+      "kind": "list",
+      "label": "Priority labels",
+      "default": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "total",
+      "source": "github",
+      "operation": "issues.count",
+      "input": {
+        "query": {
+          "$setting": "search"
+        }
+      }
+    },
+    {
+      "id": "bugs",
+      "source": "github",
+      "operation": "issues.list",
+      "input": {
+        "query": {
+          "$setting": "search"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "id": "priority",
+      "list": {
+        "from": [
+          {
+            "$from": "bugs",
+            "items": "items.labels"
+          }
+        ],
+        "where": [
+          {
+            "field": "name",
+            "in": {
+              "$setting": "labels"
+            }
+          }
+        ],
+        "group": {
+          "by": "name"
+        },
+        "totals": {
+          "open": {
+            "count": true
+          }
+        },
+        "orderBy": {
+          "field": "key",
+          "dir": "asc"
+        },
+        "limit": 8
+      }
+    }
+  ],
+  "tile": {
+    "label": "Open bugs",
+    "sub": "{search}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "total",
+                "path": "open",
+                "as": "number"
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "open",
+              "lines": 1,
+              "grow": true
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "priority",
+            "path": "items"
+          },
+          "value": {
+            "$item": "open",
+            "as": "number"
+          },
+          "label": {
+            "$item": "key"
+          },
+          "labels": true,
+          "highlight": "max",
+          "grow": true,
+          "slot": "Per priority"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "value": "Per priority among the 100 last updated",
+          "lines": 1,
+          "priority": "low",
+          "slot": "Per priority",
+          "when": {
+            "on": {
+              "$from": "total",
+              "path": "open"
+            },
+            "is": {
+              "above": 100
+            }
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "bugs",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No open bugs",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 2,
+              "key": "text"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$item": "repo"
+                },
+                " #",
+                {
+                  "$item": "number"
+                },
+                " · ",
+                {
+                  "$item": "updated",
+                  "as": "relative"
+                }
+              ],
+              "lines": 1,
+              "priority": "low",
+              "slot": "Repository and update"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "bugs": {
+      "items": [
+        {
+          "id": "https://github.com/northwind/shop/issues/1176",
+          "repo": "northwind/shop",
+          "number": 1176,
+          "title": "VAT on shipping costs",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P1"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1176"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1179",
+          "repo": "northwind/shop",
+          "number": 1179,
+          "title": "Screen reader skips the order total",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P2"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1179"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1181",
+          "repo": "northwind/shop",
+          "number": 1181,
+          "title": "Card payment times out",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P1"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1181"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1183",
+          "repo": "northwind/shop",
+          "number": 1183,
+          "title": "Order total rounds wrong",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P0"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1183"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1185",
+          "repo": "northwind/shop",
+          "number": 1185,
+          "title": "Belgian addresses fail to validate",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P2"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1185"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1187",
+          "repo": "northwind/shop",
+          "number": 1187,
+          "title": "Discount code works twice",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P1"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1187"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1188",
+          "repo": "northwind/shop",
+          "number": 1188,
+          "title": "Page loads slowly on mobile",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P3"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1188"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1190",
+          "repo": "northwind/shop",
+          "number": 1190,
+          "title": "Logo blurry on retina screens",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P3"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1190"
+        },
+        {
+          "id": "https://github.com/northwind/shop/issues/1191",
+          "repo": "northwind/shop",
+          "number": 1191,
+          "title": "Invoice email arrives twice",
+          "labels": [
+            {
+              "name": "bug"
+            },
+            {
+              "name": "P2"
+            }
+          ],
+          "author": "tomwright",
+          "updated": "2026-12-07T11:20:00.000Z",
+          "comments": 0,
+          "link": "https://github.com/northwind/shop/issues/1191"
+        }
+      ]
+    },
+    "priority": {
+      "items": [
+        {
+          "key": "P0",
+          "open": 1
+        },
+        {
+          "key": "P1",
+          "open": 3
+        },
+        {
+          "key": "P2",
+          "open": 3
+        },
+        {
+          "key": "P3",
+          "open": 2
+        }
+      ]
+    },
+    "total": {
+      "open": 9
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Open bugs per prioriteit",
+      "line": "Hoeveel issues er op GitHub open staan voor de zoekopdracht die je geeft, zoals de bugs van je team, en hoeveel van de laatst bijgewerkte elk prioriteitslabel dragen dat je noemt. Elk uur.",
+      "taskName": "Open bugs per prioriteit",
+      "settings": {
+        "search": {
+          "label": "Welke issues, in de zoekwoorden van GitHub",
+          "pick": "Geef je zoekopdracht"
+        },
+        "labels": {
+          "label": "Prioriteitslabels"
+        }
+      },
+      "tile": {
+        "label": "Open bugs",
+        "texts": {
+          "view.children.0.children.1.value": "open",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen open bugs",
+          "view.children.2.value": "Per prioriteit onder de 100 laatst bijgewerkte"
+        }
+      },
+      "sample": {
+        "bugs": {
+          "items": [
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1176",
+              "repo": "bakkerij/webshop",
+              "number": 1176,
+              "title": "Btw op verzendkosten",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P1"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1176"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1179",
+              "repo": "bakkerij/webshop",
+              "number": 1179,
+              "title": "Schermlezer leest totaal niet",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P2"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1179"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1181",
+              "repo": "bakkerij/webshop",
+              "number": 1181,
+              "title": "iDEAL time-out",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P1"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1181"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1183",
+              "repo": "bakkerij/webshop",
+              "number": 1183,
+              "title": "Afronding orderbedrag",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P0"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1183"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1185",
+              "repo": "bakkerij/webshop",
+              "number": 1185,
+              "title": "Belgische adressen",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P2"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1185"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1187",
+              "repo": "bakkerij/webshop",
+              "number": 1187,
+              "title": "Kortingscode wordt twee keer gebruikt",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P1"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1187"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1188",
+              "repo": "bakkerij/webshop",
+              "number": 1188,
+              "title": "Pagina laadt traag op mobiel",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P3"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1188"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1190",
+              "repo": "bakkerij/webshop",
+              "number": 1190,
+              "title": "Logo wazig op retina",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P3"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1190"
+            },
+            {
+              "id": "https://github.com/bakkerij/webshop/issues/1191",
+              "repo": "bakkerij/webshop",
+              "number": 1191,
+              "title": "Mail met factuur komt dubbel",
+              "labels": [
+                {
+                  "name": "bug"
+                },
+                {
+                  "name": "P2"
+                }
+              ],
+              "author": "thijsdb",
+              "updated": "2026-12-07T11:20:00.000Z",
+              "comments": 0,
+              "link": "https://github.com/bakkerij/webshop/issues/1191"
+            }
+          ]
+        },
+        "priority": {
+          "items": [
+            {
+              "key": "P0",
+              "open": 1
+            },
+            {
+              "key": "P1",
+              "open": 3
+            },
+            {
+              "key": "P2",
+              "open": 3
+            },
+            {
+              "key": "P3",
+              "open": 2
+            }
+          ]
+        },
+        "total": {
+          "open": 9
+        }
+      }
+    }
+  }
+}

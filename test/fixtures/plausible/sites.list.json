@@ -1,0 +1,12 @@
+{
+  "sites": [
+    {
+      "domain": "harbor-studio.example",
+      "timezone": "Europe/Amsterdam"
+    },
+    {
+      "domain": "docs.harbor-studio.example",
+      "timezone": "UTC"
+    }
+  ]
+}

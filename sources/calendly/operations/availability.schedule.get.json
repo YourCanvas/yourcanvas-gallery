@@ -1,0 +1,96 @@
+{
+  "id": "availability.schedule.get",
+  "title": "An availability schedule",
+  "description": "Reads one Calendly availability schedule and its intervals by address.",
+  "effect": "read",
+  "tool": "availability-get_user_availability_schedule",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Availability schedule URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "default": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "intervals": {
+                  "type": "array",
+                  "items": {}
+                },
+                "wday": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "date": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "resource"
+    ]
+  },
+  "extract": "structured"
+}

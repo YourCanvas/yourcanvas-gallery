@@ -1,0 +1,24 @@
+{
+  "permissions": [
+    {
+      "id": "perm_owner_01",
+      "type": "user",
+      "role": "owner",
+      "displayName": "Anna de Vries",
+      "emailAddress": "anna@northwind.example"
+    },
+    {
+      "id": "perm_writer_02",
+      "type": "user",
+      "role": "writer",
+      "displayName": "Maya Patel",
+      "emailAddress": "maya@northwind.example",
+      "expirationTime": "2027-06-01T00:00:00Z"
+    },
+    {
+      "id": "anyoneWithLink",
+      "type": "anyone",
+      "role": "reader"
+    }
+  ]
+}

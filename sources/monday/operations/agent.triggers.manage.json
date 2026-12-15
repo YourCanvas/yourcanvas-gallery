@@ -1,0 +1,89 @@
+{
+  "id": "agent.triggers.manage",
+  "title": "Manage agent triggers",
+  "description": "Adds, updates or removes triggers on a monday.com platform agent.",
+  "effect": "action",
+  "tool": "manage_agent_triggers",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "list",
+          "add",
+          "remove"
+        ],
+        "description": "\"list\" — returns all triggers currently attached to this agent (includes node_id needed for remove). \"add\" — attaches a new trigger by block_reference_id. \"remove\" — detaches a trigger instance by node_id."
+      },
+      "agent_id": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "Unique identifier of the agent.",
+        "maxLength": 16384
+      },
+      "block_reference_id": {
+        "description": "Required for action:\"add\". The block_reference_id from agent_catalog action:\"list_triggers\" identifying the trigger type to attach. Never guess this value — look it up in the catalog first.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "field_values": {
+        "description": "Used with action:\"add\" when the trigger type has required_fields. Key/value object whose shape is described by field_schemas in the agent_catalog response. Scalar fields use string/number/boolean values. Selection fields use { \"value\" - \"<id>\", \"label\" - \"<name>\" }.",
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 16384
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": {}
+            },
+            {
+              "type": "object",
+              "additionalProperties": {}
+            }
+          ]
+        }
+      },
+      "node_id": {
+        "description": "Required for action:\"remove\". The node_id of the trigger instance — get it from action:\"list\". Each instance has a unique node_id even if the same trigger type is attached multiple times. Do NOT pass block_reference_id here.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "action",
+      "agent_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

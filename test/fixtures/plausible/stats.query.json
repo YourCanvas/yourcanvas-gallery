@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "metrics": [
+        412,
+        590,
+        42,
+        148
+      ],
+      "dimensions": [
+        "/"
+      ]
+    },
+    {
+      "metrics": [
+        238,
+        312,
+        35,
+        192
+      ],
+      "dimensions": [
+        "/pricing"
+      ]
+    },
+    {
+      "metrics": [
+        184,
+        245,
+        51,
+        124
+      ],
+      "dimensions": [
+        "/blog/design-systems"
+      ]
+    }
+  ],
+  "meta": {
+    "total_rows": 3
+  },
+  "query": {
+    "site_id": "harbor-studio.example",
+    "metrics": [
+      "visitors",
+      "pageviews",
+      "bounce_rate",
+      "visit_duration"
+    ],
+    "date_range": [
+      "2026-12-03T00:00:00+01:00",
+      "2026-12-09T23:59:59+01:00"
+    ],
+    "filters": [],
+    "dimensions": [
+      "event:page"
+    ],
+    "order_by": [
+      [
+        "visitors",
+        "desc"
+      ]
+    ],
+    "include": {
+      "total_rows": true
+    },
+    "pagination": {
+      "offset": 0,
+      "limit": 25
+    }
+  }
+}

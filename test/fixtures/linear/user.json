@@ -1,0 +1,20 @@
+{
+  "id": "9d8f739b-c35b-464a-a54f-d0f68beca596",
+  "name": "robin@harbor.test",
+  "email": "robin@harbor.test",
+  "displayName": "robin",
+  "avatarUrl": null,
+  "isAdmin": true,
+  "isGuest": false,
+  "isActive": true,
+  "createdAt": "2026-12-10T16:29:58.691Z",
+  "updatedAt": "2026-12-10T16:30:00.730Z",
+  "status": "Offline (last seen 2026-12-10T16:29:58.827Z)",
+  "teams": [
+    {
+      "id": "9c04a81b-4a3c-4bbf-959f-e0e2f657a0cd",
+      "name": "Harbor Studio",
+      "key": "HAR"
+    }
+  ]
+}

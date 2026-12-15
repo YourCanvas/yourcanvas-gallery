@@ -1,0 +1,185 @@
+{
+  "format": 6,
+  "id": "docker-tags",
+  "version": 1,
+  "group": "work",
+  "wall": "sea-of-cloud",
+  "name": "Docker image tags",
+  "line": "The tags of a Docker Hub image you pick, the last pushed first. Every three hours.",
+  "taskName": "Docker image tags",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "settings": {
+    "namespace": {
+      "kind": "text",
+      "label": "Namespace",
+      "default": "library"
+    },
+    "repository": {
+      "kind": "text",
+      "label": "Image",
+      "pick": "Name the image, such as nginx",
+      "sample": "nginx"
+    }
+  },
+  "steps": [
+    {
+      "id": "image",
+      "source": "package-versions",
+      "operation": "docker.tags",
+      "input": {
+        "namespace": {
+          "$setting": "namespace"
+        },
+        "repository": {
+          "$setting": "repository"
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "{repository}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "image",
+        "path": "tags"
+      },
+      "divide": true,
+      "fill": true,
+      "more": "{n} more",
+      "empty": "No tags yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 1,
+            "grow": true,
+            "value": {
+              "$item": "name"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "$item": "updated",
+              "as": "relative"
+            },
+            "slot": "Pushed"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "image",
+          "path": "tags"
+        },
+        "divide": true,
+        "empty": "No tags yet",
+        "columns": [
+          {
+            "header": "Tag",
+            "value": {
+              "$item": "name"
+            }
+          },
+          {
+            "header": "Pushed",
+            "value": {
+              "$item": "updated",
+              "as": "time"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "image": {
+      "tags": [
+        {
+          "name": "1.31.10",
+          "updated": "2026-12-10T01:53:19.367Z",
+          "size": 79055477
+        },
+        {
+          "name": "1.31",
+          "updated": "2026-12-10T01:53:14.781Z",
+          "size": 79055477
+        },
+        {
+          "name": "mainline",
+          "updated": "2026-12-10T01:53:10.310Z",
+          "size": 79055477
+        },
+        {
+          "name": "1.30.4-alpine",
+          "updated": "2026-12-09T22:52:14.738Z",
+          "size": 21844220
+        },
+        {
+          "name": "stable",
+          "updated": "2026-12-09T22:50:02.118Z",
+          "size": 78757826
+        },
+        {
+          "name": "latest",
+          "updated": "2026-12-09T22:49:40.551Z",
+          "size": 79055477
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Tags van een Docker-image",
+      "line": "De tags van een Docker Hub-image die je kiest, de laatst gepushte eerst. Elke drie uur.",
+      "taskName": "Tags van een Docker-image",
+      "settings": {
+        "namespace": {
+          "label": "Namespace"
+        },
+        "repository": {
+          "label": "Image",
+          "pick": "Noem de image, zoals nginx"
+        }
+      },
+      "tile": {
+        "label": "{repository}",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen tags",
+          "detail.view.empty": "Nog geen tags",
+          "detail.view.columns.0.header": "Tag",
+          "detail.view.columns.1.header": "Gepusht"
+        }
+      }
+    }
+  }
+}

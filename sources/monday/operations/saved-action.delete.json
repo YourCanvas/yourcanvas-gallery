@@ -1,0 +1,25 @@
+{
+  "id": "saved-action.delete",
+  "title": "Delete a saved script",
+  "description": "Permanently deletes one of your saved scripts.",
+  "effect": "action",
+  "tool": "delete_action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Action ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

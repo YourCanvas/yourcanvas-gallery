@@ -1,0 +1,382 @@
+{
+  "format": 6,
+  "id": "google-sheets-numbers",
+  "version": 1,
+  "group": "work",
+  "wall": "sea-of-cloud",
+  "name": "Key numbers from a sheet",
+  "line": "A few numbers from one of your Google Sheets, such as totals, each with its label and as the sheet shows it. Every 15 minutes.",
+  "taskName": "Key numbers from a Google Sheet",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "spreadsheet": {
+      "kind": "text",
+      "label": "Spreadsheet ID, from its address",
+      "pick": "Paste the ID from its address",
+      "sample": "1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ"
+    },
+    "range": {
+      "kind": "text",
+      "label": "Labels and numbers side by side, such as Totals!A1:B4",
+      "default": "A1:B4"
+    }
+  },
+  "steps": [
+    {
+      "id": "book",
+      "source": "google-sheets",
+      "operation": "spreadsheet.get",
+      "input": {
+        "spreadsheetId": {
+          "$setting": "spreadsheet"
+        }
+      }
+    },
+    {
+      "id": "values",
+      "source": "google-sheets",
+      "operation": "values.get",
+      "input": {
+        "spreadsheetId": {
+          "$setting": "spreadsheet"
+        },
+        "range": {
+          "$setting": "range"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Key numbers",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "values",
+        "path": "rows"
+      },
+      "columns": 2,
+      "fill": true,
+      "limit": 6,
+      "more": "{n} more",
+      "empty": "No numbers in this range",
+      "item": {
+        "type": "col",
+        "gap": "xs",
+        "children": [
+          {
+            "type": "text",
+            "role": "kicker",
+            "value": {
+              "$item": "col1"
+            },
+            "lines": 1,
+            "slot": "Labels"
+          },
+          {
+            "type": "text",
+            "role": "head",
+            "value": {
+              "$item": "col2"
+            },
+            "lines": 1
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "sm",
+        "children": [
+          {
+            "type": "text",
+            "role": "kicker",
+            "value": {
+              "$from": "book",
+              "path": "title"
+            },
+            "lines": 1,
+            "slot": "Spreadsheet name"
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "values",
+              "path": "rows"
+            },
+            "divide": true,
+            "empty": "No numbers in this range",
+            "item": {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "col1"
+                  },
+                  "lines": 2,
+                  "grow": true
+                },
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "col2"
+                  },
+                  "lines": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": "Open in Google Sheets",
+            "lines": 1,
+            "tap": {
+              "link": {
+                "$from": "book",
+                "path": "url"
+              }
+            },
+            "when": {
+              "on": {
+                "$from": "book",
+                "path": "url"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "book": {
+      "spreadsheetId": "1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ",
+      "title": "Studio dashboard",
+      "url": "https://docs.google.com/spreadsheets/d/1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ/edit",
+      "locale": "en_GB",
+      "timeZone": "Europe/Amsterdam",
+      "sheets": [
+        {
+          "sheetId": 0,
+          "title": "Totals",
+          "index": 0,
+          "hidden": false,
+          "rowCount": 1000,
+          "columnCount": 26,
+          "rows": []
+        }
+      ],
+      "namedRanges": []
+    },
+    "values": {
+      "range": "Totals!A1:B4",
+      "rows": [
+        {
+          "col1": "Revenue this month",
+          "col2": "€18,420",
+          "col3": "",
+          "col4": "",
+          "col5": "",
+          "col6": "",
+          "cells": [
+            {
+              "value": "Revenue this month"
+            },
+            {
+              "value": "€18,420"
+            }
+          ]
+        },
+        {
+          "col1": "Open invoices",
+          "col2": "€4,355.50",
+          "col3": "",
+          "col4": "",
+          "col5": "",
+          "col6": "",
+          "cells": [
+            {
+              "value": "Open invoices"
+            },
+            {
+              "value": "€4,355.50"
+            }
+          ]
+        },
+        {
+          "col1": "New clients",
+          "col2": "7",
+          "col3": "",
+          "col4": "",
+          "col5": "",
+          "col6": "",
+          "cells": [
+            {
+              "value": "New clients"
+            },
+            {
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "col1": "Margin",
+          "col2": "38.5%",
+          "col3": "",
+          "col4": "",
+          "col5": "",
+          "col6": "",
+          "cells": [
+            {
+              "value": "Margin"
+            },
+            {
+              "value": "38.5%"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Kerncijfers uit een blad",
+      "line": "Een paar cijfers uit een van je Google Sheets, zoals totalen, elk met zijn label en zoals het blad ze toont. Elk kwartier.",
+      "taskName": "Kerncijfers uit een Google Sheet",
+      "settings": {
+        "spreadsheet": {
+          "label": "Spreadsheet-ID, uit het adres",
+          "pick": "Plak de ID uit het adres"
+        },
+        "range": {
+          "label": "Labels en cijfers naast elkaar, zoals Totalen!A1:B4"
+        }
+      },
+      "tile": {
+        "label": "Kerncijfers",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen cijfers in dit bereik",
+          "detail.view.children.1.empty": "Geen cijfers in dit bereik",
+          "detail.view.children.2.value": "Openen in Google Sheets"
+        }
+      },
+      "sample": {
+        "book": {
+          "spreadsheetId": "1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ",
+          "title": "Dashboard studio",
+          "url": "https://docs.google.com/spreadsheets/d/1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ/edit",
+          "locale": "en_GB",
+          "timeZone": "Europe/Amsterdam",
+          "sheets": [
+            {
+              "sheetId": 0,
+              "title": "Totalen",
+              "index": 0,
+              "hidden": false,
+              "rowCount": 1000,
+              "columnCount": 26,
+              "rows": []
+            }
+          ],
+          "namedRanges": []
+        },
+        "values": {
+          "range": "Totalen!A1:B4",
+          "rows": [
+            {
+              "col1": "Omzet deze maand",
+              "col2": "€ 18.420",
+              "col3": "",
+              "col4": "",
+              "col5": "",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Omzet deze maand"
+                },
+                {
+                  "value": "€ 18.420"
+                }
+              ]
+            },
+            {
+              "col1": "Openstaande facturen",
+              "col2": "€ 4.355,50",
+              "col3": "",
+              "col4": "",
+              "col5": "",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Openstaande facturen"
+                },
+                {
+                  "value": "€ 4.355,50"
+                }
+              ]
+            },
+            {
+              "col1": "Nieuwe klanten",
+              "col2": "7",
+              "col3": "",
+              "col4": "",
+              "col5": "",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Nieuwe klanten"
+                },
+                {
+                  "value": "7"
+                }
+              ]
+            },
+            {
+              "col1": "Marge",
+              "col2": "38,5%",
+              "col3": "",
+              "col4": "",
+              "col5": "",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Marge"
+                },
+                {
+                  "value": "38,5%"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

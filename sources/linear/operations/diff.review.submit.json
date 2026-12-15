@@ -1,0 +1,43 @@
+{
+  "id": "diff.review.submit",
+  "title": "Submit a diff review",
+  "description": "Approves a Linear diff, requests changes or submits a review comment.",
+  "effect": "action",
+  "tool": "submit_diff_review",
+  "input": {
+    "type": "object",
+    "properties": {
+      "urlOrId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Linear review URL, diff slug, pull request ID, Linear full identifier, or GitHub PR URL",
+        "maxLength": 16384
+      },
+      "decision": {
+        "type": "string",
+        "enum": [
+          "approved",
+          "changesRequested",
+          "commented"
+        ],
+        "description": "Review decision: approved, changesRequested, or commented"
+      },
+      "body": {
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. To embed an image or file, upload it with prepare_file_upload and insert the returned markdown. Required when requesting changes or commenting",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "urlOrId",
+      "decision"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

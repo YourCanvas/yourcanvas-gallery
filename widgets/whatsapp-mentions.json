@@ -1,0 +1,467 @@
+{
+  "format": 6,
+  "id": "whatsapp-mentions",
+  "version": 1,
+  "group": "follow",
+  "wall": "denali",
+  "name": "Mentioned on WhatsApp",
+  "line": "Messages in your WhatsApp chats that mention the word you choose, newest first. Nothing is opened or marked read. Every 30 minutes.",
+  "taskName": "Mentions on WhatsApp for {account.whatsapp}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "word": {
+      "kind": "text",
+      "label": "Word or name to look for",
+      "pick": "Which word should it look for?",
+      "sample": "dinner"
+    }
+  },
+  "steps": [
+    {
+      "id": "found",
+      "source": "whatsapp",
+      "operation": "search.list",
+      "input": {
+        "query": {
+          "$setting": "word"
+        },
+        "limit": 50
+      }
+    },
+    {
+      "id": "messages",
+      "list": {
+        "from": [
+          {
+            "$from": "found",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "message",
+            "equals": true
+          }
+        ],
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "Mentions",
+    "sub": "“{word}”",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "messages",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No messages with “{word}”",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "parts": [
+                  {
+                    "$item": "chat"
+                  },
+                  {
+                    "cases": {
+                      "on": {
+                        "$item": "sender"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "matches": "\\S"
+                          },
+                          "value": " · "
+                        }
+                      ],
+                      "otherwise": ""
+                    }
+                  },
+                  {
+                    "$item": "sender"
+                  }
+                ],
+                "lines": 1,
+                "grow": true
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "at",
+                  "as": "time"
+                },
+                "priority": "low",
+                "slot": "When it came"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "value": {
+              "$item": "text"
+            },
+            "lines": 2,
+            "key": "text"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "messages",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No messages with “{word}”",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "chat"
+                    },
+                    {
+                      "cases": {
+                        "on": {
+                          "$item": "sender"
+                        },
+                        "when": [
+                          {
+                            "is": {
+                              "matches": "\\S"
+                            },
+                            "value": " · "
+                          }
+                        ],
+                        "otherwise": ""
+                      }
+                    },
+                    {
+                      "$item": "sender"
+                    }
+                  ],
+                  "lines": 1,
+                  "grow": true
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "at",
+                    "as": "time"
+                  },
+                  "priority": "low",
+                  "slot": "When it came"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$item": "text"
+              },
+              "lines": 4,
+              "key": "text"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "found": {
+      "items": [
+        {
+          "id": "Dinner club",
+          "message": false,
+          "chat": "Dinner club",
+          "sender": "",
+          "text": "See you all on Friday",
+          "at": "2026-12-06T10:00:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B701",
+          "message": true,
+          "chat": "Climbing crew",
+          "sender": "Jonas",
+          "text": "Dinner after climbing on Thursday? The Thai place next door",
+          "at": "2026-12-09T11:41:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B702",
+          "message": true,
+          "chat": "Priya Shah",
+          "sender": "",
+          "text": "I'll make dinner on Saturday, you bring dessert",
+          "at": "2026-12-09T09:12:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B703",
+          "message": true,
+          "chat": "Book club",
+          "sender": "Hannah",
+          "text": "Shall we do the January meeting as a dinner at mine?",
+          "at": "2026-12-08T20:30:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B704",
+          "message": true,
+          "chat": "Mum",
+          "sender": "",
+          "text": "Christmas dinner at 17:00 this year, Grandpa wants to eat early",
+          "at": "2026-12-07T19:02:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B705",
+          "message": true,
+          "chat": "Work friends",
+          "sender": "Leo",
+          "text": "Team dinner moved to 18 December, same restaurant",
+          "at": "2026-12-05T14:25:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B706",
+          "message": true,
+          "chat": "Tom Becker",
+          "sender": "",
+          "text": "That dinner place you mentioned was great, thanks",
+          "at": "2026-12-02T21:48:00Z"
+        }
+      ]
+    },
+    "messages": {
+      "items": [
+        {
+          "id": "3EB0A1C2D3E4F5A6B701",
+          "message": true,
+          "chat": "Climbing crew",
+          "sender": "Jonas",
+          "text": "Dinner after climbing on Thursday? The Thai place next door",
+          "at": "2026-12-09T11:41:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B702",
+          "message": true,
+          "chat": "Priya Shah",
+          "sender": "",
+          "text": "I'll make dinner on Saturday, you bring dessert",
+          "at": "2026-12-09T09:12:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B703",
+          "message": true,
+          "chat": "Book club",
+          "sender": "Hannah",
+          "text": "Shall we do the January meeting as a dinner at mine?",
+          "at": "2026-12-08T20:30:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B704",
+          "message": true,
+          "chat": "Mum",
+          "sender": "",
+          "text": "Christmas dinner at 17:00 this year, Grandpa wants to eat early",
+          "at": "2026-12-07T19:02:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B705",
+          "message": true,
+          "chat": "Work friends",
+          "sender": "Leo",
+          "text": "Team dinner moved to 18 December, same restaurant",
+          "at": "2026-12-05T14:25:00Z"
+        },
+        {
+          "id": "3EB0A1C2D3E4F5A6B706",
+          "message": true,
+          "chat": "Tom Becker",
+          "sender": "",
+          "text": "That dinner place you mentioned was great, thanks",
+          "at": "2026-12-02T21:48:00Z"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Genoemd op WhatsApp",
+      "line": "Berichten in je WhatsApp-chats met het woord dat je kiest, nieuwste eerst. Niets wordt geopend of als gelezen gemarkeerd. Elk halfuur.",
+      "taskName": "Vermeldingen op WhatsApp voor {account.whatsapp}",
+      "settings": {
+        "word": {
+          "label": "Woord of naam om te zoeken",
+          "pick": "Welk woord moet het zoeken?"
+        }
+      },
+      "tile": {
+        "label": "Genoemd",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen berichten met “{word}”",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen berichten met “{word}”"
+        }
+      },
+      "sample": {
+        "found": {
+          "items": [
+            {
+              "id": "Dinner club",
+              "message": false,
+              "chat": "Dinner club",
+              "sender": "",
+              "text": "Tot vrijdag allemaal",
+              "at": "2026-12-06T10:00:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B701",
+              "message": true,
+              "chat": "Klimploeg",
+              "sender": "Jonas",
+              "text": "Eten na het klimmen donderdag? Die Thai hiernaast",
+              "at": "2026-12-09T11:41:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B702",
+              "message": true,
+              "chat": "Priya Shah",
+              "sender": "",
+              "text": "Ik kook zaterdag het eten, neem jij het toetje mee?",
+              "at": "2026-12-09T09:12:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B703",
+              "message": true,
+              "chat": "Leesclub",
+              "sender": "Hanna",
+              "text": "Zullen we in januari bij mij samen eten en dan bespreken?",
+              "at": "2026-12-08T20:30:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B704",
+              "message": true,
+              "chat": "Mam",
+              "sender": "",
+              "text": "Kerstdiner dit jaar om 17:00, opa wil vroeg eten",
+              "at": "2026-12-07T19:02:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B705",
+              "message": true,
+              "chat": "Collega's",
+              "sender": "Leo",
+              "text": "Teametentje verschoven naar 18 december, zelfde restaurant",
+              "at": "2026-12-05T14:25:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B706",
+              "message": true,
+              "chat": "Tom Bakker",
+              "sender": "",
+              "text": "Dat restaurant dat je noemde was top, eten was heerlijk",
+              "at": "2026-12-02T21:48:00Z"
+            }
+          ]
+        },
+        "messages": {
+          "items": [
+            {
+              "id": "3EB0A1C2D3E4F5A6B701",
+              "message": true,
+              "chat": "Klimploeg",
+              "sender": "Jonas",
+              "text": "Eten na het klimmen donderdag? Die Thai hiernaast",
+              "at": "2026-12-09T11:41:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B702",
+              "message": true,
+              "chat": "Priya Shah",
+              "sender": "",
+              "text": "Ik kook zaterdag het eten, neem jij het toetje mee?",
+              "at": "2026-12-09T09:12:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B703",
+              "message": true,
+              "chat": "Leesclub",
+              "sender": "Hanna",
+              "text": "Zullen we in januari bij mij samen eten en dan bespreken?",
+              "at": "2026-12-08T20:30:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B704",
+              "message": true,
+              "chat": "Mam",
+              "sender": "",
+              "text": "Kerstdiner dit jaar om 17:00, opa wil vroeg eten",
+              "at": "2026-12-07T19:02:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B705",
+              "message": true,
+              "chat": "Collega's",
+              "sender": "Leo",
+              "text": "Teametentje verschoven naar 18 december, zelfde restaurant",
+              "at": "2026-12-05T14:25:00Z"
+            },
+            {
+              "id": "3EB0A1C2D3E4F5A6B706",
+              "message": true,
+              "chat": "Tom Bakker",
+              "sender": "",
+              "text": "Dat restaurant dat je noemde was top, eten was heerlijk",
+              "at": "2026-12-02T21:48:00Z"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "id": "card.create",
+  "title": "Add a card",
+  "description": "Adds a card to a list.",
+  "effect": "action",
+  "tool": "trelloWriteCard",
+  "call": {
+    "action": "create"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "listId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "name": {
+        "maxLength": 512,
+        "minLength": 1,
+        "type": "string"
+      },
+      "desc": {
+        "maxLength": 16384,
+        "type": "string"
+      },
+      "due": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string",
+        "description": "UTC, ISO 8601."
+      },
+      "pos": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "const": "top",
+            "type": "string"
+          },
+          {
+            "const": "bottom",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "required": [
+      "listId",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "board": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "boardId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checklists": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "checkItems": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "due": {},
+                  "id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "member": {},
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "position": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "state": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "checkItemsHasMore": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "position": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "checklistsHasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "closed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "comments": {
+        "type": "array",
+        "items": {}
+      },
+      "commentsHasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "complete": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "due": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "complete": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "labelsHasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "lastActivityAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "list": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "listId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "members": {
+        "type": "array",
+        "items": {}
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "position": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "shortUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "startedAt": {},
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "checklists",
+      "comments",
+      "labels",
+      "members"
+    ]
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

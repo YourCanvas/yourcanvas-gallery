@@ -1,0 +1,64 @@
+{
+  "id": "label.issue.save",
+  "title": "Create or update an issue label",
+  "description": "Creates or updates an issue label.",
+  "effect": "action",
+  "tool": "save_issue_label",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Label name or ID. If provided, updates the existing label",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "Label name (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Label description. Null to clear it",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "color": {
+        "description": "Hex color code",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "teamId": {
+        "description": "Team UUID (omit for workspace label). When updating, only disambiguates id by name; a label's team cannot be changed",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "parent": {
+        "description": "Parent label group name or ID. Null to remove from its group",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "isGroup": {
+        "description": "Whether the label is a group",
+        "type": "boolean"
+      },
+      "groupType": {
+        "description": "Selection mode for label groups. Defaults to singleSelect when creating; omit to keep it unchanged when updating",
+        "type": "string",
+        "enum": [
+          "singleSelect",
+          "multiSelect"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

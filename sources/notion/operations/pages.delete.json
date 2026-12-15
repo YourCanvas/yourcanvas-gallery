@@ -1,0 +1,35 @@
+{
+  "id": "pages.delete",
+  "title": "Move pages to Trash",
+  "description": "Moves one or more Notion pages to Trash.",
+  "effect": "action",
+  "tool": "notion-delete-pages",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_ids": {
+        "description": "IDs of the pages to move to Trash, 1 to 20. Database rows are pages. Duplicate IDs are processed once.",
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "user_confirmed": {
+        "description": "Set to true only after the user explicitly asked to delete these exact pages, or confirmed after you showed them the list. If omitted or false, nothing is trashed and the error lists what would be moved to Trash so you can confirm with the user.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "page_ids"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

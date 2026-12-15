@@ -1,0 +1,60 @@
+{
+  "id": "agent.knowledge.manage",
+  "title": "Manage agent knowledge",
+  "description": "Lists, grants or revokes a monday.com platform agent's board and doc access.",
+  "effect": "action",
+  "tool": "manage_agent_knowledge",
+  "input": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "list",
+          "add",
+          "update",
+          "remove"
+        ],
+        "description": "\"list\" — returns all resources the agent currently has access to. \"add\" — grants access to a board or doc. \"update\" — changes the permission level on an existing resource. \"remove\" — revokes the agent's access to a board or doc."
+      },
+      "agent_id": {
+        "type": "string",
+        "pattern": "^\\d+$",
+        "description": "Unique identifier of the agent.",
+        "maxLength": 16384
+      },
+      "resource_id": {
+        "description": "Required for action:add, action:update, action:remove. The ID of the board or doc to grant/update/revoke access to.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "scope_type": {
+        "description": "Required for action:add, action:update, action:remove. The type of resource - \"BOARD\" or \"DOC\".",
+        "type": "string",
+        "enum": [
+          "BOARD",
+          "DOC"
+        ]
+      },
+      "permission_type": {
+        "description": "Required for action:add and action:update. The permission level - \"READ\" (agent can read the resource) or \"READ_WRITE\" (agent can read and write the resource).",
+        "type": "string",
+        "enum": [
+          "READ",
+          "READ_WRITE"
+        ]
+      }
+    },
+    "required": [
+      "action",
+      "agent_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

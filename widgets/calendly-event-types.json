@@ -1,0 +1,446 @@
+{
+  "format": 6,
+  "id": "calendly-event-types",
+  "version": 1,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Booking pages on Calendly",
+  "line": "Your Calendly booking pages with duration and status, ready to open or share. Every 30 minutes.",
+  "taskName": "Calendly booking pages",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "sort": {
+      "kind": "choice",
+      "label": "Order by",
+      "options": [
+        {
+          "value": "position:asc",
+          "label": "Calendly order"
+        },
+        {
+          "value": "name:asc",
+          "label": "Alphabetical"
+        },
+        {
+          "value": "updated_at:desc",
+          "label": "Recently updated"
+        }
+      ],
+      "default": "position:asc"
+    }
+  },
+  "steps": [
+    {
+      "id": "me",
+      "source": "calendly",
+      "operation": "me",
+      "input": {}
+    },
+    {
+      "id": "pages",
+      "source": "calendly",
+      "operation": "event-types.list",
+      "input": {
+        "user": {
+          "$from": "me",
+          "path": "resource.uri"
+        },
+        "sort": {
+          "$setting": "sort"
+        },
+        "count": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Booking pages",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "pages",
+                "path": "collection"
+              }
+            },
+            " pages"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "pages",
+            "path": "collection"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No booking pages found",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": "open",
+            "children": [
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "value": {
+                      "$item": "name"
+                    },
+                    "lines": 2,
+                    "key": "text"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "duration",
+                        "as": "number"
+                      },
+                      " min"
+                    ],
+                    "lines": 1
+                  }
+                ]
+              },
+              {
+                "type": "badge",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$item": "active"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "equals": true
+                        },
+                        "value": "Active"
+                      }
+                    ],
+                    "otherwise": "Paused"
+                  }
+                },
+                "tone": {
+                  "good": {
+                    "field": "active",
+                    "equals": true
+                  }
+                },
+                "priority": "low",
+                "slot": "Status"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "pages",
+          "path": "collection"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No booking pages found",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "tap": "open",
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "name"
+                  },
+                  "lines": 2,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "duration",
+                      "as": "number"
+                    },
+                    " min"
+                  ],
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "badge",
+              "value": {
+                "cases": {
+                  "on": {
+                    "$item": "active"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "equals": true
+                      },
+                      "value": "Active"
+                    }
+                  ],
+                  "otherwise": "Paused"
+                }
+              },
+              "tone": {
+                "good": {
+                  "field": "active",
+                  "equals": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "calendly",
+          "operation": "event-type.get",
+          "input": {
+            "uri": {
+              "$item": "uri"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "resource.name"
+              },
+              "lines": 3,
+              "tap": {
+                "link": {
+                  "$open": "resource.scheduling_url"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$open": "resource.duration",
+                      "as": "number"
+                    },
+                    " minutes"
+                  ],
+                  "lines": 1
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$open": "resource.active"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": true
+                          },
+                          "value": "Active"
+                        }
+                      ],
+                      "otherwise": "Paused"
+                    }
+                  },
+                  "tone": {
+                    "good": {
+                      "field": "resource.active",
+                      "equals": true
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "resource.description_plain"
+              },
+              "when": {
+                "on": {
+                  "$open": "resource.description_plain"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "me": {
+      "resource": {
+        "uri": "https://api.calendly.com/users/11111111-1111-4111-8111-111111111111",
+        "name": "Robin van Dijk"
+      }
+    },
+    "pages": {
+      "collection": [
+        {
+          "uri": "https://api.calendly.com/event_types/55555555-5555-4555-8555-555555555551",
+          "name": "Project intro call",
+          "duration": 30,
+          "active": true,
+          "scheduling_url": "https://calendly.com/harbor-studio/project-intro",
+          "description_plain": "Quick call to discuss scope and timing."
+        },
+        {
+          "uri": "https://api.calendly.com/event_types/55555555-5555-4555-8555-555555555552",
+          "name": "Design review",
+          "duration": 45,
+          "active": true,
+          "scheduling_url": "https://calendly.com/harbor-studio/design-review",
+          "description_plain": "Review mockups and feedback together."
+        },
+        {
+          "uri": "https://api.calendly.com/event_types/55555555-5555-4555-8555-555555555553",
+          "name": "Quick check-in",
+          "duration": 15,
+          "active": true,
+          "scheduling_url": "https://calendly.com/harbor-studio/check-in",
+          "description_plain": "Short status sync."
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Boekingspagina's op Calendly",
+      "line": "Je Calendly-boekingspagina's met duur en status, direct te openen of te delen. Elk half uur.",
+      "taskName": "Calendly-boekingspagina's",
+      "settings": {
+        "sort": {
+          "label": "Sorteren op",
+          "options": {
+            "position:asc": {
+              "label": "Calendly-volgorde"
+            },
+            "name:asc": {
+              "label": "Alfabetisch"
+            },
+            "updated_at:desc": {
+              "label": "Laatst bijgewerkt"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Boekingspagina's",
+        "texts": {
+          "view.children.0.parts.1": " pagina's",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen boekingspagina's gevonden",
+          "view.children.1.item.children.0.children.1.parts.1": " min",
+          "view.children.1.item.children.1.value.cases.when.0.value": "Actief",
+          "view.children.1.item.children.1.value.cases.otherwise": "Gepauzeerd",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen boekingspagina's gevonden",
+          "detail.view.item.children.0.children.1.parts.1": " min",
+          "detail.view.item.children.1.value.cases.when.0.value": "Actief",
+          "detail.view.item.children.1.value.cases.otherwise": "Gepauzeerd",
+          "detail.open.view.children.1.children.0.parts.1": " minuten",
+          "detail.open.view.children.1.children.1.value.cases.when.0.value": "Actief",
+          "detail.open.view.children.1.children.1.value.cases.otherwise": "Gepauzeerd"
+        }
+      },
+      "sample": {
+        "me": {
+          "resource": {
+            "uri": "https://api.calendly.com/users/11111111-1111-4111-8111-111111111111",
+            "name": "Robin van Dijk"
+          }
+        },
+        "pages": {
+          "collection": [
+            {
+              "uri": "https://api.calendly.com/event_types/55555555-5555-4555-8555-555555555551",
+              "name": "Kennismakingsgesprek",
+              "duration": 30,
+              "active": true,
+              "scheduling_url": "https://calendly.com/harbor-studio/project-intro",
+              "description_plain": "Kort gesprek om wensen en planning door te nemen."
+            },
+            {
+              "uri": "https://api.calendly.com/event_types/55555555-5555-4555-8555-555555555552",
+              "name": "Ontwerpbespreking",
+              "duration": 45,
+              "active": true,
+              "scheduling_url": "https://calendly.com/harbor-studio/design-review",
+              "description_plain": "Samen schetsen en feedback bekijken."
+            },
+            {
+              "uri": "https://api.calendly.com/event_types/55555555-5555-4555-8555-555555555553",
+              "name": "Korte afstemming",
+              "duration": 15,
+              "active": true,
+              "scheduling_url": "https://calendly.com/harbor-studio/check-in",
+              "description_plain": "Snelle voortgangsupdate."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

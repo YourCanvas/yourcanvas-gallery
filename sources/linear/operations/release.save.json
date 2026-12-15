@@ -1,0 +1,86 @@
+{
+  "id": "release.save",
+  "title": "Create or update a release",
+  "description": "Creates or updates a release in a pipeline.",
+  "effect": "action",
+  "tool": "save_release",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "Release ID or slug to update. Omit to create a new release.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "Release name (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Release description",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "version": {
+        "description": "Version identifier",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "pipeline": {
+        "description": "Release pipeline ID, slug, or exact name (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "stage": {
+        "description": "Release stage ID, exact name, or lifecycle type within the release pipeline",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "startDate": {
+        "description": "Estimated start date (ISO YYYY-MM-DD, null to remove)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "targetDate": {
+        "description": "Estimated completion date (ISO YYYY-MM-DD, null to remove)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "description": "Import/create timestamp (ISO DateTime)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "startedAt": {
+        "description": "Started timestamp (ISO DateTime, null to remove)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "completedAt": {
+        "description": "Completed timestamp (ISO DateTime, null to remove)",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "commitSha": {
+        "description": "Commit SHA associated with the release",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

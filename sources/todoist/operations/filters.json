@@ -1,0 +1,74 @@
+{
+  "id": "filters",
+  "title": "Your filters",
+  "description": "Lists or searches your saved personal filters.",
+  "effect": "read",
+  "tool": "find-filters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "search": {
+        "description": "Search for a filter by name (partial and case insensitive match). If omitted, all filters are returned.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "filters": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "query": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "isFavorite": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "itemOrder": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "filters"
+    ]
+  },
+  "extract": "structured"
+}

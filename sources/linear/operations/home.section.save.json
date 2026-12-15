@@ -1,0 +1,57 @@
+{
+  "id": "home.section.save",
+  "title": "Save a home section",
+  "description": "Creates, renames or reorders a section on a team or workspace home.",
+  "effect": "action",
+  "tool": "save_home_section",
+  "input": {
+    "type": "object",
+    "properties": {
+      "team": {
+        "description": "Team name or ID. The team whose home to use. Omit to use the workspace home",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "id": {
+        "description": "The section ID to update. Omit to create a new section",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "The section name (required when creating)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "position": {
+        "description": "Where to place the section among the sections of the home. The other items keep their order",
+        "type": "object",
+        "properties": {
+          "placement": {
+            "type": "string",
+            "enum": [
+              "first",
+              "last",
+              "before",
+              "after"
+            ],
+            "description": "first or last, or directly before or after nextTo"
+          },
+          "nextTo": {
+            "description": "The ID of the other section to place this section next to",
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "placement"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

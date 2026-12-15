@@ -1,0 +1,405 @@
+{
+  "format": 12,
+  "id": "form-leads",
+  "version": 3,
+  "any": {
+    "mail": "mail"
+  },
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Form leads",
+  "line": "Mails your sites' contact forms sent lately (Gravity Forms, Elementor, WPForms and the like), by the subjects you set, newest first. Open one to read the lead. Every half hour.",
+  "taskName": "Form leads in {account.mail}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "subjects": {
+      "kind": "list",
+      "label": "Subject has",
+      "default": [
+        "new submission",
+        "new message from",
+        "new entry",
+        "form submission",
+        "contact form",
+        "nieuwe inzending",
+        "nieuw bericht",
+        "contactformulier"
+      ]
+    },
+    "days": {
+      "kind": "number",
+      "label": "Days back",
+      "min": 1,
+      "max": 60,
+      "default": 7
+    }
+  },
+  "steps": [
+    {
+      "id": "mails",
+      "source": "mail",
+      "operation": "search.list",
+      "input": {
+        "query": {
+          "$query": [
+            {
+              "setting": "days",
+              "prefix": "newer_than:",
+              "suffix": "d"
+            },
+            {
+              "setting": "subjects",
+              "prefix": " subject:(",
+              "join": " OR ",
+              "suffix": ")",
+              "quote": true
+            }
+          ]
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "tile": {
+    "label": "Leads",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "mails",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No form leads lately",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "dot",
+                "tone": "hi",
+                "when": {
+                  "on": {
+                    "$item": "unread"
+                  },
+                  "is": {
+                    "equals": true
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "grow": true,
+                "value": {
+                  "$item": "from"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "receivedAt",
+                  "as": "time"
+                },
+                "slot": "When it came",
+                "priority": "low"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "key": "text",
+            "value": {
+              "$item": "subject"
+            }
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "lines": 2,
+            "value": {
+              "$item": "snippet"
+            },
+            "priority": "low",
+            "slot": "The lead"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "mails",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No form leads lately",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "grow": true,
+                  "value": {
+                    "$item": "from"
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "receivedAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "lines": 2,
+              "value": {
+                "$item": "subject"
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "lines": 2,
+              "value": {
+                "$item": "snippet"
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "mail",
+          "operation": "mail.open",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "subject"
+              },
+              "lines": 3
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$open": "from"
+                  },
+                  "lines": 1,
+                  "grow": true
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$open": "sentAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "mails": {
+      "items": [
+        {
+          "id": "19b4c7d2e0f5a700",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Harbor Bikes",
+          "subject": "New submission from Request a quote",
+          "snippet": "Name: Emma Clarke. Company: Clarke Couriers. I'd like a quote for four cargo bikes.",
+          "receivedAt": "2026-12-07T07:12:00Z",
+          "unread": true
+        },
+        {
+          "id": "19b4c7d2e0f5a701",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Studio North",
+          "subject": "New message from \"Studio North\"",
+          "snippet": "Name: Daniel Okafor. Do you have room for a new website in January?",
+          "receivedAt": "2026-12-06T15:40:00Z",
+          "unread": true
+        },
+        {
+          "id": "19b4c7d2e0f5a702",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Rosie's Bakery",
+          "subject": "New entry: Order a cake",
+          "snippet": "Name: Sofia Rossi. A birthday cake for twelve people, Saturday 12 December.",
+          "receivedAt": "2026-12-05T09:03:00Z",
+          "unread": false
+        },
+        {
+          "id": "19b4c7d2e0f5a703",
+          "fromAddress": "noreply@example.com",
+          "messages": 1,
+          "starred": false,
+          "labels": [],
+          "from": "Harbor Bikes",
+          "subject": "New submission from Book a test ride",
+          "snippet": "Name: Ahmed El Idrissi. I'd like a test ride on the Cargo 2 on Wednesday.",
+          "receivedAt": "2026-12-03T18:25:00Z",
+          "unread": false
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Formulierleads",
+      "line": "Mails die de contactformulieren van je sites onlangs stuurden (Gravity Forms, Elementor, WPForms en dergelijke) op de onderwerpen die je kiest, nieuwste eerst. Open er een voor de lead. Elk halfuur.",
+      "taskName": "Formulierleads in {account.mail}",
+      "settings": {
+        "subjects": {
+          "label": "Onderwerp bevat"
+        },
+        "days": {
+          "label": "Dagen terug"
+        }
+      },
+      "tile": {
+        "label": "Leads",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen formulierleads de laatste tijd",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen formulierleads de laatste tijd"
+        }
+      },
+      "sample": {
+        "mails": {
+          "items": [
+            {
+              "id": "19b4c7d2e0f5a700",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Fietsfabriek Utrecht",
+              "subject": "New submission from Offerte aanvragen",
+              "snippet": "Naam: Ilse de Wit. Bedrijf: De Wit Koeriers. Ik zoek een offerte voor vier bakfietsen.",
+              "receivedAt": "2026-12-07T07:12:00Z",
+              "unread": true
+            },
+            {
+              "id": "19b4c7d2e0f5a701",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Studio Meer",
+              "subject": "New message from \"Studio Meer\"",
+              "snippet": "Naam: Ruben Vos. Hebben jullie in januari ruimte voor een nieuwe website?",
+              "receivedAt": "2026-12-06T15:40:00Z",
+              "unread": true
+            },
+            {
+              "id": "19b4c7d2e0f5a702",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Bakkerij Vos",
+              "subject": "Nieuwe inzending: Taart bestellen",
+              "snippet": "Naam: Sanne Bakker. Een verjaardagstaart voor twaalf personen, zaterdag 12 december.",
+              "receivedAt": "2026-12-05T09:03:00Z",
+              "unread": false
+            },
+            {
+              "id": "19b4c7d2e0f5a703",
+              "fromAddress": "noreply@example.com",
+              "messages": 1,
+              "starred": false,
+              "labels": [],
+              "from": "Fietsfabriek Utrecht",
+              "subject": "New submission from Proefrit plannen",
+              "snippet": "Naam: Ahmed El Idrissi. Graag een proefrit met de Cargo 2 op woensdag.",
+              "receivedAt": "2026-12-03T18:25:00Z",
+              "unread": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

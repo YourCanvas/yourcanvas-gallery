@@ -1,0 +1,96 @@
+{
+  "id": "dispute",
+  "title": "A dispute",
+  "description": "One dispute with the disputed payment and its customer.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetDisputesDispute",
+    "parameters": {
+      "expand": [
+        "charge.customer"
+      ]
+    }
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(du|dp)_[A-Za-z0-9]{1,250}$",
+        "description": "The dispute's id (du_… or dp_…)."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "dispute"
+      },
+      "id": {
+        "type": "string"
+      },
+      "amount": {
+        "type": "integer",
+        "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+      },
+      "currency": {
+        "type": "string",
+        "description": "Three letters, lower case: eur."
+      },
+      "status": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "created": {
+        "type": "integer",
+        "description": "Unix seconds."
+      },
+      "livemode": {
+        "type": "boolean"
+      },
+      "charge": {
+        "type": [
+          "string",
+          "object"
+        ],
+        "description": "The disputed payment, with its customer, where the read expands it."
+      },
+      "evidence_details": {
+        "type": "object",
+        "properties": {
+          "due_by": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Unix seconds."
+          },
+          "past_due": {
+            "type": "boolean"
+          },
+          "has_evidence": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "required": [
+      "object",
+      "id",
+      "amount",
+      "currency",
+      "status",
+      "livemode"
+    ]
+  },
+  "extract": "structured"
+}

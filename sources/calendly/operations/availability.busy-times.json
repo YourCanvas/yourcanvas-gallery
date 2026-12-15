@@ -1,0 +1,101 @@
+{
+  "id": "availability.busy-times",
+  "title": "Busy times",
+  "description": "Lists a user's busy time blocks within a date range on Calendly.",
+  "effect": "read",
+  "tool": "availability-list_user_busy_times",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "user": {
+        "description": "The uri associated with the user",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "start_time": {
+        "description": "Start time of the requested availability range. Date cannot be in the past.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "end_time": {
+        "description": "End time of the requested availability range. Date must be in the future of start_time.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "user",
+      "start_time",
+      "end_time"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collection": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "start_time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "end_time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "buffered_start_time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "buffered_end_time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "event": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "uri": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "collection"
+    ]
+  },
+  "extract": "structured"
+}

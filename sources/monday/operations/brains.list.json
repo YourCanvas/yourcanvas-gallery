@@ -1,0 +1,23 @@
+{
+  "id": "brains.list",
+  "title": "Connected public brains",
+  "description": "Lists public knowledge brains connected to your monday.com account.",
+  "effect": "read",
+  "tool": "discover_public_brains",
+  "input": {
+    "type": "object",
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "pattern": "^\\d{1,19}$",
+        "description": "The nextCursor value from the previous call, to fetch the next page.",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

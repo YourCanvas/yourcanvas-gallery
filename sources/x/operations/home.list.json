@@ -1,0 +1,296 @@
+{
+  "id": "home.list",
+  "title": "List your timeline",
+  "description": "Posts from your \"For you\" timeline, in the order X shows them. Each has who posted (with their picture), the text, when, its first picture and all its pictures, the post it quotes (who, text, link), the numbers of replies, reposts and likes, and the link. Ads (posts with no link of their own) are left out. A repost shows the original post, and a quoted post is part of the post that quotes it. It scrolls until it has the number you asked for, or for at most half a minute.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      }
+    },
+    "required": [
+      "limit"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "handle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "link": {
+              "type": "string",
+              "pattern": "^https://x\\.com/"
+            },
+            "created": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When it was posted: a moment, or a date alone where X shows only the day; null when the page shows neither."
+            },
+            "avatar": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The poster's picture, as a picture's id the app shows; null when the page did not load one."
+            },
+            "image": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The post's own first picture, or a video's still, as a picture's id the app shows (never a quoted post's); null when it has none."
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "picture": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "picture"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The post's own pictures in order, a video's still among them, each as a picture's id the app shows (never a quoted post's); empty when it has none."
+            },
+            "quoteName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The name of who wrote the post it quotes; null when it quotes none."
+            },
+            "quoteHandle": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The handle of who wrote the post it quotes; null when it quotes none."
+            },
+            "quoteText": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The text of the post it quotes, as X shows it in the post; null when it quotes none or that post has no text."
+            },
+            "quoteLink": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^https://x\\.com/",
+              "description": "The link of the post it quotes; null when it quotes none."
+            },
+            "replies": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The number of replies, as X shows it (1.2K is 1200); null when it shows none."
+            },
+            "reposts": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The number of reposts, as X shows it; null when it shows none."
+            },
+            "likes": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The number of likes, as X shows it; null when it shows none."
+            }
+          },
+          "required": [
+            "id",
+            "handle",
+            "name",
+            "text",
+            "link",
+            "created",
+            "avatar",
+            "image",
+            "images",
+            "quoteName",
+            "quoteHandle",
+            "quoteText",
+            "quoteLink",
+            "replies",
+            "reposts",
+            "likes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/home"
+    },
+    {
+      "wait": "div[role='article'][data-href*='/status/'], main section > div > div > h2"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "div[role='article'][data-href*='/status/']",
+          "only": "div:has(a[data-base-ui-tooltip-trigger][href*='/status/'])",
+          "each": {
+            "id": {
+              "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+              "get": "@href",
+              "after": "/status/"
+            },
+            "handle": {
+              "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+              "get": "@href",
+              "after": "/",
+              "before": "/status/"
+            },
+            "name": {
+              "css": "span > a[href^='/']:not([href*='/status/']):has(> div)",
+              "default": ""
+            },
+            "text": {
+              "css": "div[dir='auto'][lang]:not(div[role='link'][data-href*='/status/'] *)",
+              "without": "button",
+              "default": ""
+            },
+            "link": {
+              "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+              "get": "@href",
+              "type": "url"
+            },
+            "created": [
+              {
+                "css": "time",
+                "get": "@datetime",
+                "type": "date"
+              },
+              {
+                "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+                "type": "date",
+                "default": null
+              }
+            ],
+            "avatar": {
+              "css": "div.x-avatar img[src^='https://pbs.twimg.com/']:not(div[role='link'][data-href*='/status/'] *)",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "image": {
+              "css": ":is(img[src^='https://pbs.twimg.com/media/'], img[src^='https://pbs.twimg.com/amplify_video_thumb/'], img[src^='https://pbs.twimg.com/ext_tw_video_thumb/']):not(div[role='link'][data-href*='/status/'] *)",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "images": {
+              "css": ":is(img[src^='https://pbs.twimg.com/media/'], img[src^='https://pbs.twimg.com/amplify_video_thumb/'], img[src^='https://pbs.twimg.com/ext_tw_video_thumb/'], img[src^='https://pbs.twimg.com/tweet_video_thumb/']):not(div[role='link'][data-href*='/status/'] *)",
+              "each": {
+                "picture": {
+                  "get": "@src",
+                  "type": "picture",
+                  "default": null
+                }
+              }
+            },
+            "quoteName": {
+              "css": "div[role='link'][data-href*='/status/'] span > a[href^='/']:not([href*='/status/']):has(> div)",
+              "default": null
+            },
+            "quoteHandle": {
+              "css": "div[role='link'][data-href*='/status/']",
+              "get": "@data-href",
+              "after": "/",
+              "before": "/status/",
+              "default": null
+            },
+            "quoteText": {
+              "css": "div[role='link'][data-href*='/status/'] div[dir='auto'][lang]",
+              "without": "button",
+              "default": null
+            },
+            "quoteLink": {
+              "css": "div[role='link'][data-href*='/status/']",
+              "get": "@data-href",
+              "type": "url",
+              "default": null
+            },
+            "replies": {
+              "css": "[data-engagement-action='reply'] button",
+              "get": "@aria-label",
+              "type": "number",
+              "default": null
+            },
+            "reposts": {
+              "css": "[data-engagement-action='retweet'] button",
+              "get": "@aria-label",
+              "type": "number",
+              "default": null
+            },
+            "likes": {
+              "css": "[data-engagement-action='like'] button",
+              "get": "@aria-label",
+              "type": "number",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "timeline"
+    }
+  ],
+  "returns": "timeline",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "main",
+    "key": "id"
+  },
+  "empty": {
+    "selector": "main section > div > div > h2"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

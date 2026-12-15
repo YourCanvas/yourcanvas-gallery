@@ -1,0 +1,27 @@
+{
+  "title": "Q4 Launch Plan",
+  "viewUrl": "https://docs.google.com/document/d/1docQ4BudgetNotes/edit",
+  "fileContent": "Launch date is set for 15 December. Final QA sign-off from Maya and David due Friday morning.",
+  "textFormattingNotSupported": false,
+  "commentsNotSupported": false,
+  "commentThreads": [
+    {
+      "commentId": "cmt_01",
+      "status": "OPEN",
+      "headPost": {
+        "postId": "post_01",
+        "authorName": "Maya Patel",
+        "content": "Can we confirm the press note timing?",
+        "modifiedTime": "2026-12-11T15:50:00Z"
+      },
+      "replies": [
+        {
+          "postId": "post_02",
+          "authorName": "Anna de Vries",
+          "content": "Yes, 10:00 CET on Tuesday.",
+          "modifiedTime": "2026-12-11T16:12:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "task.list.remove",
+  "title": "Remove task from extra list",
+  "description": "Removes a task from an additional ClickUp list.",
+  "effect": "action",
+  "tool": "clickup_remove_task_from_list",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "ID of the task to remove from the additional list. Works with regular and custom IDs (like 'DEV-1234'). Note: a task cannot be removed from its home list.",
+        "maxLength": 16384
+      },
+      "list_id": {
+        "type": "string",
+        "description": "Numeric ID of the additional list to remove the task from. Resolve a list name with clickup_get_list (list_name) first.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "list_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

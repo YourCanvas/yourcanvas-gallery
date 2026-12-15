@@ -1,0 +1,107 @@
+{
+  "id": "event.update",
+  "title": "Update an event",
+  "description": "Updates fields of an existing Google Calendar event and may notify attendees.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "update_event",
+  "input": {
+    "type": "object",
+    "properties": {
+      "eventId": { "type": "string", "minLength": 1, "maxLength": 1024, "description": "The event's ID." },
+      "calendarId": { "type": "string", "minLength": 1, "maxLength": 320, "description": "Calendar ID (email address). Primary calendar when left out." },
+      "summary": { "type": "string", "minLength": 1, "maxLength": 500, "description": "New title." },
+      "startTime": { "type": "string", "minLength": 10, "maxLength": 64, "description": "New start time as ISO 8601 local time without Z." },
+      "endTime": { "type": "string", "minLength": 10, "maxLength": 64, "description": "New end time as ISO 8601 local time without Z." },
+      "allDay": { "type": "boolean" },
+      "timeZone": { "type": "string", "minLength": 1, "maxLength": 64 },
+      "description": { "type": "string", "maxLength": 8000 },
+      "location": { "type": "string", "maxLength": 500 },
+      "addedAttendees": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+          "type": "object",
+          "properties": {
+            "email": { "type": "string", "minLength": 3, "maxLength": 320 },
+            "displayName": { "type": "string", "maxLength": 200 },
+            "optionalAttendee": { "type": "boolean" },
+            "resource": { "type": "boolean" },
+            "additionalGuests": { "type": "integer", "minimum": 0, "maximum": 50 },
+            "responseStatus": { "enum": ["needsAction", "declined", "tentative", "accepted"] }
+          },
+          "required": ["email"],
+          "additionalProperties": false
+        }
+      },
+      "removedAttendeeEmails": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 3, "maxLength": 320 } },
+      "addGoogleMeetUrl": { "type": "boolean" },
+      "googleMeetUrl": { "type": "string", "maxLength": 500 },
+      "availability": { "enum": ["AVAILABILITY_BUSY", "AVAILABILITY_FREE"] },
+      "visibility": { "enum": ["default", "public", "private"] },
+      "notificationLevel": { "enum": ["NONE", "EXTERNAL_ONLY", "ALL"] },
+      "colorId": { "type": "string", "minLength": 1, "maxLength": 16 },
+      "useDefaultReminders": { "type": "boolean" },
+      "overrideReminders": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "type": "object",
+          "properties": {
+            "method": { "enum": ["email", "popup"] },
+            "minutes": { "type": "integer", "minimum": 0, "maximum": 40320 }
+          },
+          "required": ["method", "minutes"],
+          "additionalProperties": false
+        }
+      },
+      "guestPermissions": {
+        "type": "object",
+        "properties": {
+          "guestsCanInviteOthers": { "type": "boolean" },
+          "guestsCanModify": { "type": "boolean" },
+          "guestsCanSeeGuests": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      },
+      "addedAttachments": {
+        "type": "array",
+        "maxItems": 10,
+        "items": {
+          "type": "object",
+          "properties": {
+            "fileUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+            "title": { "type": "string", "maxLength": 200 }
+          },
+          "required": ["fileUrl"],
+          "additionalProperties": false
+        }
+      },
+      "removedAttachmentFileUrls": { "type": "array", "maxItems": 10, "items": { "type": "string", "minLength": 1, "maxLength": 2000 } }
+    },
+    "required": ["eventId"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": { "type": ["string", "null"] },
+      "title": { "type": ["string", "null"] },
+      "start": { "type": ["string", "null"] },
+      "end": { "type": ["string", "null"] },
+      "link": { "type": ["string", "null"] },
+      "status": { "type": ["string", "null"] }
+    },
+    "required": ["id", "title", "start", "end", "link", "status"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "id": { "path": "id", "type": "text", "default": null },
+    "title": { "path": "summary", "type": "text", "default": null },
+    "start": [{ "path": "start.dateTime", "type": "date" }, { "path": "start.date", "type": "date", "default": null }],
+    "end": [{ "path": "end.dateTime", "type": "date" }, { "path": "end.date", "type": "date", "default": null }],
+    "link": { "path": "htmlLink", "type": "url", "default": null },
+    "status": { "path": "status", "type": "text", "default": null }
+  }
+}

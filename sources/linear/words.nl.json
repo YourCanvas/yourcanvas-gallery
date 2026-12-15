@@ -1,0 +1,246 @@
+{
+  "about": "Verbindt je assistent met je Linear-issues, -cycli, -projecten en -documenten.",
+  "note": "Bij het koppelen van Linear kies je welke werkruimte het mag zien.",
+  "operations": {
+    "attachment": {
+      "title": "Een bijlage"
+    },
+    "attachment.create": {
+      "title": "Een klein bestand bijvoegen"
+    },
+    "attachment.delete": {
+      "title": "Een bijlage verwijderen"
+    },
+    "attachment.link": {
+      "title": "Een geüploade bijlage koppelen"
+    },
+    "attachment.upload.prepare": {
+      "title": "Een bijlage-upload voorbereiden"
+    },
+    "comment.delete": {
+      "title": "Een reactie verwijderen"
+    },
+    "comment.save": {
+      "title": "Een reactie plaatsen of wijzigen"
+    },
+    "comments": {
+      "title": "Reacties"
+    },
+    "cycles": {
+      "title": "Teamcycli"
+    },
+    "diff": {
+      "title": "Een diff"
+    },
+    "diff.comment.delete": {
+      "title": "Een diff-reactie verwijderen"
+    },
+    "diff.comment.save": {
+      "title": "Reageren op een diff"
+    },
+    "diff.finding.update": {
+      "title": "Een reviewbevinding bijwerken"
+    },
+    "diff.merge": {
+      "title": "Een diff samenvoegen"
+    },
+    "diff.review.request": {
+      "title": "Linear Review aanvragen"
+    },
+    "diff.review.submit": {
+      "title": "Een diff-beoordeling indienen"
+    },
+    "diff.thread.resolve": {
+      "title": "Een diff-discussie oplossen of heropenen"
+    },
+    "diff.threads": {
+      "title": "Diff-discussies"
+    },
+    "diff.update": {
+      "title": "Een diff wijzigen"
+    },
+    "diffs": {
+      "title": "Diffs"
+    },
+    "docs.search": {
+      "title": "Zoeken in Linear-documentatie"
+    },
+    "document": {
+      "title": "Een document"
+    },
+    "document.save": {
+      "title": "Een document maken of wijzigen"
+    },
+    "document.share": {
+      "title": "Een document delen"
+    },
+    "document.unshare": {
+      "title": "Delen van een document stoppen"
+    },
+    "documents": {
+      "title": "Documenten"
+    },
+    "file.upload.prepare": {
+      "title": "Een bestandsupload voorbereiden"
+    },
+    "home.pin.save": {
+      "title": "Een onderdeel op de startpagina vastzetten"
+    },
+    "home.resource.delete": {
+      "title": "Een startpagina-onderdeel verwijderen"
+    },
+    "home.resources": {
+      "title": "Startpagina-onderdelen"
+    },
+    "home.section.save": {
+      "title": "Een startpaginasectie opslaan"
+    },
+    "issue": {
+      "title": "Een issue"
+    },
+    "issue.save": {
+      "title": "Een issue maken of wijzigen"
+    },
+    "issue.share": {
+      "title": "Een issue delen"
+    },
+    "issue.unshare": {
+      "title": "Delen van een issue stoppen"
+    },
+    "issues": {
+      "title": "Issues"
+    },
+    "label.issue.create": {
+      "title": "Een issuelabel maken"
+    },
+    "label.issue.restore": {
+      "title": "Een issuelabel herstellen"
+    },
+    "label.issue.retire": {
+      "title": "Een issuelabel buiten gebruik stellen"
+    },
+    "label.issue.save": {
+      "title": "Een issuelabel maken of wijzigen"
+    },
+    "label.project.restore": {
+      "title": "Een projectlabel herstellen"
+    },
+    "label.project.retire": {
+      "title": "Een projectlabel buiten gebruik stellen"
+    },
+    "label.project.save": {
+      "title": "Een projectlabel maken of wijzigen"
+    },
+    "labels.issue": {
+      "title": "Issuelabels"
+    },
+    "labels.project": {
+      "title": "Projectlabels"
+    },
+    "me": {
+      "title": "Jij op Linear"
+    },
+    "milestone": {
+      "title": "Een mijlpaal"
+    },
+    "milestone.save": {
+      "title": "Een mijlpaal maken of wijzigen"
+    },
+    "milestones": {
+      "title": "Projectmijlpalen"
+    },
+    "notification.mark": {
+      "title": "Een melding markeren of uitstellen"
+    },
+    "notifications": {
+      "title": "Meldingen in je inbox"
+    },
+    "pipelines": {
+      "title": "Releasepijplijnen"
+    },
+    "project": {
+      "title": "Een project"
+    },
+    "project.save": {
+      "title": "Een project maken of wijzigen"
+    },
+    "projects": {
+      "title": "Projecten"
+    },
+    "release": {
+      "title": "Een release"
+    },
+    "release-note": {
+      "title": "Een release-opmerking"
+    },
+    "release-note.save": {
+      "title": "Release-opmerkingen maken of wijzigen"
+    },
+    "release-notes": {
+      "title": "Release-opmerkingen"
+    },
+    "release.save": {
+      "title": "Een release maken of wijzigen"
+    },
+    "releases": {
+      "title": "Releases"
+    },
+    "review.criteria": {
+      "title": "Reviewcriteria"
+    },
+    "review.criterion.delete": {
+      "title": "Een reviewcriterium verwijderen"
+    },
+    "review.criterion.save": {
+      "title": "Een reviewcriterium opslaan"
+    },
+    "skill": {
+      "title": "Een agent-vaardigheid"
+    },
+    "skills": {
+      "title": "Agent-vaardigheden"
+    },
+    "status": {
+      "title": "Een issuestatus"
+    },
+    "status-update.delete": {
+      "title": "Een statusupdate verwijderen"
+    },
+    "status-update.save": {
+      "title": "Een statusupdate plaatsen of wijzigen"
+    },
+    "status-updates": {
+      "title": "Statusupdates"
+    },
+    "statuses": {
+      "title": "Issuestatussen"
+    },
+    "team": {
+      "title": "Een team"
+    },
+    "teams": {
+      "title": "Teams"
+    },
+    "template": {
+      "title": "Een sjabloon"
+    },
+    "templates": {
+      "title": "Sjablonen"
+    },
+    "triage": {
+      "title": "Triagerotatie"
+    },
+    "user": {
+      "title": "Een lid van de werkruimte"
+    },
+    "users": {
+      "title": "Leden van de werkruimte"
+    },
+    "views": {
+      "title": "Opgeslagen weergaven"
+    },
+    "workspace": {
+      "title": "Gekoppelde werkruimte"
+    }
+  }
+}

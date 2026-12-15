@@ -1,0 +1,76 @@
+{
+  "id": "folder",
+  "title": "A folder",
+  "description": "Retrieves details of one ClickUp folder.",
+  "effect": "read",
+  "tool": "clickup_get_folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "folder_id": {
+        "description": "ID of the folder to retrieve.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "folder_name": {
+        "description": "Name of the folder to retrieve. When using this, you must also provide space_id or space_name.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "space_id": {
+        "description": "ID of the space containing the folder (required with folder_name).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "space_name": {
+        "description": "Name of the space containing the folder (required with folder_name).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "space": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "extract": "structured"
+}

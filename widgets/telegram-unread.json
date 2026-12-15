@@ -1,0 +1,554 @@
+{
+  "format": 16,
+  "id": "telegram-unread",
+  "version": 4,
+  "group": "day",
+  "wall": "sea-of-cloud",
+  "name": "Unread on Telegram",
+  "line": "Your unread Telegram chats, groups and channels. Opening one marks it read in Telegram too. Every 30 minutes.",
+  "taskName": "Unread Telegram chats of {account.telegram}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "leave-out": {
+      "kind": "list",
+      "label": "Leave out chats",
+      "from": {
+        "source": "telegram",
+        "operation": "chats.list",
+        "input": {
+          "limit": 60
+        },
+        "items": "items",
+        "value": "name",
+        "label": "name"
+      },
+      "max": 20,
+      "default": [],
+      "sample": [
+        "Book club"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "chats",
+      "source": "telegram",
+      "operation": "chats.list",
+      "input": {
+        "limit": 60
+      }
+    },
+    {
+      "id": "unread",
+      "list": {
+        "from": [
+          {
+            "$from": "chats",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "unread",
+            "above": 0
+          },
+          {
+            "not": {
+              "field": "name",
+              "in": {
+                "$setting": "leave-out"
+              }
+            }
+          }
+        ],
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "Unread",
+    "sub": "{account.telegram}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "unread",
+                "path": "items"
+              }
+            },
+            " unread"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "Unread count"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "unread",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "All caught up",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "start",
+            "tap": "open",
+            "children": [
+              {
+                "type": "avatar",
+                "name": {
+                  "$item": "name"
+                },
+                "size": "sm",
+                "priority": "low",
+                "slot": "Faces",
+                "picture": {
+                  "$item": "picture",
+                  "as": "picture"
+                }
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "base",
+                    "children": [
+                      {
+                        "type": "text",
+                        "role": "title",
+                        "value": {
+                          "$item": "name"
+                        },
+                        "lines": 1,
+                        "grow": true
+                      },
+                      {
+                        "type": "text",
+                        "role": "meta",
+                        "value": {
+                          "$item": "lastAt",
+                          "as": "time"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center",
+                    "children": [
+                      {
+                        "type": "text",
+                        "role": "body",
+                        "value": {
+                          "$item": "lastMessage"
+                        },
+                        "lines": 1,
+                        "grow": true
+                      },
+                      {
+                        "type": "badge",
+                        "value": {
+                          "$item": "unread",
+                          "as": "number"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "unread",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "All caught up",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": "open",
+          "children": [
+            {
+              "type": "avatar",
+              "name": {
+                "$item": "name"
+              },
+              "size": "sm",
+              "priority": "low",
+              "slot": "Faces",
+              "picture": {
+                "$item": "picture",
+                "as": "picture"
+              }
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "base",
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "value": {
+                        "$item": "name"
+                      },
+                      "lines": 1,
+                      "grow": true
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "$item": "lastAt",
+                        "as": "time"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "body",
+                      "value": {
+                        "$item": "lastMessage"
+                      },
+                      "lines": 2,
+                      "grow": true
+                    },
+                    {
+                      "type": "badge",
+                      "value": {
+                        "$item": "unread",
+                        "as": "number"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "telegram",
+          "operation": "chat.messages",
+          "input": {
+            "chat": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$item": "name"
+              },
+              "lines": 2
+            },
+            {
+              "type": "thread",
+              "items": {
+                "$open": "items"
+              },
+              "text": {
+                "$item": "text"
+              },
+              "media": "Attachment",
+              "at": {
+                "$item": "at",
+                "as": "time"
+              },
+              "sender": {
+                "$item": "sender"
+              },
+              "mine": {
+                "$item": "fromMe"
+              },
+              "more": "{n} older",
+              "empty": "No messages to show",
+              "avatar": {
+                "$item": "avatar",
+                "as": "picture"
+              },
+              "picture": {
+                "$item": "picture",
+                "as": "picture"
+              },
+              "pictures": {
+                "items": {
+                  "$item": "photos"
+                },
+                "picture": {
+                  "$item": "picture",
+                  "as": "picture"
+                }
+              },
+              "clip": {
+                "$item": "clip",
+                "as": "picture"
+              },
+              "motion": {
+                "cases": {
+                  "on": {
+                    "$item": "gif"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "equals": true
+                      },
+                      "value": "gif"
+                    }
+                  ],
+                  "otherwise": {
+                    "$item": "video"
+                  }
+                }
+              },
+              "duration": {
+                "$item": "duration"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "chats": {
+      "items": [
+        {
+          "id": "4410293311",
+          "name": "Priya Shah",
+          "lastMessage": "Are we still on for Saturday? I can bring the board games",
+          "lastAt": "2026-12-09T11:52:00Z",
+          "unread": 2,
+          "picture": null
+        },
+        {
+          "id": "-1001845520071",
+          "name": "Climbing crew",
+          "lastMessage": "Jonas: Wall is booked for Thursday at 19:30, who's in?",
+          "lastAt": "2026-12-09T11:40:00Z",
+          "unread": 7,
+          "picture": null
+        },
+        {
+          "id": "5120448819",
+          "name": "Tom Becker",
+          "lastMessage": "Thanks for the drill! Dropping it off tonight",
+          "lastAt": "2026-12-09T09:03:00Z",
+          "unread": 0,
+          "picture": null
+        },
+        {
+          "id": "-1002233114455",
+          "name": "Book club",
+          "lastMessage": "Hannah: Next pick is The Overstory",
+          "lastAt": "2026-12-08T20:31:00Z",
+          "unread": 4,
+          "picture": null
+        },
+        {
+          "id": "6620019384",
+          "name": "Sam Ortiz",
+          "lastMessage": "Photo",
+          "lastAt": "2026-12-08T12:05:00Z",
+          "unread": 1,
+          "picture": null
+        }
+      ]
+    },
+    "unread": {
+      "items": [
+        {
+          "id": "4410293311",
+          "name": "Priya Shah",
+          "lastMessage": "Are we still on for Saturday? I can bring the board games",
+          "lastAt": "2026-12-09T11:52:00Z",
+          "unread": 2,
+          "picture": null
+        },
+        {
+          "id": "-1001845520071",
+          "name": "Climbing crew",
+          "lastMessage": "Jonas: Wall is booked for Thursday at 19:30, who's in?",
+          "lastAt": "2026-12-09T11:40:00Z",
+          "unread": 7,
+          "picture": null
+        },
+        {
+          "id": "6620019384",
+          "name": "Sam Ortiz",
+          "lastMessage": "Photo",
+          "lastAt": "2026-12-08T12:05:00Z",
+          "unread": 1,
+          "picture": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Ongelezen op Telegram",
+      "line": "Je ongelezen Telegram-chats, -groepen en -kanalen. Open je er een, dan staat die ook in Telegram als gelezen. Elk halfuur.",
+      "taskName": "Ongelezen Telegram-chats van {account.telegram}",
+      "settings": {
+        "leave-out": {
+          "label": "Chats weglaten"
+        }
+      },
+      "tile": {
+        "label": "Ongelezen",
+        "texts": {
+          "view.children.0.parts.1": " ongelezen",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Helemaal bij",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Helemaal bij",
+          "detail.open.view.children.1.more": "{n} eerdere",
+          "detail.open.view.children.1.empty": "Geen berichten om te tonen",
+          "detail.open.view.children.1.media": "Bijlage",
+          "detail.open.view.children.1.motion.cases.when.0.value": "gif"
+        }
+      },
+      "sample": {
+        "chats": {
+          "items": [
+            {
+              "id": "4410293311",
+              "name": "Priya Shah",
+              "lastMessage": "Gaat zaterdag nog door? Ik neem de spelletjes mee",
+              "lastAt": "2026-12-09T11:52:00Z",
+              "unread": 2,
+              "picture": null
+            },
+            {
+              "id": "-1001845520071",
+              "name": "Klimploeg",
+              "lastMessage": "Jonas: De wand is geboekt voor donderdag om 19:30, wie doet mee?",
+              "lastAt": "2026-12-09T11:40:00Z",
+              "unread": 7,
+              "picture": null
+            },
+            {
+              "id": "5120448819",
+              "name": "Tom Bakker",
+              "lastMessage": "Bedankt voor de boor! Ik breng hem vanavond terug",
+              "lastAt": "2026-12-09T09:03:00Z",
+              "unread": 0,
+              "picture": null
+            },
+            {
+              "id": "-1002233114455",
+              "name": "Leesclub",
+              "lastMessage": "Hanna: Volgende boek is De Boomzang",
+              "lastAt": "2026-12-08T20:31:00Z",
+              "unread": 4,
+              "picture": null
+            },
+            {
+              "id": "6620019384",
+              "name": "Sam Ortiz",
+              "lastMessage": "Foto",
+              "lastAt": "2026-12-08T12:05:00Z",
+              "unread": 1,
+              "picture": null
+            }
+          ]
+        },
+        "unread": {
+          "items": [
+            {
+              "id": "4410293311",
+              "name": "Priya Shah",
+              "lastMessage": "Gaat zaterdag nog door? Ik neem de spelletjes mee",
+              "lastAt": "2026-12-09T11:52:00Z",
+              "unread": 2,
+              "picture": null
+            },
+            {
+              "id": "-1001845520071",
+              "name": "Klimploeg",
+              "lastMessage": "Jonas: De wand is geboekt voor donderdag om 19:30, wie doet mee?",
+              "lastAt": "2026-12-09T11:40:00Z",
+              "unread": 7,
+              "picture": null
+            },
+            {
+              "id": "-1002233114455",
+              "name": "Leesclub",
+              "lastMessage": "Hanna: Volgende boek is De Boomzang",
+              "lastAt": "2026-12-08T20:31:00Z",
+              "unread": 4,
+              "picture": null
+            },
+            {
+              "id": "6620019384",
+              "name": "Sam Ortiz",
+              "lastMessage": "Foto",
+              "lastAt": "2026-12-08T12:05:00Z",
+              "unread": 1,
+              "picture": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

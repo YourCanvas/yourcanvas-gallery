@@ -1,0 +1,151 @@
+{
+  "id": "in_1UkuaPPbFSnioIPIEWpImGJH",
+  "object": "invoice",
+  "account_country": "NL",
+  "account_name": "Plant Shop sandbox",
+  "account_tax_ids": null,
+  "amount_due": 2450,
+  "amount_overpaid": 0,
+  "amount_paid": 0,
+  "amount_remaining": 2450,
+  "amount_shipping": 0,
+  "application": null,
+  "attempt_count": 0,
+  "attempted": false,
+  "auto_advance": false,
+  "automatic_tax": {
+    "disabled_reason": null,
+    "enabled": false,
+    "liability": null,
+    "provider": null,
+    "status": null
+  },
+  "automatically_finalizes_at": null,
+  "billing_reason": "manual",
+  "collection_method": "send_invoice",
+  "created": 1796860069,
+  "currency": "eur",
+  "custom_fields": null,
+  "customer": "cus_VmTXB9SAokknlh",
+  "customer_account": null,
+  "customer_address": null,
+  "customer_email": "sofia.rossi@example.com",
+  "customer_name": "Sofia Rossi",
+  "customer_phone": null,
+  "customer_shipping": null,
+  "customer_tax_exempt": "none",
+  "customer_tax_ids": [],
+  "default_payment_method": null,
+  "default_source": null,
+  "default_tax_rates": [],
+  "description": null,
+  "discounts": [],
+  "due_date": 1798069669,
+  "effective_at": 1796860289,
+  "ending_balance": 0,
+  "footer": null,
+  "from_invoice": null,
+  "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1PlantShopExample/test_Example0000",
+  "invoice_pdf": "https://pay.stripe.com/invoice/acct_1PlantShopExample/test_YWNjdF8xUkhPNFVQYkZTbmlvSVBJLF9WbVRYeURlaFIyYUxzUzB0Nlhhd3drUlFDc0FRR09iLDE4NzQwMTk4OQ0200AJLC8n5a/pdf?s=ap",
+  "issuer": {
+    "type": "self"
+  },
+  "last_finalization_error": null,
+  "latest_revision": null,
+  "lines": {
+    "object": "list",
+    "data": [
+      {
+        "id": "il_1UkuaaPbFSnioIPIi0fD2AP0",
+        "object": "line_item",
+        "amount": 2450,
+        "currency": "eur",
+        "description": "Ceramic mug (made up)",
+        "discount_amounts": [],
+        "discountable": true,
+        "discounts": [],
+        "invoice": "in_1UkuaPPbFSnioIPIEWpImGJH",
+        "livemode": false,
+        "metadata": {},
+        "parent": {
+          "invoice_item_details": {
+            "invoice_item": "ii_1UkuaaPbFSnioIPIZJem2fUf",
+            "proration": false,
+            "proration_details": {
+              "credited_items": null
+            },
+            "subscription": null
+          },
+          "subscription_item_details": null,
+          "type": "invoice_item_details"
+        },
+        "period": {
+          "end": 1796860080,
+          "start": 1796860080
+        },
+        "pretax_credit_amounts": [],
+        "pricing": {
+          "price_details": {
+            "price": "price_1UkuZkPbFSnioIPISbv2YdOK",
+            "product": "prod_VmTWUidMJ4j5Yb"
+          },
+          "type": "price_details",
+          "unit_amount_decimal": "2450"
+        },
+        "quantity": 1,
+        "quantity_decimal": "1",
+        "subtotal": 2450,
+        "taxes": []
+      }
+    ],
+    "has_more": false,
+    "total_count": 1,
+    "url": "/v1/invoices/in_1UkuaPPbFSnioIPIEWpImGJH/lines"
+  },
+  "livemode": false,
+  "metadata": {
+    "yc_test": "stripe"
+  },
+  "next_payment_attempt": null,
+  "number": "FAFB1517-0005",
+  "on_behalf_of": null,
+  "parent": null,
+  "payment_settings": {
+    "default_mandate": null,
+    "payment_method_options": null,
+    "payment_method_types": null
+  },
+  "period_end": 1796860069,
+  "period_start": 1796860069,
+  "post_payment_credit_notes_amount": 0,
+  "pre_payment_credit_notes_amount": 0,
+  "receipt_number": null,
+  "rendering": {
+    "amount_tax_display": null,
+    "pdf": {
+      "page_size": "letter"
+    },
+    "template": null,
+    "template_version": null
+  },
+  "shipping_cost": null,
+  "shipping_details": null,
+  "starting_balance": 0,
+  "statement_descriptor": null,
+  "status": "open",
+  "status_transitions": {
+    "finalized_at": 1796860289,
+    "marked_uncollectible_at": null,
+    "paid_at": null,
+    "voided_at": null
+  },
+  "subtotal": 2450,
+  "subtotal_excluding_tax": 2450,
+  "test_clock": null,
+  "total": 2450,
+  "total_discount_amounts": [],
+  "total_excluding_tax": 2450,
+  "total_pretax_credit_amounts": [],
+  "total_taxes": [],
+  "webhooks_delivered_at": 1796860069
+}

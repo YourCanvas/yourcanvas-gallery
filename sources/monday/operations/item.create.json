@@ -1,0 +1,55 @@
+{
+  "id": "item.create",
+  "title": "Create an item",
+  "description": "Creates a new item or subitem on a monday.com board.",
+  "effect": "action",
+  "tool": "create_item",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The id of the board to which the new item will be added"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255,
+        "description": "The name of the new item to be created, must be relevant to the user's request. 1–255 characters."
+      },
+      "groupId": {
+        "type": "string",
+        "description": "The id of the group id to which the new item will be added, if its not clearly specified, leave empty. Not supported when duplicateFromItemId is a subitem.",
+        "maxLength": 16384
+      },
+      "columnValues": {
+        "type": "string",
+        "description": "Pass a JSON object serialized once as a string, keyed by column id — not a JSON string of a JSON string. Column ids and labels must come from get_board_info for this board, people ids from list_users_and_teams, never guessed. Formats by column type - text and numbers - \"value\". long_text - {\"text\" - \"...\"}. status - {\"label\" - \"Done\"} or {\"index\" - 1}...",
+        "maxLength": 16384
+      },
+      "createLabelsIfMissing": {
+        "type": "boolean",
+        "description": "When true, missing status/dropdown labels referenced in columnValues will be auto-created on the board instead of erroring with ColumnValueException. Requires permission to change board structure. Use when the caller specifies label names that may not yet exist on the board."
+      },
+      "parentItemId": {
+        "type": "number",
+        "description": "The id of the parent item under which the new subitem will be created"
+      },
+      "duplicateFromItemId": {
+        "type": "number",
+        "description": "The id of existing item to duplicate and update with new values (only provide when duplicating)"
+      }
+    },
+    "required": [
+      "boardId",
+      "name",
+      "columnValues"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

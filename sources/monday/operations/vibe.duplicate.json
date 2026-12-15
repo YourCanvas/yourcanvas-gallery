@@ -1,0 +1,59 @@
+{
+  "id": "vibe.duplicate",
+  "title": "Duplicate a Vibe app",
+  "description": "Duplicates an existing monday.com Vibe app into a new app.",
+  "effect": "action",
+  "tool": "vibe_duplicate",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id of the source app to duplicate"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Name for the new (duplicated) app"
+      },
+      "workspace_id": {
+        "type": "string",
+        "pattern": "^[1-9]\\d*$",
+        "description": "Workspace ID to create the copy in (you must be allowed to create boards in it). Omit to use the source app's workspace, or the user's default Vibe workspace when that is not available.",
+        "maxLength": 16384
+      },
+      "boards": {
+        "type": "string",
+        "enum": [
+          "keep_same_boards",
+          "copy_boards",
+          "connect_boards"
+        ],
+        "default": "keep_same_boards",
+        "description": "Which boards the new app uses. keep_same_boards (default) - connect the copy to the source app's boards, so both apps share the same data. copy_boards - copy the source app's boards with their current data into new boards and connect the copy to them. connect_boards - copy only the code and connect the boards given in replacement_board_ids instead of the..."
+      },
+      "replacement_board_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[1-9]\\d*$",
+          "description": "Workspace ID to create the copy in (you must be allowed to create boards in it). Omit to use the source app's workspace, or the user's default Vibe workspace when that is not available.",
+          "maxLength": 16384
+        },
+        "description": "Board IDs to connect to the new app. Required when boards is connect_boards, not allowed otherwise."
+      }
+    },
+    "required": [
+      "app_id",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,230 @@
+{
+  "format": 6,
+  "id": "steam-news",
+  "version": 2,
+  "group": "follow",
+  "wall": "valley-cloud",
+  "name": "News of a game",
+  "line": "The developer's newest announcements and patch notes of a game you pick on Steam, newest first. Tap one to read it. Every three hours.",
+  "taskName": "News of a game on Steam",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "settings": {
+    "app": {
+      "kind": "text",
+      "label": "The game's number in its Steam address",
+      "pick": "Pick a game",
+      "sample": "413150"
+    }
+  },
+  "steps": [
+    {
+      "id": "news",
+      "source": "steam",
+      "operation": "app.news",
+      "input": {
+        "app": {
+          "$setting": "app"
+        },
+        "limit": 10
+      }
+    }
+  ],
+  "tile": {
+    "label": "Game news",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "news",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No news yet",
+      "item": {
+        "type": "col",
+        "gap": "xs",
+        "tap": {
+          "link": {
+            "$item": "link"
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "role": "meta",
+            "value": {
+              "$item": "published",
+              "as": "relative"
+            },
+            "lines": 1,
+            "priority": "low",
+            "slot": "When"
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "value": {
+              "$item": "title"
+            },
+            "lines": 2,
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": {
+              "$item": "text"
+            },
+            "lines": 1,
+            "priority": "low",
+            "slot": "Start of the text",
+            "when": {
+              "on": {
+                "$item": "text"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "news",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No news yet",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$item": "published",
+                "as": "relative"
+              },
+              "lines": 1
+            },
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 3
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$item": "text"
+              },
+              "lines": 4,
+              "when": {
+                "on": {
+                  "$item": "text"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "news": {
+      "items": [
+        {
+          "title": "Patch 1.6.15 is live",
+          "published": "2026-12-05T18:00:00Z",
+          "text": "Fixes a crash when entering the Desert Festival and a few translation errors.",
+          "picture": null,
+          "link": "https://store.steampowered.com/news/app/413150/view/1"
+        },
+        {
+          "title": "Winter update: new festival, new fish, and a few secrets we will not tell you about yet",
+          "published": "2026-11-27T17:00:00Z",
+          "text": "The winter update brings a festival on the beach, eight new fish and a second farmhouse layout.",
+          "picture": null,
+          "link": "https://store.steampowered.com/news/app/413150/view/2"
+        },
+        {
+          "title": "Mobile 1.6",
+          "published": "2026-11-10T15:00:00Z",
+          "text": "",
+          "picture": null,
+          "link": "https://store.steampowered.com/news/app/413150/view/3"
+        },
+        {
+          "title": "Patch notes 1.6.14",
+          "published": "2026-10-22T12:00:00Z",
+          "text": "Multiplayer fixes, mostly for split screen.",
+          "picture": null,
+          "link": "https://store.steampowered.com/news/app/413150/view/4"
+        },
+        {
+          "title": "Stardew Valley turns ten next year: a look back",
+          "published": "2026-09-30T12:00:00Z",
+          "text": "A small retrospective with sketches from 2012.",
+          "picture": null,
+          "link": "https://store.steampowered.com/news/app/413150/view/5"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Nieuws van een game",
+      "line": "De nieuwste aankondigingen en patchnotes van de makers van een game die je kiest op Steam, de nieuwste eerst. Tik er een aan om hem te lezen. Elke drie uur.",
+      "taskName": "Nieuws van een game op Steam",
+      "settings": {
+        "app": {
+          "label": "Het nummer van de game in zijn Steam-adres",
+          "pick": "Kies een game"
+        }
+      },
+      "tile": {
+        "label": "Gamenieuws",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen nieuws",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen nieuws"
+        }
+      }
+    }
+  }
+}

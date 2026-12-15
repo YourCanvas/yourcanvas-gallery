@@ -1,0 +1,42 @@
+{
+  "id": "attachment.upload.request",
+  "title": "Request an attachment upload",
+  "description": "Requests short-lived upload details for a ClickUp attachment.",
+  "effect": "action",
+  "tool": "clickup_request_attachment_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task to attach the file to (supports custom IDs like 'DEV-1234'). Provide exactly one of task_id, channel_id or parent_message_id.",
+        "maxLength": 16384
+      },
+      "channel_id": {
+        "type": "string",
+        "description": "Chat channel (or DM) whose next message or post will reference the file. Provide exactly one of task_id, channel_id or parent_message_id.",
+        "maxLength": 16384
+      },
+      "parent_message_id": {
+        "type": "string",
+        "description": "Chat message whose thread the next reply referencing the file goes in. Provide exactly one of task_id, channel_id or parent_message_id.",
+        "maxLength": 16384
+      },
+      "file_name": {
+        "type": "string",
+        "description": "Optional file name override (include the extension). Defaults to the local file's own name.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

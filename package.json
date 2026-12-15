@@ -1,0 +1,21 @@
+{
+  "name": "yourcanvas-gallery",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The yourcanvas gallery: the sources and widgets the app loads at run time.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "check": "node tools/check.js",
+    "lint": "yourcanvas-comments",
+    "build": "node tools/build.js",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "dependencies": {
+    "@yourcanvas/protocol": "https://github.com/YourCanvas/yourcanvas-protocol/releases/download/v0.1.145/yourcanvas-protocol-0.1.145.tgz"
+  }
+}

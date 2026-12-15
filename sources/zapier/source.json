@@ -1,0 +1,11 @@
+{
+  "id": "zapier",
+  "name": "Zapier",
+  "kind": "mcp",
+  "category": "tools",
+  "site": "https://zapier.com",
+  "about": "Connects your assistant to thousands of apps through your Zapier account.",
+  "costs": "Uses tasks from your Zapier plan.",
+  "note": "In Zapier's Agentic mode one write switch covers every connected app. For a switch per action, choose Managed mode at mcp.zapier.com.",
+  "mcp": { "url": "https://mcp.zapier.com/api/v1/connect" }
+}

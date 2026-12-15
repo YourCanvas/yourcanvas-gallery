@@ -1,0 +1,73 @@
+{
+  "id": "workflow.permissions.manage",
+  "title": "Manage workflow access",
+  "description": "Views or updates who can access a monday.com workflow.",
+  "effect": "action",
+  "tool": "manage_workflow_permissions",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workflowObjectId": {
+        "type": "number",
+        "description": "The identifier of a workflow object, found in the workflow URL or returned by create_workflow. A workflow object is the entity that is retained across published versions. users can create draft versions related to this workflow object. This is NOT an automation id - the workflowId returned by create_automation identifies a board automation, which these..."
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "list",
+          "add",
+          "set_role",
+          "remove",
+          "transfer_ownership"
+        ],
+        "description": "What to do"
+      },
+      "userIds": {
+        "description": "add, set_role, remove. Ids of users, found with list_users_and_teams",
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "teamIds": {
+        "description": "add, set_role, remove. Ids of teams, found with list_users_and_teams",
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "role": {
+        "description": "add and set_role. editor can edit and share, viewer can only see",
+        "type": "string",
+        "enum": [
+          "editor",
+          "viewer"
+        ]
+      },
+      "toUserId": {
+        "description": "transfer_ownership only. The user who becomes the Owner",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "confirmed": {
+        "description": "transfer_ownership only. Set true only after the user agreed to lose Owner",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "workflowObjectId",
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Huizenprijzen",
+  "about": "Hoe de huizenprijzen in Nederland veranderen, maand voor maand.",
+  "via": "open data van het CBS",
+  "operations": {
+    "change.months": {
+      "title": "Hoeveel duurder dan een jaar eerder, per maand",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt het CBS (datasets.cbs.nl) om de landelijke cijfers, en het CBS ziet je internetadres."
+    },
+    "price.months": {
+      "title": "De gemiddelde verkoopprijs per maand",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt het CBS (datasets.cbs.nl) om de landelijke cijfers, en het CBS ziet je internetadres."
+    }
+  }
+}

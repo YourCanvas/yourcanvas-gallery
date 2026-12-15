@@ -1,0 +1,33 @@
+{
+  "id": "vibe.rename",
+  "title": "Rename a Vibe app",
+  "description": "Renames an existing monday.com Vibe app.",
+  "effect": "action",
+  "tool": "vibe_rename",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "New app name"
+      }
+    },
+    "required": [
+      "app_id",
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,229 @@
+{
+  "id": "tag.posts",
+  "title": "Posts with a hashtag",
+  "description": "Public posts on Bluesky with one hashtag, from Bluesky's search in its public AppView. The newest come first, or with sort top Bluesky's own top posts of the last few days. Each has its text, when, author, picture, likes, reposts and replies. At most a hundred, on one page, as without a sign-in the search takes no since, until or cursor. The search runs on api.bsky.app, as public.api.bsky.app refuses a search without a sign-in (checked 8 December 2026).",
+  "effect": "read",
+  "sends": "The hashtag goes to Bluesky's public service (api.bsky.app), which sees it with your internet address. Nothing is signed in.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "tag": {
+        "type": "string",
+        "description": "The hashtag without #, in any script.",
+        "pattern": "^[\\p{L}\\p{M}\\p{N}_]{1,64}$"
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "latest",
+          "top"
+        ],
+        "description": "latest for the newest posts first (unless given), top for Bluesky's own ranking of the posts that do best, over the last few days."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "At most this many posts. A hundred unless given."
+      }
+    },
+    "required": [
+      "tag"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "uri": {
+              "type": "string",
+              "description": "The post's at:// address, as post.open takes it.",
+              "pattern": "^at://[^\\s]{1,300}$",
+              "maxLength": 310
+            },
+            "text": {
+              "type": "string",
+              "description": "The post's text; empty for a post of a picture alone."
+            },
+            "created": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1,
+              "description": "When it was posted."
+            },
+            "name": {
+              "type": "string",
+              "description": "The author's display name; their handle when they set none."
+            },
+            "handle": {
+              "type": "string",
+              "description": "The author's handle, without @ (lotte.bsky.social)."
+            },
+            "avatar": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The author's avatar, from cdn.bsky.app. As a picture's id the app shows; null when there is none."
+            },
+            "image": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The first picture of the post (a thumbnail), from cdn.bsky.app. As a picture's id the app shows; null when there is none."
+            },
+            "likes": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "How many liked it."
+            },
+            "reposts": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "How many reposted it."
+            },
+            "replies": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "How many replied."
+            },
+            "repostedBy": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Who reposted it into this list (for a repost in an author's feed); null for their own post."
+            }
+          },
+          "required": [
+            "uri",
+            "text",
+            "created",
+            "name",
+            "handle",
+            "avatar",
+            "image",
+            "likes",
+            "reposts",
+            "replies",
+            "repostedBy"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts",
+      "query": {
+        "q": "#{input.tag}",
+        "sort": "{input.sort}",
+        "limit": "100"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "items": {
+          "path": "posts",
+          "each": {
+            "uri": {
+              "path": "uri",
+              "type": "text"
+            },
+            "text": {
+              "path": "record.text",
+              "type": "text",
+              "default": ""
+            },
+            "created": {
+              "path": "record.createdAt",
+              "type": "date"
+            },
+            "name": [
+              {
+                "path": "author.displayName",
+                "type": "text"
+              },
+              {
+                "path": "author.handle",
+                "type": "text"
+              }
+            ],
+            "handle": {
+              "path": "author.handle",
+              "type": "text"
+            },
+            "avatar": {
+              "path": "author.avatar",
+              "type": "picture",
+              "default": null
+            },
+            "image": [
+              {
+                "path": "embed.images.0.thumb",
+                "type": "picture",
+                "default": null
+              },
+              {
+                "path": "embed.media.images.0.thumb",
+                "type": "picture",
+                "default": null
+              },
+              {
+                "path": "embed.external.thumb",
+                "type": "picture",
+                "default": null
+              }
+            ],
+            "likes": {
+              "path": "likeCount",
+              "type": "number",
+              "default": null
+            },
+            "reposts": {
+              "path": "repostCount",
+              "type": "number",
+              "default": null
+            },
+            "replies": {
+              "path": "replyCount",
+              "type": "number",
+              "default": null
+            },
+            "repostedBy": {
+              "path": "noSuchField",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "posts"
+    }
+  ],
+  "returns": "posts",
+  "limit": "{input.limit}",
+  "test": {
+    "input": {
+      "tag": "fotografie",
+      "limit": 5
+    }
+  }
+}

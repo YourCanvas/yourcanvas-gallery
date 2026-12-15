@@ -1,0 +1,288 @@
+{
+  "format": 11,
+  "id": "earthquakes",
+  "version": 1,
+  "group": "day",
+  "wall": "denali",
+  "name": "Earthquakes nearby",
+  "line": "Recent earthquakes within the distance you set of any place in the world, newest first, with magnitude, region and depth. Every half hour.",
+  "taskName": "Earthquakes nearby",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place",
+      "pick": "Pick a place",
+      "sample": {
+        "name": "Groningen",
+        "region": "Groningen",
+        "country": "Netherlands",
+        "latitude": 53.22,
+        "longitude": 6.57
+      }
+    },
+    "radius": {
+      "kind": "number",
+      "label": "Distance in degrees (1 is 111 km)",
+      "min": 1,
+      "max": 30,
+      "default": 2
+    },
+    "min-magnitude": {
+      "kind": "number",
+      "label": "Minimum magnitude",
+      "min": 0,
+      "max": 8,
+      "default": 1
+    }
+  },
+  "steps": [
+    {
+      "id": "quakes",
+      "source": "earthquakes",
+      "operation": "quakes.list",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        },
+        "radius": {
+          "$setting": "radius"
+        },
+        "minMagnitude": {
+          "$setting": "min-magnitude"
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "Earthquakes",
+    "sub": "{place.name}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "quakes",
+        "path": "quakes"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No recent earthquakes nearby",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "center",
+        "tap": "open",
+        "children": [
+          {
+            "type": "badge",
+            "value": {
+              "$item": "magnitude",
+              "as": "number",
+              "decimals": 1
+            },
+            "tone": {
+              "bad": {
+                "field": "magnitude",
+                "above": 3.9
+              },
+              "hi": {
+                "field": "magnitude",
+                "above": 2.4
+              }
+            }
+          },
+          {
+            "type": "col",
+            "gap": "none",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "lines": 1,
+                "key": "text",
+                "value": {
+                  "$item": "region"
+                }
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "priority": "low",
+                "slot": "Depth and time",
+                "parts": [
+                  {
+                    "$item": "depth",
+                    "as": "number",
+                    "unit": "kilometer",
+                    "decimals": 0
+                  },
+                  " deep · ",
+                  {
+                    "$item": "at",
+                    "as": "relative"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "quakes",
+          "path": "quakes"
+        },
+        "divide": true,
+        "empty": "No recent earthquakes nearby",
+        "columns": [
+          {
+            "header": "Mag",
+            "value": {
+              "$item": "magnitude",
+              "as": "number",
+              "decimals": 1
+            },
+            "tone": {
+              "bad": {
+                "field": "magnitude",
+                "above": 3.9
+              },
+              "hi": {
+                "field": "magnitude",
+                "above": 2.4
+              }
+            }
+          },
+          {
+            "header": "Region",
+            "value": {
+              "$item": "region"
+            }
+          },
+          {
+            "header": "Depth",
+            "value": {
+              "$item": "depth",
+              "as": "number",
+              "unit": "kilometer",
+              "decimals": 0
+            },
+            "priority": "low"
+          },
+          {
+            "header": "When",
+            "value": {
+              "$item": "at",
+              "as": "time"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "quakes": {
+      "quakes": [
+        {
+          "id": "20261206_0000102",
+          "at": "2026-12-06T22:14:00.000Z",
+          "magnitude": 2.6,
+          "magnitudeType": "ml",
+          "region": "NETHERLANDS",
+          "latitude": 53.32,
+          "longitude": 6.71,
+          "depth": 3
+        },
+        {
+          "id": "20261205_0000081",
+          "at": "2026-12-05T14:40:00.000Z",
+          "magnitude": 1.4,
+          "magnitudeType": "ml",
+          "region": "NETHERLANDS",
+          "latitude": 53.28,
+          "longitude": 6.65,
+          "depth": 3
+        },
+        {
+          "id": "20261202_0000044",
+          "at": "2026-12-02T09:12:00.000Z",
+          "magnitude": 1.9,
+          "magnitudeType": "ml",
+          "region": "GERMANY",
+          "latitude": 52.89,
+          "longitude": 7.42,
+          "depth": 8
+        },
+        {
+          "id": "20261129_0000019",
+          "at": "2026-11-29T04:05:00.000Z",
+          "magnitude": 1.1,
+          "magnitudeType": "ml",
+          "region": "NORTH SEA",
+          "latitude": 53.95,
+          "longitude": 5.88,
+          "depth": 10
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Aardbevingen in de buurt",
+      "line": "Recente aardbevingen binnen de afstand die je instelt bij elke plek ter wereld, nieuwste eerst, met kracht, regio en diepte. Elk halfuur.",
+      "taskName": "Aardbevingen in de buurt",
+      "settings": {
+        "place": {
+          "label": "Plek",
+          "pick": "Kies een plek"
+        },
+        "radius": {
+          "label": "Afstand in graden (1 is 111 km)"
+        },
+        "min-magnitude": {
+          "label": "Minimale kracht"
+        }
+      },
+      "tile": {
+        "label": "Aardbevingen",
+        "texts": {
+          "view.more": "Nog {n}",
+          "view.empty": "Geen recente aardbevingen in de buurt",
+          "view.item.children.1.children.1.parts.1": " diep · ",
+          "detail.view.empty": "Geen recente aardbevingen in de buurt",
+          "detail.view.columns.0.header": "Kracht",
+          "detail.view.columns.1.header": "Regio",
+          "detail.view.columns.2.header": "Diepte",
+          "detail.view.columns.3.header": "Wanneer"
+        }
+      }
+    }
+  }
+}

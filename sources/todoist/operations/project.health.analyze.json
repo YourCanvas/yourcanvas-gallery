@@ -1,0 +1,27 @@
+{
+  "id": "project.health.analyze",
+  "title": "Analyze project health",
+  "description": "Starts a fresh health analysis for a workspace project.",
+  "effect": "action",
+  "tool": "analyze-project-health",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the project to analyze. This triggers a new health analysis which may take some time to complete.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "projectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

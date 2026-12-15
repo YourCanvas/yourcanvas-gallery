@@ -1,0 +1,120 @@
+{
+  "id": "price.pair",
+  "title": "A coin's price now",
+  "description": "The price of one coin in one currency on the Bitstamp exchange now, with how much it moved in the last 24 hours in percent, and the 24 hours' open, high, low and volume.",
+  "effect": "read",
+  "sends": "The coin and currency you pick go to Bitstamp (www.bitstamp.net), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "base": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{2,10}$",
+        "description": "The coin's code in small letters, such as btc, eth or sol."
+      },
+      "quote": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{2,10}$",
+        "description": "The currency it is priced in, in small letters, such as eur or usd."
+      }
+    },
+    "required": [
+      "base",
+      "quote"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "last": {
+        "type": "number",
+        "description": "The last price, in the quote currency."
+      },
+      "change": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "How much the price moved since 24 hours ago, in percent (-5.83 is 5.83% down); null when nothing traded."
+      },
+      "open": {
+        "type": "number",
+        "description": "The price 24 hours ago."
+      },
+      "high": {
+        "type": "number",
+        "description": "The highest price of the last 24 hours."
+      },
+      "low": {
+        "type": "number",
+        "description": "The lowest price of the last 24 hours."
+      },
+      "volume": {
+        "type": "number",
+        "description": "How many coins changed hands in the last 24 hours."
+      },
+      "time": {
+        "type": "integer",
+        "description": "When the price was read, in seconds since 1 January 1970 (UTC)."
+      }
+    },
+    "required": [
+      "last",
+      "change",
+      "open",
+      "high",
+      "low",
+      "volume",
+      "time"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/v2/ticker/{input.base}{input.quote}/",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "last": {
+          "path": "last",
+          "type": "number"
+        },
+        "change": {
+          "path": "percent_change_24",
+          "type": "number",
+          "default": null
+        },
+        "open": {
+          "path": "open_24",
+          "type": "number"
+        },
+        "high": {
+          "path": "high",
+          "type": "number"
+        },
+        "low": {
+          "path": "low",
+          "type": "number"
+        },
+        "volume": {
+          "path": "volume",
+          "type": "number"
+        },
+        "time": {
+          "path": "timestamp",
+          "type": "number"
+        }
+      },
+      "as": "price"
+    }
+  ],
+  "returns": "price",
+  "test": {
+    "input": {
+      "base": "btc",
+      "quote": "eur"
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "subscriptions",
+  "title": "Subscriptions",
+  "description": "Subscriptions, newest first, each with its customer, status, price and when it ends or renews. status picks active, past_due, canceled and more; all gives every status, canceled ones too.",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetSubscriptions",
+    "parameters": {
+      "expand": [
+        "data.customer"
+      ]
+    }
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "How many, newest first: 10 when left out, at most 100."
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "active",
+          "all",
+          "canceled",
+          "ended",
+          "incomplete",
+          "incomplete_expired",
+          "past_due",
+          "paused",
+          "trialing",
+          "unpaid"
+        ]
+      },
+      "customer": {
+        "type": "string",
+        "pattern": "^(cus)_[A-Za-z0-9]{1,250}$",
+        "description": "The customer's id (cus_…)."
+      },
+      "starting_after": {
+        "type": "string",
+        "pattern": "^[a-z]+_[A-Za-z0-9]{1,250}$",
+        "description": "The id of the last item of the page before, for the next page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "list"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "object": {
+              "const": "subscription"
+            },
+            "id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "customer": {
+              "type": [
+                "string",
+                "object",
+                "null"
+              ],
+              "description": "The customer's id, or the customer itself where the read expands it."
+            },
+            "created": {
+              "type": "integer",
+              "description": "Unix seconds."
+            },
+            "start_date": {
+              "type": "integer",
+              "description": "Unix seconds."
+            },
+            "cancel_at_period_end": {
+              "type": "boolean"
+            },
+            "cancel_at": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Unix seconds."
+            },
+            "canceled_at": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Unix seconds."
+            },
+            "livemode": {
+              "type": "boolean"
+            },
+            "items": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "current_period_end": {
+                        "type": "integer",
+                        "description": "Unix seconds."
+                      },
+                      "quantity": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "price": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "object",
+            "id",
+            "status",
+            "customer",
+            "livemode"
+          ]
+        }
+      },
+      "has_more": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "data",
+      "has_more"
+    ]
+  },
+  "extract": "structured"
+}

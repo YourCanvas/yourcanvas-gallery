@@ -1,0 +1,62 @@
+{
+  "id": "status-update.save",
+  "title": "Post or edit a status update",
+  "description": "Creates or updates a project or initiative status update.",
+  "effect": "action",
+  "tool": "save_status_update",
+  "input": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "project",
+          "initiative"
+        ],
+        "description": "Type of status update"
+      },
+      "id": {
+        "description": "Update ID from get_status_updates results (statusUpdates[].id) or save_status_update's id. Omit to create",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "project": {
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "initiative": {
+        "description": "Initiative name, ID, identifier (e.g., I-123), or slug",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "body": {
+        "description": "Content as Markdown. Do not escape the string — use literal newlines and special characters, not escape sequences. To mention a user, use @displayName (e.g., @johndoe). Mentions here notify the user. Required on create; replaces the body on update. Omit on update to leave the body unchanged",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "health": {
+        "description": "onTrack | atRisk | offTrack",
+        "type": "string",
+        "enum": [
+          "onTrack",
+          "atRisk",
+          "offTrack"
+        ]
+      },
+      "isDiffHidden": {
+        "description": "Deprecated. Hide diff with previous update (create only)",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "type"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

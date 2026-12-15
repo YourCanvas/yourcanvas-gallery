@@ -1,0 +1,101 @@
+{
+  "id": "prices.days",
+  "title": "Average pump price of a fuel per day",
+  "description": "The average pump price of one fuel in the Netherlands per day, newest first, in euros per litre with excise and VAT, for Euro95 petrol, diesel or LPG. CBS publishes the days up to Monday each Thursday, so the newest day is a few days old. From CBS (Statistics Netherlands).",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks CBS (datasets.cbs.nl) for the national figures, and CBS sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fuel": {
+        "type": "string",
+        "enum": [
+          "A047220",
+          "A019275",
+          "A027841"
+        ],
+        "description": "The fuel, by CBS's code for it (A047220 Euro95 petrol, A019275 diesel, A027841 LPG)."
+      },
+      "days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 31,
+        "description": "How many days, newest first. 31 unless given."
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "fuel"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "days": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "day": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "The day, such as 2026-11-23."
+            },
+            "price": {
+              "type": "number",
+              "description": "The average pump price in euros per litre, with excise and VAT."
+            }
+          },
+          "required": [
+            "day",
+            "price"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "days"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/odata/v1/CBS/80416ned/Observations",
+      "query": {
+        "$filter": "Measure eq '{input.fuel}'",
+        "$orderby": "Perioden desc",
+        "$top": "31",
+        "$select": "Perioden,Value"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "days": {
+          "path": "value",
+          "each": {
+            "day": {
+              "path": "Perioden",
+              "type": "date"
+            },
+            "price": {
+              "path": "Value",
+              "type": "number"
+            }
+          }
+        }
+      },
+      "as": "prices"
+    }
+  ],
+  "returns": "prices",
+  "limit": "{input.days}",
+  "test": {
+    "input": {
+      "fuel": "A047220",
+      "days": 5
+    }
+  }
+}

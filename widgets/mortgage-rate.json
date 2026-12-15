@@ -1,0 +1,196 @@
+{
+  "format": 11,
+  "id": "mortgage-rate",
+  "version": 1,
+  "group": "money",
+  "wall": "lake-mcdonald",
+  "name": "Mortgage rate",
+  "line": "The latest average yearly interest rate on new home loans in a euro country, from the European Central Bank. Runs about two months behind. Every day.",
+  "taskName": "Mortgage rate",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=10;BYMINUTE=0"
+  },
+  "settings": {
+    "country": {
+      "kind": "choice",
+      "label": "Country",
+      "options": [
+        { "value": "AT", "label": "Austria" },
+        { "value": "BE", "label": "Belgium" },
+        { "value": "BG", "label": "Bulgaria" },
+        { "value": "HR", "label": "Croatia" },
+        { "value": "CY", "label": "Cyprus" },
+        { "value": "EE", "label": "Estonia" },
+        { "value": "FI", "label": "Finland" },
+        { "value": "FR", "label": "France" },
+        { "value": "DE", "label": "Germany" },
+        { "value": "GR", "label": "Greece" },
+        { "value": "IE", "label": "Ireland" },
+        { "value": "IT", "label": "Italy" },
+        { "value": "LV", "label": "Latvia" },
+        { "value": "LT", "label": "Lithuania" },
+        { "value": "LU", "label": "Luxembourg" },
+        { "value": "MT", "label": "Malta" },
+        { "value": "NL", "label": "Netherlands" },
+        { "value": "PT", "label": "Portugal" },
+        { "value": "SK", "label": "Slovakia" },
+        { "value": "SI", "label": "Slovenia" },
+        { "value": "ES", "label": "Spain" },
+        { "value": "U2", "label": "Euro area", "hint": "All euro countries together" }
+      ],
+      "default": "NL"
+    }
+  },
+  "steps": [
+    {
+      "id": "mortgage",
+      "source": "mortgage-rate",
+      "operation": "rate.latest",
+      "input": {
+        "country": {
+          "$setting": "country"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Mortgage rate",
+    "sub": "{country.label}",
+    "view": {
+      "type": "col",
+      "gap": "xs",
+      "children": [
+        {
+          "type": "text",
+          "role": "figure",
+          "value": {
+            "$from": "mortgage",
+            "path": "rate",
+            "as": "number",
+            "unit": "percent",
+            "decimals": 2
+          },
+          "key": "value"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "lines": 2,
+          "value": "Average on new home loans",
+          "slot": "Description"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "lines": 1,
+          "value": {
+            "$from": "mortgage",
+            "path": "month"
+          },
+          "slot": "Month",
+          "priority": "low"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "sm",
+        "children": [
+          {
+            "type": "text",
+            "role": "figure",
+            "value": {
+              "$from": "mortgage",
+              "path": "rate",
+              "as": "number",
+              "unit": "percent",
+              "decimals": 2
+            }
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "value": "Average yearly interest rate on new bank loans to households for buying a home, across all fixed-rate periods."
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "parts": [
+              "Latest month ",
+              {
+                "$from": "mortgage",
+                "path": "month"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "mortgage": {
+      "month": "2026-10",
+      "rate": 3.99
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Hypotheekrente",
+      "line": "De nieuwste gemiddelde jaarrente op nieuwe woninghypotheken in een euroland, van de Europese Centrale Bank. Loopt ongeveer twee maanden achter. Elke dag.",
+      "taskName": "Hypotheekrente",
+      "settings": {
+        "country": {
+          "label": "Land",
+          "options": {
+            "AT": { "label": "Oostenrijk" },
+            "BE": { "label": "België" },
+            "BG": { "label": "Bulgarije" },
+            "HR": { "label": "Kroatië" },
+            "CY": { "label": "Cyprus" },
+            "EE": { "label": "Estland" },
+            "FI": { "label": "Finland" },
+            "FR": { "label": "Frankrijk" },
+            "DE": { "label": "Duitsland" },
+            "GR": { "label": "Griekenland" },
+            "IE": { "label": "Ierland" },
+            "IT": { "label": "Italië" },
+            "LV": { "label": "Letland" },
+            "LT": { "label": "Litouwen" },
+            "LU": { "label": "Luxemburg" },
+            "MT": { "label": "Malta" },
+            "NL": { "label": "Nederland" },
+            "PT": { "label": "Portugal" },
+            "SK": { "label": "Slowakije" },
+            "SI": { "label": "Slovenië" },
+            "ES": { "label": "Spanje" },
+            "U2": { "label": "Eurozone", "hint": "Alle eurolanden samen" }
+          }
+        }
+      },
+      "tile": {
+        "label": "Hypotheekrente",
+        "texts": {
+          "view.children.1.value": "Gemiddelde op nieuwe leningen",
+          "detail.view.children.1.value": "Gemiddelde jaarrente op nieuwe bankleningen aan huishoudens voor een woning, over alle rentevaste periodes samen.",
+          "detail.view.children.2.parts.0": "Nieuwste maand "
+        }
+      }
+    }
+  }
+}

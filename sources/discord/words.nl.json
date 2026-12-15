@@ -1,0 +1,24 @@
+{
+  "about": "Lees je Discord-servers, kanalen en directe berichten, en stuur een bericht.",
+  "via": "de website",
+  "operations": {
+    "channel.messages": {
+      "title": "Een kanaal lezen"
+    },
+    "channels.list": {
+      "title": "Kanalen van een server"
+    },
+    "dms.list": {
+      "title": "Directe berichten"
+    },
+    "servers.list": {
+      "title": "Je servers"
+    },
+    "message.send": {
+      "title": "Een Discord-bericht sturen"
+    },
+    "message.delete": {
+      "title": "Een Discord-bericht verwijderen"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "skill.delete",
+  "title": "Delete an AI Skill",
+  "description": "Moves a ClickUp AI Skill to Trash.",
+  "effect": "action",
+  "tool": "clickup_delete_skill",
+  "input": {
+    "type": "object",
+    "properties": {
+      "skill_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "AI Skill or sub-skill ID. Its sub-skills are deleted with it.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "skill_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

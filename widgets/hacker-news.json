@@ -1,0 +1,586 @@
+{
+  "format": 6,
+  "id": "hacker-news",
+  "version": 1,
+  "group": "follow",
+  "wall": "city-blue-hour",
+  "name": "Hacker News",
+  "line": "The stories on Hacker News's front page with who posted them, their points and comments. Open one to read it with its comments. Every half hour.",
+  "taskName": "Hacker News",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "steps": [
+    {
+      "id": "stories",
+      "source": "hacker-news",
+      "operation": "front.list",
+      "input": {
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "HN",
+    "sub": "front page",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "stories",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No stories yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "start",
+        "tap": "open",
+        "children": [
+          {
+            "type": "avatar",
+            "name": {
+              "$item": "author"
+            },
+            "size": "sm",
+            "priority": "low",
+            "slot": "Faces"
+          },
+          {
+            "type": "col",
+            "gap": "xs",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "parts": [
+                  {
+                    "$item": "author"
+                  },
+                  " · ",
+                  {
+                    "$item": "host"
+                  },
+                  " · ",
+                  {
+                    "$item": "created",
+                    "as": "relative"
+                  }
+                ],
+                "lines": 2,
+                "slot": "Who and where"
+              },
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 3,
+                "key": "text"
+              },
+              {
+                "type": "row",
+                "gap": "sm",
+                "wrap": true,
+                "priority": "low",
+                "slot": "Points and comments",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "points",
+                        "as": "number"
+                      },
+                      " points"
+                    ],
+                    "lines": 1,
+                    "when": {
+                      "on": {
+                        "$item": "points"
+                      },
+                      "is": {
+                        "not": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "comments",
+                        "as": "number"
+                      },
+                      " comments"
+                    ],
+                    "lines": 1,
+                    "when": {
+                      "on": {
+                        "$item": "comments"
+                      },
+                      "is": {
+                        "not": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "stories",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No stories yet",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": "open",
+          "children": [
+            {
+              "type": "avatar",
+              "name": {
+                "$item": "author"
+              },
+              "size": "sm",
+              "priority": "low",
+              "slot": "Faces"
+            },
+            {
+              "type": "col",
+              "gap": "xs",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "author"
+                    },
+                    " · ",
+                    {
+                      "$item": "host"
+                    },
+                    " · ",
+                    {
+                      "$item": "created",
+                      "as": "relative"
+                    }
+                  ],
+                  "lines": 2,
+                  "slot": "Who and where"
+                },
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "title"
+                  },
+                  "lines": 3,
+                  "key": "text"
+                },
+                {
+                  "type": "row",
+                  "gap": "sm",
+                  "wrap": true,
+                  "priority": "low",
+                  "slot": "Points and comments",
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "parts": [
+                        {
+                          "$item": "points",
+                          "as": "number"
+                        },
+                        " points"
+                      ],
+                      "lines": 1,
+                      "when": {
+                        "on": {
+                          "$item": "points"
+                        },
+                        "is": {
+                          "not": {
+                            "equals": null
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "parts": [
+                        {
+                          "$item": "comments",
+                          "as": "number"
+                        },
+                        " comments"
+                      ],
+                      "lines": 1,
+                      "when": {
+                        "on": {
+                          "$item": "comments"
+                        },
+                        "is": {
+                          "not": {
+                            "equals": null
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "hacker-news",
+          "operation": "item.open",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "author"
+                },
+                " · ",
+                {
+                  "$open": "host"
+                },
+                " · ",
+                {
+                  "$open": "created",
+                  "as": "time"
+                }
+              ],
+              "lines": 2
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "link"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              },
+              "when": {
+                "on": {
+                  "$open": "text"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$open": "points",
+                      "as": "number"
+                    },
+                    " points"
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "$open": "points"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "comments",
+                      "as": "number"
+                    },
+                    " comments"
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "$item": "comments"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "repeat",
+              "items": {
+                "$open": "comments"
+              },
+              "divide": true,
+              "more": "{n} more",
+              "empty": "No comments yet",
+              "item": {
+                "type": "col",
+                "gap": "sm",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "author"
+                      },
+                      " · ",
+                      {
+                        "$item": "created",
+                        "as": "relative"
+                      }
+                    ],
+                    "lines": 2
+                  },
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "text"
+                    }
+                  },
+                  {
+                    "type": "repeat",
+                    "items": {
+                      "$item": "replies"
+                    },
+                    "gap": "sm",
+                    "limit": 3,
+                    "more": "{n} more",
+                    "item": {
+                      "type": "col",
+                      "gap": "xs",
+                      "children": [
+                        {
+                          "type": "text",
+                          "role": "meta",
+                          "parts": [
+                            {
+                              "$item": "author"
+                            },
+                            " · ",
+                            {
+                              "$item": "created",
+                              "as": "relative"
+                            }
+                          ],
+                          "lines": 2
+                        },
+                        {
+                          "type": "text",
+                          "role": "body",
+                          "value": {
+                            "$item": "text"
+                          },
+                          "lines": 8
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "stories": {
+      "items": [
+        {
+          "id": "42710310",
+          "title": "Postgres 18 async I/O, measured on real workloads",
+          "author": "pgdude",
+          "points": 612,
+          "created": "2026-12-05T03:40:00Z",
+          "link": "https://example.org/post-1",
+          "host": "example.org",
+          "text": "",
+          "comments": 241
+        },
+        {
+          "id": "42710311",
+          "title": "Coding agents open our PRs now. Here is what changed",
+          "author": "tlowe",
+          "points": 388,
+          "created": "2026-12-05T01:55:00Z",
+          "link": "https://example.com/post-2",
+          "host": "example.com",
+          "text": "",
+          "comments": 302
+        },
+        {
+          "id": "42710312",
+          "title": "Show HN: A tiny SQLite-backed queue in 400 lines",
+          "author": "mara_k",
+          "points": 254,
+          "created": "2026-12-05T05:10:00Z",
+          "link": "https://example.dev/post-3",
+          "host": "example.dev",
+          "text": "",
+          "comments": 88
+        },
+        {
+          "id": "42710313",
+          "title": "Why we left Kubernetes for two boring VMs",
+          "author": "kmerz",
+          "points": 201,
+          "created": "2026-12-04T22:30:00Z",
+          "link": "https://example.net/post-4",
+          "host": "example.net",
+          "text": "",
+          "comments": 177
+        },
+        {
+          "id": "42710314",
+          "title": "The quiet return of server-rendered HTML",
+          "author": "sofiaq",
+          "points": 170,
+          "created": "2026-12-04T20:05:00Z",
+          "link": "https://example.io/post-5",
+          "host": "example.io",
+          "text": "",
+          "comments": 96
+        },
+        {
+          "id": "42710315",
+          "title": "Ask HN: How do you keep a side project going?",
+          "author": "jdoe42",
+          "points": 143,
+          "created": "2026-12-04T18:00:00Z",
+          "link": null,
+          "host": null,
+          "text": "I start one every winter and drop it by March. What keeps yours alive?",
+          "comments": 210
+        },
+        {
+          "id": "42710316",
+          "title": "A visual guide to B-trees",
+          "author": "treelover",
+          "points": 128,
+          "created": "2026-12-04T16:45:00Z",
+          "link": "https://example.com/post-7",
+          "host": "example.com",
+          "text": "",
+          "comments": 31
+        },
+        {
+          "id": "42710317",
+          "title": "Rust 1.92 released",
+          "author": "steveklab",
+          "points": 117,
+          "created": "2026-12-04T15:00:00Z",
+          "link": "https://example.org/post-8",
+          "host": "example.org",
+          "text": "",
+          "comments": 54
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Hacker News",
+      "line": "De verhalen op de voorpagina van Hacker News met wie ze plaatste, hun punten en reacties. Open er een om het met de reacties te lezen. Elk halfuur.",
+      "taskName": "Hacker News",
+      "tile": {
+        "label": "HN",
+        "sub": "voorpagina",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen verhalen",
+          "view.item.children.1.children.2.children.0.parts.1": " punten",
+          "view.item.children.1.children.2.children.1.parts.1": " reacties",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen verhalen",
+          "detail.view.item.children.1.children.2.children.0.parts.1": " punten",
+          "detail.view.item.children.1.children.2.children.1.parts.1": " reacties",
+          "detail.open.view.children.3.children.0.parts.1": " punten",
+          "detail.open.view.children.3.children.1.parts.1": " reacties",
+          "detail.open.view.children.4.more": "nog {n}",
+          "detail.open.view.children.4.empty": "Nog geen reacties",
+          "detail.open.view.children.4.item.children.2.more": "nog {n}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "format": 6,
+  "id": "releases",
+  "version": 2,
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Releases",
+  "line": "The newest releases of a project you follow, from its releases feed, on a timeline with their notes. What says breaking is in red.",
+  "taskName": "Releases of {feed.host}",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "The releases feed",
+      "sample": {
+        "value": "https://github.com/jackc/pgx/releases.atom"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "feed",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 20
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Releases",
+    "sub": "{feed.host}",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "feed",
+        "path": "items"
+      },
+      "time": {
+        "$item": "published",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "No releases yet",
+      "item": {
+        "type": "col",
+        "gap": "xs",
+        "tap": {
+          "link": {
+            "$item": "link"
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "value": {
+              "$item": "title"
+            },
+            "lines": 1,
+            "key": "text",
+            "tone": {
+              "bad": {
+                "any": [
+                  {
+                    "field": "title",
+                    "matches": "breaking",
+                    "flags": "i"
+                  },
+                  {
+                    "field": "summary",
+                    "matches": "breaking",
+                    "flags": "i"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": {
+              "$item": "summary"
+            },
+            "lines": 1,
+            "priority": "low",
+            "slot": "Notes"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "timeline",
+        "items": {
+          "$from": "feed",
+          "path": "items"
+        },
+        "time": {
+          "$item": "published",
+          "as": "time"
+        },
+        "more": "{n} more",
+        "empty": "No releases yet",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 1,
+              "key": "text",
+              "tone": {
+                "bad": {
+                  "any": [
+                    {
+                      "field": "title",
+                      "matches": "breaking",
+                      "flags": "i"
+                    },
+                    {
+                      "field": "summary",
+                      "matches": "breaking",
+                      "flags": "i"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$item": "summary"
+              },
+              "lines": 4,
+              "priority": "low",
+              "slot": "Notes"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "feed": {
+      "items": [
+        {
+          "title": "v5.8.0",
+          "published": "2026-11-29T10:00:00Z",
+          "link": "https://github.com/jackc/pgx/releases/tag/v5.8.0",
+          "summary": "Breaking: the pool's Acquire takes a context. Faster batch inserts.",
+          "feed": "Release notes from pgx",
+          "host": "github.com",
+          "author": "jackc",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "v5.7.5",
+          "published": "2026-11-02T08:30:00Z",
+          "link": "https://github.com/jackc/pgx/releases/tag/v5.7.5",
+          "summary": "Fixes a race when a connection closes during a query.",
+          "feed": "Release notes from pgx",
+          "host": "github.com",
+          "author": "jackc",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "v5.7.4",
+          "published": "2026-10-14T12:10:00Z",
+          "link": "https://github.com/jackc/pgx/releases/tag/v5.7.4",
+          "summary": "Smaller allocations in the text decoder.",
+          "feed": "Release notes from pgx",
+          "host": "github.com",
+          "author": "jackc",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "v5.7.3",
+          "published": "2026-09-22T09:00:00Z",
+          "link": "https://github.com/jackc/pgx/releases/tag/v5.7.3",
+          "summary": "Supports Postgres 18's new interval output.",
+          "feed": "Release notes from pgx",
+          "host": "github.com",
+          "author": "jackc",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "v5.7.2",
+          "published": "2026-08-30T15:20:00Z",
+          "link": "https://github.com/jackc/pgx/releases/tag/v5.7.2",
+          "summary": "Documentation and a fix for COPY with large rows.",
+          "feed": "Release notes from pgx",
+          "host": "github.com",
+          "author": "jackc",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "v5.7.1",
+          "published": "2026-07-18T11:45:00Z",
+          "link": "https://github.com/jackc/pgx/releases/tag/v5.7.1",
+          "summary": "Fixes the pool's health check under load.",
+          "feed": "Release notes from pgx",
+          "host": "github.com",
+          "author": "jackc",
+          "image": null,
+          "comments": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Releases",
+      "line": "De nieuwste releases van een project dat je volgt, uit zijn releasefeed, op een tijdlijn met hun notities. Wat breaking zegt, staat in rood.",
+      "taskName": "Releases van {feed.host}",
+      "asks": {
+        "feed": {
+          "label": "De releasefeed"
+        }
+      },
+      "tile": {
+        "label": "Releases",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen releases",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen releases"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "bookmark.remove",
+  "title": "Remove a bookmark",
+  "description": "Takes your bookmark off one post. A bookmark is private, so nobody else sees it. It waits for your approval first. The engine opens the post and checks the page is that post's own, by its link, before it clicks. A post you did not bookmark is left as it is, and the action fails.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "handle": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_]{1,15}$",
+        "description": "The author's handle without the @, as the lists give it."
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9]{1,25}$",
+        "description": "The post's id, as the lists give it."
+      },
+      "link": {
+        "type": "string",
+        "pattern": "^https://x\\.com/[A-Za-z0-9_]{1,15}/status/[0-9]{1,25}$",
+        "description": "The post's link, as the lists give it."
+      }
+    },
+    "required": [
+      "handle",
+      "id",
+      "link"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "bookmarked": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "bookmarked"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/{input.handle}/status/{input.id}"
+    },
+    {
+      "wait": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='bookmark']:not(div[role='link'] *) button"
+    },
+    {
+      "click": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='bookmark']:not(div[role='link'] *) button[aria-pressed='true']",
+      "acts": true
+    },
+    {
+      "wait": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='bookmark']:not(div[role='link'] *) button[aria-pressed='false']"
+    },
+    {
+      "extract": {
+        "id": [
+          {
+            "page": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[aria-current='page'][href='/{input.handle}/status/{input.id}']",
+            "get": "@href",
+            "after": "/status/"
+          },
+          {
+            "page": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[href='/{input.handle}/status/{input.id}/history']",
+            "get": "@href",
+            "after": "/status/",
+            "before": "/history"
+          }
+        ],
+        "bookmarked": {
+          "page": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='bookmark']:not(div[role='link'] *) button[aria-pressed='true']",
+          "get": "exists"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "link[rel='canonical']",
+      "get": "@href",
+      "input": "link"
+    }
+  ]
+}

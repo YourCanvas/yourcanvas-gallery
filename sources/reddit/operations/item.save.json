@@ -1,0 +1,154 @@
+{
+  "id": "item.save",
+  "title": "Save a post or comment",
+  "description": "Saves one post or comment on Reddit. Saving is private, so nobody else sees it. It waits for your approval first. The engine opens the post and checks the post's title, who wrote what it saves, and a comment's text on the page before it clicks. One you already saved is left as it is, and the action fails.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^t[13]_[a-z0-9]{4,12}$",
+        "description": "The post's or comment's full id (t3_ or t1_), as the lists give it."
+      },
+      "post": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{4,12}$",
+        "description": "The post's id without t3_. For a comment, the post it is on."
+      },
+      "comment": {
+        "type": "string",
+        "pattern": "^[a-z0-9]{4,12}$",
+        "description": "For a comment only, its id without t1_. Left out for a post."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "description": "The post's title exactly as the lists give it. For a comment, the title of its post."
+      },
+      "author": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30,
+        "description": "Who wrote the post or comment, without u/, exactly as the lists give it."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40000,
+        "description": "A comment's text exactly as the lists give it, needed for a comment. Left out for a post."
+      }
+    },
+    "required": [
+      "id",
+      "post",
+      "title",
+      "author"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "required": [
+        "comment"
+      ]
+    },
+    "then": {
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "pattern": "^t1_"
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "id": {
+          "pattern": "^t3_"
+        }
+      },
+      "not": {
+        "required": [
+          "text"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "saved": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "saved"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": [
+        "/comments/{input.post}/_/{input.comment}/",
+        "/comments/{input.post}/"
+      ]
+    },
+    {
+      "wait": "div.content #siteTable > .thing[data-fullname='{input.id}'], div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}']"
+    },
+    {
+      "click": "div.content #siteTable > .thing[data-fullname='{input.id}']:not(.saved) > div.entry li.save-button > a, div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}']:not(.saved) > div.entry li.save-button > a",
+      "acts": true
+    },
+    {
+      "wait": "div.content #siteTable > .thing[data-fullname='{input.id}'].saved, div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}'].saved"
+    },
+    {
+      "extract": {
+        "id": {
+          "page": "div.content #siteTable > .thing[data-fullname='{input.id}'], div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}']",
+          "get": "@data-fullname"
+        },
+        "saved": {
+          "page": "div.content #siteTable > .thing[data-fullname='{input.id}'].saved, div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}'].saved",
+          "get": "exists"
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "div.content #siteTable > div.thing.link[data-fullname='t3_{input.post}'] > div.entry p.title a.title",
+      "input": "title"
+    },
+    {
+      "selector": "div.content #siteTable > .thing[data-fullname='{input.id}'], div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}']",
+      "get": "@data-author",
+      "input": "author"
+    },
+    {
+      "selector": "div.content #siteTable > .thing[data-fullname='{input.id}'].comment > div.entry div.usertext-body div.md, div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}'].comment > div.entry div.usertext-body div.md, div.content #siteTable > .thing[data-fullname='{input.id}'].link > p.parent, div.content div.commentarea > div.sitetable > .thing[data-fullname='{input.id}'].link > p.parent",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "saved.list",
+    "input": {
+      "limit": 5
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "receipt": "id"
+      }
+    ]
+  }
+}

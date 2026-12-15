@@ -1,0 +1,262 @@
+{
+  "id": "today.prices",
+  "title": "Electricity prices today",
+  "description": "The day-ahead price of electricity per hour today in one bidding area, from Nord Pool's data portal (the hourly index, the average of the hour's four quarters). It gives 24 hours (23 or 25 on a day the clocks change), the first starting at midnight in Central European Time, each with its start, end and price in euros per kilowatt-hour to four decimals (Nord Pool gives euros per megawatt-hour, divided here by 1000), before tax, network costs and the supplier's margin. The day is today in Central European Time, Nord Pool's own day, wherever the home is. The areas are AT Austria, BE Belgium, BG Bulgaria, DK1 and DK2 Denmark west and east, EE Estonia, FI Finland, FR France, GER Germany and Luxembourg, LT Lithuania, LV Latvia, NL the Netherlands, NO1 to NO5 Norway, PL Poland, SE1 to SE4 Sweden, TEL Romania.",
+  "effect": "read",
+  "sends": "The area you pick and the date go to Nord Pool (dataportal-api.nordpoolgroup.com), which sees them with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "area": {
+        "type": "string",
+        "enum": [
+          "AT",
+          "BE",
+          "BG",
+          "DK1",
+          "DK2",
+          "EE",
+          "FI",
+          "FR",
+          "GER",
+          "LT",
+          "LV",
+          "NL",
+          "NO1",
+          "NO2",
+          "NO3",
+          "NO4",
+          "NO5",
+          "PL",
+          "SE1",
+          "SE2",
+          "SE3",
+          "SE4",
+          "TEL"
+        ],
+        "description": "The bidding area, as Nord Pool names it (NL for the Netherlands, BE for Belgium, GER for Germany)."
+      }
+    },
+    "required": [
+      "area"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "hours": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1,
+              "description": "When the hour starts."
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1,
+              "description": "When the hour ends."
+            },
+            "price": {
+              "type": "number",
+              "description": "The price in euros per kilowatt-hour, to four decimals: 0.2544. May be below zero."
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "price"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "hours"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/DayAheadPriceIndices",
+      "query": {
+        "date": "{days.0.date}",
+        "market": "DayAhead",
+        "indexNames": "{input.area}",
+        "currency": "EUR",
+        "resolutionInMinutes": "60"
+      },
+      "body": "json",
+      "timeZone": "CET"
+    },
+    {
+      "extract": {
+        "hours": {
+          "path": "multiIndexEntries",
+          "each": {
+            "start": {
+              "path": "deliveryStart",
+              "type": "date"
+            },
+            "end": {
+              "path": "deliveryEnd",
+              "type": "date"
+            },
+            "price": [
+              {
+                "path": "entryPerArea.AT",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.BE",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.BG",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.DK1",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.DK2",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.EE",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.FI",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.FR",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.GER",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.LT",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.LV",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.NL",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.NO1",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.NO2",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.NO3",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.NO4",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.NO5",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.PL",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.SE1",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.SE2",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.SE3",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.SE4",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              },
+              {
+                "path": "entryPerArea.TEL",
+                "type": "number",
+                "divide": 1000,
+                "decimals": 4
+              }
+            ]
+          }
+        }
+      },
+      "as": "prices"
+    }
+  ],
+  "returns": "prices",
+  "test": {
+    "input": {
+      "area": "NL"
+    }
+  }
+}

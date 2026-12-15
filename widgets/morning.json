@@ -1,0 +1,837 @@
+{
+  "format": 11,
+  "id": "morning",
+  "version": 3,
+  "group": "day",
+  "wall": "misty-forest",
+  "name": "Your morning",
+  "line": "Your morning in one widget, with the temperature and the sky where you are, when rain comes, and the first headlines of a news site you choose. Every half hour.",
+  "taskName": "Morning",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "Your news site's feed",
+      "sample": {
+        "value": "https://example.com/news.xml"
+      }
+    }
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place",
+      "pick": "Pick your place",
+      "sample": {
+        "name": "Utrecht",
+        "region": "Utrecht",
+        "country": "Netherlands",
+        "latitude": 52.09,
+        "longitude": 5.12
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "now",
+      "source": "weather",
+      "operation": "forecast.now",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        }
+      }
+    },
+    {
+      "id": "hours",
+      "source": "weather",
+      "operation": "forecast.hours",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        },
+        "hours": 24
+      }
+    },
+    {
+      "id": "wet",
+      "list": {
+        "from": [
+          {
+            "$from": "hours",
+            "items": "hours"
+          }
+        ],
+        "where": [
+          {
+            "field": "rain",
+            "above": 0.1
+          }
+        ],
+        "orderBy": {
+          "field": "at",
+          "dir": "asc"
+        },
+        "limit": 1
+      }
+    },
+    {
+      "id": "feed",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 20
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Your morning",
+    "sub": "{place.name}",
+    "view": {
+      "type": "col",
+      "gap": "md",
+      "children": [
+        {
+          "type": "row",
+          "gap": "md",
+          "align": "end",
+          "children": [
+            {
+              "type": "text",
+              "role": "figure",
+              "value": {
+                "$from": "now",
+                "path": "temperature",
+                "as": "number",
+                "unit": "celsius"
+              },
+              "key": "value"
+            },
+            {
+              "type": "col",
+              "gap": "xs",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$from": "now",
+                        "path": "symbol"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "matches": "thunder"
+                          },
+                          "value": "Thunder"
+                        },
+                        {
+                          "is": {
+                            "matches": "sleet"
+                          },
+                          "value": "Sleet"
+                        },
+                        {
+                          "is": {
+                            "matches": "snow"
+                          },
+                          "value": "Snow"
+                        },
+                        {
+                          "is": {
+                            "matches": "rain"
+                          },
+                          "value": "Rain"
+                        },
+                        {
+                          "is": {
+                            "matches": "fog"
+                          },
+                          "value": "Fog"
+                        },
+                        {
+                          "is": {
+                            "matches": "partlycloudy"
+                          },
+                          "value": "Partly cloudy"
+                        },
+                        {
+                          "is": {
+                            "matches": "cloudy"
+                          },
+                          "value": "Cloudy"
+                        },
+                        {
+                          "is": {
+                            "matches": "fair"
+                          },
+                          "value": "Mostly clear"
+                        },
+                        {
+                          "is": {
+                            "matches": "clearsky"
+                          },
+                          "value": "Clear"
+                        }
+                      ],
+                      "otherwise": ""
+                    }
+                  },
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Rain from ",
+                    {
+                      "$from": "wet",
+                      "path": "items",
+                      "first": "at",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "count": {
+                        "$from": "wet",
+                        "path": "items"
+                      }
+                    },
+                    "is": {
+                      "above": 0
+                    }
+                  },
+                  "slot": "When rain comes"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": "Dry in the coming hours",
+                  "lines": 1,
+                  "when": {
+                    "on": {
+                      "count": {
+                        "$from": "wet",
+                        "path": "items"
+                      }
+                    },
+                    "is": {
+                      "equals": 0
+                    }
+                  },
+                  "slot": "When rain comes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "items": {
+            "$from": "hours",
+            "path": "hours"
+          },
+          "value": {
+            "$item": "rain",
+            "as": "number",
+            "unit": "millimeter"
+          },
+          "label": {
+            "$item": "at",
+            "as": "time"
+          },
+          "labels": true,
+          "limit": 12,
+          "tone": {
+            "hi": {
+              "field": "rain",
+              "above": 1
+            }
+          },
+          "priority": "low",
+          "slot": "Rain per hour"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "feed",
+            "path": "items"
+          },
+          "fill": true,
+          "gap": "sm",
+          "more": "{n} more",
+          "empty": "No headlines yet",
+          "slot": "Headlines",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": {
+              "link": {
+                "$item": "link"
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "published",
+                  "as": "time"
+                }
+              },
+              {
+                "type": "text",
+                "role": "body",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 2,
+                "grow": true,
+                "key": "text"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "md",
+        "children": [
+          {
+            "type": "row",
+            "gap": "md",
+            "align": "end",
+            "children": [
+              {
+                "type": "text",
+                "role": "figure",
+                "value": {
+                  "$from": "now",
+                  "path": "temperature",
+                  "as": "number",
+                  "unit": "celsius"
+                }
+              },
+              {
+                "type": "col",
+                "gap": "xs",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "cases": {
+                        "on": {
+                          "$from": "now",
+                          "path": "symbol"
+                        },
+                        "when": [
+                          {
+                            "is": {
+                              "matches": "thunder"
+                            },
+                            "value": "Thunder"
+                          },
+                          {
+                            "is": {
+                              "matches": "sleet"
+                            },
+                            "value": "Sleet"
+                          },
+                          {
+                            "is": {
+                              "matches": "snow"
+                            },
+                            "value": "Snow"
+                          },
+                          {
+                            "is": {
+                              "matches": "rain"
+                            },
+                            "value": "Rain"
+                          },
+                          {
+                            "is": {
+                              "matches": "fog"
+                            },
+                            "value": "Fog"
+                          },
+                          {
+                            "is": {
+                              "matches": "partlycloudy"
+                            },
+                            "value": "Partly cloudy"
+                          },
+                          {
+                            "is": {
+                              "matches": "cloudy"
+                            },
+                            "value": "Cloudy"
+                          },
+                          {
+                            "is": {
+                              "matches": "fair"
+                            },
+                            "value": "Mostly clear"
+                          },
+                          {
+                            "is": {
+                              "matches": "clearsky"
+                            },
+                            "value": "Clear"
+                          }
+                        ],
+                        "otherwise": ""
+                      }
+                    },
+                    "lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      "Rain from ",
+                      {
+                        "$from": "wet",
+                        "path": "items",
+                        "first": "at",
+                        "as": "time"
+                      }
+                    ],
+                    "lines": 1,
+                    "when": {
+                      "on": {
+                        "count": {
+                          "$from": "wet",
+                          "path": "items"
+                        }
+                      },
+                      "is": {
+                        "above": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": "Dry in the coming hours",
+                    "lines": 1,
+                    "when": {
+                      "on": {
+                        "count": {
+                          "$from": "wet",
+                          "path": "items"
+                        }
+                      },
+                      "is": {
+                        "equals": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "items": {
+              "$from": "hours",
+              "path": "hours"
+            },
+            "limit": 24,
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No forecast yet",
+            "columns": [
+              {
+                "header": "Time",
+                "value": {
+                  "$item": "at",
+                  "as": "time"
+                }
+              },
+              {
+                "header": "Temp.",
+                "value": {
+                  "$item": "temperature",
+                  "as": "number",
+                  "unit": "celsius"
+                }
+              },
+              {
+                "header": "Rain",
+                "value": {
+                  "$item": "rain",
+                  "as": "number",
+                  "unit": "millimeter"
+                },
+                "tone": {
+                  "hi": {
+                    "field": "rain",
+                    "above": 1
+                  }
+                }
+              },
+              {
+                "header": "Wind",
+                "value": {
+                  "$item": "windSpeed",
+                  "as": "number",
+                  "unit": "meter-per-second"
+                },
+                "priority": "low"
+              }
+            ]
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "feed",
+              "path": "items"
+            },
+            "divide": true,
+            "more": "{n} more",
+            "empty": "No headlines yet",
+            "item": {
+              "type": "col",
+              "gap": "xs",
+              "tap": {
+                "link": {
+                  "$item": "link"
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "title"
+                  },
+                  "lines": 3
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "published",
+                    "as": "time"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "now": {
+      "at": "2026-12-05T07:00:00Z",
+      "updated": "2026-12-05T06:48:00Z",
+      "temperature": 6,
+      "windSpeed": 3.8,
+      "windFrom": 220,
+      "humidity": 87,
+      "cloud": 92,
+      "symbol": "cloudy",
+      "rain": 0
+    },
+    "hours": {
+      "hours": [
+        {
+          "at": "2026-12-05T08:00:00Z",
+          "temperature": 6,
+          "windSpeed": 3.2,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T09:00:00Z",
+          "temperature": 6,
+          "windSpeed": 3.8,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T10:00:00Z",
+          "temperature": 7,
+          "windSpeed": 4.1,
+          "symbol": "partlycloudy_day",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T11:00:00Z",
+          "temperature": 7,
+          "windSpeed": 4.6,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T12:00:00Z",
+          "temperature": 8,
+          "windSpeed": 5.2,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T13:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.4,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T14:00:00Z",
+          "temperature": 9,
+          "windSpeed": 3.2,
+          "symbol": "lightrain",
+          "rain": 0.3
+        },
+        {
+          "at": "2026-12-05T15:00:00Z",
+          "temperature": 9,
+          "windSpeed": 3.8,
+          "symbol": "rain",
+          "rain": 0.9
+        },
+        {
+          "at": "2026-12-05T16:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.1,
+          "symbol": "heavyrain",
+          "rain": 1.6
+        },
+        {
+          "at": "2026-12-05T17:00:00Z",
+          "temperature": 8,
+          "windSpeed": 4.6,
+          "symbol": "rain",
+          "rain": 1.2
+        },
+        {
+          "at": "2026-12-05T18:00:00Z",
+          "temperature": 7,
+          "windSpeed": 5.2,
+          "symbol": "lightrain",
+          "rain": 0.6
+        },
+        {
+          "at": "2026-12-05T19:00:00Z",
+          "temperature": 6,
+          "windSpeed": 4.4,
+          "symbol": "lightrain",
+          "rain": 0.2
+        }
+      ]
+    },
+    "feed": {
+      "items": [
+        {
+          "title": "Night trains to Vienna return from December",
+          "published": "2026-12-05T06:35:00Z",
+          "link": "https://example.com/news/1",
+          "summary": "The night train between Amsterdam and Vienna runs again from 14 December, three times a week.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Lucy Hart",
+          "image": "116f54c41d0405dbb10e7b04ebc31e262a5b8c85c1233fcf36eaee344d91ae58",
+          "comments": 12
+        },
+        {
+          "title": "Utrecht opens Europe's longest bike tunnel",
+          "published": "2026-12-05T05:50:00Z",
+          "link": "https://example.com/news/2",
+          "summary": "The tunnel under the station square is 300 metres long and has room for 4,000 bikes an hour.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Ravi Mehta",
+          "image": "94a35fdc30df7d129a447217f9ffade7e4917bdcc90460d7db2f0460c08c0e06",
+          "comments": 48
+        },
+        {
+          "title": "Dutch retailers cut ad spend ahead of the holidays",
+          "published": "2026-12-05T04:22:00Z",
+          "link": "https://example.com/news/3",
+          "summary": "Shops spend less on ads than last year, a survey among 200 retailers finds.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "ECB keeps rates on hold, signals a cut in spring",
+          "published": "2026-12-04T19:30:00Z",
+          "link": "https://example.com/news/4",
+          "summary": "The central bank leaves its rates as they are and hints at a first cut in March.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Sara Lindqvist",
+          "image": "36dacb8a050621b32d39c571953da0100626e21899653672101af90110954522",
+          "comments": 7
+        },
+        {
+          "title": "Storm Bram brings gusts of 100 km/h to the coast",
+          "published": "2026-12-04T16:10:00Z",
+          "link": "https://example.com/news/5",
+          "summary": "The weather service warns of strong winds along the coast on Saturday night.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": "9a105749cfcbac2e07d7640697861f62dfcc7c02bc24519e9c287431bc493f9d",
+          "comments": 3
+        },
+        {
+          "title": "Library cards free for everyone under 25",
+          "published": "2026-12-04T11:00:00Z",
+          "link": "https://example.com/news/6",
+          "summary": "From January young people borrow books without paying, in every library of the province.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Lucy Hart",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "Second Christmas market opens on the Neude",
+          "published": "2026-12-04T08:45:00Z",
+          "link": "https://example.com/news/7",
+          "summary": "Sixty stalls, a skating rink and mulled wine until 23 December.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": "e4d693d24e646cb7878426225d90d2607fd40e2e7c82f4cf8246b2cc3e0decb8",
+          "comments": 22
+        },
+        {
+          "title": "Museum night sells out in four hours",
+          "published": "2026-12-04T07:30:00Z",
+          "link": "https://example.com/news/8",
+          "summary": "All 12,000 tickets for the museum night in March were gone before noon.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Ravi Mehta",
+          "image": null,
+          "comments": 5
+        },
+        {
+          "title": "New tram line to the science park on time, city says",
+          "published": "2026-12-03T17:15:00Z",
+          "link": "https://example.com/news/9",
+          "summary": "The line opens in the summer as planned, with a tram every five minutes.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": "Sara Lindqvist",
+          "image": "c2a6bc4a1d176d25080b6ab9eee1f512bb75c484a8890dc5cdb81ab3601576bb",
+          "comments": 9
+        },
+        {
+          "title": "Bakery on the Twijnstraat wins best apple pie of the country",
+          "published": "2026-12-03T12:00:00Z",
+          "link": "https://example.com/news/10",
+          "summary": "The jury praised the crust and the amount of cinnamon.",
+          "feed": "The City Paper",
+          "host": "example.com",
+          "author": null,
+          "image": "558211ed72b2d6967037419dff6f1e7cfd002d178c8fdeeb1239760d4e4c4059",
+          "comments": 31
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Je ochtend",
+      "line": "Je ochtend in één widget, met de temperatuur en de lucht waar je bent, wanneer de regen komt en de eerste koppen van een nieuwssite die je kiest. Elk halfuur.",
+      "taskName": "Ochtend",
+      "asks": {
+        "feed": {
+          "label": "De feed van je nieuwssite"
+        }
+      },
+      "settings": {
+        "place": {
+          "label": "Plaats",
+          "pick": "Kies je plaats"
+        }
+      },
+      "tile": {
+        "label": "Je ochtend",
+        "texts": {
+          "view.children.0.children.1.children.0.value.cases.when.0.value": "Onweer",
+          "view.children.0.children.1.children.0.value.cases.when.1.value": "Natte sneeuw",
+          "view.children.0.children.1.children.0.value.cases.when.2.value": "Sneeuw",
+          "view.children.0.children.1.children.0.value.cases.when.3.value": "Regen",
+          "view.children.0.children.1.children.0.value.cases.when.4.value": "Mist",
+          "view.children.0.children.1.children.0.value.cases.when.5.value": "Half bewolkt",
+          "view.children.0.children.1.children.0.value.cases.when.6.value": "Bewolkt",
+          "view.children.0.children.1.children.0.value.cases.when.7.value": "Licht bewolkt",
+          "view.children.0.children.1.children.0.value.cases.when.8.value": "Helder",
+          "view.children.0.children.1.children.1.parts.0": "Regen vanaf ",
+          "view.children.0.children.1.children.2.value": "Droog de komende uren",
+          "view.children.2.more": "nog {n}",
+          "view.children.2.empty": "Nog geen koppen",
+          "detail.view.children.0.children.1.children.0.value.cases.when.0.value": "Onweer",
+          "detail.view.children.0.children.1.children.0.value.cases.when.1.value": "Natte sneeuw",
+          "detail.view.children.0.children.1.children.0.value.cases.when.2.value": "Sneeuw",
+          "detail.view.children.0.children.1.children.0.value.cases.when.3.value": "Regen",
+          "detail.view.children.0.children.1.children.0.value.cases.when.4.value": "Mist",
+          "detail.view.children.0.children.1.children.0.value.cases.when.5.value": "Half bewolkt",
+          "detail.view.children.0.children.1.children.0.value.cases.when.6.value": "Bewolkt",
+          "detail.view.children.0.children.1.children.0.value.cases.when.7.value": "Licht bewolkt",
+          "detail.view.children.0.children.1.children.0.value.cases.when.8.value": "Helder",
+          "detail.view.children.0.children.1.children.1.parts.0": "Regen vanaf ",
+          "detail.view.children.0.children.1.children.2.value": "Droog de komende uren",
+          "detail.view.children.1.columns.0.header": "Tijd",
+          "detail.view.children.1.columns.1.header": "Temp.",
+          "detail.view.children.1.columns.2.header": "Regen",
+          "detail.view.children.1.columns.3.header": "Wind",
+          "detail.view.children.1.more": "nog {n}",
+          "detail.view.children.1.empty": "Nog geen verwachting",
+          "detail.view.children.2.more": "nog {n}",
+          "detail.view.children.2.empty": "Nog geen koppen"
+        }
+      }
+    }
+  }
+}

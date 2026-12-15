@@ -1,0 +1,375 @@
+{
+  "id": "event-types.list",
+  "title": "Booking pages",
+  "description": "Lists booking pages for a Calendly user or organization.",
+  "effect": "read",
+  "tool": "event_types-list_event_types",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "active": {
+        "default": null,
+        "description": "Return only active event types if true, only inactive if false, or all event types if this parameter is omitted.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "organization": {
+        "default": null,
+        "description": "View available personal, team, and organization event types associated with the organization's URI.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "user": {
+        "default": null,
+        "description": "View available personal, team, and organization event types associated with the user's URI.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "user_availability_schedule": {
+        "default": null,
+        "description": "Used in conjunction with user parameter, returns a filtered list of Event Types that use the given primary availability schedule.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "sort": {
+        "default": null,
+        "description": "Order results by the specified field and direction. Accepts comma-separated list of {field}:{direction} values.Supported fields are - name, position, created_at, updated_at. Sort direction is specified as - asc, desc.",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "admin_managed": {
+        "default": null,
+        "description": "Return only admin managed event types if true, exclude admin managed event types if false, or include all event types if this parameter is omitted.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "page_token": {
+        "default": null,
+        "description": "The token to pass to get the next or previous portion of the collection",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "count": {
+        "default": null,
+        "description": "The number of rows to return",
+        "maximum": 100,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collection": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "active": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "admin_managed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "booking_method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "color": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "custom_questions": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "position": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "enabled": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "required": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "answer_choices": {
+                    "type": "array",
+                    "items": {}
+                  },
+                  "include_other": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "deleted_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description_html": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description_plain": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "duration_options": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "start_time_increment": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "before_buffer": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "after_buffer": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "internal_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "is_paid": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "locale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "locations": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pooling_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "position": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "profile": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "owner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "scheduling_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "secret": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "slug": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "uri": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "next_page": {},
+          "previous_page": {},
+          "next_page_token": {},
+          "previous_page_token": {}
+        }
+      }
+    },
+    "required": [
+      "collection"
+    ]
+  },
+  "extract": "structured"
+}

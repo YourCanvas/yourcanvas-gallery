@@ -1,0 +1,139 @@
+{
+  "id": "board",
+  "title": "A board",
+  "description": "One board, with a first look at its lists.",
+  "effect": "read",
+  "tool": "trelloReadBoard",
+  "call": {
+    "action": "get"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "The board's ARI, or its link (https://trello.com/b/…)."
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "closed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "creator": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fullName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastActivityAt": {},
+      "lists": {
+        "type": "array",
+        "items": {}
+      },
+      "listsHasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "objectId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "shortLink": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "visibility": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "workspace": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "displayName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "required": [
+      "lists"
+    ]
+  },
+  "extract": "text-json"
+}

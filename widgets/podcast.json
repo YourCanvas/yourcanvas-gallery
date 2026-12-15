@@ -1,0 +1,313 @@
+{
+  "format": 6,
+  "id": "podcast",
+  "version": 2,
+  "group": "follow",
+  "wall": "misty-forest",
+  "name": "A podcast's newest episodes",
+  "line": "The newest episodes of a podcast you pick, the newest with its cover. Open it to see what each one is about, and tap one to listen. Every three hours.",
+  "taskName": "Podcast from {feed.host}",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "asks": {
+    "feed": {
+      "kind": "address",
+      "label": "The podcast's feed (RSS)",
+      "sample": {
+        "value": "https://podcast.example.com/feed.xml"
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "episodes",
+      "source": "feeds",
+      "operation": "items.list",
+      "input": {
+        "limit": 20
+      },
+      "settings": {
+        "feed": {
+          "$ask": "feed"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Podcast",
+    "sub": "{feed.host}",
+    "view": {
+      "type": "col",
+      "gap": "md",
+      "children": [
+        {
+          "type": "row",
+          "gap": "md",
+          "align": "center",
+          "when": {
+            "on": {
+              "count": {
+                "$from": "episodes",
+                "path": "items"
+              }
+            },
+            "is": {
+              "above": 0
+            }
+          },
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$from": "episodes",
+                    "path": "items",
+                    "first": "feed"
+                  },
+                  "lines": 2
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Newest ",
+                    {
+                      "$from": "episodes",
+                      "path": "items",
+                      "first": "published",
+                      "as": "relative"
+                    }
+                  ],
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "picture": {
+                "$from": "episodes",
+                "path": "items",
+                "first": "image",
+                "as": "picture"
+              },
+              "fit": "square",
+              "slot": "Episode art"
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "episodes",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No episodes yet",
+          "item": {
+            "type": "col",
+            "gap": "none",
+            "tap": {
+              "link": {
+                "$item": "link"
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "role": "body",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 2,
+                "key": "text"
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "published",
+                  "as": "time"
+                },
+                "lines": 1,
+                "priority": "low",
+                "slot": "When"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "episodes",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No episodes yet",
+        "item": {
+          "type": "col",
+          "gap": "xs",
+          "tap": {
+            "link": {
+              "$item": "link"
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 3
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$item": "published",
+                "as": "time"
+              },
+              "lines": 1
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$item": "summary"
+              },
+              "lines": 4,
+              "when": {
+                "on": {
+                  "$item": "summary"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "episodes": {
+      "items": [
+        {
+          "title": "#112 From hobby to business, with Maya Brooks of Riding with Maya",
+          "published": "2026-12-04T05:00:00Z",
+          "link": "https://podcast.example.com/112",
+          "summary": "Maya tells how her cycling vlogs became a business, and why she never lets sponsors into her videos.",
+          "feed": "Small Business, Big City",
+          "host": "podcast.example.com",
+          "author": "Anna Fischer",
+          "image": "9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d",
+          "comments": null
+        },
+        {
+          "title": "#111 Your tax return without the stress",
+          "published": "2026-11-27T05:00:00Z",
+          "link": "https://podcast.example.com/111",
+          "summary": "Sam, a bookkeeper, explains what to keep track of each quarter.",
+          "feed": "Small Business, Big City",
+          "host": "podcast.example.com",
+          "author": "Anna Fischer",
+          "image": "9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d",
+          "comments": null
+        },
+        {
+          "title": "#110 Networking for people who hate networking",
+          "published": "2026-11-20T05:00:00Z",
+          "link": "https://podcast.example.com/110",
+          "summary": "",
+          "feed": "Small Business, Big City",
+          "host": "podcast.example.com",
+          "author": "Anna Fischer",
+          "image": "9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d",
+          "comments": null
+        },
+        {
+          "title": "Extra: live from the trade fair",
+          "published": "2026-11-15T12:00:00Z",
+          "link": "https://podcast.example.com/extra-jaarbeurs",
+          "summary": "Short talks with five founders at the fair.",
+          "feed": "Small Business, Big City",
+          "host": "podcast.example.com",
+          "author": "Anna Fischer",
+          "image": null,
+          "comments": null
+        },
+        {
+          "title": "#109 Raising prices without losing clients",
+          "published": "2026-11-13T05:00:00Z",
+          "link": "https://podcast.example.com/109",
+          "summary": "Three freelancers on their last price rise.",
+          "feed": "Small Business, Big City",
+          "host": "podcast.example.com",
+          "author": "Anna Fischer",
+          "image": "9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d",
+          "comments": null
+        },
+        {
+          "title": "#108 Ill as a freelancer",
+          "published": "2026-11-06T05:00:00Z",
+          "link": "https://podcast.example.com/108",
+          "summary": "What to arrange, and what it costs.",
+          "feed": "Small Business, Big City",
+          "host": "podcast.example.com",
+          "author": "Anna Fischer",
+          "image": "9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d",
+          "comments": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "De nieuwste afleveringen van een podcast",
+      "line": "De nieuwste afleveringen van een podcast die je kiest, de nieuwste met zijn hoesje. Open hem om te zien waar elke aflevering over gaat, en tik er een aan om te luisteren. Elke drie uur.",
+      "taskName": "Podcast van {feed.host}",
+      "asks": {
+        "feed": {
+          "label": "De feed van de podcast (RSS)"
+        }
+      },
+      "tile": {
+        "label": "Podcast",
+        "texts": {
+          "view.children.0.children.0.children.1.parts.0": "Nieuwste ",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Nog geen afleveringen",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen afleveringen"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "attachment.delete",
+  "title": "Remove an attachment",
+  "description": "Removes an attachment link from an issue.",
+  "effect": "action",
+  "tool": "delete_attachment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Issue attachment ID from get_issue's attachments array (attachments[].id)",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

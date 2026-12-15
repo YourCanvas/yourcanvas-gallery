@@ -1,0 +1,13 @@
+{
+  "joinedTeams": [
+    {
+      "type": "team",
+      "id": "43228d07-ef2e-810f-b713-0042c59c2cff",
+      "name": "General",
+      "in_trash": false,
+      "role": "owner"
+    }
+  ],
+  "otherTeams": [],
+  "hasMore": false
+}

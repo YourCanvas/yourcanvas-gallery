@@ -1,0 +1,530 @@
+{
+  "format": 12,
+  "id": "inbox",
+  "version": 7,
+  "any": {
+    "mail": "mail"
+  },
+  "group": "day",
+  "wall": "lake-mcdonald",
+  "name": "Your inbox",
+  "line": "The newest mails in your inbox with who sent them, the unread ones marked. Open one to read it. Every 15 minutes.",
+  "taskName": "Inbox of {account.mail}",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "steps": [
+    {
+      "id": "inbox",
+      "source": "mail",
+      "operation": "inbox.list"
+    }
+  ],
+  "tile": {
+    "label": "Inbox",
+    "sub": "{account.mail}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "inbox",
+                "path": "items",
+                "where": {
+                  "field": "unread"
+                }
+              }
+            },
+            " unread"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "Unread count"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "inbox",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "Nothing in your inbox",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "start",
+            "tap": "open",
+            "children": [
+              {
+                "type": "avatar",
+                "name": {
+                  "$item": "from"
+                },
+                "picture": {
+                  "$item": "picture",
+                  "as": "picture"
+                },
+                "size": "sm",
+                "priority": "low",
+                "slot": "Faces"
+              },
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "base",
+                    "children": [
+                      {
+                        "type": "dot",
+                        "tone": "hi",
+                        "when": {
+                          "on": {
+                            "$item": "unread"
+                          },
+                          "is": {
+                            "equals": true
+                          }
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "role": "title",
+                        "value": {
+                          "$item": "from"
+                        },
+                        "lines": 2,
+                        "grow": true
+                      },
+                      {
+                        "type": "text",
+                        "role": "meta",
+                        "value": {
+                          "$item": "receivedAt",
+                          "as": "time"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "role": "body",
+                    "value": {
+                      "$item": "subject"
+                    },
+                    "lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "$item": "snippet"
+                    },
+                    "lines": 1,
+                    "priority": "low",
+                    "slot": "Start of the text"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "inbox",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing in your inbox",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": "open",
+          "children": [
+            {
+              "type": "avatar",
+              "name": {
+                "$item": "from"
+              },
+              "picture": {
+                "$item": "picture",
+                "as": "picture"
+              },
+              "size": "sm",
+              "priority": "low",
+              "slot": "Faces"
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "base",
+                  "children": [
+                    {
+                      "type": "dot",
+                      "tone": "hi",
+                      "when": {
+                        "on": {
+                          "$item": "unread"
+                        },
+                        "is": {
+                          "equals": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "value": {
+                        "$item": "from"
+                      },
+                      "lines": 2,
+                      "grow": true
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "$item": "receivedAt",
+                        "as": "time"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "subject"
+                  },
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "snippet"
+                  },
+                  "lines": 2,
+                  "priority": "low",
+                  "slot": "Start of the text"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "mail",
+          "operation": "mail.open",
+          "input": {
+            "id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "subject"
+              },
+              "lines": 3
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "children": [
+                {
+                  "type": "avatar",
+                  "name": {
+                    "$open": "from"
+                  },
+                  "picture": {
+                    "$item": "picture",
+                    "as": "picture"
+                  },
+                  "size": "md"
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "grow": true,
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "value": {
+                        "$open": "from"
+                      },
+                      "lines": 2
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "$open": "fromAddress"
+                      },
+                      "lines": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$open": "sentAt",
+                    "as": "time"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "aside": {
+      "verb": "Archive",
+      "act": {
+        "source": "mail",
+        "operation": "mail.archive",
+        "input": {
+          "id": {
+            "$item": "id"
+          },
+          "subject": {
+            "$item": "subject"
+          },
+          "fromAddress": {
+            "$item": "fromAddress"
+          }
+        }
+      },
+      "back": [
+        "receivedAt",
+        "messages"
+      ]
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "inbox": {
+      "items": [
+        {
+          "id": "19a3f2c1d0e4b501",
+          "from": "James Miller",
+          "fromAddress": "james@example.com",
+          "subject": "Kitchen quote",
+          "snippet": "Hi Anna, as promised, the quote for the kitchen. I went with the oak worktop.",
+          "receivedAt": "2026-12-04T21:15:00Z",
+          "unread": true,
+          "messages": 1,
+          "lastFromMe": false,
+          "picture": "6a0ac0fd972c325d6ca5512b67a5e0ad996c4a3e9b59971d125164e6d4db1a1c"
+        },
+        {
+          "id": "19a3f2c1d0e4b502",
+          "from": "Studio Haven",
+          "fromAddress": "billing@example.com",
+          "subject": "Invoice 2026-114",
+          "snippet": "Dear Anna, please find invoice 2026-114 for the November retainer attached.",
+          "receivedAt": "2026-12-04T20:15:00Z",
+          "unread": true,
+          "messages": 1,
+          "lastFromMe": false,
+          "picture": null
+        },
+        {
+          "id": "19a3f2c1d0e4b503",
+          "from": "Emily Clarke",
+          "fromAddress": "emily@example.com",
+          "subject": "Re: Birthday on Saturday",
+          "snippet": "Lovely! We'll bring the cake, can you bring the bunting? Half past two at ours.",
+          "receivedAt": "2026-12-04T15:40:00Z",
+          "unread": false,
+          "messages": 4,
+          "lastFromMe": false,
+          "picture": "83c2e7db8aee027836d232f4adf814bee207b2932c03ec85add385ebbee547d1"
+        },
+        {
+          "id": "19a3f2c1d0e4b504",
+          "from": "City Council",
+          "fromAddress": "noreply@example.com",
+          "subject": "Your appointment on 9 December",
+          "snippet": "You have booked an appointment to collect your passport.",
+          "receivedAt": "2026-12-04T13:12:00Z",
+          "unread": false,
+          "messages": 1,
+          "lastFromMe": false,
+          "picture": null
+        },
+        {
+          "id": "19a3f2c1d0e4b505",
+          "from": "Thomas Wright",
+          "fromAddress": "thomas@example.com",
+          "subject": "Residents' meeting minutes",
+          "snippet": "Here are the minutes from Tuesday. We meet again on 14 January.",
+          "receivedAt": "2026-12-03T09:05:00Z",
+          "unread": false,
+          "messages": 2,
+          "lastFromMe": true,
+          "picture": "d38681074467c0bc147b17a9a12b9efa8cc10bcf545f5b0bccccf5a93c4a2b79"
+        },
+        {
+          "id": "19a3f2c1d0e4b506",
+          "from": "bol",
+          "fromAddress": "service@example.com",
+          "subject": "Your order is on its way",
+          "snippet": "Good news! Your parcel arrives tomorrow between 10:00 and 13:00.",
+          "receivedAt": "2026-12-03T10:05:00Z",
+          "unread": false,
+          "messages": 1,
+          "lastFromMe": false,
+          "picture": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Je inbox",
+      "line": "De nieuwste mails in je inbox met wie ze stuurde, de ongelezen gemarkeerd. Open er een om hem te lezen. Elk kwartier.",
+      "taskName": "Inbox van {account.mail}",
+      "tile": {
+        "label": "Inbox",
+        "texts": {
+          "view.children.0.parts.1": " ongelezen",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Niets in je inbox",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets in je inbox"
+        },
+        "aside": "Archiveren"
+      },
+      "sample": {
+        "inbox": {
+          "items": [
+            {
+              "id": "19a3f2c1d0e4b501",
+              "from": "Jan Smit",
+              "fromAddress": "jan@example.nl",
+              "subject": "Offerte keuken",
+              "snippet": "Hoi Anna, zoals beloofd de offerte voor de keuken. Ik heb de variant met het eiken werkblad genomen.",
+              "receivedAt": "2026-12-04T21:15:00Z",
+              "unread": true,
+              "messages": 1,
+              "lastFromMe": false,
+              "picture": "6a0ac0fd972c325d6ca5512b67a5e0ad996c4a3e9b59971d125164e6d4db1a1c"
+            },
+            {
+              "id": "19a3f2c1d0e4b502",
+              "from": "Studio Haven",
+              "fromAddress": "billing@example.com",
+              "subject": "Invoice 2026-114",
+              "snippet": "Dear Anna, please find invoice 2026-114 for the November retainer attached.",
+              "receivedAt": "2026-12-04T20:15:00Z",
+              "unread": true,
+              "messages": 1,
+              "lastFromMe": false,
+              "picture": null
+            },
+            {
+              "id": "19a3f2c1d0e4b503",
+              "from": "Marieke de Boer",
+              "fromAddress": "marieke@example.nl",
+              "subject": "Re: Verjaardag zaterdag",
+              "snippet": "Leuk! Wij nemen de taart mee, neem jij de slingers? Om half drie bij ons.",
+              "receivedAt": "2026-12-04T15:40:00Z",
+              "unread": false,
+              "messages": 4,
+              "lastFromMe": false,
+              "picture": "83c2e7db8aee027836d232f4adf814bee207b2932c03ec85add385ebbee547d1"
+            },
+            {
+              "id": "19a3f2c1d0e4b504",
+              "from": "Gemeente Utrecht",
+              "fromAddress": "noreply@example.nl",
+              "subject": "Je afspraak op 9 december",
+              "snippet": "U heeft een afspraak gemaakt voor het ophalen van uw paspoort.",
+              "receivedAt": "2026-12-04T13:12:00Z",
+              "unread": false,
+              "messages": 1,
+              "lastFromMe": false,
+              "picture": null
+            },
+            {
+              "id": "19a3f2c1d0e4b505",
+              "from": "Thomas Visser",
+              "fromAddress": "thomas@example.nl",
+              "subject": "Notulen bewonersoverleg",
+              "snippet": "Hierbij de notulen van dinsdag. Volgende keer op 14 januari.",
+              "receivedAt": "2026-12-03T09:05:00Z",
+              "unread": false,
+              "messages": 2,
+              "lastFromMe": true,
+              "picture": "d38681074467c0bc147b17a9a12b9efa8cc10bcf545f5b0bccccf5a93c4a2b79"
+            },
+            {
+              "id": "19a3f2c1d0e4b506",
+              "from": "bol",
+              "fromAddress": "service@example.com",
+              "subject": "Je bestelling is onderweg",
+              "snippet": "Goed nieuws! Je pakket wordt morgen tussen 10:00 en 13:00 bezorgd.",
+              "receivedAt": "2026-12-03T10:05:00Z",
+              "unread": false,
+              "messages": 1,
+              "lastFromMe": false,
+              "picture": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

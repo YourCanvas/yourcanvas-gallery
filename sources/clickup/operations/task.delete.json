@@ -1,0 +1,31 @@
+{
+  "id": "task.delete",
+  "title": "Delete a task",
+  "description": "Permanently deletes a ClickUp task.",
+  "effect": "action",
+  "tool": "clickup_delete_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID to delete (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

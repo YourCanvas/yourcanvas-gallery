@@ -1,0 +1,57 @@
+{
+  "id": "workflow.create",
+  "title": "Create a workflow",
+  "description": "Creates a new empty monday.com workflow in a workspace.",
+  "effect": "action",
+  "tool": "create_workflow",
+  "input": {
+    "type": "object",
+    "properties": {
+      "workspaceId": {
+        "type": "string",
+        "description": "Workspace ID to create the workflow in",
+        "maxLength": 16384
+      },
+      "title": {
+        "description": "Workflow title (defaults to \"New Workflow\")",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "privacyKind": {
+        "description": "Privacy kind for the workflow - PUBLIC or PRIVATE (defaults to PUBLIC)",
+        "type": "string",
+        "enum": [
+          "PUBLIC",
+          "PRIVATE"
+        ]
+      },
+      "description": {
+        "description": "Optional workflow description",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "folderId": {
+        "description": "Optional folder ID to place the workflow in",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "ownerIds": {
+        "description": "Optional list of user IDs to set as workflow owners",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      }
+    },
+    "required": [
+      "workspaceId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,82 @@
+{
+  "id": "price.months",
+  "title": "The average sale price per month",
+  "description": "The average price paid for an existing home in the Netherlands per month, newest first, in euros. A month appears some three weeks after it ends. From CBS (Statistics Netherlands).",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks CBS (datasets.cbs.nl) for the national figures, and CBS sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "months": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 24,
+        "description": "How many months, newest first. 24 unless given."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "months": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "month": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$",
+              "description": "The year and the month, such as 2026-10 for October 2026."
+            },
+            "price": {
+              "type": "number",
+              "description": "The average sale price in euros."
+            }
+          },
+          "required": [
+            "month",
+            "price"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "months"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/odata/v1/CBS/85773NED/Observations",
+      "query": {
+        "$filter": "Measure eq 'M001534' and contains(Perioden,'MM')",
+        "$orderby": "Perioden desc",
+        "$top": "24",
+        "$select": "Perioden,Value"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "months": {
+          "path": "value",
+          "each": {
+            "month": {
+              "path": "Perioden",
+              "type": "month"
+            },
+            "price": {
+              "path": "Value",
+              "type": "number"
+            }
+          }
+        }
+      },
+      "as": "figures"
+    }
+  ],
+  "returns": "figures",
+  "limit": "{input.months}"
+}

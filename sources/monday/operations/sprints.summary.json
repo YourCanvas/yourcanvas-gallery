@@ -1,0 +1,24 @@
+{
+  "id": "sprints.summary",
+  "title": "Sprint summary",
+  "description": "Reads completion metrics and analysis for a monday dev sprint.",
+  "effect": "read",
+  "tool": "get_sprint_summary",
+  "input": {
+    "type": "object",
+    "properties": {
+      "sprintId": {
+        "type": "number",
+        "description": "The ID of the sprint to get the summary for (e.g., \"9123456789\")"
+      }
+    },
+    "required": [
+      "sprintId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

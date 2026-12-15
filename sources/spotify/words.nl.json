@@ -1,0 +1,30 @@
+{
+  "about": "Volg je Spotify-bibliotheek, afspeellijsten, gelikete nummers en wat er nieuw is, en sla nummers op.",
+  "via": "de webspeler",
+  "operations": {
+    "album.tracks": {
+      "title": "Nummers op een album"
+    },
+    "library.list": {
+      "title": "Je bibliotheek"
+    },
+    "liked.list": {
+      "title": "Gelikete nummers"
+    },
+    "new.list": {
+      "title": "Wat is er nieuw"
+    },
+    "playlist.tracks": {
+      "title": "Nummers in een afspeellijst"
+    },
+    "search.list": {
+      "title": "Nummers zoeken"
+    },
+    "track.save": {
+      "title": "Een nummer opslaan in Gelikete nummers"
+    },
+    "track.unsave": {
+      "title": "Een nummer uit Gelikete nummers halen"
+    }
+  }
+}

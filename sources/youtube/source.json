@@ -1,0 +1,23 @@
+{
+  "id": "youtube",
+  "name": "YouTube",
+  "about": "The newest videos from any YouTube channel.",
+  "via": "RSS",
+  "category": "media",
+  "site": "https://www.youtube.com",
+  "kind": "open",
+  "operationOrigins": [
+    "https://www.youtube.com"
+  ],
+  "pictureOrigins": [
+    "https://i.ytimg.com",
+    "https://i1.ytimg.com",
+    "https://i2.ytimg.com",
+    "https://i3.ytimg.com",
+    "https://i4.ytimg.com"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "pacing": {
+    "minRefetchMs": 86400000
+  }
+}

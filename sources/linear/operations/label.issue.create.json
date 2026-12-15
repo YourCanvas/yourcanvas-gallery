@@ -1,0 +1,51 @@
+{
+  "id": "label.issue.create",
+  "title": "Create an issue label",
+  "description": "Creates a new Linear issue label.",
+  "effect": "action",
+  "tool": "create_issue_label",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Label name",
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Label description",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "color": {
+        "description": "Hex color code",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "teamId": {
+        "description": "Team UUID (omit for workspace label)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "parent": {
+        "description": "Parent label group name or ID",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "isGroup": {
+        "default": false,
+        "description": "Whether the label is a group",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

@@ -1,0 +1,57 @@
+{
+  "id": "mail.send",
+  "title": "Send a mail",
+  "description": "Sends a new plain-text mail through your mail server, with to, optional cc and bcc, a subject and text. It always waits for your approval first.",
+  "effect": "action",
+  "sendsOut": true,
+  "command": "mail.send",
+  "input": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who it goes to. One to ten mail addresses, separated by commas."
+      },
+      "cc": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a copy. Leave it out for none."
+      },
+      "bcc": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000,
+        "pattern": "^\\s*[^\\s,<>]+@[^\\s,<>]+(\\s*,\\s*[^\\s,<>]+@[^\\s,<>]+){0,9}\\s*$",
+        "description": "Who gets a blind copy. Leave it out for none."
+      },
+      "subject": {
+        "type": "string",
+        "maxLength": 1000,
+        "description": "The mail's subject line."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "The mail's plain text with line breaks."
+      }
+    },
+    "required": ["to", "subject", "text"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "messageId": { "type": "string" },
+      "notice": { "type": ["string", "null"] },
+      "warnings": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["notice"],
+    "additionalProperties": false
+  }
+}

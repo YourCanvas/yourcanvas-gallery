@@ -1,0 +1,45 @@
+{
+  "id": "comment.resolve",
+  "title": "Resolve or reopen a comment",
+  "description": "Resolves or reopens a comment thread in a Google Drive file. Waits for your approval.",
+  "effect": "action",
+  "tool": "resolve_comment_thread",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the file holding the comment thread."
+      },
+      "commentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the comment thread."
+      },
+      "operation": {
+        "enum": [
+          "RESOLVE",
+          "REOPEN"
+        ],
+        "description": "Whether to resolve or reopen the comment thread."
+      }
+    },
+    "required": ["fileId", "commentId", "operation"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "done": { "type": "boolean" }
+    },
+    "required": ["done"],
+    "additionalProperties": false
+  },
+  "extract": "answer",
+  "map": {
+    "done": { "default": true }
+  }
+}

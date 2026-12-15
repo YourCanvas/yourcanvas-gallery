@@ -1,0 +1,21 @@
+{
+  "about": "Lees, doorzoek en beantwoord je Telegram-chats, -groepen en -kanalen.",
+  "via": "Telegram Web",
+  "operations": {
+    "chat.messages": {
+      "title": "Een chat lezen"
+    },
+    "chats.list": {
+      "title": "Je chats bekijken"
+    },
+    "message.delete": {
+      "title": "Een Telegram-bericht verwijderen"
+    },
+    "message.send": {
+      "title": "Een Telegram-bericht sturen"
+    },
+    "search.list": {
+      "title": "Chats en berichten zoeken"
+    }
+  }
+}

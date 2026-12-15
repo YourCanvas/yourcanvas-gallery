@@ -1,0 +1,217 @@
+{
+  "format": 6,
+  "id": "kamer-votes-week",
+  "version": 2,
+  "group": "follow",
+  "wall": "valley-cloud",
+  "name": "What the Kamer votes on",
+  "line": "What the Tweede Kamer votes on today and in the coming week, soonest first, with when the votes start. Every morning and after lunch.",
+  "taskName": "Kamer votes this week",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7,13;BYMINUTE=0"
+  },
+  "steps": [
+    {
+      "id": "agenda",
+      "source": "parliament",
+      "operation": "votes.agenda"
+    }
+  ],
+  "tile": {
+    "label": "Votes",
+    "sub": "this week",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "agenda",
+        "path": "items"
+      },
+      "time": {
+        "$item": "start",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "No votes on the agenda this week",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 3,
+            "value": {
+              "$item": "subject"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "value": {
+              "cases": {
+                "on": {
+                  "$item": "status"
+                },
+                "when": [
+                  {
+                    "is": {
+                      "equals": "Verplaatst"
+                    },
+                    "value": "Moved"
+                  }
+                ],
+                "otherwise": "Cancelled"
+              }
+            },
+            "tone": "bad",
+            "when": {
+              "on": {
+                "$item": "status"
+              },
+              "is": {
+                "in": [
+                  "Verplaatst",
+                  "Geannuleerd"
+                ]
+              }
+            },
+            "slot": "Moved or cancelled"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "agenda",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No votes on the agenda this week",
+        "columns": [
+          {
+            "header": "When",
+            "value": {
+              "$item": "start",
+              "as": "time"
+            }
+          },
+          {
+            "header": "What",
+            "value": {
+              "$item": "subject"
+            }
+          },
+          {
+            "header": "State",
+            "value": {
+              "$item": "status"
+            },
+            "priority": "low"
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "agenda": {
+      "items": [
+        {
+          "subject": "Motions filed at the legislative meeting on the media budget",
+          "order": 1,
+          "start": "2026-12-08T14:00:00Z",
+          "status": "Gepland"
+        },
+        {
+          "subject": "Amendment of the Media Act 2008 adjusting the national media contribution",
+          "order": 2,
+          "start": "2026-12-08T14:00:00Z",
+          "status": "Gepland"
+        },
+        {
+          "subject": "Motions filed at the legislative meeting on the Groningen recovery budget",
+          "order": 3,
+          "start": "2026-12-08T14:00:00Z",
+          "status": "Gepland"
+        },
+        {
+          "subject": "Motions filed at the two-minute debate on the formal EU Health Council",
+          "order": 1,
+          "start": "2026-12-10T13:15:00Z",
+          "status": "Verplaatst"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Waar de Kamer over stemt",
+      "line": "Waar de Tweede Kamer vandaag en de komende week over stemt, eerstvolgende eerst, met wanneer de stemmingen beginnen. Elke ochtend en na de lunch.",
+      "taskName": "Stemmingen in de Kamer deze week",
+      "tile": {
+        "label": "Stemmingen",
+        "sub": "deze week",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Deze week geen stemmingen op de agenda",
+          "view.item.children.1.value.cases.when.0.value": "Verplaatst",
+          "view.item.children.1.value.cases.otherwise": "Geschrapt",
+          "detail.view.columns.0.header": "Wanneer",
+          "detail.view.columns.1.header": "Wat",
+          "detail.view.columns.2.header": "Stand",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Deze week geen stemmingen op de agenda"
+        }
+      },
+      "sample": {
+        "agenda": {
+          "items": [
+            {
+              "subject": "Moties ingediend bij het wetgevingsoverleg over het begrotingsonderdeel Media",
+              "order": 1,
+              "start": "2026-12-08T14:00:00Z",
+              "status": "Gepland"
+            },
+            {
+              "subject": "Wijziging van de Mediawet 2008 houdende aanpassing van de rijksmediabijdrage",
+              "order": 2,
+              "start": "2026-12-08T14:00:00Z",
+              "status": "Gepland"
+            },
+            {
+              "subject": "Moties ingediend bij het wetgevingsoverleg over het begrotingsonderdeel Herstel Groningen",
+              "order": 3,
+              "start": "2026-12-08T14:00:00Z",
+              "status": "Gepland"
+            },
+            {
+              "subject": "Moties ingediend bij het tweeminutendebat Formele EU Gezondheidsraad",
+              "order": 1,
+              "start": "2026-12-10T13:15:00Z",
+              "status": "Verplaatst"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "spreadsheet.update",
+  "title": "Change a spreadsheet",
+  "description": "Applies one or more changes to a Google Sheets spreadsheet in one go, each a Sheets API batchUpdate request such as addSheet, deleteSheet, updateSheetProperties, repeatCell, mergeCells, sortRange, findReplace, deleteDimension, addChart, addProtectedRange or insertComment. If one request is wrong, none is applied. Waits for your approval of exactly these requests. Others who share the spreadsheet see the changes, and a comment with an assignee notifies that person.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "update_spreadsheet",
+  "input": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The spreadsheet's ID, the part of its address between /d/ and the next slash."
+      },
+      "requests": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1
+        },
+        "description": "The changes, in order, each an object with one key: the request's name, such as { \"addSheet\": { \"properties\": { \"title\": \"2027\" } } }."
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "requests"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "replies": {
+        "type": "array",
+        "description": "One per request, in order: what it made, where it says.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sheetId": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "namedRangeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "occurrencesChanged": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "sheetId",
+            "title",
+            "namedRangeId",
+            "occurrencesChanged"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "replies"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "spreadsheetId": {
+      "path": "content.spreadsheetId",
+      "type": "text",
+      "default": null
+    },
+    "replies": {
+      "path": "content.replies",
+      "default": [],
+      "each": {
+        "sheetId": [
+          {
+            "path": "addSheet.properties.sheetId"
+          },
+          {
+            "path": "duplicateSheet.properties.sheetId",
+            "default": null
+          }
+        ],
+        "title": [
+          {
+            "path": "addSheet.properties.title",
+            "type": "text"
+          },
+          {
+            "path": "duplicateSheet.properties.title",
+            "type": "text",
+            "default": null
+          }
+        ],
+        "namedRangeId": {
+          "path": "addNamedRange.namedRange.namedRangeId",
+          "type": "text",
+          "default": null
+        },
+        "occurrencesChanged": {
+          "path": "findReplace.occurrencesChanged",
+          "default": null
+        }
+      }
+    }
+  }
+}

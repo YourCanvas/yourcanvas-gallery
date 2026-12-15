@@ -1,0 +1,148 @@
+{
+  "id": "payments",
+  "title": "Payments",
+  "description": "Payments (charges), newest first, each with its customer, amount, captured and refunded amounts and status (succeeded, pending, failed).",
+  "effect": "read",
+  "tool": "stripe_api_read",
+  "call": {
+    "stripe_api_operation_id": "GetCharges",
+    "parameters": {
+      "expand": [
+        "data.customer"
+      ]
+    }
+  },
+  "inputAt": "parameters",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "How many, newest first: 10 when left out, at most 100."
+      },
+      "customer": {
+        "type": "string",
+        "pattern": "^(cus)_[A-Za-z0-9]{1,250}$",
+        "description": "The customer's id (cus_…)."
+      },
+      "starting_after": {
+        "type": "string",
+        "pattern": "^[a-z]+_[A-Za-z0-9]{1,250}$",
+        "description": "The id of the last item of the page before, for the next page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "object": {
+        "const": "list"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "object": {
+              "const": "charge"
+            },
+            "id": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer",
+              "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+            },
+            "amount_captured": {
+              "type": "integer",
+              "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+            },
+            "amount_refunded": {
+              "type": "integer",
+              "description": "In the currency's smallest unit: 1099 is 10.99 EUR, 500 is 500 JPY."
+            },
+            "currency": {
+              "type": "string",
+              "description": "Three letters, lower case: eur."
+            },
+            "created": {
+              "type": "integer",
+              "description": "Unix seconds."
+            },
+            "status": {
+              "type": "string"
+            },
+            "paid": {
+              "type": "boolean"
+            },
+            "refunded": {
+              "type": "boolean"
+            },
+            "disputed": {
+              "type": "boolean"
+            },
+            "customer": {
+              "type": [
+                "string",
+                "object",
+                "null"
+              ],
+              "description": "The customer's id, or the customer itself where the read expands it."
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "failure_message": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "receipt_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "billing_details": {
+              "type": "object"
+            },
+            "payment_intent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "livemode": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object",
+            "id",
+            "amount",
+            "currency",
+            "created",
+            "status",
+            "livemode"
+          ]
+        }
+      },
+      "has_more": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "object",
+      "data",
+      "has_more"
+    ]
+  },
+  "extract": "structured"
+}

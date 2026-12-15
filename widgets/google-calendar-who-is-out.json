@@ -1,0 +1,325 @@
+{
+  "format": 14,
+  "id": "google-calendar-who-is-out",
+  "version": 2,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Who is out on Google Calendar",
+  "line": "Who is out of office, working remotely or in focus time from your Google Calendar or a shared team calendar. Every hour.",
+  "taskName": "Who is out on Google Calendar",
+  "when": {
+    "rrule": "FREQ=HOURLY"
+  },
+  "settings": {
+    "kind": {
+      "kind": "choice",
+      "label": "What to show",
+      "options": [
+        {
+          "value": "OUT_OF_OFFICE",
+          "label": "Out of office"
+        },
+        {
+          "value": "WORKING_LOCATION",
+          "label": "Working location"
+        },
+        {
+          "value": "FOCUS_TIME",
+          "label": "Focus time"
+        }
+      ],
+      "default": "OUT_OF_OFFICE"
+    },
+    "calendar": {
+      "kind": "choice",
+      "label": "Calendar",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Your main calendar"
+        }
+      ],
+      "from": {
+        "source": "google-calendar",
+        "operation": "calendars.list",
+        "items": "items",
+        "value": "id",
+        "label": "name"
+      },
+      "default": "primary"
+    }
+  },
+  "steps": [
+    {
+      "id": "events",
+      "source": "google-calendar",
+      "operation": "events.list",
+      "input": {
+        "calendarId": {
+          "$setting": "calendar"
+        },
+        "eventType": [
+          "OUT_OF_OFFICE",
+          "WORKING_LOCATION",
+          "FOCUS_TIME"
+        ],
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "shown",
+      "list": {
+        "from": [
+          {
+            "$from": "events",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "status",
+              "equals": "cancelled"
+            }
+          },
+          {
+            "field": "eventType",
+            "equals": {
+              "$setting": "kind"
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "Who is out",
+    "sub": "{kind.label}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "shown",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "Nobody away in the coming month",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "value": {
+              "$item": "title"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "slot": "Dates",
+            "parts": [
+              {
+                "$item": "start",
+                "as": "time"
+              },
+              " until ",
+              {
+                "$item": "end",
+                "as": "time"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "priority": "low",
+            "slot": "Organiser",
+            "value": {
+              "$item": "organizer"
+            },
+            "when": {
+              "on": {
+                "$item": "organizer"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "shown",
+          "path": "items"
+        },
+        "empty": "Nobody away in the coming month",
+        "columns": [
+          {
+            "header": "Entry",
+            "value": {
+              "$item": "title"
+            }
+          },
+          {
+            "header": "From",
+            "value": {
+              "$item": "start",
+              "as": "time"
+            }
+          },
+          {
+            "header": "Until",
+            "value": {
+              "$item": "end",
+              "as": "time"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "events": {
+      "calendar": "Team availability",
+      "items": [
+        {
+          "id": "o1",
+          "title": "Sam Porter out of office",
+          "start": "2026-12-11",
+          "end": "2026-12-14",
+          "where": "",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "OUT_OF_OFFICE",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Sam Porter",
+          "organizerEmail": "sam.porter@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "o2",
+          "title": "Mira Holt on holiday",
+          "start": "2026-12-15",
+          "end": "2026-12-19",
+          "where": "",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "OUT_OF_OFFICE",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        }
+      ]
+    },
+    "shown": {
+      "items": [
+        {
+          "id": "o1",
+          "title": "Sam Porter out of office",
+          "start": "2026-12-11",
+          "end": "2026-12-14",
+          "where": "",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "OUT_OF_OFFICE",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Sam Porter",
+          "organizerEmail": "sam.porter@example.com",
+          "recurringEventId": null
+        },
+        {
+          "id": "o2",
+          "title": "Mira Holt on holiday",
+          "start": "2026-12-15",
+          "end": "2026-12-19",
+          "where": "",
+          "notes": "",
+          "status": "confirmed",
+          "eventType": "OUT_OF_OFFICE",
+          "availability": "AVAILABILITY_BUSY",
+          "link": null,
+          "organizer": "Mira Holt",
+          "organizerEmail": "mira.holt@example.com",
+          "recurringEventId": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Wie is afwezig in Google Calendar",
+      "line": "Wie afwezig is, op afstand werkt of focustijd heeft volgens je Google Calendar of een gedeelde teamagenda. Elk uur.",
+      "taskName": "Afwezigheid in Google Calendar",
+      "settings": {
+        "kind": {
+          "label": "Wat te tonen",
+          "options": {
+            "OUT_OF_OFFICE": {
+              "label": "Afwezig"
+            },
+            "WORKING_LOCATION": {
+              "label": "Werklocatie"
+            },
+            "FOCUS_TIME": {
+              "label": "Focustijd"
+            }
+          }
+        },
+        "calendar": {
+          "label": "Agenda",
+          "options": {
+            "primary": {
+              "label": "Je hoofdagenda"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Wie is afwezig",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Niemand afwezig de komende maand",
+          "view.item.children.1.parts.1": " tot ",
+          "detail.view.empty": "Niemand afwezig de komende maand",
+          "detail.view.columns.0.header": "Afspraak",
+          "detail.view.columns.1.header": "Van",
+          "detail.view.columns.2.header": "Tot"
+        }
+      }
+    }
+  }
+}

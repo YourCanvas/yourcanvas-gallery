@@ -1,0 +1,218 @@
+{
+  "id": "search",
+  "title": "Search Notion",
+  "description": "Searches Notion pages, databases and workspace members.",
+  "effect": "read",
+  "tool": "notion-search",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Short, specific keywords for Notion content search. For user search, enter a name or email address. Provide a non-empty query unless intentionally browsing with filters or a non-relevance sort.",
+        "maxLength": 16384
+      },
+      "query_type": {
+        "description": "Specify type of the query as either \"internal\" or \"user\". Always include this input if performing \"user\" search.",
+        "type": "string",
+        "enum": [
+          "internal",
+          "user"
+        ]
+      },
+      "data_source_url": {
+        "description": "Optionally restrict keyword search to a data source URL returned in a <data-source> tag.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "page_url": {
+        "description": "Optionally restrict keyword search to a page and its descendants. Accepts a Notion page URL or ID.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "teamspace_id": {
+        "description": "Optionally, provide the ID of a teamspace to restrict search results to. This will perform a search over content within the specified teamspace only. Accepts the teamspace ID (UUIDv4) with or without dashes.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "filters": {
+        "description": "Optional exact filters for Notion workspace search. Omit unless required by the request. Keep filter fields nested here; do not send them at the top level. Some filters require Business access.",
+        "type": "object",
+        "properties": {
+          "created_date_range": {
+            "description": "Optional filter to only produce search results created within the specified date range.",
+            "$ref": "#/$defs/DateRange"
+          },
+          "created_by_user_ids": {
+            "description": "Optional filter to only produce search results created by the Notion users that have the specified user IDs. Use \"me\" for the connected user.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "edited_by_user_ids": {
+            "description": "Optional filter to only produce search results edited by the Notion users that have the specified user IDs. Use \"me\" for the connected user. Available on the Business plan.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "last_edited_date_range": {
+            "description": "Optional filter to only produce search results last edited within the specified date range. Available on the Business plan.",
+            "$ref": "#/$defs/DateRange"
+          },
+          "teamspace_ids": {
+            "description": "Optional filter to only produce search results inside one of the specified teamspaces. Selecting more than one teamspace is available on the Business plan; use teamspace_id for one teamspace on other plans.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "title_only": {
+            "description": "When true, match the query only against page and database titles instead of page content. Available on the Business plan.",
+            "type": "boolean"
+          },
+          "content_status": {
+            "description": "Which pages to include by status. Omit for the default live pages. Supplying this field, even with the default value, requires Business access.",
+            "type": "string",
+            "enum": [
+              "all_with_archived",
+              "all_without_archived",
+              "verified_only",
+              "archived_only"
+            ]
+          }
+        },
+        "additionalProperties": {}
+      },
+      "sort": {
+        "description": "Result ordering for Notion workspace search. Omit for the default \"relevance\" ordering. \"last_edited\" and \"created\" require Business access.",
+        "type": "string",
+        "enum": [
+          "relevance",
+          "last_edited",
+          "created"
+        ]
+      },
+      "page_size": {
+        "description": "Maximum number of results to return (default 10). Lower values reduce response size. Values outside the range (minimum 1, maximum 50) are clamped.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "max_highlight_length": {
+        "description": "Maximum character length for result highlights (default 200). Set to 0 to omit highlights entirely. Values outside the range (minimum 0, maximum 500) are clamped.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 500
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "$defs": {
+      "DateRange": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "description": "The start date of the date range as an ISO 8601 date string, if any.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "end_date": {
+            "description": "The end date of the date range as an ISO 8601 date string, if any.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "highlight": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "verification": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "state": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "results"
+    ]
+  },
+  "extract": "structured"
+}

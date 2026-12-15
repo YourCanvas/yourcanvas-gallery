@@ -1,0 +1,26 @@
+{
+  "id": "form.get",
+  "title": "A form",
+  "description": "Reads pages, questions and settings of a monday.com WorkForm by token.",
+  "effect": "read",
+  "tool": "get_form",
+  "input": {
+    "type": "object",
+    "properties": {
+      "formToken": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The bare WorkForm token (e.g. \"abc123\"), as returned by create_form or get_form. Not a URL.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "formToken"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

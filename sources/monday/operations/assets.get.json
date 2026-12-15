@@ -1,0 +1,46 @@
+{
+  "id": "assets.get",
+  "title": "Files and assets",
+  "description": "Reads metadata and download links for monday.com files by ID.",
+  "effect": "read",
+  "tool": "get_assets",
+  "input": {
+    "type": "object",
+    "properties": {
+      "ids": {
+        "description": "Array of asset IDs to fetch",
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 16384
+            },
+            {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "ids"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "results"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "automations.runs",
+  "title": "Automation runs",
+  "description": "Reads automation and workflow run history on a board or account.",
+  "effect": "read",
+  "tool": "get_automation_runs",
+  "input": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "history",
+          "detail"
+        ],
+        "description": "history = paginated run feed, detail = single run by triggerUuid"
+      },
+      "boardId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Target a specific board by numeric ID",
+        "maxLength": 16384
+      },
+      "accountWide": {
+        "type": "boolean",
+        "description": "Set true to query account-wide (required if no boardId)"
+      },
+      "nextPageOffset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "history - page offset (offset-only pagination)"
+      },
+      "filters": {
+        "type": "object",
+        "properties": {
+          "dateRange": {
+            "type": "object",
+            "properties": {
+              "startDate": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Start date (ISO 8601 or date-only, e.g. \"2026-05-01\")",
+                "maxLength": 16384
+              },
+              "endDate": {
+                "type": "string",
+                "minLength": 1,
+                "description": "End date (ISO 8601 or date-only)",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "startDate",
+              "endDate"
+            ],
+            "additionalProperties": false,
+            "description": "Date range filter"
+          },
+          "stateFilter": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "description": "Filter by event state (e.g. [\"success\", \"failure\"])"
+          },
+          "automationIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Filter by automation IDs"
+          },
+          "workflowEntityIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Filter by workflow entity IDs"
+          },
+          "itemId": {
+            "type": "string",
+            "description": "Filter by item identifier",
+            "maxLength": 16384
+          },
+          "entityKind": {
+            "type": "string",
+            "description": "Filter by entity kind",
+            "maxLength": 16384
+          },
+          "hostType": {
+            "type": "string",
+            "description": "Filter by host type",
+            "maxLength": 16384
+          }
+        },
+        "additionalProperties": false,
+        "description": "history - run filters"
+      },
+      "triggerUuid": {
+        "type": "string",
+        "description": "detail - required — the run UUID to inspect",
+        "maxLength": 16384
+      },
+      "includeToolEvents": {
+        "type": "boolean",
+        "description": "detail - include MCP tool calls (default true)"
+      },
+      "blockEventsOffset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "detail - block-events page offset"
+      },
+      "toolEventsOffset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "detail - tool-events page offset"
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scope": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "offset": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "count": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "stateCounts": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {}
+      },
+      "runs": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "runs"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,286 @@
+{
+  "id": "document.update",
+  "title": "Change a document",
+  "description": "Applies one or more changes to a Google Docs document in one go, each a Docs API batchUpdate request such as insertText, replaceAllText, deleteContentRange, updateTextStyle, updateParagraphStyle, insertTable, insertComment or addCommentReply. If one request is wrong, none is applied. Waits for your approval of exactly these requests. Others who share the document see the changes, and an assigned comment or reply notifies that person.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "update_doc",
+  "input": {
+    "type": "object",
+    "properties": {
+      "documentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The document's ID, the part of its address between /d/ and the next slash."
+      },
+      "requests": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1
+        },
+        "description": "The changes, in order, each an object with one key, the request's name, such as insertText or replaceAllText."
+      },
+      "writeControl": {
+        "type": "object",
+        "properties": {
+          "requiredRevisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Reject the write if the document is no longer at this revision."
+          },
+          "targetRevisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Apply the write against this revision even if collaborators changed the document."
+          },
+          "writeMode": {
+            "enum": [
+              "EDIT",
+              "SUGGEST"
+            ],
+            "description": "Apply changes directly (EDIT) or as suggestions (SUGGEST)."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Optional revision check and edit or suggestion mode."
+      }
+    },
+    "required": [
+      "documentId",
+      "requests"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "revisionId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "replies": {
+        "type": "array",
+        "description": "One per request, in order, with what it changed or created.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "occurrencesChanged": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "namedRangeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "headerId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "footerId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "footnoteId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "commentId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "occurrencesChanged",
+            "namedRangeId",
+            "objectId",
+            "headerId",
+            "footerId",
+            "footnoteId",
+            "commentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "errors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "revisionId",
+      "replies",
+      "errors",
+      "warnings"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "revisionId": [
+      {
+        "path": "writeControl.requiredRevisionId",
+        "type": "text"
+      },
+      {
+        "path": "writeControl.targetRevisionId",
+        "type": "text",
+        "default": null
+      }
+    ],
+    "replies": [
+      {
+        "path": "replies.0.api_replies",
+        "each": {
+          "occurrencesChanged": {
+            "path": "replaceAllText.occurrencesChanged",
+            "default": null
+          },
+          "namedRangeId": {
+            "path": "createNamedRange.namedRangeId",
+            "type": "text",
+            "default": null
+          },
+          "objectId": {
+            "path": "insertInlineImage.objectId",
+            "type": "text",
+            "default": null
+          },
+          "headerId": {
+            "path": "createHeader.headerId",
+            "type": "text",
+            "default": null
+          },
+          "footerId": {
+            "path": "createFooter.footerId",
+            "type": "text",
+            "default": null
+          },
+          "footnoteId": {
+            "path": "createFootnote.footnoteId",
+            "type": "text",
+            "default": null
+          },
+          "commentId": {
+            "path": "insertComment.commentId",
+            "type": "text",
+            "default": null
+          }
+        }
+      },
+      {
+        "path": "replies",
+        "default": [],
+        "each": {
+          "occurrencesChanged": {
+            "path": "replaceAllText.occurrencesChanged",
+            "default": null
+          },
+          "namedRangeId": {
+            "path": "createNamedRange.namedRangeId",
+            "type": "text",
+            "default": null
+          },
+          "objectId": {
+            "path": "insertInlineImage.objectId",
+            "type": "text",
+            "default": null
+          },
+          "headerId": {
+            "path": "createHeader.headerId",
+            "type": "text",
+            "default": null
+          },
+          "footerId": {
+            "path": "createFooter.footerId",
+            "type": "text",
+            "default": null
+          },
+          "footnoteId": {
+            "path": "createFootnote.footnoteId",
+            "type": "text",
+            "default": null
+          },
+          "commentId": {
+            "path": "insertComment.commentId",
+            "type": "text",
+            "default": null
+          }
+        }
+      }
+    ],
+    "errors": {
+      "path": "replies.0.errors",
+      "default": [],
+      "each": {
+        "message": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    },
+    "warnings": {
+      "path": "replies.0.warnings",
+      "default": [],
+      "each": {
+        "message": {
+          "type": "text",
+          "default": ""
+        }
+      }
+    }
+  }
+}

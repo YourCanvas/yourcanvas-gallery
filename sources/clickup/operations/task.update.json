@@ -1,0 +1,132 @@
+{
+  "id": "task.update",
+  "title": "Update a task",
+  "description": "Updates a ClickUp task's title, description, status, priority, dates or assignees.",
+  "effect": "action",
+  "tool": "clickup_update_task",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "name": {
+        "type": "string",
+        "maxLength": 16384
+      },
+      "markdown_description": {
+        "type": "string",
+        "description": "Task description in markdown format.",
+        "maxLength": 16384
+      },
+      "status": {
+        "type": "string",
+        "description": "New status (must be valid for the task's list).",
+        "maxLength": 16384
+      },
+      "priority": {
+        "description": "Set priority, or 'none' to clear. Omit to leave unchanged.",
+        "type": "string",
+        "enum": [
+          "urgent",
+          "high",
+          "normal",
+          "low",
+          "none"
+        ]
+      },
+      "due_date": {
+        "type": "string",
+        "description": "YYYY-MM-DD or YYYY-MM-DD HH:MM format. Pass 'none' (any letter case) to clear. Omit to leave unchanged. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock.",
+        "maxLength": 16384
+      },
+      "start_date": {
+        "type": "string",
+        "description": "YYYY-MM-DD or YYYY-MM-DD HH:MM format. Pass 'none' (any letter case) to clear. Omit to leave unchanged. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock.",
+        "maxLength": 16384
+      },
+      "time_estimate": {
+        "type": "string",
+        "description": "Time estimate in minutes (e.g., '150' for 2h 30m).",
+        "maxLength": 16384
+      },
+      "custom_fields": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "ID of the custom field",
+              "maxLength": 16384
+            },
+            "value": {
+              "description": "Value for the custom field. Pass as a string — the format depends on the field type: text/url/email: the value directly. phone: must be a valid phone number in international format (e.g. '+1 234 567 8901'). dropdown: the option UUID. number/money/rating: the number as a string (e.g. '42'). date: a date string in YYYY-MM-DD or YYYY-MM-DD HH:MM format (auto-converted to timestamp). checkbox/butto...",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "id",
+            "value"
+          ]
+        },
+        "description": "Array of custom field values to set on the task. Each object must have an 'id' and 'value' property. An empty string value clears that field's value."
+      },
+      "assignees": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Assignees: \"me\", emails, usernames, user IDs, or AI agent names or IDs, resolved automatically. Fails, writing nothing, if a name or email does not resolve or a name fits more than one user; then use an email or user ID. A name a member has resolves to that member; to pick an AI agent with the same name, use its ID."
+      },
+      "watchers": {
+        "type": "object",
+        "properties": {
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "rem": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          }
+        },
+        "description": "Users to add to or remove from the task watchers: user IDs, emails, usernames, or \"me\". Each added watcher needs access to the task. Read the current watchers with clickup_get_task include [\"watchers\"]."
+      },
+      "task_type": {
+        "type": "string",
+        "description": "To change the task type, pass the type name as a string (e.g., 'Bug', 'Feature', 'Milestone'). The type must exist in the workspace. To revert to the default 'Task' type, pass lowercase 'none'. Omit entirely to leave unchanged.",
+        "maxLength": 16384
+      },
+      "parent": {
+        "type": "string",
+        "description": "Parent task ID (supports custom IDs). The task moves into the parent's list and stops being private, since subtasks cannot be private. A subtask cannot be made a top-level task through this tool. Omit to leave unchanged.",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

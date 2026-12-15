@@ -1,0 +1,14 @@
+{
+  "about": "De nieuwste xkcd-strip van Randall Munroe, drie keer per week.",
+  "via": "de JSON van xkcd",
+  "operations": {
+    "comic.latest": {
+      "title": "De nieuwste strip",
+      "sends": "Er gaat niets van jou mee. Your Canvas vraagt xkcd.com om de nieuwste strip en haalt het plaatje bij imgs.xkcd.com. Beide zien je internetadres."
+    },
+    "comic.get": {
+      "title": "Een strip op nummer",
+      "sends": "Het nummer dat je opvraagt gaat naar xkcd.com, en het plaatje komt van imgs.xkcd.com. Beide zien het samen met je internetadres."
+    }
+  }
+}

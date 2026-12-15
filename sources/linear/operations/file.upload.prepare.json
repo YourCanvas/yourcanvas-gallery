@@ -1,0 +1,38 @@
+{
+  "id": "file.upload.prepare",
+  "title": "Prepare a file upload",
+  "description": "Prepares a direct file upload URL for embedding in markdown.",
+  "effect": "action",
+  "tool": "prepare_file_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "filename": {
+        "type": "string",
+        "description": "Filename for the upload, e.g. screenshot.png",
+        "maxLength": 16384
+      },
+      "contentType": {
+        "type": "string",
+        "description": "MIME type, e.g. image/png or application/pdf",
+        "maxLength": 16384
+      },
+      "size": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "description": "Exact file size in bytes. Must be smaller than 2 GB."
+      }
+    },
+    "required": [
+      "filename",
+      "contentType",
+      "size"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

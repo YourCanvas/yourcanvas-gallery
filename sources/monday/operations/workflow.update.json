@@ -1,0 +1,66 @@
+{
+  "id": "workflow.update",
+  "title": "Update a workflow draft",
+  "description": "Modifies steps and settings in a monday.com workflow draft.",
+  "effect": "action",
+  "tool": "invoke_workflow_updater",
+  "input": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "description": "The user's complete change request, one specific change per numbered line - - the operation - add, remove or change a step. - the target step by number, title or app (\"step 3\", \"the Slack step\"). Keep a named app. only a step from that app matches. - for a new step - what it does and where it goes (after or before a step, or on a condition's branch). Say...",
+        "maxLength": 16384
+      },
+      "priorTurnId": {
+        "description": "The turnId of the result this call answers or adjusts. Omit it on the first call.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workflowObjectId": {
+        "type": "number",
+        "description": "The identifier of a workflow object, found in the workflow URL or returned by create_workflow. A workflow object is the entity that is retained across published versions. users can create draft versions related to this workflow object. This is NOT an automation id - the workflowId returned by create_automation identifies a board automation, which these..."
+      },
+      "stepCredentials": {
+        "description": "The accounts the user picked, one entry per step and account. Omit when the user has not picked one.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "credentialsKey": {
+              "type": "string",
+              "description": "The account key from the step report, e.g. \"gmailAccount\"",
+              "maxLength": 16384
+            },
+            "credentialsId": {
+              "type": "number",
+              "description": "The account id the user chose - a candidate value from the step report, or the id in the user answer"
+            },
+            "stepId": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991,
+              "description": "The stepId of the step report that listed the account in notPickedAccounts, or in pickedAccounts with candidates"
+            }
+          },
+          "required": [
+            "credentialsKey",
+            "credentialsId",
+            "stepId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "prompt",
+      "workflowObjectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

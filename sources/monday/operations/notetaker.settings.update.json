@@ -1,0 +1,38 @@
+{
+  "id": "notetaker.settings.update",
+  "title": "Update Notetaker settings",
+  "description": "Updates your monday.com Notetaker auto-join settings.",
+  "effect": "action",
+  "tool": "update_notetaker_settings",
+  "input": {
+    "type": "object",
+    "properties": {
+      "self_hosted": {
+        "type": "string",
+        "enum": [
+          "ALL",
+          "INTERNAL",
+          "EXTERNAL",
+          "OFF"
+        ],
+        "description": "Which meetings the user organizes Notetaker joins automatically. ALL - every meeting. INTERNAL - only attendees from their own domain. EXTERNAL - at least one attendee from another domain. OFF - none."
+      },
+      "invited": {
+        "type": "string",
+        "enum": [
+          "ALL",
+          "INTERNAL",
+          "EXTERNAL",
+          "OFF"
+        ],
+        "description": "Which meetings the user is invited to Notetaker joins automatically. ALL - every meeting. INTERNAL - only attendees from their own domain. EXTERNAL - at least one attendee from another domain. OFF - none."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

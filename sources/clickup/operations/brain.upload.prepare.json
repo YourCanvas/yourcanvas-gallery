@@ -1,0 +1,49 @@
+{
+  "id": "brain.upload.prepare",
+  "title": "Prepare a Brain file upload",
+  "description": "Prepares a file upload session for ClickUp Brain.",
+  "effect": "action",
+  "tool": "clickup_prepare_brain_upload",
+  "input": {
+    "type": "object",
+    "properties": {
+      "filename": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Local file name; authoritative metadata comes from inspection.",
+        "maxLength": 16384
+      },
+      "content_type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "size": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991,
+        "description": "Exact byte size; the native maximum is exclusive."
+      },
+      "root_comment_id": {
+        "type": "string",
+        "maxLength": 32,
+        "pattern": "^[1-9]\\d*$"
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "filename",
+      "content_type",
+      "size"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

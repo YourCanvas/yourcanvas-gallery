@@ -1,0 +1,26 @@
+{
+  "id": "project.health",
+  "title": "Project health",
+  "description": "The health assessment and progress summary of a workspace project.",
+  "effect": "read",
+  "tool": "get-project-health",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The ID of the project to check health for.",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "projectId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

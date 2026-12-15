@@ -1,0 +1,220 @@
+{
+  "format": 11,
+  "id": "exchange-rates",
+  "version": 1,
+  "group": "money",
+  "wall": "city-blue-hour",
+  "name": "Euro exchange rate",
+  "line": "How much of the currency you pick one euro buys, at the European Central Bank's latest daily reference rate. Every three hours.",
+  "taskName": "Euro exchange rate",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "settings": {
+    "currency": {
+      "kind": "choice",
+      "label": "Currency",
+      "options": [
+        { "value": "USD", "label": "US dollar" },
+        { "value": "GBP", "label": "British pound" },
+        { "value": "CHF", "label": "Swiss franc" },
+        { "value": "JPY", "label": "Japanese yen" },
+        { "value": "CAD", "label": "Canadian dollar" },
+        { "value": "AUD", "label": "Australian dollar" },
+        { "value": "NZD", "label": "New Zealand dollar" },
+        { "value": "SEK", "label": "Swedish krona" },
+        { "value": "NOK", "label": "Norwegian krone" },
+        { "value": "DKK", "label": "Danish krone" },
+        { "value": "PLN", "label": "Polish zloty" },
+        { "value": "CZK", "label": "Czech koruna" },
+        { "value": "HUF", "label": "Hungarian forint" },
+        { "value": "RON", "label": "Romanian leu" },
+        { "value": "CNY", "label": "Chinese yuan" },
+        { "value": "HKD", "label": "Hong Kong dollar" },
+        { "value": "SGD", "label": "Singapore dollar" },
+        { "value": "INR", "label": "Indian rupee" },
+        { "value": "KRW", "label": "South Korean won" },
+        { "value": "MXN", "label": "Mexican peso" },
+        { "value": "BRL", "label": "Brazilian real" },
+        { "value": "ZAR", "label": "South African rand" },
+        { "value": "TRY", "label": "Turkish lira" }
+      ],
+      "default": "USD"
+    }
+  },
+  "steps": [
+    {
+      "id": "rate",
+      "source": "exchange-rates",
+      "operation": "rate.latest",
+      "input": {
+        "currency": {
+          "$setting": "currency"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Exchange rate",
+    "sub": "{currency.label}",
+    "view": {
+      "type": "col",
+      "gap": "xs",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "lines": 1,
+          "value": "1 EUR buys"
+        },
+        {
+          "type": "text",
+          "role": "figure",
+          "value": {
+            "$from": "rate",
+            "path": "rate",
+            "as": "number",
+            "decimals": 4
+          },
+          "key": "value"
+        },
+        {
+          "type": "text",
+          "role": "meta",
+          "lines": 1,
+          "parts": [
+            {
+              "$from": "rate",
+              "path": "currency"
+            },
+            " · ",
+            {
+              "$from": "rate",
+              "path": "day",
+              "as": "time"
+            }
+          ],
+          "slot": "Date",
+          "priority": "low"
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "sm",
+        "children": [
+          {
+            "type": "text",
+            "role": "kicker",
+            "lines": 1,
+            "value": "1 EUR buys"
+          },
+          {
+            "type": "text",
+            "role": "figure",
+            "value": {
+              "$from": "rate",
+              "path": "rate",
+              "as": "amount",
+              "currency": {
+                "$from": "rate",
+                "path": "currency"
+              },
+              "decimals": 4
+            }
+          },
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 1,
+            "value": {
+              "$from": "rate",
+              "path": "name"
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 2,
+            "parts": [
+              "ECB reference rate on ",
+              {
+                "$from": "rate",
+                "path": "day",
+                "as": "time"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 2
+    },
+    "medium": {
+      "w": 3,
+      "h": 3
+    },
+    "narrow": {
+      "w": 4,
+      "h": 4
+    }
+  },
+  "sample": {
+    "rate": {
+      "currency": "USD",
+      "name": "US dollar",
+      "day": "2026-12-07",
+      "rate": 1.0855
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Wisselkoers van de euro",
+      "line": "Hoeveel van de munt die je kiest één euro oplevert, volgens de nieuwste dagkoers van de Europese Centrale Bank. Elke drie uur.",
+      "taskName": "Wisselkoers van de euro",
+      "settings": {
+        "currency": {
+          "label": "Munt",
+          "options": {
+            "USD": { "label": "Amerikaanse dollar" },
+            "GBP": { "label": "Britse pond" },
+            "CHF": { "label": "Zwitserse frank" },
+            "JPY": { "label": "Japanse yen" },
+            "CAD": { "label": "Canadese dollar" },
+            "AUD": { "label": "Australische dollar" },
+            "NZD": { "label": "Nieuw-Zeelandse dollar" },
+            "SEK": { "label": "Zweedse kroon" },
+            "NOK": { "label": "Noorse kroon" },
+            "DKK": { "label": "Deense kroon" },
+            "PLN": { "label": "Poolse zloty" },
+            "CZK": { "label": "Tsjechische kroon" },
+            "HUF": { "label": "Hongaarse forint" },
+            "RON": { "label": "Roemeense leu" },
+            "CNY": { "label": "Chinese yuan" },
+            "HKD": { "label": "Hongkongse dollar" },
+            "SGD": { "label": "Singaporese dollar" },
+            "INR": { "label": "Indiase roepie" },
+            "KRW": { "label": "Zuid-Koreaanse won" },
+            "MXN": { "label": "Mexicaanse peso" },
+            "BRL": { "label": "Braziliaanse real" },
+            "ZAR": { "label": "Zuid-Afrikaanse rand" },
+            "TRY": { "label": "Turkse lira" }
+          }
+        }
+      },
+      "tile": {
+        "label": "Wisselkoers",
+        "texts": {
+          "view.children.0.value": "1 EUR is",
+          "detail.view.children.0.value": "1 EUR is",
+          "detail.view.children.3.parts.0": "ECB-referentiekoers van "
+        }
+      }
+    }
+  }
+}

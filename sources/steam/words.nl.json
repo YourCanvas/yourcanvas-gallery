@@ -1,0 +1,26 @@
+{
+  "about": "Nieuws, spelersaantallen en aanbiedingen op Steam, en korting op je verlanglijst.",
+  "via": "openbare gegevens van Steam",
+  "operations": {
+    "wishlist.sale": {
+      "title": "Een verlanglijst in de aanbieding",
+      "sends": "De SteamID en het land gaan naar Steam (api.steampowered.com), dat ze samen met je internetadres ziet."
+    },
+    "deals.list": {
+      "title": "Aanbiedingen nu",
+      "sends": "Het land, als je het geeft, gaat naar Steam (store.steampowered.com), dat het samen met je internetadres ziet."
+    },
+    "app.details": {
+      "title": "Een game",
+      "sends": "Het nummer van de game en het land, als je het geeft, gaan naar Steam (store.steampowered.com), dat ze samen met je internetadres ziet."
+    },
+    "app.players": {
+      "title": "Spelers nu",
+      "sends": "Het nummer van de game gaat naar Steam (api.steampowered.com), dat het samen met je internetadres ziet."
+    },
+    "app.news": {
+      "title": "Het nieuws van een game",
+      "sends": "Het nummer van de game gaat naar Steam (store.steampowered.com), dat het samen met je internetadres ziet."
+    }
+  }
+}

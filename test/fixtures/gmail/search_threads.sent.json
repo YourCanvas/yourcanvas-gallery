@@ -1,0 +1,91 @@
+{
+  "threads": [
+    {
+      "id": "19b0d1c47a2e8f60",
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0d1c47a2e8f60",
+      "messages": [
+        {
+          "id": "19b0d1c47a2e8f60",
+          "threadId": "19b0d1c47a2e8f60",
+          "subject": "Tickets for Friday",
+          "snippet": "Both tickets are attached. Doors open at half past seven.",
+          "sender": "sam.porter@example.com",
+          "toRecipients": ["mira.holt@example.com", "ivo.marsh@example.com"],
+          "ccRecipients": ["lena.brooks@example.com"],
+          "addressDisplayNames": [
+            { "displayName": "Ivo Marsh", "emailAddress": "ivo.marsh@example.com" },
+            { "displayName": "Sam Porter", "emailAddress": "sam.porter@example.com" },
+            { "displayName": "Mira Holt", "emailAddress": "mira.holt@example.com" },
+            { "displayName": "Lena Brooks", "emailAddress": "lena.brooks@example.com" }
+          ],
+          "date": "2026-12-10T12:48:20Z",
+          "labelIds": ["SENT"],
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0d1c47a2e8f60"
+        }
+      ]
+    },
+    {
+      "id": "19b0a1d03c5e7f42",
+      "messageCount": 2,
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0a1d03c5e7f42",
+      "messages": [
+        {
+          "id": "19b0a1d03c5e7f42",
+          "threadId": "19b0a1d03c5e7f42",
+          "subject": "Invoice 2026-118",
+          "snippet": "Thanks, paid today. Have a good weekend.",
+          "sender": "sam.porter@example.com",
+          "toRecipients": ["accounts@harbourprint.example"],
+          "addressDisplayNames": [
+            { "displayName": "Harbour Print", "emailAddress": "accounts@harbourprint.example" },
+            { "displayName": "Sam Porter", "emailAddress": "sam.porter@example.com" }
+          ],
+          "date": "2026-12-09T09:02:47Z",
+          "labelIds": ["SENT"],
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0a1d03c5e7f42"
+        },
+        {
+          "id": "19b0c2a85d1f3e97",
+          "threadId": "19b0a1d03c5e7f42",
+          "subject": "Re: Invoice 2026-118",
+          "snippet": "Received, thank you. A receipt follows by post.",
+          "sender": "accounts@harbourprint.example",
+          "toRecipients": ["sam.porter@example.com"],
+          "addressDisplayNames": [{ "displayName": "Harbour Print", "emailAddress": "accounts@harbourprint.example" }],
+          "date": "2026-12-10T08:15:02Z",
+          "labelIds": ["INBOX", "CATEGORY_UPDATES"],
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19b0c2a85d1f3e97"
+        }
+      ]
+    },
+    {
+      "id": "19aef0a13b58c2d4",
+      "viewUrl": "https://mail.google.com/mail/u/0/#all/19aef0a13b58c2d4",
+      "messages": [
+        {
+          "id": "19aef0a13b58c2d4",
+          "threadId": "19aef0a13b58c2d4",
+          "subject": "Question about the allotment",
+          "snippet": "Is plot 14 still free next spring?",
+          "sender": "ana.reyes@example.com",
+          "toRecipients": ["sam.porter@example.com"],
+          "addressDisplayNames": [{ "displayName": "Ana Reyes", "emailAddress": "ana.reyes@example.com" }],
+          "date": "2026-12-06T09:30:00Z",
+          "labelIds": ["INBOX", "CATEGORY_PERSONAL"],
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19aef0a13b58c2d4"
+        },
+        {
+          "id": "19aef5b210c49d83",
+          "threadId": "19aef0a13b58c2d4",
+          "sender": "sam.porter@example.com",
+          "toRecipients": ["ana.reyes@example.com"],
+          "addressDisplayNames": [{ "displayName": "Ana Reyes", "emailAddress": "ana.reyes@example.com" }],
+          "date": "2026-12-06T10:00:00Z",
+          "labelIds": ["SENT"],
+          "viewUrl": "https://mail.google.com/mail/u/0/#all/19aef5b210c49d83"
+        }
+      ]
+    }
+  ],
+  "resultCountEstimate": "3"
+}

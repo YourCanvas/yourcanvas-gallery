@@ -1,0 +1,138 @@
+{
+  "id": "message.send",
+  "title": "Send a Discord message",
+  "description": "Sends one text message to one channel, or to a direct message with server @me, found by their ids. It waits for your approval first. The engine opens the channel, types the text into Discord's own message box, and reads back the text. Then it presses Enter, as Discord has no Send button. The box must then clear, and the engine waits for your new message after the last one and confirms it in the channel with the approved text. It sends one paragraph of plain text, without line breaks or files. Opening the channel marks it read.",
+  "effect": "action",
+  "input": {
+    "type": "object",
+    "properties": {
+      "server": {
+        "type": "string",
+        "pattern": "^(@me|[0-9]{15,22})$",
+        "description": "The server's id as servers.list gives it, or @me for a direct message."
+      },
+      "channel": {
+        "type": "string",
+        "pattern": "^[0-9]{15,22}$",
+        "description": "The channel's id, as channels.list or dms.list gives it."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+        "description": "The message, one paragraph of plain text without line breaks."
+      }
+    },
+    "required": [
+      "server",
+      "channel",
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "messageId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "text": {
+        "type": "string"
+      },
+      "at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "messageId",
+      "text",
+      "at"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/channels/{input.server}/{input.channel}"
+    },
+    {
+      "wait": "main[class*='chatContent_'] ol[data-list-id='chat-messages']"
+    },
+    {
+      "wait": "[class*='elected'] a[href='/channels/{input.server}/{input.channel}'], a[href='/channels/{input.server}/{input.channel}'][class*='elected']"
+    },
+    {
+      "wait": "main[class*='chatContent_'] form [role='textbox'][data-slate-editor='true']"
+    },
+    {
+      "extract": {
+        "id": {
+          "page": "ol[data-list-id='chat-messages'] > li[id^='chat-messages-']:last-of-type",
+          "get": "@id",
+          "default": "none"
+        }
+      },
+      "as": "last"
+    },
+    {
+      "fill": "main[class*='chatContent_'] form [role='textbox'][data-slate-editor='true']",
+      "value": "{input.text}",
+      "press": "Enter",
+      "acts": true
+    },
+    {
+      "wait": "ol[data-list-id='chat-messages'] > li[id^='chat-messages-']:last-of-type:not([id='{last.id}']):not(:has([class*='isSending'])):not(:has([class*='isFailed']))"
+    },
+    {
+      "extract": {
+        "messageId": {
+          "page": "ol[data-list-id='chat-messages'] > li[id^='chat-messages-']:last-of-type:not([id='{last.id}']):not(:has([class*='isSending'])):not(:has([class*='isFailed'])) [id^='message-content-']",
+          "get": "@id",
+          "after": "message-content-"
+        },
+        "text": {
+          "page": "ol[data-list-id='chat-messages'] > li[id^='chat-messages-']:last-of-type:not([id='{last.id}']):not(:has([class*='isSending'])):not(:has([class*='isFailed'])) [id^='message-content-']:not([id^='message-reply-context-'] *)",
+          "without": "[class*='timestamp_'], [class*='edited_']",
+          "default": ""
+        },
+        "at": {
+          "page": "ol[data-list-id='chat-messages'] > li[id^='chat-messages-']:last-of-type:not([id='{last.id}']):not(:has([class*='isSending'])):not(:has([class*='isFailed'])) time[datetime]",
+          "get": "@datetime",
+          "type": "date",
+          "default": null
+        }
+      },
+      "as": "receipt"
+    }
+  ],
+  "returns": "receipt",
+  "readBack": [
+    {
+      "selector": "main[class*='chatContent_'] form [role='textbox'][data-slate-editor='true']",
+      "input": "text"
+    }
+  ],
+  "confirm": {
+    "operation": "channel.messages",
+    "input": {
+      "server": "{input.server}",
+      "channel": "{input.channel}"
+    },
+    "pairs": [
+      {
+        "row": "id",
+        "receipt": "messageId"
+      },
+      {
+        "row": "text",
+        "input": "text"
+      }
+    ]
+  },
+  "sendsOut": true
+}

@@ -1,0 +1,205 @@
+{
+  "id": "agent.create",
+  "title": "Create a platform agent",
+  "description": "Creates and configures a new monday.com platform agent.",
+  "effect": "action",
+  "tool": "create_agent",
+  "input": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A brief of what the agent does - the job, the boards it reads (by name and id), what done well looks like, and where results go. The platform generates the profile, goal, and Identity from it.",
+        "maxLength": 16384
+      },
+      "identity": {
+        "description": "Agent-level Identity, tone, and guardrails in markdown. Omit to have it generated from prompt. Job-specific work belongs in jobs.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "agent_model": {
+        "description": "Omit unless the user explicitly names a valid monday-supported model.",
+        "type": "string",
+        "enum": [
+          "CLAUDE_SONNET_4_6",
+          "CLAUDE_SONNET_5",
+          "CLAUDE_SONNET_5_5",
+          "CLAUDE_OPUS_4_7",
+          "CLAUDE_OPUS_5",
+          "CLAUDE_OPUS_5_5",
+          "CLAUDE_HAIKU_5_5",
+          "CLAUDE_FABLE_5_2",
+          "CLAUDE_FABLE_5",
+          "GPT_6_2_ASTRA",
+          "GPT_6_ASTRA",
+          "GPT_6_2_SOL",
+          "GPT_6_1_SOL",
+          "GPT_6_1_TERRA",
+          "GPT_6_SOL",
+          "GPT_6_LUNA",
+          "GPT_5_6_SOL",
+          "GPT_5_6",
+          "GPT_5_6_LUNA",
+          "GPT_5_2",
+          "GEMINI_4_NEON",
+          "GEMINI_4_HYDROGEN",
+          "GEMINI_4_CARBON",
+          "GEMINI_4_ARGON",
+          "GEMINI_3_8_FLASH",
+          "GEMINI_3_7_FLASH",
+          "GEMINI_3_5_FLASH_LITE",
+          "GEMINI_2_5_FLASH",
+          "GROK_4_7"
+        ]
+      },
+      "jobs": {
+        "description": "The work the agent does, each with its own instructions and triggers.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Short display name of the job.",
+              "maxLength": 16384
+            },
+            "instructions": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What each run of this job does - what to read, what to decide, where the results go.",
+              "maxLength": 16384
+            },
+            "triggers": {
+              "description": "When the job runs. block_reference_id and field_values come from agent_catalog action:\"list_triggers\".",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "block_reference_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Trigger type from agent_catalog action:\"list_triggers\".",
+                    "maxLength": 16384
+                  },
+                  "field_values": {
+                    "description": "Trigger configuration matching field_schemas from agent_catalog.",
+                    "type": "object",
+                    "additionalProperties": {}
+                  },
+                  "enabled": {
+                    "description": "Whether this trigger is enabled.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "block_reference_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "name",
+            "instructions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "tools": {
+        "description": "Integration tools and built-in capabilities, one entry per app. block_ids and built_in keys come from manage_agent_tools action:\"search\".",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "block_ids": {
+              "description": "block_id values from manage_agent_tools action:\"search\". Never guess or invent an id.",
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "built_in": {
+              "description": "Built-in capability keys, listed under built_in_capabilities in manage_agent_tools action:\"search\".",
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "notetaker",
+                  "web_search",
+                  "browser_agent",
+                  "image_generation",
+                  "kremer",
+                  "bigbrain"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "knowledge": {
+        "description": "Boards and docs the agent can read or write.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "resource_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "ID of the board or doc.",
+              "maxLength": 16384
+            },
+            "scope_type": {
+              "type": "string",
+              "enum": [
+                "BOARD",
+                "DOC"
+              ],
+              "description": "\"BOARD\" or \"DOC\"."
+            },
+            "permission_type": {
+              "type": "string",
+              "enum": [
+                "READ",
+                "READ_WRITE"
+              ],
+              "description": "\"READ\" or \"READ_WRITE\" (the agent can also write to it)."
+            }
+          },
+          "required": [
+            "resource_id",
+            "scope_type",
+            "permission_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "skill_ids": {
+        "description": "Skill ids from agent_catalog action:\"list_skills\", attached at creation. Never guess or invent a skill id.",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^\\d+$",
+          "maxLength": 16384
+        }
+      }
+    },
+    "required": [
+      "prompt"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

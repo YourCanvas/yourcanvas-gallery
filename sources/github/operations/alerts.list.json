@@ -1,0 +1,127 @@
+{
+  "id": "alerts.list",
+  "title": "Dependabot alerts",
+  "description": "The Dependabot alerts on your repositories, as GitHub notifies you of them in your notifications (for the repositories you watch for security alerts), newest first. Each gives the repository, GitHub's line about the alert (the package and the vulnerability), when, whether the notification is unread, and the alert's address. Reading them marks nothing read. Page by page up to the number you ask for, or GitHub's first page of 25 when you ask for none.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 25,
+        "description": "At most this many notifications, read page by page from the top. GitHub's first page of 25 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Newest first.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "repo": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time",
+              "minLength": 1
+            },
+            "unread": {
+              "type": "boolean"
+            },
+            "link": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "id",
+            "repo",
+            "title",
+            "at",
+            "unread",
+            "link"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/notifications",
+      "query": {
+        "query": "is:repository-vulnerability-alert"
+      }
+    },
+    {
+      "wait": "li.notifications-list-item, .js-notifications-blankslate"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "li.notifications-list-item",
+          "each": {
+            "id": {
+              "get": "@data-notification-id"
+            },
+            "repo": {
+              "css": "a.notification-list-item-link p.f6",
+              "without": "span"
+            },
+            "title": {
+              "css": "a.notification-list-item-link p.markdown-title"
+            },
+            "at": {
+              "css": "relative-time",
+              "get": "@datetime",
+              "type": "date"
+            },
+            "unread": {
+              "self": ".notification-unread",
+              "get": "exists"
+            },
+            "link": {
+              "css": "a.notification-list-item-link",
+              "get": "@href",
+              "type": "url"
+            }
+          }
+        }
+      },
+      "as": "found"
+    }
+  ],
+  "returns": "found",
+  "limit": "{input.limit}",
+  "more": {
+    "next": "a[aria-label='Next']",
+    "key": "id"
+  },
+  "empty": {
+    "selector": ".js-notifications-blankslate"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

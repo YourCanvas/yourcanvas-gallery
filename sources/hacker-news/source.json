@@ -1,0 +1,16 @@
+{
+  "id": "hacker-news",
+  "name": "Hacker News",
+  "about": "The stories on the Hacker News front page, with their comments.",
+  "via": "HN Search by Algolia",
+  "category": "news",
+  "site": "https://news.ycombinator.com",
+  "kind": "open",
+  "operationOrigins": [
+    "https://hn.algolia.com"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "pacing": {
+    "minRefetchMs": 300000
+  }
+}

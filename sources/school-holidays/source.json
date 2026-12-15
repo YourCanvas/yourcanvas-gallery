@@ -1,0 +1,20 @@
+{
+  "id": "school-holidays",
+  "name": "School holidays",
+  "about": "When the school holidays are in the Netherlands, for your region.",
+  "via": "Rijksoverheid open data",
+  "category": "government",
+  "site": "https://www.rijksoverheid.nl",
+  "kind": "open",
+  "countries": ["NL"],
+  "operationOrigins": [
+    "https://opendata.rijksoverheid.nl"
+  ],
+  "credit": {
+    "text": "School holidays from Rijksoverheid.nl",
+    "licence": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pacing": {
+    "minRefetchMs": 86400000
+  }
+}

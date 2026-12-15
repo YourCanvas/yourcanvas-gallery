@@ -1,0 +1,64 @@
+{
+  "id": "time.add",
+  "title": "Log time on a task",
+  "description": "Adds a manual time entry to a ClickUp task.",
+  "effect": "action",
+  "tool": "clickup_add_time_entry",
+  "input": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Task ID (supports custom IDs like 'DEV-1234')",
+        "maxLength": 16384
+      },
+      "start": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$",
+        "description": "Start time in YYYY-MM-DD HH:MM format (e.g., '2025-01-15 09:30'). Time is required for time tracking entries. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock."
+      },
+      "duration": {
+        "type": "string",
+        "description": "Duration of the time entry, in hours and/or minutes: '1.5h', '.5h', '90m', '1h 30m', '1h30m' or '1 hour 30 minutes'. Units are h, hr, hrs, hour, hours and m, min, mins, minute, minutes. A whole number with no unit, such as '45', means minutes. Any other format is rejected, as is a duration under 1 second. Either duration or end_time is required.",
+        "maxLength": 16384
+      },
+      "end_time": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$",
+        "description": "End time in YYYY-MM-DD HH:MM format (e.g., '2025-01-15 11:00'). Time is required for time tracking entries. For a relative date (\"today\", \"tomorrow\", \"this week\", \"overdue\"), call clickup_get_user first and compute from its current_time, not from your own clock."
+      },
+      "description": {
+        "type": "string",
+        "description": "Description for the time entry. Keep short and simple, or omit for best compatibility.",
+        "maxLength": 16384
+      },
+      "billable": {
+        "type": "boolean",
+        "description": "Whether this time is billable. Default is workspace setting."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "Array of tag names to assign to the time entry."
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "task_id",
+      "start"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

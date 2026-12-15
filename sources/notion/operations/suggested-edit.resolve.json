@@ -1,0 +1,35 @@
+{
+  "id": "suggested-edit.resolve",
+  "title": "Accept or reject a suggested edit",
+  "description": "Accepts or rejects a pending suggested edit on a Notion page.",
+  "effect": "action",
+  "tool": "notion-resolve-suggested-edit",
+  "input": {
+    "type": "object",
+    "properties": {
+      "suggested_edit_url": {
+        "type": "string",
+        "description": "Pending suggested-edit discussion URL returned by get_comments or create_suggested_edit.",
+        "maxLength": 16384
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "accept",
+          "reject"
+        ],
+        "description": "Whether to apply or discard the suggestion."
+      }
+    },
+    "required": [
+      "suggested_edit_url",
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

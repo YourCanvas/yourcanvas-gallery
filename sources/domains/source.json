@@ -1,0 +1,23 @@
+{
+  "id": "domains",
+  "name": "Domain registrations",
+  "about": "When a domain name was registered and when it runs out, if the registry shares that.",
+  "via": "domain registries",
+  "category": "tools",
+  "kind": "open",
+  "operationOrigins": [
+    "https://rdap.org",
+    "https://rdap.verisign.com",
+    "https://rdap.publicinterestregistry.org",
+    "https://rdap.sidn.nl",
+    "https://rdap.identitydigital.services",
+    "https://pubapi.registry.google",
+    "https://rdap.nominet.uk",
+    "https://rdap.centralnic.com",
+    "https://rdap.radix.host",
+    "https://rdap.gmoregistry.net"
+  ],
+  "pacing": {
+    "minRefetchMs": 21600000
+  }
+}

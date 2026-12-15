@@ -1,0 +1,117 @@
+{
+  "id": "formulas.update",
+  "title": "Write formulas",
+  "description": "Writes formulas into a range of a Google Sheets spreadsheet, such as =SUM(B2:B9), replacing what is there. Waits for your approval of exactly these formulas. Others who share the spreadsheet see them.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "update_formulas",
+  "input": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "The spreadsheet's ID, the part of its address between /d/ and the next slash."
+      },
+      "range": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "description": "The cells to write in A1 notation, such as Sheet1!C2:C9."
+      },
+      "formulas": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 5000,
+        "items": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50000
+          }
+        },
+        "description": "The rows to write, each a list of formulas that start with =. null leaves a cell as it is, an empty text clears it."
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "range",
+      "formulas"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "spreadsheetId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updatedRange": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "updatedRows": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "updatedColumns": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "updatedCells": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "spreadsheetId",
+      "updatedRange",
+      "updatedRows",
+      "updatedColumns",
+      "updatedCells"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "spreadsheetId": {
+      "path": "content.spreadsheetId",
+      "type": "text",
+      "default": null
+    },
+    "updatedRange": {
+      "path": "content.updatedRange",
+      "type": "text",
+      "default": null
+    },
+    "updatedRows": {
+      "path": "content.updatedRows",
+      "default": null
+    },
+    "updatedColumns": {
+      "path": "content.updatedColumns",
+      "default": null
+    },
+    "updatedCells": {
+      "path": "content.updatedCells",
+      "default": null
+    }
+  }
+}

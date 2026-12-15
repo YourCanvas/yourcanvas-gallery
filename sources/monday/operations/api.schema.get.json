@@ -1,0 +1,110 @@
+{
+  "id": "api.schema.get",
+  "title": "GraphQL schema overview",
+  "description": "Reads available query and mutation fields in the monday.com GraphQL schema.",
+  "effect": "read",
+  "tool": "get_graphql_schema",
+  "input": {
+    "type": "object",
+    "properties": {
+      "random_string": {
+        "type": "string",
+        "description": "Dummy parameter for no-parameter tools",
+        "maxLength": 16384
+      },
+      "operationType": {
+        "type": "string",
+        "enum": [
+          "read",
+          "write"
+        ],
+        "description": "Type of operation - \"read\" for queries, \"write\" for mutations"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query_fields": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "mutation_fields": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "types": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "query_fields"
+    ]
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,28 @@
+name: A source or widget is broken
+description: One stopped working, or shows something wrong.
+title: "Broken: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Leave out anything personal, such as names, mail or pairing links. A security issue goes to [SECURITY.md](https://github.com/YourCanvas/yourcanvas-gallery/blob/main/SECURITY.md) instead, never here.
+  - type: input
+    id: which
+    attributes:
+      label: Which source or widget
+      placeholder: Gmail, or the Inbox widget
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Your Canvas release
+      description: The release your app runs, if you know it.
+      placeholder: 0.0.38

@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "id": "43228d07-ef2e-81b1-b916-d13ca7a15a06",
+      "title": "Release 3.14 Checklist",
+      "url": "https://app.notion.com/p/43228d07ef2e81b1b916d13ca7a15a06?pvs=204",
+      "type": "page",
+      "highlight": "**Release** 3.14 Checklist",
+      "timestamp": "2026-12-10T16:40:00.000Z",
+      "verification": {
+        "state": "unverified"
+      }
+    },
+    {
+      "id": "43228d07-ef2e-818f-b16d-de54f7ee15a8",
+      "title": "Studio Hub",
+      "url": "https://app.notion.com/p/43228d07ef2e818fb16dde54f7ee15a8?pvs=204",
+      "type": "page",
+      "highlight": "Central workspace for active client projects, content planning, and **release** checklists.",
+      "timestamp": "2026-12-10T16:40:00.000Z",
+      "verification": {
+        "state": "unverified"
+      }
+    }
+  ],
+  "type": "workspace_search"
+}

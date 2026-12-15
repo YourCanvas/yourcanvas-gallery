@@ -1,0 +1,46 @@
+{
+  "id": "diff.finding.update",
+  "title": "Update a review finding",
+  "description": "Rejects, restores or defers a Linear Review finding.",
+  "effect": "action",
+  "tool": "update_diff_finding",
+  "input": {
+    "type": "object",
+    "properties": {
+      "commentId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "findingId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "reject",
+          "restore",
+          "defer"
+        ]
+      },
+      "teamId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "required": [
+      "commentId",
+      "findingId",
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

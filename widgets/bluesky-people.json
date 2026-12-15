@@ -1,0 +1,894 @@
+{
+  "format": 7,
+  "id": "bluesky-people",
+  "version": 3,
+  "group": "follow",
+  "wall": "sea-of-cloud",
+  "name": "People on Bluesky",
+  "line": "What the people you list post on Bluesky, as one list, newest first, with their faces, pictures and likes. Open one to read the replies. Every half hour.",
+  "taskName": "People on Bluesky",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "people": {
+      "kind": "list",
+      "label": "People, by their handle",
+      "pick": "Add the people to follow",
+      "max": 10,
+      "sample": [
+        "lucyhart.bsky.social",
+        "ravimehta.com",
+        "saralindqvist.bsky.social"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "posts",
+      "source": "bluesky",
+      "operation": "author.posts",
+      "input": {
+        "actor": {
+          "$item": "value"
+        },
+        "limit": 20
+      },
+      "each": {
+        "$setting": "people",
+        "limit": 10
+      }
+    },
+    {
+      "id": "all",
+      "list": {
+        "from": [
+          {
+            "$from": "posts",
+            "items": "output.items"
+          }
+        ],
+        "orderBy": {
+          "field": "created",
+          "dir": "desc"
+        },
+        "limit": 40
+      }
+    }
+  ],
+  "tile": {
+    "label": "Bluesky",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "all",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No posts yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "start",
+        "tap": "open",
+        "children": [
+          {
+            "type": "avatar",
+            "name": {
+              "$item": "name"
+            },
+            "picture": {
+              "$item": "avatar",
+              "as": "picture"
+            },
+            "size": "sm",
+            "priority": "low",
+            "slot": "Faces"
+          },
+          {
+            "type": "col",
+            "gap": "xs",
+            "grow": true,
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$item": "name"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "equals": ""
+                        },
+                        "value": {
+                          "$item": "handle"
+                        }
+                      }
+                    ],
+                    "otherwise": {
+                      "$item": "name"
+                    }
+                  }
+                },
+                "lines": 1
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "parts": [
+                  "Reposted by ",
+                  {
+                    "$item": "repostedBy"
+                  }
+                ],
+                "lines": 1,
+                "priority": "low",
+                "when": {
+                  "on": {
+                    "$item": "repostedBy"
+                  },
+                  "is": {
+                    "not": {
+                      "equals": null
+                    }
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "role": "body",
+                "value": {
+                  "$item": "text"
+                },
+                "lines": 2,
+                "key": "text"
+              },
+              {
+                "type": "row",
+                "gap": "sm",
+                "wrap": true,
+                "priority": "low",
+                "slot": "Likes and reposts",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "$item": "created",
+                      "as": "relative"
+                    },
+                    "lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "likes",
+                        "as": "number"
+                      },
+                      " likes"
+                    ],
+                    "lines": 1,
+                    "when": {
+                      "on": {
+                        "$item": "likes"
+                      },
+                      "is": {
+                        "not": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "replies",
+                        "as": "number"
+                      },
+                      " replies"
+                    ],
+                    "lines": 1,
+                    "when": {
+                      "on": {
+                        "$item": "replies"
+                      },
+                      "is": {
+                        "not": {
+                          "equals": null
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "image",
+            "picture": {
+              "$item": "image",
+              "as": "picture"
+            },
+            "fit": "square",
+            "priority": "low",
+            "slot": "Pictures",
+            "when": {
+              "on": {
+                "$item": "image"
+              },
+              "is": {
+                "matches": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "all",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No posts yet",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "start",
+          "tap": "open",
+          "children": [
+            {
+              "type": "avatar",
+              "name": {
+                "$item": "name"
+              },
+              "picture": {
+                "$item": "avatar",
+                "as": "picture"
+              },
+              "size": "sm",
+              "priority": "low",
+              "slot": "Faces"
+            },
+            {
+              "type": "col",
+              "gap": "xs",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$item": "name"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": ""
+                          },
+                          "value": {
+                            "$item": "handle"
+                          }
+                        }
+                      ],
+                      "otherwise": {
+                        "$item": "name"
+                      }
+                    }
+                  },
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Reposted by ",
+                    {
+                      "$item": "repostedBy"
+                    }
+                  ],
+                  "lines": 1,
+                  "priority": "low",
+                  "when": {
+                    "on": {
+                      "$item": "repostedBy"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "body",
+                  "value": {
+                    "$item": "text"
+                  },
+                  "lines": 8,
+                  "key": "text"
+                },
+                {
+                  "type": "image",
+                  "picture": {
+                    "$item": "image",
+                    "as": "picture"
+                  },
+                  "fit": "wide",
+                  "when": {
+                    "on": {
+                      "$item": "image"
+                    },
+                    "is": {
+                      "matches": "\\S"
+                    }
+                  }
+                },
+                {
+                  "type": "row",
+                  "gap": "sm",
+                  "wrap": true,
+                  "priority": "low",
+                  "slot": "Likes and reposts",
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "value": {
+                        "$item": "created",
+                        "as": "relative"
+                      },
+                      "lines": 1
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "parts": [
+                        {
+                          "$item": "likes",
+                          "as": "number"
+                        },
+                        " likes"
+                      ],
+                      "lines": 1,
+                      "when": {
+                        "on": {
+                          "$item": "likes"
+                        },
+                        "is": {
+                          "not": {
+                            "equals": null
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "parts": [
+                        {
+                          "$item": "replies",
+                          "as": "number"
+                        },
+                        " replies"
+                      ],
+                      "lines": 1,
+                      "when": {
+                        "on": {
+                          "$item": "replies"
+                        },
+                        "is": {
+                          "not": {
+                            "equals": null
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "bluesky",
+          "operation": "post.open",
+          "input": {
+            "uri": {
+              "$item": "uri"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "children": [
+                {
+                  "type": "avatar",
+                  "name": {
+                    "$open": "name"
+                  },
+                  "picture": {
+                    "$open": "avatar",
+                    "as": "picture"
+                  },
+                  "size": "md"
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "grow": true,
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "title",
+                      "value": {
+                        "cases": {
+                          "on": {
+                            "$open": "name"
+                          },
+                          "when": [
+                            {
+                              "is": {
+                                "equals": ""
+                              },
+                              "value": {
+                                "$open": "handle"
+                              }
+                            }
+                          ],
+                          "otherwise": {
+                            "$open": "name"
+                          }
+                        }
+                      },
+                      "lines": 1
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "parts": [
+                        "@",
+                        {
+                          "$open": "handle"
+                        },
+                        " · ",
+                        {
+                          "$open": "created",
+                          "as": "time"
+                        }
+                      ],
+                      "lines": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              },
+              "when": {
+                "on": {
+                  "$open": "text"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "image",
+              "picture": {
+                "$open": "image",
+                "as": "picture"
+              },
+              "fit": "wide",
+              "when": {
+                "on": {
+                  "$open": "image"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$open": "likes",
+                      "as": "number"
+                    },
+                    " likes"
+                  ],
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$open": "reposts",
+                      "as": "number"
+                    },
+                    " reposts"
+                  ],
+                  "lines": 1
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$open": "replies",
+                      "as": "number"
+                    },
+                    " replies"
+                  ],
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "repeat",
+              "items": {
+                "$open": "thread"
+              },
+              "divide": true,
+              "more": "{n} more",
+              "empty": "No replies yet",
+              "item": {
+                "type": "row",
+                "gap": "sm",
+                "align": "start",
+                "children": [
+                  {
+                    "type": "avatar",
+                    "name": {
+                      "$item": "name"
+                    },
+                    "picture": {
+                      "$item": "avatar",
+                      "as": "picture"
+                    },
+                    "size": "sm"
+                  },
+                  {
+                    "type": "col",
+                    "gap": "xs",
+                    "grow": true,
+                    "children": [
+                      {
+                        "type": "text",
+                        "role": "meta",
+                        "parts": [
+                          {
+                            "cases": {
+                              "on": {
+                                "$item": "name"
+                              },
+                              "when": [
+                                {
+                                  "is": {
+                                    "equals": ""
+                                  },
+                                  "value": {
+                                    "$item": "handle"
+                                  }
+                                }
+                              ],
+                              "otherwise": {
+                                "$item": "name"
+                              }
+                            }
+                          },
+                          " · ",
+                          {
+                            "$item": "created",
+                            "as": "relative"
+                          }
+                        ],
+                        "lines": 1
+                      },
+                      {
+                        "type": "text",
+                        "role": "body",
+                        "value": {
+                          "$item": "text"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "posts": [
+      {
+        "item": "lucyhart.bsky.social",
+        "output": {
+          "items": [
+            {
+              "uri": "at://did:plc:lottevexample0000000000/app.bsky.feed.post/3lx1abc",
+              "text": "Saw the first kingfisher of the year by the river this morning. Twenty minutes with cold hands, but it was worth it.",
+              "created": "2026-12-07T07:05:00Z",
+              "name": "Lucy Hart",
+              "handle": "lucyhart.bsky.social",
+              "avatar": "4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d",
+              "image": "2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f",
+              "likes": 214,
+              "reposts": 18,
+              "replies": 12,
+              "repostedBy": null
+            },
+            {
+              "uri": "at://did:plc:lottevexample0000000000/app.bsky.feed.post/3lx2abc",
+              "text": "Does anyone know a good photo shop in town that still develops film?",
+              "created": "2026-12-05T20:10:00Z",
+              "name": "Lucy Hart",
+              "handle": "lucyhart.bsky.social",
+              "avatar": "4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d",
+              "image": null,
+              "likes": 9,
+              "reposts": 1,
+              "replies": 23,
+              "repostedBy": null
+            }
+          ]
+        }
+      },
+      {
+        "item": "ravimehta.com",
+        "output": {
+          "items": [
+            {
+              "uri": "at://did:plc:rubenvexample0000000000/app.bsky.feed.post/3lx3abc",
+              "text": "New blog post: why our small agency stopped tracking hours, and what happened to our revenue next.",
+              "created": "2026-12-06T09:30:00Z",
+              "name": "Ravi Mehta",
+              "handle": "ravimehta.com",
+              "avatar": "b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+              "image": null,
+              "likes": 88,
+              "reposts": 31,
+              "replies": 14,
+              "repostedBy": null
+            },
+            {
+              "uri": "at://did:plc:rubenvexample0000000000/app.bsky.feed.post/3lx4abc",
+              "text": "👀",
+              "created": "2026-12-04T13:00:00Z",
+              "name": "Ravi Mehta",
+              "handle": "ravimehta.com",
+              "avatar": "b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+              "image": null,
+              "likes": 4,
+              "reposts": 0,
+              "replies": 2,
+              "repostedBy": null
+            }
+          ]
+        }
+      },
+      {
+        "item": "saralindqvist.bsky.social",
+        "output": {
+          "items": [
+            {
+              "uri": "at://did:plc:sannebexample0000000000/app.bsky.feed.post/3lx5abc",
+              "text": "The cathedral tower is free of scaffolding at last. Ten years of waiting, and it is more beautiful than ever.",
+              "created": "2026-12-06T15:45:00Z",
+              "name": "Sara Lindqvist",
+              "handle": "saralindqvist.bsky.social",
+              "avatar": null,
+              "image": "8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a",
+              "likes": 1342,
+              "reposts": 207,
+              "replies": 64,
+              "repostedBy": null
+            },
+            {
+              "uri": "at://did:plc:gemeenexample0000000000/app.bsky.feed.post/3lx6abc",
+              "text": "From Monday the bike park under the station is open 24 hours a day.",
+              "created": "2026-12-06T11:20:00Z",
+              "name": "City Cycling Club",
+              "handle": "citycycling.example",
+              "avatar": null,
+              "image": null,
+              "likes": 402,
+              "reposts": 96,
+              "replies": 28,
+              "repostedBy": "Sara Lindqvist"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "i18n": {
+    "nl": {
+      "name": "Mensen op Bluesky",
+      "line": "Wat de mensen die je opgeeft op Bluesky posten, in één lijst, nieuwste eerst, met hun gezicht, plaatjes en likes. Open er een om de reacties te lezen. Elk halfuur.",
+      "taskName": "Mensen op Bluesky",
+      "tile": {
+        "label": "Bluesky",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen posts",
+          "view.item.children.1.children.1.parts.0": "Gerepost door ",
+          "view.item.children.1.children.3.children.2.parts.1": " reacties",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen posts",
+          "detail.view.item.children.1.children.1.parts.0": "Gerepost door ",
+          "detail.view.item.children.1.children.4.children.2.parts.1": " reacties",
+          "detail.open.view.children.3.children.2.parts.1": " reacties",
+          "detail.open.view.children.4.more": "nog {n}",
+          "detail.open.view.children.4.empty": "Nog geen reacties",
+          "view.item.children.1.children.3.children.1.parts.1": " likes",
+          "detail.view.item.children.1.children.4.children.1.parts.1": " likes",
+          "detail.open.view.children.3.children.0.parts.1": " likes",
+          "detail.open.view.children.3.children.1.parts.1": " reposts"
+        }
+      },
+      "sample": {
+        "posts": [
+          {
+            "item": "lottevandijk.bsky.social",
+            "output": {
+              "items": [
+                {
+                  "uri": "at://did:plc:lottevexample0000000000/app.bsky.feed.post/3lx1abc",
+                  "text": "Vanochtend de eerste ijsvogel van het jaar gezien bij de Vecht. Ik stond er twintig minuten met koude handen, maar dit was het waard.",
+                  "created": "2026-12-07T07:05:00Z",
+                  "name": "Lotte van Dijk",
+                  "handle": "lottevandijk.bsky.social",
+                  "avatar": "4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d",
+                  "image": "2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f",
+                  "likes": 214,
+                  "reposts": 18,
+                  "replies": 12,
+                  "repostedBy": null
+                },
+                {
+                  "uri": "at://did:plc:lottevexample0000000000/app.bsky.feed.post/3lx2abc",
+                  "text": "Wie weet een goede fotowinkel in Utrecht die nog analoge rolletjes ontwikkelt?",
+                  "created": "2026-12-05T20:10:00Z",
+                  "name": "Lotte van Dijk",
+                  "handle": "lottevandijk.bsky.social",
+                  "avatar": "4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d",
+                  "image": null,
+                  "likes": 9,
+                  "reposts": 1,
+                  "replies": 23,
+                  "repostedBy": null
+                }
+              ]
+            }
+          },
+          {
+            "item": "rubenvos.nl",
+            "output": {
+              "items": [
+                {
+                  "uri": "at://did:plc:rubenvexample0000000000/app.bsky.feed.post/3lx3abc",
+                  "text": "Nieuwe blogpost: waarom wij als klein bureau gestopt zijn met urenregistratie, en wat er daarna gebeurde met onze omzet.",
+                  "created": "2026-12-06T09:30:00Z",
+                  "name": "Ruben Vos",
+                  "handle": "rubenvos.nl",
+                  "avatar": "b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+                  "image": null,
+                  "likes": 88,
+                  "reposts": 31,
+                  "replies": 14,
+                  "repostedBy": null
+                },
+                {
+                  "uri": "at://did:plc:rubenvexample0000000000/app.bsky.feed.post/3lx4abc",
+                  "text": "👀",
+                  "created": "2026-12-04T13:00:00Z",
+                  "name": "Ruben Vos",
+                  "handle": "rubenvos.nl",
+                  "avatar": "b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1",
+                  "image": null,
+                  "likes": 4,
+                  "reposts": 0,
+                  "replies": 2,
+                  "repostedBy": null
+                }
+              ]
+            }
+          },
+          {
+            "item": "sannebakker.bsky.social",
+            "output": {
+              "items": [
+                {
+                  "uri": "at://did:plc:sannebexample0000000000/app.bsky.feed.post/3lx5abc",
+                  "text": "De Domtoren is weer helemaal vrij van steigers. Tien jaar wachten, en hij is mooier dan ooit.",
+                  "created": "2026-12-06T15:45:00Z",
+                  "name": "Sanne Bakker",
+                  "handle": "sannebakker.bsky.social",
+                  "avatar": null,
+                  "image": "8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a",
+                  "likes": 1342,
+                  "reposts": 207,
+                  "replies": 64,
+                  "repostedBy": null
+                },
+                {
+                  "uri": "at://did:plc:gemeenexample0000000000/app.bsky.feed.post/3lx6abc",
+                  "text": "Vanaf maandag is de fietsenstalling onder Vredenburg 24 uur per dag open.",
+                  "created": "2026-12-06T11:20:00Z",
+                  "name": "Fietsersbond Utrecht",
+                  "handle": "gemeente-utrecht.example",
+                  "avatar": null,
+                  "image": null,
+                  "likes": 402,
+                  "reposts": 96,
+                  "replies": 28,
+                  "repostedBy": "Sanne Bakker"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "settings": {
+        "people": {
+          "label": "Mensen, met hun handle",
+          "pick": "Voeg de mensen toe die je volgt"
+        }
+      }
+    }
+  }
+}

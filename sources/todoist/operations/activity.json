@@ -1,0 +1,184 @@
+{
+  "id": "activity",
+  "title": "Activity log",
+  "description": "Lists recent activity events across your Todoist account.",
+  "effect": "read",
+  "tool": "find-activity",
+  "input": {
+    "type": "object",
+    "properties": {
+      "objectType": {
+        "description": "Type of object to filter by.",
+        "type": "string",
+        "enum": [
+          "task",
+          "comment",
+          "project"
+        ]
+      },
+      "objectId": {
+        "description": "Filter by specific object ID (task, project, or comment). Requires objectType.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "eventType": {
+        "description": "Type of event to filter by.",
+        "type": "string",
+        "enum": [
+          "added",
+          "updated",
+          "deleted",
+          "completed",
+          "uncompleted",
+          "archived",
+          "unarchived",
+          "shared",
+          "left",
+          "moved"
+        ]
+      },
+      "projectId": {
+        "description": "Filter events by parent project ID.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "taskId": {
+        "description": "Filter events by parent task ID (for subtask events).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "initiatorId": {
+        "description": "Filter by the user ID who initiated the event. A first-person question (\"what did I complete\") needs this: without it the results cover every collaborator.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "dateFrom": {
+        "description": "Inclusive start of the activity range, as an ISO 8601 date or date-time. For all events on one local calendar day, use that day's start, for example \"2026-08-02T00:00:00-04:00\". Natural-language dates such as \"tomorrow\" are not supported.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "dateTo": {
+        "description": "Exclusive end of the activity range, as an ISO 8601 date or date-time. For all events on 2026-08-02, use \"2026-08-03T00:00:00-04:00\". Natural-language dates such as \"tomorrow\" are not supported.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "limit": {
+        "default": 20,
+        "description": "Maximum number of activity events to return.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "cursor": {
+        "description": "Pagination cursor for retrieving the next page of results.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "events": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "eventType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "eventDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "parentProjectId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "initiatorId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "extraData": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "client": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "noteCount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "hasMore": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "notes": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "required": [
+      "events"
+    ]
+  },
+  "extract": "structured"
+}

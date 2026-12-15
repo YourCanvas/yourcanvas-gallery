@@ -1,0 +1,371 @@
+{
+  "format": 11,
+  "id": "weather-week",
+  "version": 3,
+  "group": "day",
+  "wall": "valley-cloud",
+  "name": "The week's weather",
+  "line": "The coming seven days where you are, with how cold and warm each gets and how much rain falls. The dry days are marked. Fresh every three hours.",
+  "taskName": "Weather this week",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "settings": {
+    "place": {
+      "kind": "place",
+      "label": "Place",
+      "pick": "Pick your place",
+      "sample": {
+        "name": "Utrecht",
+        "region": "Utrecht",
+        "country": "Netherlands",
+        "latitude": 52.09,
+        "longitude": 5.12
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "forecast",
+      "source": "weather",
+      "operation": "forecast.hours",
+      "input": {
+        "lat": {
+          "$setting": "place",
+          "field": "latitude"
+        },
+        "lon": {
+          "$setting": "place",
+          "field": "longitude"
+        }
+      }
+    },
+    {
+      "id": "days",
+      "list": {
+        "from": [
+          {
+            "$from": "forecast",
+            "items": "hours"
+          }
+        ],
+        "group": {
+          "by": "at",
+          "per": "day"
+        },
+        "totals": {
+          "low": {
+            "min": "temperature"
+          },
+          "high": {
+            "max": "temperature"
+          },
+          "rain": {
+            "sum": "rain"
+          },
+          "wind": {
+            "max": "windSpeed"
+          }
+        },
+        "orderBy": {
+          "field": "key",
+          "dir": "asc"
+        },
+        "limit": 7
+      }
+    }
+  ],
+  "tile": {
+    "label": "Week",
+    "sub": "{place.name}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "days",
+        "path": "items"
+      },
+      "limit": 7,
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No forecast yet",
+      "item": {
+        "type": "row",
+        "gap": "sm",
+        "align": "base",
+        "children": [
+          {
+            "type": "text",
+            "role": "body",
+            "value": {
+              "$item": "key",
+              "as": "time"
+            },
+            "lines": 1,
+            "grow": true
+          },
+          {
+            "type": "text",
+            "role": "body",
+            "parts": [
+              {
+                "$item": "low",
+                "as": "number",
+                "unit": "celsius"
+              },
+              " – ",
+              {
+                "$item": "high",
+                "as": "number",
+                "unit": "celsius"
+              }
+            ],
+            "lines": 1,
+            "key": "value"
+          },
+          {
+            "type": "badge",
+            "value": "dry",
+            "tone": "good",
+            "when": {
+              "on": {
+                "$item": "rain"
+              },
+              "is": {
+                "below": 0.5
+              }
+            },
+            "priority": "low",
+            "slot": "Rain"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": {
+              "$item": "rain",
+              "as": "number",
+              "unit": "millimeter"
+            },
+            "when": {
+              "on": {
+                "$item": "rain"
+              },
+              "is": {
+                "not": {
+                  "below": 0.5
+                }
+              }
+            },
+            "priority": "low",
+            "slot": "Rain"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "days",
+          "path": "items"
+        },
+        "limit": 7,
+        "divide": true,
+        "empty": "No forecast yet",
+        "columns": [
+          {
+            "header": "Day",
+            "value": {
+              "$item": "key",
+              "as": "time"
+            }
+          },
+          {
+            "header": "Low",
+            "value": {
+              "$item": "low",
+              "as": "number",
+              "unit": "celsius"
+            }
+          },
+          {
+            "header": "High",
+            "value": {
+              "$item": "high",
+              "as": "number",
+              "unit": "celsius"
+            }
+          },
+          {
+            "header": "Rain",
+            "value": {
+              "$item": "rain",
+              "as": "number",
+              "unit": "millimeter"
+            },
+            "tone": {
+              "good": {
+                "field": "rain",
+                "below": 0.5
+              }
+            }
+          },
+          {
+            "header": "Wind",
+            "value": {
+              "$item": "wind",
+              "as": "number",
+              "unit": "meter-per-second"
+            },
+            "priority": "low"
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "forecast": {
+      "hours": [
+        {
+          "at": "2026-12-05T05:00:00Z",
+          "temperature": 3,
+          "windSpeed": 3.1,
+          "symbol": "rain",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-05T13:00:00Z",
+          "temperature": 8,
+          "windSpeed": 5.4,
+          "symbol": "rain",
+          "rain": 4.2
+        },
+        {
+          "at": "2026-12-06T05:00:00Z",
+          "temperature": 4,
+          "windSpeed": 3.6,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-06T13:00:00Z",
+          "temperature": 9,
+          "windSpeed": 5.9,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-07T05:00:00Z",
+          "temperature": 5,
+          "windSpeed": 4.1,
+          "symbol": "rain",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-07T13:00:00Z",
+          "temperature": 7,
+          "windSpeed": 6.4,
+          "symbol": "rain",
+          "rain": 2.1
+        },
+        {
+          "at": "2026-12-08T05:00:00Z",
+          "temperature": 2,
+          "windSpeed": 4.6,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-08T13:00:00Z",
+          "temperature": 6,
+          "windSpeed": 6.9,
+          "symbol": "cloudy",
+          "rain": 0.3
+        },
+        {
+          "at": "2026-12-09T05:00:00Z",
+          "temperature": 1,
+          "windSpeed": 5.1,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-09T13:00:00Z",
+          "temperature": 8,
+          "windSpeed": 7.4,
+          "symbol": "cloudy",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-10T05:00:00Z",
+          "temperature": 4,
+          "windSpeed": 5.6,
+          "symbol": "rain",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-10T13:00:00Z",
+          "temperature": 10,
+          "windSpeed": 7.9,
+          "symbol": "rain",
+          "rain": 6.8
+        },
+        {
+          "at": "2026-12-11T05:00:00Z",
+          "temperature": 5,
+          "windSpeed": 6.1,
+          "symbol": "rain",
+          "rain": 0
+        },
+        {
+          "at": "2026-12-11T13:00:00Z",
+          "temperature": 9,
+          "windSpeed": 8.4,
+          "symbol": "rain",
+          "rain": 1.2
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Het weer deze week",
+      "line": "De komende zeven dagen waar je bent, met hoe koud en warm het wordt en hoeveel regen er valt. De droge dagen zijn gemarkeerd. Elke drie uur vers.",
+      "taskName": "Weer deze week",
+      "settings": {
+        "place": {
+          "label": "Plaats",
+          "pick": "Kies je plaats"
+        }
+      },
+      "tile": {
+        "label": "Week",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog geen verwachting",
+          "view.item.children.2.value": "droog",
+          "detail.view.columns.0.header": "Dag",
+          "detail.view.columns.1.header": "Laag",
+          "detail.view.columns.2.header": "Hoog",
+          "detail.view.columns.3.header": "Regen",
+          "detail.view.columns.4.header": "Wind",
+          "detail.view.empty": "Nog geen verwachting"
+        }
+      }
+    }
+  }
+}

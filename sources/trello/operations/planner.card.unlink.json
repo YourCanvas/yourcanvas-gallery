@@ -1,0 +1,45 @@
+{
+  "id": "planner.card.unlink",
+  "title": "Unlink a card from an event",
+  "description": "Takes a card's link to a calendar event away.",
+  "effect": "action",
+  "tool": "trelloWritePlanner",
+  "call": {
+    "action": "unlink_card_from_event"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "cardId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string",
+        "description": "Its ARI, the id a read gives (ari:cloud:trello::…)."
+      },
+      "eventId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "calendarId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "providerAccountId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "cardId",
+      "eventId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

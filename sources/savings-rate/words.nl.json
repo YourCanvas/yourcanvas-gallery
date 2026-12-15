@@ -1,0 +1,11 @@
+{
+  "name": "Spaarrente",
+  "about": "De gemiddelde spaarrente in een euroland, maand voor maand.",
+  "via": "open data van de ECB",
+  "operations": {
+    "rate.months": {
+      "title": "De gemiddelde spaarrente in een euroland",
+      "sends": "Het land dat je kiest gaat naar de datadienst van de Europese Centrale Bank (data-api.ecb.europa.eu), die het samen met je internetadres ziet."
+    }
+  }
+}

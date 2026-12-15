@@ -1,0 +1,445 @@
+{
+  "format": 6,
+  "id": "clickup-assigned",
+  "version": 1,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Assigned to me on ClickUp",
+  "line": "Open ClickUp tasks assigned to you, with list, status and priority. Every 30 minutes.",
+  "taskName": "ClickUp tasks assigned to me",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "order": {
+      "kind": "choice",
+      "label": "Order by",
+      "options": [
+        {
+          "value": "updated",
+          "label": "Last updated"
+        },
+        {
+          "value": "due_date",
+          "label": "Due date"
+        },
+        {
+          "value": "created",
+          "label": "Newest first"
+        }
+      ],
+      "default": "updated"
+    }
+  },
+  "steps": [
+    {
+      "id": "mine",
+      "source": "clickup",
+      "operation": "tasks",
+      "input": {
+        "assignees": [
+          "me"
+        ],
+        "include_closed": false,
+        "order_by": {
+          "$setting": "order"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Assigned to me",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "mine",
+                "path": "tasks"
+              }
+            },
+            " open · ",
+            {
+              "count": {
+                "$from": "mine",
+                "path": "tasks",
+                "where": {
+                  "field": "priority",
+                  "in": [
+                    "urgent",
+                    "high"
+                  ]
+                }
+              }
+            },
+            " priority"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "mine",
+            "path": "tasks"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "Nothing assigned to you",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": "open",
+            "children": [
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "value": {
+                      "$item": "name"
+                    },
+                    "lines": 2,
+                    "key": "text"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "parts": [
+                      {
+                        "$item": "list.name"
+                      },
+                      " · ",
+                      {
+                        "$item": "status"
+                      }
+                    ],
+                    "lines": 1,
+                    "priority": "low",
+                    "slot": "List and status"
+                  }
+                ]
+              },
+              {
+                "type": "badge",
+                "value": {
+                  "$item": "priority"
+                },
+                "tone": {
+                  "bad": {
+                    "field": "priority",
+                    "equals": "urgent"
+                  },
+                  "hi": {
+                    "field": "priority",
+                    "equals": "high"
+                  }
+                },
+                "priority": "low",
+                "slot": "Priority",
+                "when": {
+                  "on": {
+                    "$item": "priority"
+                  },
+                  "is": {
+                    "in": [
+                      "urgent",
+                      "high"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "mine",
+          "path": "tasks"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing assigned to you",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "tap": "open",
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "name"
+                  },
+                  "lines": 2,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$item": "list.name"
+                    },
+                    " · ",
+                    {
+                      "$item": "status"
+                    }
+                  ],
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "badge",
+              "value": {
+                "$item": "priority"
+              },
+              "tone": {
+                "bad": {
+                  "field": "priority",
+                  "equals": "urgent"
+                },
+                "hi": {
+                  "field": "priority",
+                  "equals": "high"
+                }
+              },
+              "when": {
+                "on": {
+                  "$item": "priority"
+                },
+                "is": {
+                  "in": [
+                    "urgent",
+                    "high"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "clickup",
+          "operation": "task",
+          "input": {
+            "task_id": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$open": "list.name"
+                },
+                " · ",
+                {
+                  "$open": "status"
+                }
+              ],
+              "lines": 1
+            },
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "name"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "markdown_description"
+              },
+              "when": {
+                "on": {
+                  "$open": "markdown_description"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in ClickUp",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "mine": {
+      "tasks": [
+        {
+          "id": "cu-1",
+          "name": "Publish customer case study",
+          "status": "in review",
+          "priority": "urgent",
+          "list": {
+            "id": "l-1",
+            "name": "Content"
+          },
+          "url": "https://app.clickup.com/t/cu-1"
+        },
+        {
+          "id": "cu-2",
+          "name": "Finalize Q1 launch timeline",
+          "status": "in progress",
+          "priority": "high",
+          "list": {
+            "id": "l-2",
+            "name": "Campaigns"
+          },
+          "url": "https://app.clickup.com/t/cu-2"
+        },
+        {
+          "id": "cu-5",
+          "name": "Review onboarding slides",
+          "status": "to do",
+          "priority": "normal",
+          "list": {
+            "id": "l-1",
+            "name": "Content"
+          },
+          "url": "https://app.clickup.com/t/cu-5"
+        }
+      ],
+      "has_more": false
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Aan mij toegewezen op ClickUp",
+      "line": "Open ClickUp-taken die aan jou zijn toegewezen, met lijst, status en prioriteit. Elk halfuur.",
+      "taskName": "Mijn ClickUp-taken",
+      "settings": {
+        "order": {
+          "label": "Sorteren op",
+          "options": {
+            "updated": {
+              "label": "Laatst bijgewerkt"
+            },
+            "due_date": {
+              "label": "Deadline"
+            },
+            "created": {
+              "label": "Nieuwste eerst"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Mijn taken",
+        "texts": {
+          "view.children.0.parts.1": " open · ",
+          "view.children.0.parts.3": " met prioriteit",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Niets aan jou toegewezen",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets aan jou toegewezen",
+          "detail.open.view.children.3.value": "Open in ClickUp"
+        }
+      },
+      "sample": {
+        "mine": {
+          "tasks": [
+            {
+              "id": "cu-1",
+              "name": "Klantverhaal publiceren",
+              "status": "in review",
+              "priority": "urgent",
+              "list": {
+                "id": "l-1",
+                "name": "Content"
+              },
+              "url": "https://app.clickup.com/t/cu-1"
+            },
+            {
+              "id": "cu-2",
+              "name": "Planning Q1-lancering afronden",
+              "status": "in progress",
+              "priority": "high",
+              "list": {
+                "id": "l-2",
+                "name": "Campagnes"
+              },
+              "url": "https://app.clickup.com/t/cu-2"
+            },
+            {
+              "id": "cu-5",
+              "name": "Presentatie voor nieuwe klanten nalezen",
+              "status": "to do",
+              "priority": "normal",
+              "list": {
+                "id": "l-1",
+                "name": "Content"
+              },
+              "url": "https://app.clickup.com/t/cu-5"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "featured.today",
+  "title": "Today's featured article",
+  "description": "The article the English Wikipedia features on its main page today, with its title, the opening of its text, its address and its picture. Null on a day without one. In English.",
+  "effect": "read",
+  "sends": "Today's date goes to Wikipedia (en.wikipedia.org), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The article's title."
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Wikipedia's short description of the subject."
+      },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The opening of the article, as plain text."
+      },
+      "link": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "uri",
+        "description": "The article's address."
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The article's picture, as a picture's id the app shows; null when it has none."
+      }
+    },
+    "required": [
+      "title",
+      "description",
+      "summary",
+      "link",
+      "image"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/api/rest_v1/feed/featured/{days.0.year}/{days.0.month}/{days.0.day}",
+      "body": "json"
+    },
+    {
+      "extract": {
+        "title": {
+          "path": "tfa.titles.normalized",
+          "type": "text",
+          "default": null
+        },
+        "description": {
+          "path": "tfa.description",
+          "type": "text",
+          "default": null
+        },
+        "summary": {
+          "path": "tfa.extract",
+          "type": "text",
+          "default": null
+        },
+        "link": {
+          "path": "tfa.content_urls.desktop.page",
+          "type": "url",
+          "default": null
+        },
+        "image": {
+          "path": "tfa.thumbnail.source",
+          "type": "picture",
+          "default": null
+        }
+      },
+      "as": "article"
+    }
+  ],
+  "returns": "article"
+}

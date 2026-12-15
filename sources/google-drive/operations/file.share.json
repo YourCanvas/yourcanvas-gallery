@@ -1,0 +1,73 @@
+{
+  "id": "file.share",
+  "title": "Share a file",
+  "description": "Shares a Google Drive file, folder or shared drive with a person, group, Google Chat space or anyone with the link. Give exactly one of emailAddress, chatSpaceId or permissionId. Waits for your approval of exactly this input.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "share_file",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the file, folder or shared drive to share."
+      },
+      "role": {
+        "enum": [
+          "organizer",
+          "fileOrganizer",
+          "writer",
+          "commenter",
+          "reader"
+        ],
+        "description": "The access role to grant."
+      },
+      "emailAddress": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 320,
+        "description": "Email address of the person or group to share with. Give only one target."
+      },
+      "chatSpaceId": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 256,
+        "pattern": "^spaces/[^\\s/]+$",
+        "description": "Google Chat space ID in the form spaces/<id>. Give only one target."
+      },
+      "permissionId": {
+        "enum": [
+          "anyoneWithLink"
+        ],
+        "description": "Set to anyoneWithLink for public link sharing. Give only one target."
+      },
+      "expirationTime": {
+        "type": "string",
+        "format": "date-time",
+        "maxLength": 64,
+        "description": "Optional future RFC 3339 date-time when the permission expires, up to one year ahead."
+      }
+    },
+    "required": ["fileId", "role"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "shared": { "type": "boolean" },
+      "shareableLink": { "type": ["string", "null"] }
+    },
+    "required": ["shared", "shareableLink"],
+    "additionalProperties": false
+  },
+  "extract": "answer",
+  "map": {
+    "shared": { "default": true },
+    "shareableLink": [
+      { "path": "structuredContent.shareableLink", "type": "url" },
+      { "path": "json.shareableLink", "type": "url", "default": null }
+    ]
+  }
+}

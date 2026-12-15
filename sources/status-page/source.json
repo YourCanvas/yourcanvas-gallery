@@ -1,0 +1,28 @@
+{
+  "id": "status-page",
+  "name": "Status page",
+  "about": "Whether a service like GitHub is up, from its status page.",
+  "via": "Atlassian Statuspage",
+  "category": "tools",
+  "kind": "open",
+  "settings": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "string",
+        "format": "url",
+        "description": "The status page's address, such as https://www.githubstatus.com. A page made with Statuspage, or one that answers as it does."
+      }
+    },
+    "required": [
+      "page"
+    ],
+    "additionalProperties": false
+  },
+  "operationOrigins": [
+    "{settings.page}"
+  ],
+  "pacing": {
+    "minRefetchMs": 300000
+  }
+}

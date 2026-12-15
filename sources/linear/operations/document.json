@@ -1,0 +1,159 @@
+{
+  "id": "document",
+  "title": "A document",
+  "description": "Retrieves one Linear document with its content.",
+  "effect": "read",
+  "tool": "get_document",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Document ID or slug",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "content": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {},
+      "color": {},
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "slugId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "archivedAt": {},
+      "creator": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "updatedBy": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "project": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "initiative": {},
+      "team": {},
+      "issue": {},
+      "cycle": {},
+      "private": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "workspace": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "sharedWith": {
+        "type": "array",
+        "items": {}
+      },
+      "parentDocument": {},
+      "subDocuments": {
+        "type": "array",
+        "items": {}
+      }
+    }
+  },
+  "extract": "text-json"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "calendars.list",
+  "title": "List calendars",
+  "description": "The calendars you own or subscribe to in Google Calendar, with each calendar's ID, title, description and time zone.",
+  "effect": "read",
+  "tool": "list_calendars",
+  "input": {
+    "type": "object",
+    "properties": {
+      "pageSize": { "type": "integer", "minimum": 1, "maximum": 250, "description": "Calendars per page, at most 250. A hundred when left out." }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "name": { "type": "string" },
+            "description": { "type": "string" },
+            "timeZone": { "type": ["string", "null"] }
+          },
+          "required": ["id", "name", "description", "timeZone"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["items"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "more": { "from": "nextPageToken", "arg": "pageToken" },
+  "map": {
+    "items": {
+      "path": "calendars",
+      "default": [],
+      "each": {
+        "id": { "path": "id", "type": "text" },
+        "name": { "path": "summary", "type": "text", "default": "" },
+        "description": { "path": "description", "type": "text", "default": "" },
+        "timeZone": { "path": "timeZone", "type": "text", "default": null }
+      }
+    }
+  }
+}

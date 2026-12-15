@@ -1,0 +1,27 @@
+{
+  "id": "display.app",
+  "title": "Open monday.com app link",
+  "description": "Returns the web app link for the current monday.com account.",
+  "effect": "read",
+  "tool": "show-monday",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "url"
+    ]
+  },
+  "extract": "structured"
+}

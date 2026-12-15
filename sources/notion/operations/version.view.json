@@ -1,0 +1,36 @@
+{
+  "id": "version.view",
+  "title": "A past page version",
+  "description": "Reads a Notion page or database as it looked at a past time.",
+  "effect": "read",
+  "tool": "notion-view-version",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "string",
+        "description": "The page or database to read: a page URL, database URL, data source (collection://) URL, or ID.",
+        "maxLength": 16384
+      },
+      "time": {
+        "type": "string",
+        "description": "The moment to read, as an ISO 8601 time with a time zone offset. Convert the user's date and time in their own time zone, such as \"2026-10-10T14:05:02-04:00\" for 2:05 PM in New York. If the user names only a date, pick a time on that date in their time zone and tell them which.",
+        "maxLength": 16384
+      },
+      "cursor": {
+        "description": "A database's next_cursor, to read its next rows. Pass the same page and time as the call that returned it.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "page",
+      "time"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

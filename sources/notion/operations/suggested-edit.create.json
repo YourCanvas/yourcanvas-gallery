@@ -1,0 +1,57 @@
+{
+  "id": "suggested-edit.create",
+  "title": "Suggest an edit",
+  "description": "Proposes a reviewable edit on a Notion page without changing accepted content.",
+  "effect": "action",
+  "tool": "notion-create-suggested-edit",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page_id": {
+        "type": "string",
+        "description": "Page UUID or URL containing the target text.",
+        "maxLength": 16384
+      },
+      "old_text": {
+        "type": "string",
+        "description": "Unique, non-empty exact text copied from the accepted Notion Markdown returned by fetch.",
+        "maxLength": 16384
+      },
+      "new_text": {
+        "type": "string",
+        "description": "Proposed Notion Markdown. With replace, it replaces old_text; use an empty string to suggest deletion. With insert_before or insert_after, it is only the text to insert and old_text remains unchanged.",
+        "maxLength": 16384
+      },
+      "mode": {
+        "description": "How to apply new_text relative to old_text. Defaults to replace.",
+        "type": "string",
+        "enum": [
+          "replace",
+          "insert_before",
+          "insert_after"
+        ]
+      },
+      "property_name": {
+        "description": "Exact page title or database title/text property name. Omit for page body text.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "comment": {
+        "description": "Optional inline Markdown comment that starts the suggestion thread.",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "page_id",
+      "old_text",
+      "new_text"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

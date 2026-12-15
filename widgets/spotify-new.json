@@ -1,0 +1,228 @@
+{
+  "format": 6,
+  "id": "spotify-new",
+  "version": 1,
+  "group": "follow",
+  "wall": "lake-mcdonald",
+  "name": "New on Spotify",
+  "line": "New releases from the artists you follow and new episodes of your podcasts, newest first. Every 3 hours.",
+  "taskName": "What's new on Spotify for {account.spotify}",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=3"
+  },
+  "steps": [
+    {
+      "id": "feed",
+      "source": "spotify",
+      "operation": "new.list",
+      "input": {
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "New on Spotify",
+    "sub": "{account.spotify}",
+    "view": {
+      "type": "repeat",
+      "items": {
+        "$from": "feed",
+        "path": "items"
+      },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "Nothing new yet",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "value": {
+              "$item": "title"
+            },
+            "lines": 1
+          },
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "subtitle"
+                },
+                "lines": 1,
+                "grow": true
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "at",
+                  "as": "relative"
+                },
+                "slot": "Time",
+                "priority": "low"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "feed",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing new yet",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 2
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "subtitle"
+                  },
+                  "lines": 1,
+                  "grow": true
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "at",
+                    "as": "relative"
+                  },
+                  "slot": "Time",
+                  "priority": "low"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "feed": {
+      "items": [
+        {
+          "id": "1kTlYbs28MXw7hwO0NLYif",
+          "kind": "album",
+          "title": "Night Ferries",
+          "subtitle": "Lena Vos",
+          "at": "2026-12-09"
+        },
+        {
+          "id": "4uLU6hMCjMI75M1A2tKUQC",
+          "kind": "episode",
+          "title": "Why we sleep worse in winter",
+          "subtitle": "The Curious Hour",
+          "at": "2026-12-09"
+        },
+        {
+          "id": "2nLtzopw4rPReszdYBJU6h",
+          "kind": "track",
+          "title": "Paper Lanterns",
+          "subtitle": "The Low Tides",
+          "at": "2026-12-08"
+        },
+        {
+          "id": "7ouMYWpwJ422jRcDASZB7P",
+          "kind": "episode",
+          "title": "A season of small wins",
+          "subtitle": "Coach's Corner",
+          "at": "2026-12-06"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Nieuw op Spotify",
+      "line": "Nieuwe releases van de artiesten die je volgt en nieuwe afleveringen van je podcasts, nieuwste eerst. Elke 3 uur.",
+      "taskName": "Nieuw op Spotify voor {account.spotify}",
+      "tile": {
+        "label": "Nieuw op Spotify",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Nog niets nieuws",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog niets nieuws"
+        }
+      },
+      "sample": {
+        "feed": {
+          "items": [
+            {
+              "id": "1kTlYbs28MXw7hwO0NLYif",
+              "kind": "album",
+              "title": "Night Ferries",
+              "subtitle": "Lena Vos",
+              "at": "2026-12-09"
+            },
+            {
+              "id": "4uLU6hMCjMI75M1A2tKUQC",
+              "kind": "episode",
+              "title": "Waarom we in de winter slechter slapen",
+              "subtitle": "Het Nieuwsgierige Uur",
+              "at": "2026-12-09"
+            },
+            {
+              "id": "2nLtzopw4rPReszdYBJU6h",
+              "kind": "track",
+              "title": "Paper Lanterns",
+              "subtitle": "The Low Tides",
+              "at": "2026-12-08"
+            },
+            {
+              "id": "7ouMYWpwJ422jRcDASZB7P",
+              "kind": "episode",
+              "title": "Een seizoen van kleine overwinningen",
+              "subtitle": "De Coachhoek",
+              "at": "2026-12-06"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

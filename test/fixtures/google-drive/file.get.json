@@ -1,0 +1,42 @@
+{
+  "id": "1docQ4BudgetNotes",
+  "title": "Q4 Launch Plan",
+  "mimeType": "application/vnd.google-apps.document",
+  "viewUrl": "https://docs.google.com/document/d/1docQ4BudgetNotes/edit",
+  "owner": "anna@northwind.example",
+  "ownerName": "Anna de Vries",
+  "lastModifyingUserName": "Maya Patel",
+  "lastModifyingUserEmail": "maya@northwind.example",
+  "modifiedTime": "2026-12-11T16:40:00Z",
+  "createdTime": "2026-11-12T09:15:00Z",
+  "viewedByMeTime": "2026-12-11T17:10:00Z",
+  "lastCommentedTime": "2026-12-11T16:12:00Z",
+  "description": "Milestones, owners and launch checklist for Q4.",
+  "contentSnippet": "Launch date is set for 15 December. Final QA sign-off from Maya and David due Friday morning.",
+  "parentId": "0folderProjects",
+  "starred": true,
+  "trashed": false,
+  "readOnly": false,
+  "visibility": "PRIVATE",
+  "externalityState": "NOT_EXTERNAL",
+  "writersCanShare": true,
+  "capabilities": {
+    "canAddChildren": false,
+    "canEdit": true,
+    "canMoveItemWithinDrive": true,
+    "canTrash": true
+  },
+  "publishMetadata": {
+    "autoPublishEnabled": false,
+    "publishedOutsideDomain": false,
+    "publishedRevisionId": "rev_12",
+    "publishedUrl": "https://docs.google.com/document/d/e/1published/pub"
+  },
+  "followUps": [
+    {
+      "commentId": "cmt_01",
+      "type": "ASSIGNMENT"
+    }
+  ],
+  "etag": "etag_q4_v9"
+}

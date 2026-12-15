@@ -1,0 +1,243 @@
+{
+  "about": "Verbindt je assistent met je ClickUp-taken, -lijsten, -documenten, -chat en tijdregistratie.",
+  "note": "Kies bij het koppelen van ClickUp de werkruimte waarmee Your Canvas mag werken.",
+  "operations": {
+    "assignees.resolve": {
+      "title": "Toegewezen personen opzoeken"
+    },
+    "attachment.upload.request": {
+      "title": "Een bijlage-upload aanvragen"
+    },
+    "brain.ask": {
+      "title": "ClickUp Brain iets vragen"
+    },
+    "brain.controls": {
+      "title": "Brain-instellingen"
+    },
+    "brain.response": {
+      "title": "Een Brain-antwoord"
+    },
+    "brain.upload": {
+      "title": "Status van een Brain-upload"
+    },
+    "brain.upload.cancel": {
+      "title": "Een Brain-upload annuleren"
+    },
+    "brain.upload.complete": {
+      "title": "Een Brain-upload afronden"
+    },
+    "brain.upload.part": {
+      "title": "Een Brain-uploaddeel ophalen"
+    },
+    "brain.upload.prepare": {
+      "title": "Een Brain-upload voorbereiden"
+    },
+    "chat.channels": {
+      "title": "Chatkanalen"
+    },
+    "chat.message": {
+      "title": "Een chatbericht"
+    },
+    "chat.message.delete": {
+      "title": "Een chatbericht verwijderen"
+    },
+    "chat.message.update": {
+      "title": "Een chatbericht wijzigen"
+    },
+    "chat.messages": {
+      "title": "Berichten in een kanaal"
+    },
+    "chat.react": {
+      "title": "Reageren met emoji op chatbericht"
+    },
+    "chat.replies": {
+      "title": "Antwoorden in een chatdraad"
+    },
+    "chat.send": {
+      "title": "Een chatbericht sturen"
+    },
+    "comment.create": {
+      "title": "Een reactie plaatsen"
+    },
+    "comment.delete": {
+      "title": "Een reactie verwijderen"
+    },
+    "comment.replies": {
+      "title": "Antwoorden op een reactie"
+    },
+    "comment.update": {
+      "title": "Een reactie wijzigen"
+    },
+    "custom-fields": {
+      "title": "Eigen velden"
+    },
+    "doc.create": {
+      "title": "Een document maken"
+    },
+    "doc.page.attachment": {
+      "title": "Een bijlage van een documentpagina"
+    },
+    "doc.page.attachments": {
+      "title": "Bijlagen van een documentpagina"
+    },
+    "doc.page.create": {
+      "title": "Een documentpagina toevoegen"
+    },
+    "doc.page.update": {
+      "title": "Een documentpagina wijzigen"
+    },
+    "doc.pages": {
+      "title": "De pagina's van een document"
+    },
+    "doc.pages.get": {
+      "title": "Documentpagina's lezen"
+    },
+    "folder": {
+      "title": "Een map"
+    },
+    "folder.create": {
+      "title": "Een map maken"
+    },
+    "folder.update": {
+      "title": "Een map hernoemen"
+    },
+    "hierarchy": {
+      "title": "Structuur van de werkruimte"
+    },
+    "list": {
+      "title": "Een lijst"
+    },
+    "list.create": {
+      "title": "Een lijst maken"
+    },
+    "list.create.in-folder": {
+      "title": "Een lijst in een map maken"
+    },
+    "list.location": {
+      "title": "De plek van een lijst"
+    },
+    "list.update": {
+      "title": "Een lijst wijzigen"
+    },
+    "me": {
+      "title": "Jij op ClickUp"
+    },
+    "member.find": {
+      "title": "Een lid zoeken"
+    },
+    "members": {
+      "title": "Leden van de werkruimte"
+    },
+    "operator.execute": {
+      "title": "Een ClickUp-bewerking uitvoeren"
+    },
+    "reminder.create": {
+      "title": "Een herinnering maken"
+    },
+    "reminder.update": {
+      "title": "Een herinnering wijzigen"
+    },
+    "reminders": {
+      "title": "Je herinneringen"
+    },
+    "search": {
+      "title": "Zoeken in ClickUp"
+    },
+    "skill": {
+      "title": "Een AI-vaardigheid"
+    },
+    "skill.create": {
+      "title": "Een AI-vaardigheid maken"
+    },
+    "skill.delete": {
+      "title": "Een AI-vaardigheid verwijderen"
+    },
+    "skill.update": {
+      "title": "Een AI-vaardigheid wijzigen"
+    },
+    "skills": {
+      "title": "AI-vaardigheden"
+    },
+    "space.tag.create": {
+      "title": "Een spacetag maken"
+    },
+    "task": {
+      "title": "Een taak"
+    },
+    "task.attachment": {
+      "title": "Een bijlage van een taak"
+    },
+    "task.comment.create": {
+      "title": "Reageren op een taak"
+    },
+    "task.comments": {
+      "title": "Reacties op een taak"
+    },
+    "task.create": {
+      "title": "Een taak toevoegen"
+    },
+    "task.delete": {
+      "title": "Een taak verwijderen"
+    },
+    "task.dependency.add": {
+      "title": "Een taakafhankelijkheid toevoegen"
+    },
+    "task.dependency.remove": {
+      "title": "Een taakafhankelijkheid verwijderen"
+    },
+    "task.file.attach": {
+      "title": "Een bestand aan een taak koppelen"
+    },
+    "task.link.add": {
+      "title": "Twee taken koppelen"
+    },
+    "task.link.remove": {
+      "title": "Twee taken ontkoppelen"
+    },
+    "task.list.add": {
+      "title": "Taak aan extra lijst toevoegen"
+    },
+    "task.list.remove": {
+      "title": "Taak van extra lijst halen"
+    },
+    "task.merge": {
+      "title": "Taken samenvoegen"
+    },
+    "task.move": {
+      "title": "Een taak verplaatsen"
+    },
+    "task.status-time": {
+      "title": "Tijd per status van een taak"
+    },
+    "task.tag.add": {
+      "title": "Een tag op een taak zetten"
+    },
+    "task.tag.remove": {
+      "title": "Een tag van een taak halen"
+    },
+    "task.update": {
+      "title": "Een taak wijzigen"
+    },
+    "tasks": {
+      "title": "Taken filteren"
+    },
+    "tasks.status-time": {
+      "title": "Tijd per status van meerdere taken"
+    },
+    "time.add": {
+      "title": "Tijd op een taak boeken"
+    },
+    "time.current": {
+      "title": "Lopende tijdregistratie"
+    },
+    "time.entries": {
+      "title": "Tijdregistraties"
+    },
+    "time.start": {
+      "title": "Tijdregistratie starten"
+    },
+    "time.stop": {
+      "title": "Tijdregistratie stoppen"
+    }
+  }
+}

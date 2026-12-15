@@ -1,0 +1,67 @@
+{
+  "id": "calendar.events.cancel",
+  "title": "Cancel calendar events",
+  "description": "Cancels one or more Notion Calendar events.",
+  "effect": "action",
+  "tool": "notion-calendar-cancel-events",
+  "input": {
+    "type": "object",
+    "properties": {
+      "events": {
+        "description": "Events to cancel.",
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "calendar": {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "description": "Account that owns the event calendar.",
+                  "maxLength": 16384
+                },
+                "calendarId": {
+                  "type": "string",
+                  "description": "Event calendar identifier within the account.",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "accountId",
+                "calendarId"
+              ],
+              "additionalProperties": false,
+              "description": "Calendar containing the event."
+            },
+            "eventId": {
+              "type": "string",
+              "description": "Identifier of the event to cancel.",
+              "maxLength": 16384
+            },
+            "eventSummary": {
+              "description": "Optional summary of the event, used by agent UI.",
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "calendar",
+            "eventId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "events"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

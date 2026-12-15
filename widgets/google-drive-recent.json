@@ -1,0 +1,585 @@
+{
+  "format": 6,
+  "id": "google-drive-recent",
+  "version": 1,
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Recent files in Google Drive",
+  "line": "The Google Drive files you worked on lately, with file type and last change. Every 15 minutes.",
+  "taskName": "Recent Google Drive files",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "sort": {
+      "kind": "choice",
+      "label": "Order by",
+      "default": "viewedByMeTime desc",
+      "options": [
+        { "value": "viewedByMeTime desc", "label": "Opened by me" },
+        { "value": "modifiedTime desc", "label": "Last changed" }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "files",
+      "source": "google-drive",
+      "operation": "files.search",
+      "input": {
+        "query": "trashed = false and mimeType != 'application/vnd.google-apps.folder'",
+        "orderBy": { "$setting": "sort" },
+        "pageSize": 30,
+        "excludeContentSnippets": true,
+        "includeRichMetadata": true
+      }
+    }
+  ],
+  "tile": {
+    "label": "Recent files",
+    "view": {
+      "type": "repeat",
+      "items": { "$from": "files", "path": "items" },
+      "fill": true,
+      "divide": true,
+      "more": "{n} more",
+      "empty": "No recent files",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": { "$item": "title" },
+                "lines": 2,
+                "key": "text",
+                "grow": true
+              },
+              {
+                "type": "badge",
+                "priority": "low",
+                "slot": "File type",
+                "value": {
+                  "cases": {
+                    "on": { "$item": "mimeType" },
+                    "when": [
+                      { "is": { "matches": "google-apps\\.document|wordprocessingml|msword" }, "value": "Doc" },
+                      { "is": { "matches": "google-apps\\.spreadsheet|spreadsheetml|ms-excel" }, "value": "Sheet" },
+                      { "is": { "matches": "google-apps\\.presentation|presentationml|ms-powerpoint" }, "value": "Slides" },
+                      { "is": { "equals": "application/vnd.google-apps.folder" }, "value": "Folder" },
+                      { "is": { "equals": "application/vnd.google-apps.form" }, "value": "Form" },
+                      { "is": { "equals": "application/pdf" }, "value": "PDF" },
+                      { "is": { "matches": "^image/" }, "value": "Image" },
+                      { "is": { "matches": "^video/" }, "value": "Video" },
+                      { "is": { "matches": "^text/" }, "value": "Text" }
+                    ],
+                    "otherwise": "File"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "slot": "Last change",
+            "parts": [
+              {
+                "cases": {
+                  "on": { "$item": "modifiedBy" },
+                  "when": [
+                    { "is": { "matches": "\\S" }, "value": { "$item": "modifiedBy" } }
+                  ],
+                  "otherwise": "Updated"
+                }
+              },
+              " · ",
+              { "$item": "modifiedTime", "as": "relative" }
+            ],
+            "when": {
+              "on": { "$item": "modifiedTime" },
+              "is": { "not": { "equals": null } }
+            }
+          },
+          {
+            "type": "col",
+            "gap": "none",
+            "slot": "Last change",
+            "when": {
+              "on": { "$item": "modifiedTime" },
+              "is": { "equals": null }
+            },
+            "children": [
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "value": { "$item": "modifiedBy" },
+                "when": {
+                  "on": { "$item": "modifiedBy" },
+                  "is": { "matches": "\\S" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": { "$from": "files", "path": "items" },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No recent files",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": { "$item": "title" },
+                  "lines": 2,
+                  "key": "text",
+                  "grow": true
+                },
+                {
+                  "type": "badge",
+                  "slot": "File type",
+                  "value": {
+                    "cases": {
+                      "on": { "$item": "mimeType" },
+                      "when": [
+                        { "is": { "matches": "google-apps\\.document|wordprocessingml|msword" }, "value": "Doc" },
+                        { "is": { "matches": "google-apps\\.spreadsheet|spreadsheetml|ms-excel" }, "value": "Sheet" },
+                        { "is": { "matches": "google-apps\\.presentation|presentationml|ms-powerpoint" }, "value": "Slides" },
+                        { "is": { "equals": "application/vnd.google-apps.folder" }, "value": "Folder" },
+                        { "is": { "equals": "application/vnd.google-apps.form" }, "value": "Form" },
+                        { "is": { "equals": "application/pdf" }, "value": "PDF" },
+                        { "is": { "matches": "^image/" }, "value": "Image" },
+                        { "is": { "matches": "^video/" }, "value": "Video" },
+                        { "is": { "matches": "^text/" }, "value": "Text" }
+                      ],
+                      "otherwise": "File"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "lines": 1,
+              "slot": "Last change",
+              "parts": [
+                {
+                  "cases": {
+                    "on": { "$item": "modifiedBy" },
+                    "when": [
+                      { "is": { "matches": "\\S" }, "value": { "$item": "modifiedBy" } }
+                    ],
+                    "otherwise": "Updated"
+                  }
+                },
+                " · ",
+                { "$item": "modifiedTime", "as": "relative" }
+              ],
+              "when": {
+                "on": { "$item": "modifiedTime" },
+                "is": { "not": { "equals": null } }
+              }
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "slot": "Last change",
+              "when": {
+                "on": { "$item": "modifiedTime" },
+                "is": { "equals": null }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "value": { "$item": "modifiedBy" },
+                  "when": {
+                    "on": { "$item": "modifiedBy" },
+                    "is": { "matches": "\\S" }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "google-drive",
+          "operation": "file.get",
+          "input": {
+            "fileId": { "$item": "id" },
+            "includeRichMetadata": true,
+            "snippetVerbosity": "BRIEF"
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "head",
+                  "value": { "$open": "title" },
+                  "lines": 3,
+                  "grow": true
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "cases": {
+                      "on": { "$open": "mimeType" },
+                      "when": [
+                        { "is": { "matches": "google-apps\\.document|wordprocessingml|msword" }, "value": "Doc" },
+                        { "is": { "matches": "google-apps\\.spreadsheet|spreadsheetml|ms-excel" }, "value": "Sheet" },
+                        { "is": { "matches": "google-apps\\.presentation|presentationml|ms-powerpoint" }, "value": "Slides" },
+                        { "is": { "equals": "application/vnd.google-apps.folder" }, "value": "Folder" },
+                        { "is": { "equals": "application/vnd.google-apps.form" }, "value": "Form" },
+                        { "is": { "equals": "application/pdf" }, "value": "PDF" },
+                        { "is": { "matches": "^image/" }, "value": "Image" },
+                        { "is": { "matches": "^video/" }, "value": "Video" },
+                        { "is": { "matches": "^text/" }, "value": "Text" }
+                      ],
+                      "otherwise": "File"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "when": {
+                    "on": { "$open": "modifiedBy" },
+                    "is": { "matches": "\\S" }
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "lines": 1,
+                      "parts": [
+                        "Changed by ",
+                        { "$open": "modifiedBy" },
+                        " · ",
+                        { "$open": "modifiedTime", "as": "time" }
+                      ],
+                      "when": {
+                        "on": { "$open": "modifiedTime" },
+                        "is": { "not": { "equals": null } }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "lines": 1,
+                      "parts": [
+                        "Changed by ",
+                        { "$open": "modifiedBy" }
+                      ],
+                      "when": {
+                        "on": { "$open": "modifiedTime" },
+                        "is": { "equals": null }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "col",
+                  "gap": "none",
+                  "when": {
+                    "on": { "$open": "modifiedBy" },
+                    "is": { "not": { "matches": "\\S" } }
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "role": "meta",
+                      "lines": 1,
+                      "parts": [
+                        "Changed ",
+                        { "$open": "modifiedTime", "as": "time" }
+                      ],
+                      "when": {
+                        "on": { "$open": "modifiedTime" },
+                        "is": { "not": { "equals": null } }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 1,
+                  "parts": [
+                    "Owner ",
+                    { "$open": "ownerName" }
+                  ],
+                  "when": {
+                    "on": { "$open": "ownerName" },
+                    "is": { "matches": "\\S" }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": { "$open": "description" },
+              "when": {
+                "on": { "$open": "description" },
+                "is": { "matches": "\\S" }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": { "$open": "snippet" },
+              "lines": 8,
+              "when": {
+                "on": { "$open": "snippet" },
+                "is": { "matches": "\\S" }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Google Drive",
+              "lines": 1,
+              "tap": {
+                "link": { "$open": "url" }
+              },
+              "when": {
+                "on": { "$open": "url" },
+                "is": { "not": { "equals": null } }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": { "w": 4, "h": 4 },
+    "medium": { "w": 6, "h": 6 },
+    "narrow": { "w": 8, "h": 8 }
+  },
+  "sample": {
+    "files": {
+      "items": [
+        {
+          "id": "gd-1",
+          "title": "Q4 Launch Plan",
+          "mimeType": "application/vnd.google-apps.document",
+          "url": "https://docs.google.com/document/d/gd-1/edit",
+          "ownerName": "Anna de Vries",
+          "modifiedBy": "Maya Patel",
+          "modifiedTime": "2026-12-07T06:20:00.000Z",
+          "sharedTime": null,
+          "description": "Milestones, owners and launch checklist for Q4."
+        },
+        {
+          "id": "gd-2",
+          "title": "2027 Team Budget",
+          "mimeType": "application/vnd.google-apps.spreadsheet",
+          "url": "https://docs.google.com/spreadsheets/d/gd-2/edit",
+          "ownerName": "David Bakker",
+          "modifiedBy": "Anna de Vries",
+          "modifiedTime": "2026-12-06T16:15:00.000Z",
+          "sharedTime": "2026-10-03T10:00:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gd-3",
+          "title": "December Board Update",
+          "mimeType": "application/vnd.google-apps.presentation",
+          "url": "https://docs.google.com/presentation/d/gd-3/edit",
+          "ownerName": "Sophie Vermeulen",
+          "modifiedBy": "Sophie Vermeulen",
+          "modifiedTime": "2026-12-05T14:40:00.000Z",
+          "sharedTime": "2026-12-02T09:00:00.000Z",
+          "description": ""
+        },
+        {
+          "id": "gd-4",
+          "title": "Studio Lease 2027.pdf",
+          "mimeType": "application/pdf",
+          "url": "https://drive.google.com/file/d/gd-4/view",
+          "ownerName": "Anna de Vries",
+          "modifiedBy": null,
+          "modifiedTime": "2026-12-04T11:30:00.000Z",
+          "sharedTime": null,
+          "description": ""
+        },
+        {
+          "id": "gd-5",
+          "title": "Customer Onboarding Survey",
+          "mimeType": "application/vnd.google-apps.form",
+          "url": "https://docs.google.com/forms/d/gd-5/edit",
+          "ownerName": "Liam Jansen",
+          "modifiedBy": "Liam Jansen",
+          "modifiedTime": "2026-12-02T09:10:00.000Z",
+          "sharedTime": "2026-11-22T11:00:00.000Z",
+          "description": ""
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Recente bestanden in Google Drive",
+      "line": "De Google Drive-bestanden waaraan je laatst werkte, met type en laatste wijziging. Elk kwartier.",
+      "taskName": "Recente Google Drive-bestanden",
+      "settings": {
+        "sort": {
+          "label": "Sorteren op",
+          "options": {
+            "viewedByMeTime desc": { "label": "Door mij geopend" },
+            "modifiedTime desc": { "label": "Laatst gewijzigd" }
+          }
+        }
+      },
+      "tile": {
+        "label": "Recente bestanden",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen recente bestanden",
+          "view.item.children.0.children.1.value.cases.when.0.value": "Document",
+          "view.item.children.0.children.1.value.cases.when.1.value": "Sheet",
+          "view.item.children.0.children.1.value.cases.when.2.value": "Slides",
+          "view.item.children.0.children.1.value.cases.when.3.value": "Map",
+          "view.item.children.0.children.1.value.cases.when.4.value": "Formulier",
+          "view.item.children.0.children.1.value.cases.when.5.value": "PDF",
+          "view.item.children.0.children.1.value.cases.when.6.value": "Beeld",
+          "view.item.children.0.children.1.value.cases.when.7.value": "Video",
+          "view.item.children.0.children.1.value.cases.when.8.value": "Tekst",
+          "view.item.children.0.children.1.value.cases.otherwise": "Bestand",
+          "view.item.children.1.parts.0.cases.otherwise": "Bijgewerkt",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen recente bestanden",
+          "detail.view.item.children.0.children.1.value.cases.when.0.value": "Document",
+          "detail.view.item.children.0.children.1.value.cases.when.1.value": "Sheet",
+          "detail.view.item.children.0.children.1.value.cases.when.2.value": "Slides",
+          "detail.view.item.children.0.children.1.value.cases.when.3.value": "Map",
+          "detail.view.item.children.0.children.1.value.cases.when.4.value": "Formulier",
+          "detail.view.item.children.0.children.1.value.cases.when.5.value": "PDF",
+          "detail.view.item.children.0.children.1.value.cases.when.6.value": "Beeld",
+          "detail.view.item.children.0.children.1.value.cases.when.7.value": "Video",
+          "detail.view.item.children.0.children.1.value.cases.when.8.value": "Tekst",
+          "detail.view.item.children.0.children.1.value.cases.otherwise": "Bestand",
+          "detail.view.item.children.1.parts.0.cases.otherwise": "Bijgewerkt",
+          "detail.open.view.children.0.children.1.value.cases.when.0.value": "Document",
+          "detail.open.view.children.0.children.1.value.cases.when.1.value": "Sheet",
+          "detail.open.view.children.0.children.1.value.cases.when.2.value": "Slides",
+          "detail.open.view.children.0.children.1.value.cases.when.3.value": "Map",
+          "detail.open.view.children.0.children.1.value.cases.when.4.value": "Formulier",
+          "detail.open.view.children.0.children.1.value.cases.when.5.value": "PDF",
+          "detail.open.view.children.0.children.1.value.cases.when.6.value": "Beeld",
+          "detail.open.view.children.0.children.1.value.cases.when.7.value": "Video",
+          "detail.open.view.children.0.children.1.value.cases.when.8.value": "Tekst",
+          "detail.open.view.children.0.children.1.value.cases.otherwise": "Bestand",
+          "detail.open.view.children.1.children.0.children.0.parts.0": "Gewijzigd door ",
+          "detail.open.view.children.1.children.0.children.1.parts.0": "Gewijzigd door ",
+          "detail.open.view.children.1.children.1.children.0.parts.0": "Gewijzigd ",
+          "detail.open.view.children.1.children.2.parts.0": "Eigenaar ",
+          "detail.open.view.children.4.value": "Openen in Google Drive"
+        }
+      },
+      "sample": {
+        "files": {
+          "items": [
+            {
+              "id": "gd-1",
+              "title": "Q4-lanceringsplan",
+              "mimeType": "application/vnd.google-apps.document",
+              "url": "https://docs.google.com/document/d/gd-1/edit",
+              "ownerName": "Anna de Vries",
+              "modifiedBy": "Maya Patel",
+              "modifiedTime": "2026-12-07T06:20:00.000Z",
+              "sharedTime": null,
+              "description": "Mijlpalen, eigenaren en checklist voor Q4."
+            },
+            {
+              "id": "gd-2",
+              "title": "Teambegroting 2027",
+              "mimeType": "application/vnd.google-apps.spreadsheet",
+              "url": "https://docs.google.com/spreadsheets/d/gd-2/edit",
+              "ownerName": "David Bakker",
+              "modifiedBy": "Anna de Vries",
+              "modifiedTime": "2026-12-06T16:15:00.000Z",
+              "sharedTime": "2026-10-03T10:00:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gd-3",
+              "title": "Bestuursupdate december",
+              "mimeType": "application/vnd.google-apps.presentation",
+              "url": "https://docs.google.com/presentation/d/gd-3/edit",
+              "ownerName": "Sophie Vermeulen",
+              "modifiedBy": "Sophie Vermeulen",
+              "modifiedTime": "2026-12-05T14:40:00.000Z",
+              "sharedTime": "2026-12-02T09:00:00.000Z",
+              "description": ""
+            },
+            {
+              "id": "gd-4",
+              "title": "Huurcontract studio 2027.pdf",
+              "mimeType": "application/pdf",
+              "url": "https://drive.google.com/file/d/gd-4/view",
+              "ownerName": "Anna de Vries",
+              "modifiedBy": null,
+              "modifiedTime": "2026-12-04T11:30:00.000Z",
+              "sharedTime": null,
+              "description": ""
+            },
+            {
+              "id": "gd-5",
+              "title": "Klantenonderzoek onboarding",
+              "mimeType": "application/vnd.google-apps.form",
+              "url": "https://docs.google.com/forms/d/gd-5/edit",
+              "ownerName": "Liam Jansen",
+              "modifiedBy": "Liam Jansen",
+              "modifiedTime": "2026-12-02T09:10:00.000Z",
+              "sharedTime": "2026-11-22T11:00:00.000Z",
+              "description": ""
+            }
+          ]
+        }
+      }
+    }
+  }
+}

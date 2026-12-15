@@ -1,0 +1,59 @@
+{
+  "id": "version.restore",
+  "title": "Restore a past page version",
+  "description": "Restores a Notion page or database to how it looked at an earlier time.",
+  "effect": "action",
+  "tool": "notion-restore-version",
+  "input": {
+    "type": "object",
+    "properties": {
+      "page": {
+        "type": "string",
+        "description": "The page or database to restore: a page URL, database URL, or ID. Not a data source (collection://) URL.",
+        "maxLength": 16384
+      },
+      "time": {
+        "type": "string",
+        "description": "The past moment to restore to, as an ISO 8601 time with a time zone, such as \"2026-10-10T18:05:02Z\". The page keeps every edit made at or before it. To remove a change, use the last_edit_time of the change before it, not the change's own first_edit_time.",
+        "maxLength": 16384
+      },
+      "include_inline_databases": {
+        "description": "For a page only: also restore the databases inside the page. Defaults to false. If the page has databases and the user did not say whether to restore them, ask first.",
+        "type": "boolean"
+      },
+      "database_options": {
+        "description": "For a database only: which parts to restore. Leave it out to restore all of them.",
+        "type": "object",
+        "properties": {
+          "properties": {
+            "description": "Restore the database's properties (its schema). Defaults to true.",
+            "type": "boolean"
+          },
+          "row_property_values": {
+            "description": "Restore each row's property values. Defaults to true.",
+            "type": "boolean"
+          },
+          "row_titles": {
+            "description": "Restore each row's title. Defaults to true.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "user_confirmed": {
+        "description": "Set to true only after the user has seen what this restore will change and said yes. Without it, nothing is restored and the call returns what it would do.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "page",
+      "time"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "attachment",
+  "title": "An attachment",
+  "description": "Retrieves an issue attachment by ID.",
+  "effect": "read",
+  "tool": "get_attachment",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Issue attachment ID from get_issue's attachments array (attachments[].id)",
+        "maxLength": 16384
+      },
+      "format": {
+        "description": "Omit or use content to fetch a Linear-hosted file. Use url for attachment metadata without fetching the file; also supports external links",
+        "type": "string",
+        "enum": [
+          "content",
+          "url"
+        ]
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

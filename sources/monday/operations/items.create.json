@@ -1,0 +1,67 @@
+{
+  "id": "items.create",
+  "title": "Create multiple items",
+  "description": "Creates up to twenty items or subitems in a single call.",
+  "effect": "action",
+  "tool": "create_items",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The id of the board to which the new items will be added"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "description": "Required. The name of the item to be created. 1-255 characters."
+            },
+            "columnValues": {
+              "type": "string",
+              "default": "{}",
+              "description": "Column values for this item, keyed by column id. Defaults to \"{}\" (no column values). Pass a JSON object serialized once as a string, keyed by column id — not a JSON string of a JSON string. Column ids and labels must come from get_board_info for this board, people ids from list_users_and_teams, never guessed. Formats by column type - text and numbers...",
+              "maxLength": 16384
+            },
+            "groupId": {
+              "type": "string",
+              "description": "The id of the group to add this item to. Ignored when parentItemId is set (subitems inherit their parent group). Not supported when duplicateFromItemId is a subitem. If neither is set, the board default group is used.",
+              "maxLength": 16384
+            },
+            "parentItemId": {
+              "type": "number",
+              "description": "If provided, this item is created as a subitem of this parent (uses create_subitem mutation) and groupId is ignored. Mutually exclusive with duplicateFromItemId."
+            },
+            "duplicateFromItemId": {
+              "type": "number",
+              "description": "The id of an existing item to duplicate and then patch with this item name and columnValues. Use for bulk templating (e.g., duplicate a template item N times with different overrides). Mutually exclusive with parentItemId."
+            },
+            "createLabelsIfMissing": {
+              "type": "boolean",
+              "description": "When true, missing status/dropdown labels referenced in this item's columnValues will be auto-created on the board instead of erroring with ColumnValueException. Requires permission to change board structure."
+            }
+          },
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 20,
+        "description": "The items to create, up to 20 per call. Each item returns its own item_id and item_url on success, or a raw error message on failure. Each item independently chooses its groupId, parentItemId, and createLabelsIfMissing."
+      }
+    },
+    "required": [
+      "boardId",
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

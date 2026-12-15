@@ -1,0 +1,92 @@
+{
+  "id": "rate.latest",
+  "title": "The average mortgage rate in a euro country",
+  "description": "The average interest rate a year on new mortgages in one country of the euro area, or the euro area as a whole (banks' new loans to households for buying a home, every fixed-rate period together), for the latest month the European Central Bank has. It runs about two months behind. From the ECB.",
+  "effect": "read",
+  "sends": "The country you pick goes to the European Central Bank's data service (data-api.ecb.europa.eu), which sees it with your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "country": {
+        "type": "string",
+        "enum": [
+          "AT",
+          "BE",
+          "BG",
+          "CY",
+          "DE",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "IE",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "PT",
+          "SI",
+          "SK",
+          "U2"
+        ],
+        "description": "The country, as the ECB names it (AT Austria, BE Belgium, BG Bulgaria, CY Cyprus, DE Germany, EE Estonia, ES Spain, FI Finland, FR France, GR Greece, HR Croatia, IE Ireland, IT Italy, LT Lithuania, LU Luxembourg, LV Latvia, MT Malta, NL the Netherlands, PT Portugal, SI Slovenia, SK Slovakia, U2 the euro area as a whole)."
+      }
+    },
+    "required": [
+      "country"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "month": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}$",
+        "description": "The month, such as 2026-09."
+      },
+      "rate": {
+        "type": "number",
+        "description": "The rate in percent a year, such as 3.9."
+      }
+    },
+    "required": [
+      "month",
+      "rate"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/service/data/MIR/M.{input.country}.B.A2C.A.R.A.2250.EUR.N",
+      "query": {
+        "lastNObservations": "1",
+        "format": "jsondata"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "month": {
+          "path": "structure.dimensions.observation.0.values.0.id",
+          "type": "text"
+        },
+        "rate": {
+          "path": "dataSets.0.series.0:0:0:0:0:0:0:0:0:0.observations.0.0",
+          "type": "number"
+        }
+      },
+      "as": "rate"
+    }
+  ],
+  "returns": "rate",
+  "test": {
+    "input": {
+      "country": "NL"
+    }
+  }
+}

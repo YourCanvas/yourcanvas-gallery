@@ -1,0 +1,17 @@
+{
+  "id": "package-versions",
+  "name": "Package versions",
+  "about": "New versions of the npm and PyPI packages and Docker images you use.",
+  "via": "npm, PyPI and Docker Hub",
+  "category": "tools",
+  "kind": "open",
+  "operationOrigins": [
+    "https://registry.npmjs.org",
+    "https://pypi.org",
+    "https://hub.docker.com"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "pacing": {
+    "minRefetchMs": 900000
+  }
+}

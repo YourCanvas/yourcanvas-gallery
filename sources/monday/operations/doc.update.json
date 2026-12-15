@@ -1,0 +1,2167 @@
+{
+  "id": "doc.update",
+  "title": "Update a document",
+  "description": "Applies block edits to an existing monday.com document.",
+  "effect": "action",
+  "tool": "update_doc",
+  "input": {
+    "type": "object",
+    "properties": {
+      "doc_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The document ID (the id field from read_docs). Takes priority over object_id if both are provided.",
+        "maxLength": 16384
+      },
+      "object_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The document object ID (the object_id field from read_docs, visible in the document URL). Resolved to doc_id.",
+        "maxLength": 16384
+      },
+      "board_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "For a doc that lives as a board view - the <board_id> in https://<slug>.monday.com/boards/<board_id>/views/<view_id>. Pair with view_id. Use this instead of doc_id/object_id when all you have is a board view URL.",
+        "maxLength": 16384
+      },
+      "view_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "For a doc that lives as a board view - the <view_id> in https://<slug>.monday.com/boards/<board_id>/views/<view_id>. Requires board_id.",
+        "maxLength": 16384
+      },
+      "operations": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "operation_type": {
+                  "type": "string",
+                  "const": "set_name"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "New document name.",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "operation_type",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operation_type": {
+                  "type": "string",
+                  "const": "add_markdown_content"
+                },
+                "markdown": {
+                  "type": "string",
+                  "description": "Markdown content to convert and append (or insert) as blocks.",
+                  "maxLength": 16384
+                },
+                "after_block_id": {
+                  "type": "string",
+                  "description": "Insert after this block ID. Omit to append at end. Block IDs come from read_docs.",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "operation_type",
+                "markdown"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operation_type": {
+                  "type": "string",
+                  "const": "update_block"
+                },
+                "block_id": {
+                  "type": "string",
+                  "description": "ID of the block to update. Get block IDs from read_docs.",
+                  "maxLength": 16384
+                },
+                "content": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_content_type": {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "alignment": {
+                          "type": "string",
+                          "enum": [
+                            "LEFT",
+                            "RIGHT",
+                            "CENTER"
+                          ]
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "LTR",
+                            "RTL"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "block_content_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_content_type": {
+                          "type": "string",
+                          "const": "code"
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "language": {
+                          "type": "string",
+                          "description": "Programming language (e.g. \"javascript\", \"python\").",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "block_content_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_content_type": {
+                          "type": "string",
+                          "const": "list_item"
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "checked": {
+                          "type": "boolean",
+                          "description": "Check state for CHECK_LIST items."
+                        },
+                        "indentation": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Nesting level (0 = no indent)."
+                        }
+                      },
+                      "required": [
+                        "block_content_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "description": "New content for the block. Use block_content_type to select - text (updates text/heading/quote content), code (updates code content), list_item (updates bullets/numbered/todo content). Cannot change block subtype — use replace_block for that."
+                }
+              },
+              "required": [
+                "operation_type",
+                "block_id",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operation_type": {
+                  "type": "string",
+                  "const": "create_block"
+                },
+                "after_block_id": {
+                  "type": "string",
+                  "description": "Insert after this block ID. Omit to append at end. Block IDs come from read_docs.",
+                  "maxLength": 16384
+                },
+                "parent_block_id": {
+                  "type": "string",
+                  "description": "Parent block ID for nested blocks. Only works for notice_box containers — use the notice_box block ID directly. Table/layout cell nesting is NOT supported by the API. IMPORTANT - A notice_box created in the same call cannot be referenced — use a separate call first to create it, then a second call to nest content inside it.",
+                  "maxLength": 16384
+                },
+                "block": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        "text_block_type": {
+                          "type": "string",
+                          "enum": [
+                            "NORMAL_TEXT",
+                            "LARGE_TITLE",
+                            "MEDIUM_TITLE",
+                            "SMALL_TITLE",
+                            "QUOTE"
+                          ],
+                          "description": "Block subtype. LARGE_TITLE=H1, MEDIUM_TITLE=H2, SMALL_TITLE=H3."
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "alignment": {
+                          "type": "string",
+                          "enum": [
+                            "LEFT",
+                            "RIGHT",
+                            "CENTER"
+                          ]
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "LTR",
+                            "RTL"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "list_item"
+                        },
+                        "list_block_type": {
+                          "type": "string",
+                          "enum": [
+                            "BULLETED_LIST",
+                            "NUMBERED_LIST",
+                            "CHECK_LIST"
+                          ],
+                          "description": "List type. Defaults to BULLETED_LIST."
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "indentation": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Nesting level (0 = no indent)."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "code"
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "language": {
+                          "type": "string",
+                          "description": "Programming language (e.g. \"javascript\", \"python\").",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "divider"
+                        }
+                      },
+                      "required": [
+                        "block_type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "page_break"
+                        }
+                      },
+                      "required": [
+                        "block_type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "image"
+                        },
+                        "public_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https:\\/\\/",
+                          "description": "Publicly accessible https:// image URL. Provide either public_url or asset_id.",
+                          "maxLength": 16384
+                        },
+                        "asset_id": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d+$",
+                              "maxLength": 16384
+                            }
+                          ],
+                          "description": "monday.com asset ID for the image. The image block will reference the asset directly. Provide either public_url or asset_id."
+                        },
+                        "width": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Width in pixels."
+                        }
+                      },
+                      "required": [
+                        "block_type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "video"
+                        },
+                        "raw_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https:\\/\\/",
+                          "description": "https:// video URL (YouTube, Vimeo, or direct video URL).",
+                          "maxLength": 16384
+                        },
+                        "width": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Width in pixels."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "raw_url"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "notice_box"
+                        },
+                        "theme": {
+                          "type": "string",
+                          "enum": [
+                            "INFO",
+                            "TIPS",
+                            "WARNING",
+                            "GENERAL"
+                          ],
+                          "description": "Visual style of the notice box."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "theme"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "table"
+                        },
+                        "row_count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 25,
+                          "description": "Number of rows (1–25)."
+                        },
+                        "column_count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10,
+                          "description": "Number of columns (1–10)."
+                        },
+                        "width": {
+                          "type": "integer",
+                          "description": "Table width in pixels."
+                        },
+                        "column_style": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "width": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "width"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "Column widths. Array length must match column_count. Widths must sum to 100."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "row_count",
+                        "column_count"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "layout"
+                        },
+                        "column_count": {
+                          "type": "integer",
+                          "minimum": 2,
+                          "maximum": 6,
+                          "description": "Number of columns (2–6)."
+                        },
+                        "column_style": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "width": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "width"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "Column widths. Array length must match column_count. Widths must sum to 100."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "column_count"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "description": "The block to create. Use block_type to select the block type."
+                }
+              },
+              "required": [
+                "operation_type",
+                "block"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operation_type": {
+                  "type": "string",
+                  "const": "delete_blocks"
+                },
+                "block_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "minItems": 1,
+                  "maxItems": 100,
+                  "description": "Block IDs to permanently delete (1–100 per call). Put ALL IDs for the delete into this single array — do NOT emit multiple delete_blocks operations back-to-back. Works for all block types including BOARD, WIDGET, DOC embed, GIPHY."
+                }
+              },
+              "required": [
+                "operation_type",
+                "block_ids"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operation_type": {
+                  "type": "string",
+                  "const": "replace_block"
+                },
+                "block_id": {
+                  "type": "string",
+                  "description": "ID of the block to delete.",
+                  "maxLength": 16384
+                },
+                "after_block_id": {
+                  "type": "string",
+                  "description": "Insert replacement after this block ID. Provide the ID of the block that precedes the deleted block.",
+                  "maxLength": 16384
+                },
+                "parent_block_id": {
+                  "type": "string",
+                  "description": "Parent block ID for the replacement block.",
+                  "maxLength": 16384
+                },
+                "block": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "text"
+                        },
+                        "text_block_type": {
+                          "type": "string",
+                          "enum": [
+                            "NORMAL_TEXT",
+                            "LARGE_TITLE",
+                            "MEDIUM_TITLE",
+                            "SMALL_TITLE",
+                            "QUOTE"
+                          ],
+                          "description": "Block subtype. LARGE_TITLE=H1, MEDIUM_TITLE=H2, SMALL_TITLE=H3."
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "alignment": {
+                          "type": "string",
+                          "enum": [
+                            "LEFT",
+                            "RIGHT",
+                            "CENTER"
+                          ]
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "LTR",
+                            "RTL"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "list_item"
+                        },
+                        "list_block_type": {
+                          "type": "string",
+                          "enum": [
+                            "BULLETED_LIST",
+                            "NUMBERED_LIST",
+                            "CHECK_LIST"
+                          ],
+                          "description": "List type. Defaults to BULLETED_LIST."
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "indentation": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Nesting level (0 = no indent)."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "code"
+                        },
+                        "delta_format": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "insert": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 16384
+                                      }
+                                    },
+                                    "required": [
+                                      "text"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "mention": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "User, doc, or board ID. Get user IDs from list_users_and_teams.",
+                                            "maxLength": 16384
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "USER",
+                                              "DOC",
+                                              "BOARD"
+                                            ],
+                                            "default": "USER",
+                                            "description": "Mention type. USER is most common."
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Mention blot — tags a user, doc, or board inline. Do not set attributes on mention ops."
+                                      }
+                                    },
+                                    "required": [
+                                      "mention"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "column_value": {
+                                        "type": "object",
+                                        "properties": {
+                                          "item_id": {
+                                            "type": [
+                                              "string",
+                                              "number"
+                                            ],
+                                            "description": "The board item ID.",
+                                            "maxLength": 16384
+                                          },
+                                          "column_id": {
+                                            "type": "string",
+                                            "description": "The column ID (e.g. \"status\", \"date4\"). Get column IDs from get_board_info.",
+                                            "maxLength": 16384
+                                          }
+                                        },
+                                        "required": [
+                                          "item_id",
+                                          "column_id"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Column value blot — embeds a live board column value inline in the doc."
+                                      }
+                                    },
+                                    "required": [
+                                      "column_value"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "Content to insert. Use {text - \"...\"} for plain text, {mention - {id, type}} to tag a user/doc/board, or {column_value - {item_id, column_id}} to embed a live column value. The last operation in the array must be {text - \"\\n\"}."
+                              },
+                              "attributes": {
+                                "type": "object",
+                                "properties": {
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "italic": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "link": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "background": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Optional formatting - bold, italic, underline, strike, code, link, color, background. Not applicable to mention or column_value ops."
+                              }
+                            },
+                            "required": [
+                              "insert"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "description": "Array of delta operations. Last op must be {insert - {text - \"\\n\"}}."
+                        },
+                        "language": {
+                          "type": "string",
+                          "description": "Programming language (e.g. \"javascript\", \"python\").",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "delta_format"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "divider"
+                        }
+                      },
+                      "required": [
+                        "block_type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "page_break"
+                        }
+                      },
+                      "required": [
+                        "block_type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "image"
+                        },
+                        "public_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https:\\/\\/",
+                          "description": "Publicly accessible https:// image URL. Provide either public_url or asset_id.",
+                          "maxLength": 16384
+                        },
+                        "asset_id": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d+$",
+                              "maxLength": 16384
+                            }
+                          ],
+                          "description": "monday.com asset ID for the image. The image block will reference the asset directly. Provide either public_url or asset_id."
+                        },
+                        "width": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Width in pixels."
+                        }
+                      },
+                      "required": [
+                        "block_type"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "video"
+                        },
+                        "raw_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https:\\/\\/",
+                          "description": "https:// video URL (YouTube, Vimeo, or direct video URL).",
+                          "maxLength": 16384
+                        },
+                        "width": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Width in pixels."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "raw_url"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "notice_box"
+                        },
+                        "theme": {
+                          "type": "string",
+                          "enum": [
+                            "INFO",
+                            "TIPS",
+                            "WARNING",
+                            "GENERAL"
+                          ],
+                          "description": "Visual style of the notice box."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "theme"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "table"
+                        },
+                        "row_count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 25,
+                          "description": "Number of rows (1–25)."
+                        },
+                        "column_count": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10,
+                          "description": "Number of columns (1–10)."
+                        },
+                        "width": {
+                          "type": "integer",
+                          "description": "Table width in pixels."
+                        },
+                        "column_style": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "width": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "width"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "Column widths. Array length must match column_count. Widths must sum to 100."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "row_count",
+                        "column_count"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "block_type": {
+                          "type": "string",
+                          "const": "layout"
+                        },
+                        "column_count": {
+                          "type": "integer",
+                          "minimum": 2,
+                          "maximum": 6,
+                          "description": "Number of columns (2–6)."
+                        },
+                        "column_style": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "width": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "width"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "Column widths. Array length must match column_count. Widths must sum to 100."
+                        }
+                      },
+                      "required": [
+                        "block_type",
+                        "column_count"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "description": "The new block to create in place of the deleted one."
+                }
+              },
+              "required": [
+                "operation_type",
+                "block_id",
+                "block"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "operation_type": {
+                  "type": "string",
+                  "const": "add_comment"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The comment text. Use HTML tags for formatting (not markdown). Do not use @ to mention users — use mentions_list instead.",
+                  "maxLength": 16384
+                },
+                "parent_update_id": {
+                  "type": "number",
+                  "description": "The ID of an existing comment (update) to reply to. Omit to create a new top-level comment. Get comment IDs from read_docs with include_comments - true."
+                },
+                "mentions_list": {
+                  "type": "string",
+                  "description": "Optional JSON array of mentions - [{\"id\" - \"123\", \"type\" - \"User\"}, {\"id\" - \"456\", \"type\" - \"Team\"}]. Valid types - User, Team, Board, Project. To mention an AI agent, use type User with the agent's user id from list_users_and_teams. Type Agent adds no mention.",
+                  "maxLength": 16384
+                },
+                "block_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "minItems": 1
+                    }
+                  ],
+                  "description": "Block ID (string) or array of block IDs to anchor the comment to. When an array is provided, the same comment highlights all specified blocks. Only works on text-content blocks (text, code, list_item, title, quote) — not on divider, table, layout, notice_box, image, video, or giphy. Get block IDs from read_docs with include_blocks - true. Omit to create..."
+                },
+                "selection_from": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Start character offset (0-indexed) of the selected text within the block. Requires block_id. Omit to comment on the entire block."
+                },
+                "selection_length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Number of characters in the text selection. Requires block_id and selection_from. Only works for text, code, and list_item blocks that have a delta format."
+                }
+              },
+              "required": [
+                "operation_type",
+                "body"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 25,
+        "description": "Ordered list of operations to perform. Executed sequentially. Stops at first failure. Operation types - - set_name - Rename the document. - add_markdown_content - Append markdown as blocks (simplest for text/lists/tables). - update_block - Change content of an existing text/code/list/divider block. - create_block - Create a new block at a specific..."
+      }
+    },
+    "required": [
+      "operations"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

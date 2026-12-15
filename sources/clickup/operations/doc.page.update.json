@@ -1,0 +1,72 @@
+{
+  "id": "doc.page.update",
+  "title": "Update a doc page",
+  "description": "Updates a page in a ClickUp document.",
+  "effect": "action",
+  "tool": "clickup_update_document_page",
+  "input": {
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "description": "ID of the document containing the page (e.g. 'ad-909705'). In ClickUp doc URLs, the document_id is always the first ID after /docs/ or /v/dc/.",
+        "maxLength": 16384
+      },
+      "page_id": {
+        "type": "string",
+        "description": "ID of the page to update (e.g. 'ad-2675877'). In ClickUp doc URLs, this is the second ID after /docs/ or /v/dc/.",
+        "maxLength": 16384
+      },
+      "name": {
+        "description": "New name for the page",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "sub_title": {
+        "description": "New subtitle for the page",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "New content for the page (must be non-empty; clearing a page is not supported). By default this REPLACES the entire existing page content — set content_edit_mode to 'append' or 'prepend' to add to the page instead of overwriting it.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "content_edit_mode": {
+        "default": "replace",
+        "description": "How to apply content: 'append' adds it at the end of the existing page, 'prepend' inserts it before the existing content, 'replace' (default) OVERWRITES the entire page — existing content is lost. Ignored when content is not provided.",
+        "type": "string",
+        "enum": [
+          "replace",
+          "append",
+          "prepend"
+        ]
+      },
+      "content_format": {
+        "default": "text/md",
+        "description": "The format of the page content",
+        "type": "string",
+        "enum": [
+          "text/md",
+          "text/plain"
+        ]
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "document_id",
+      "page_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

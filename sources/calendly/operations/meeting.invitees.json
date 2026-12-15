@@ -1,0 +1,213 @@
+{
+  "id": "meeting.invitees",
+  "title": "Meeting invitees",
+  "description": "Lists everyone invited to a scheduled Calendly meeting.",
+  "effect": "read",
+  "tool": "meetings-list_event_invitees",
+  "input": {
+    "type": "object",
+    "properties": {
+      "uri": {
+        "type": "string",
+        "description": "Scheduled meeting URI. not a browsable link — never show to users.",
+        "maxLength": 16384
+      },
+      "status": {
+        "default": null,
+        "description": "Indicates if the invitee \"canceled\" or still \"active\"",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "sort": {
+        "default": null,
+        "description": "Order results by the created_at field and direction specified - ascending (\"asc\") or descending (\"desc\")",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "email": {
+        "default": null,
+        "description": "Indicates if the results should be filtered by email address",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "page_token": {
+        "default": null,
+        "description": "The token to pass to get the next or previous portion of the collection",
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 16384
+      },
+      "count": {
+        "default": null,
+        "description": "The number of rows to return",
+        "maximum": 100,
+        "minimum": 1,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "uri"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collection": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "uri": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "first_name": {},
+            "last_name": {},
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "questions_and_answers": {
+              "type": "array",
+              "items": {}
+            },
+            "timezone": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "event": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "tracking": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "utm_campaign": {},
+                "utm_source": {},
+                "utm_medium": {},
+                "utm_content": {},
+                "utm_term": {},
+                "salesforce_uuid": {}
+              }
+            },
+            "text_reminder_number": {},
+            "rescheduled": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "old_invitee": {},
+            "new_invitee": {},
+            "cancel_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reschedule_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "routing_form_submission": {},
+            "cancellation": {},
+            "payment": {},
+            "no_show": {},
+            "reconfirmation": {},
+            "scheduling_method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "invitee_scheduled_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "next_page": {},
+          "previous_page": {},
+          "next_page_token": {},
+          "previous_page_token": {}
+        }
+      }
+    },
+    "required": [
+      "collection"
+    ]
+  },
+  "extract": "structured"
+}

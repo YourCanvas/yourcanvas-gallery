@@ -1,0 +1,36 @@
+{
+  "content": {
+    "spreadsheetId": "1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ",
+    "properties": {
+      "title": "Studio invoices 2026",
+      "locale": "en_GB",
+      "autoRecalc": "ON_CHANGE",
+      "timeZone": "Europe/Amsterdam"
+    },
+    "sheets": [
+      {
+        "properties": {
+          "sheetId": 0,
+          "title": "Invoices",
+          "index": 0,
+          "sheetType": "GRID",
+          "gridProperties": { "rowCount": 1000, "columnCount": 26, "frozenRowCount": 1 }
+        },
+        "data": [
+          {
+            "rowData": [
+              { "values": [ { "userEnteredValue": { "stringValue": "Total" }, "effectiveValue": { "stringValue": "Total" }, "formattedValue": "Total" }, { "userEnteredValue": { "formulaValue": "=SUM(B2:B9)" }, "effectiveValue": { "numberValue": 4415.5 }, "formattedValue": "€4,415.50" } ] }
+            ]
+          }
+        ]
+      },
+      {
+        "properties": { "sheetId": 715320841, "title": "Archive", "index": 1, "hidden": true, "sheetType": "GRID", "gridProperties": { "rowCount": 200, "columnCount": 8 } }
+      }
+    ],
+    "namedRanges": [
+      { "namedRangeId": "nr_totals", "name": "Totals", "range": { "sheetId": 0, "startRowIndex": 0, "endRowIndex": 4, "startColumnIndex": 0, "endColumnIndex": 2 } }
+    ],
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ/edit"
+  }
+}

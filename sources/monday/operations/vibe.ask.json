@@ -1,0 +1,50 @@
+{
+  "id": "vibe.ask",
+  "title": "Ask about a Vibe app",
+  "description": "Asks monday.com's Vibe assistant a question about an existing app. It waits for your approval, because the assistant may act in your account.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "vibe_ask",
+  "input": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Internal Vibe app id"
+      },
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Question to ask about the app — read-only, no code changes",
+        "maxLength": 16384
+      },
+      "timeout_ms": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 60000,
+        "description": "Maximum time to block waiting for the assistant reply (default 45s)"
+      },
+      "model": {
+        "type": "string",
+        "enum": [
+          "GEMINI_4_HYDROGEN",
+          "GEMINI_4_NEON",
+          "CLAUDE_5_5_SONNET",
+          "CLAUDE_OPUS_5_5",
+          "GPT_6_2_SOL"
+        ],
+        "description": "LLM model for code generation, one of the models the Vibe editor offers. Set it only when the user explicitly asks for a specific model. otherwise omit it for automatic selection. The account admin's AI vendor policy may block some vendors - a blocked model fails with MODEL_UNAVAILABLE and lists the models available to you in details.available_models."
+      }
+    },
+    "required": [
+      "app_id",
+      "prompt"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

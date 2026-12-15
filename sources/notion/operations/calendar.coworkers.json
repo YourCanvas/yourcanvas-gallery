@@ -1,0 +1,46 @@
+{
+  "id": "calendar.coworkers",
+  "title": "Coworkers' calendar events",
+  "description": "Lists events for coworkers in your organization within a time range.",
+  "effect": "read",
+  "tool": "notion-calendar-list-coworkers-events",
+  "input": {
+    "type": "object",
+    "properties": {
+      "coworkerEmails": {
+        "description": "Emails of relevant coworkers",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "timeMin": {
+        "type": "string",
+        "description": "Start of the time range, as an ISO 8601 date-time.",
+        "maxLength": 16384
+      },
+      "timeMax": {
+        "type": "string",
+        "description": "End of the time range, as an ISO 8601 date-time.",
+        "maxLength": 16384
+      },
+      "timeZone": {
+        "type": "string",
+        "description": "Date-times of returned events will be expressed in this time-zone",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "coworkerEmails",
+      "timeMin",
+      "timeMax",
+      "timeZone"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

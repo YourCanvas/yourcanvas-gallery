@@ -1,0 +1,131 @@
+{
+  "id": "chats.list",
+  "title": "List chats",
+  "description": "Your chats, groups and channels as Telegram lists them, pinned ones first, then the latest. For each it gives its id, its name, the start of its last message, when that came, and how many messages are unread. Nothing is opened or marked read.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300,
+        "default": 30,
+        "description": "At most this many chats, from the top. 30 when left out."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The chat's id."
+            },
+            "name": {
+              "type": "string"
+            },
+            "lastMessage": {
+              "type": "string",
+              "description": "The start of the last message as the list shows it, with its sender in a group."
+            },
+            "lastAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When the last message came: a moment today, else a date."
+            },
+            "unread": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "picture": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The chat's picture as Telegram shows it; null without one."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "lastMessage",
+            "lastAt",
+            "unread",
+            "picture"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/k/"
+    },
+    {
+      "wait": "#folders-container .chatlist-chat[data-peer-id]"
+    },
+    {
+      "extract": {
+        "items": {
+          "css": "#folders-container .chatlist-chat[data-peer-id]",
+          "each": {
+            "id": {
+              "get": "@data-peer-id"
+            },
+            "name": {
+              "css": ".peer-title",
+              "default": ""
+            },
+            "lastMessage": {
+              "css": ".dialog-subtitle-parts, .row-subtitle",
+              "default": ""
+            },
+            "lastAt": {
+              "css": ".message-time",
+              "type": "date",
+              "default": null
+            },
+            "unread": {
+              "css": ".dialog-subtitle-badge-unread.is-visible",
+              "type": "number",
+              "default": 0
+            },
+            "picture": {
+              "css": ".dialog-avatar img.avatar-photo",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "chats"
+    }
+  ],
+  "returns": "chats",
+  "limit": "{input.limit}",
+  "more": {
+    "scroll": "#folders-container .scrollable-y:has(.chatlist-chat)",
+    "key": "id"
+  },
+  "test": {
+    "input": {
+      "limit": 5
+    }
+  }
+}

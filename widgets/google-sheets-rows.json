@@ -1,0 +1,608 @@
+{
+  "format": 6,
+  "id": "google-sheets-rows",
+  "version": 1,
+  "group": "work",
+  "wall": "lake-mcdonald",
+  "name": "Rows from a sheet",
+  "line": "The rows of a range in one of your Google Sheets, a few columns each. Open it for up to six columns. Every 15 minutes.",
+  "taskName": "Rows from a Google Sheet",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "spreadsheet": {
+      "kind": "text",
+      "label": "Spreadsheet ID, from its address",
+      "pick": "Paste the ID from its address",
+      "sample": "1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ"
+    },
+    "range": {
+      "kind": "text",
+      "label": "Range, such as Sheet1!A2:F51",
+      "default": "A2:F51"
+    }
+  },
+  "steps": [
+    {
+      "id": "book",
+      "source": "google-sheets",
+      "operation": "spreadsheet.get",
+      "input": {
+        "spreadsheetId": {
+          "$setting": "spreadsheet"
+        }
+      }
+    },
+    {
+      "id": "values",
+      "source": "google-sheets",
+      "operation": "values.get",
+      "input": {
+        "spreadsheetId": {
+          "$setting": "spreadsheet"
+        },
+        "range": {
+          "$setting": "range"
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Sheet",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "value": {
+            "$from": "book",
+            "path": "title"
+          },
+          "lines": 1,
+          "slot": "Spreadsheet name"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "values",
+            "path": "rows"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more rows",
+          "empty": "No rows in this range",
+          "item": {
+            "type": "col",
+            "gap": "none",
+            "children": [
+              {
+                "type": "row",
+                "gap": "sm",
+                "align": "base",
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "value": {
+                      "$item": "col1"
+                    },
+                    "lines": 2,
+                    "key": "text",
+                    "grow": true
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "$item": "col2"
+                    },
+                    "lines": 1,
+                    "slot": "Second column",
+                    "when": {
+                      "on": {
+                        "$item": "col2"
+                      },
+                      "is": {
+                        "matches": "\\S"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "lines": 1,
+                "priority": "low",
+                "slot": "More columns",
+                "parts": [
+                  {
+                    "$item": "col3"
+                  },
+                  " · ",
+                  {
+                    "$item": "col4"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "col",
+        "gap": "sm",
+        "children": [
+          {
+            "type": "text",
+            "role": "kicker",
+            "value": {
+              "$from": "book",
+              "path": "title"
+            },
+            "lines": 1,
+            "slot": "Spreadsheet name"
+          },
+          {
+            "type": "repeat",
+            "items": {
+              "$from": "values",
+              "path": "rows"
+            },
+            "divide": true,
+            "more": "{n} more rows",
+            "empty": "No rows in this range",
+            "item": {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "col1"
+                  },
+                  "lines": 2
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "lines": 2,
+                  "parts": [
+                    {
+                      "$item": "col2"
+                    },
+                    " · ",
+                    {
+                      "$item": "col3"
+                    },
+                    " · ",
+                    {
+                      "$item": "col4"
+                    },
+                    " · ",
+                    {
+                      "$item": "col5"
+                    },
+                    " · ",
+                    {
+                      "$item": "col6"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "value": "Open in Google Sheets",
+            "lines": 1,
+            "tap": {
+              "link": {
+                "$from": "book",
+                "path": "url"
+              }
+            },
+            "when": {
+              "on": {
+                "$from": "book",
+                "path": "url"
+              },
+              "is": {
+                "not": {
+                  "equals": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "book": {
+      "spreadsheetId": "1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ",
+      "title": "Studio invoices 2026",
+      "url": "https://docs.google.com/spreadsheets/d/1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ/edit",
+      "locale": "en_GB",
+      "timeZone": "Europe/Amsterdam",
+      "sheets": [
+        {
+          "sheetId": 0,
+          "title": "Invoices",
+          "index": 0,
+          "hidden": false,
+          "rowCount": 1000,
+          "columnCount": 26,
+          "rows": []
+        }
+      ],
+      "namedRanges": []
+    },
+    "values": {
+      "range": "Invoices!A2:F51",
+      "rows": [
+        {
+          "col1": "Harbor Bakery",
+          "col2": "€1,240.00",
+          "col3": "Paid",
+          "col4": "2 Dec 2026",
+          "col5": "INV-1041",
+          "col6": "Mira Jansen",
+          "cells": [
+            {
+              "value": "Harbor Bakery"
+            },
+            {
+              "value": "€1,240.00"
+            },
+            {
+              "value": "Paid"
+            },
+            {
+              "value": "2 Dec 2026"
+            },
+            {
+              "value": "INV-1041"
+            },
+            {
+              "value": "Mira Jansen"
+            }
+          ]
+        },
+        {
+          "col1": "Linde & Co",
+          "col2": "€860.50",
+          "col3": "Sent",
+          "col4": "5 Dec 2026",
+          "col5": "INV-1042",
+          "col6": "",
+          "cells": [
+            {
+              "value": "Linde & Co"
+            },
+            {
+              "value": "€860.50"
+            },
+            {
+              "value": "Sent"
+            },
+            {
+              "value": "5 Dec 2026"
+            },
+            {
+              "value": "INV-1042"
+            }
+          ]
+        },
+        {
+          "col1": "Studio Noord",
+          "col2": "€2,315.00",
+          "col3": "Overdue",
+          "col4": "18 Nov 2026",
+          "col5": "INV-1036",
+          "col6": "Joris Bakker",
+          "cells": [
+            {
+              "value": "Studio Noord"
+            },
+            {
+              "value": "€2,315.00"
+            },
+            {
+              "value": "Overdue"
+            },
+            {
+              "value": "18 Nov 2026"
+            },
+            {
+              "value": "INV-1036"
+            },
+            {
+              "value": "Joris Bakker"
+            }
+          ]
+        },
+        {
+          "col1": "Fietsfabriek",
+          "col2": "€420.00",
+          "col3": "Draft",
+          "col4": "",
+          "col5": "",
+          "col6": "",
+          "cells": [
+            {
+              "value": "Fietsfabriek"
+            },
+            {
+              "value": "€420.00"
+            },
+            {
+              "value": "Draft"
+            }
+          ]
+        },
+        {
+          "col1": "Kees van Dam",
+          "col2": "€1,075.25",
+          "col3": "Paid",
+          "col4": "28 Nov 2026",
+          "col5": "",
+          "col6": "",
+          "cells": [
+            {
+              "value": "Kees van Dam"
+            },
+            {
+              "value": "€1,075.25"
+            },
+            {
+              "value": "Paid"
+            },
+            {
+              "value": "28 Nov 2026"
+            }
+          ]
+        },
+        {
+          "col1": "Café Zuid",
+          "col2": "€640.00",
+          "col3": "Sent",
+          "col4": "9 Dec 2026",
+          "col5": "",
+          "col6": "",
+          "cells": [
+            {
+              "value": "Café Zuid"
+            },
+            {
+              "value": "€640.00"
+            },
+            {
+              "value": "Sent"
+            },
+            {
+              "value": "9 Dec 2026"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Rijen uit een blad",
+      "line": "De rijen van een bereik in een van je Google Sheets, met een paar kolommen per rij. Open hem voor tot zes kolommen. Elk kwartier.",
+      "taskName": "Rijen uit een Google Sheet",
+      "settings": {
+        "spreadsheet": {
+          "label": "Spreadsheet-ID, uit het adres",
+          "pick": "Plak de ID uit het adres"
+        },
+        "range": {
+          "label": "Bereik, zoals Blad1!A2:F51"
+        }
+      },
+      "tile": {
+        "label": "Blad",
+        "texts": {
+          "view.children.1.more": "nog {n} rijen",
+          "view.children.1.empty": "Geen rijen in dit bereik",
+          "detail.view.children.1.more": "nog {n} rijen",
+          "detail.view.children.1.empty": "Geen rijen in dit bereik",
+          "detail.view.children.2.value": "Openen in Google Sheets"
+        }
+      },
+      "sample": {
+        "book": {
+          "spreadsheetId": "1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ",
+          "title": "Facturen studio 2026",
+          "url": "https://docs.google.com/spreadsheets/d/1Qv7nT3sXkPz9aLmB4cR8dEfGh2JkLmNoPqRsTuVwXyZ/edit",
+          "locale": "en_GB",
+          "timeZone": "Europe/Amsterdam",
+          "sheets": [
+            {
+              "sheetId": 0,
+              "title": "Facturen",
+              "index": 0,
+              "hidden": false,
+              "rowCount": 1000,
+              "columnCount": 26,
+              "rows": []
+            }
+          ],
+          "namedRanges": []
+        },
+        "values": {
+          "range": "Facturen!A2:F51",
+          "rows": [
+            {
+              "col1": "Bakkerij De Haven",
+              "col2": "€ 1.240,00",
+              "col3": "Betaald",
+              "col4": "2 dec 2026",
+              "col5": "F-1041",
+              "col6": "Mira Jansen",
+              "cells": [
+                {
+                  "value": "Bakkerij De Haven"
+                },
+                {
+                  "value": "€ 1.240,00"
+                },
+                {
+                  "value": "Betaald"
+                },
+                {
+                  "value": "2 dec 2026"
+                },
+                {
+                  "value": "F-1041"
+                },
+                {
+                  "value": "Mira Jansen"
+                }
+              ]
+            },
+            {
+              "col1": "Linde & Co",
+              "col2": "€ 860,50",
+              "col3": "Verstuurd",
+              "col4": "5 dec 2026",
+              "col5": "F-1042",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Linde & Co"
+                },
+                {
+                  "value": "€ 860,50"
+                },
+                {
+                  "value": "Verstuurd"
+                },
+                {
+                  "value": "5 dec 2026"
+                },
+                {
+                  "value": "F-1042"
+                }
+              ]
+            },
+            {
+              "col1": "Studio Noord",
+              "col2": "€ 2.315,00",
+              "col3": "Te laat",
+              "col4": "18 nov 2026",
+              "col5": "F-1036",
+              "col6": "Joris Bakker",
+              "cells": [
+                {
+                  "value": "Studio Noord"
+                },
+                {
+                  "value": "€ 2.315,00"
+                },
+                {
+                  "value": "Te laat"
+                },
+                {
+                  "value": "18 nov 2026"
+                },
+                {
+                  "value": "F-1036"
+                },
+                {
+                  "value": "Joris Bakker"
+                }
+              ]
+            },
+            {
+              "col1": "Fietsfabriek",
+              "col2": "€ 420,00",
+              "col3": "Concept",
+              "col4": "",
+              "col5": "",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Fietsfabriek"
+                },
+                {
+                  "value": "€ 420,00"
+                },
+                {
+                  "value": "Concept"
+                }
+              ]
+            },
+            {
+              "col1": "Kees van Dam",
+              "col2": "€ 1.075,25",
+              "col3": "Betaald",
+              "col4": "28 nov 2026",
+              "col5": "",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Kees van Dam"
+                },
+                {
+                  "value": "€ 1.075,25"
+                },
+                {
+                  "value": "Betaald"
+                },
+                {
+                  "value": "28 nov 2026"
+                }
+              ]
+            },
+            {
+              "col1": "Café Zuid",
+              "col2": "€ 640,00",
+              "col3": "Verstuurd",
+              "col4": "9 dec 2026",
+              "col5": "",
+              "col6": "",
+              "cells": [
+                {
+                  "value": "Café Zuid"
+                },
+                {
+                  "value": "€ 640,00"
+                },
+                {
+                  "value": "Verstuurd"
+                },
+                {
+                  "value": "9 dec 2026"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

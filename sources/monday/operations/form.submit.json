@@ -1,0 +1,408 @@
+{
+  "id": "form.submit",
+  "title": "Submit a form response",
+  "description": "Submits answers to a monday.com WorkForm.",
+  "effect": "action",
+  "tool": "create_form_submission",
+  "input": {
+    "type": "object",
+    "properties": {
+      "form_token": {
+        "type": "string",
+        "description": "The unique token identifying the WorkForm. Can be a bare token, a full WorkForm URL (e.g. https://forms.monday.com/forms/abc123?r=use1), or a shortened wkf.ms URL (e.g. https://wkf.ms/4tqP28t). A wkf.ms link must be https and is resolved by reading its redirect target without following it. No other host is contacted.",
+        "maxLength": 16384
+      },
+      "answers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "question_id": {
+              "type": "string",
+              "description": "The ID of the question being answered.",
+              "maxLength": 16384
+            },
+            "name": {
+              "type": "string",
+              "description": "Answer for name questions.",
+              "maxLength": 16384
+            },
+            "email": {
+              "type": "string",
+              "description": "Answer for email questions.",
+              "maxLength": 16384
+            },
+            "short_text": {
+              "type": "string",
+              "description": "Answer for short text questions.",
+              "maxLength": 16384
+            },
+            "long_text": {
+              "type": "string",
+              "description": "Answer for long text questions.",
+              "maxLength": 16384
+            },
+            "link": {
+              "type": "string",
+              "description": "Answer for link questions.",
+              "maxLength": 16384
+            },
+            "updates": {
+              "type": "string",
+              "description": "Answer for updates questions.",
+              "maxLength": 16384
+            },
+            "boolean": {
+              "type": "boolean",
+              "description": "Answer for boolean questions."
+            },
+            "number": {
+              "type": "number",
+              "description": "Answer for number questions."
+            },
+            "rating": {
+              "type": "number",
+              "minimum": 1,
+              "description": "Answer for rating questions. Must be a positive number within the question's configured limit."
+            },
+            "single_select": {
+              "type": "string",
+              "description": "Answer for single-select questions — the selected option ID.",
+              "maxLength": 16384
+            },
+            "multi_select": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "Answer for multi-select questions — list of selected option IDs."
+            },
+            "people": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "description": "Answer for people questions — list of user IDs. Obtain user IDs via the list_users_and_teams tool."
+            },
+            "connected_boards": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "description": "Answer for connected boards questions — list of connected item IDs."
+            },
+            "phone": {
+              "type": "object",
+              "properties": {
+                "phone": {
+                  "type": "string",
+                  "description": "The phone number.",
+                  "maxLength": 16384
+                },
+                "country_short_name": {
+                  "type": "string",
+                  "description": "The ISO 3166-1 alpha-2 country code (e.g. \"US\").",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "phone",
+                "country_short_name"
+              ],
+              "additionalProperties": false,
+              "description": "Answer for phone questions."
+            },
+            "country": {
+              "type": "object",
+              "properties": {
+                "country_name": {
+                  "type": "string",
+                  "description": "The full country name (e.g. \"United States\").",
+                  "maxLength": 16384
+                },
+                "country_code": {
+                  "type": "string",
+                  "description": "The ISO 3166-1 alpha-2 country code (e.g. \"US\").",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "country_name",
+                "country_code"
+              ],
+              "additionalProperties": false,
+              "description": "Answer for country questions."
+            },
+            "date": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "The date in YYYY-MM-DD format.",
+                  "maxLength": 16384
+                },
+                "zone_diff": {
+                  "type": "integer",
+                  "description": "UTC offset in minutes."
+                }
+              },
+              "required": [
+                "date"
+              ],
+              "additionalProperties": false,
+              "description": "Answer for date questions."
+            },
+            "date_range": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "description": "Start date in YYYY-MM-DD format.",
+                  "maxLength": 16384
+                },
+                "to": {
+                  "type": "string",
+                  "description": "End date in YYYY-MM-DD format.",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "additionalProperties": false,
+              "description": "Answer for date range questions."
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "description": "Latitude."
+                },
+                "lng": {
+                  "type": "number",
+                  "description": "Longitude."
+                },
+                "place_id": {
+                  "type": "string",
+                  "description": "Google Maps place ID.",
+                  "maxLength": 16384
+                },
+                "address": {
+                  "type": "string",
+                  "description": "Full formatted address.",
+                  "maxLength": 16384
+                },
+                "country": {
+                  "type": "object",
+                  "properties": {
+                    "long_name": {
+                      "type": "string",
+                      "description": "Full country name.",
+                      "maxLength": 16384
+                    },
+                    "short_name": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2 country code.",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "long_name",
+                    "short_name"
+                  ],
+                  "additionalProperties": false
+                },
+                "city": {
+                  "type": "object",
+                  "properties": {
+                    "long_name": {
+                      "type": "string",
+                      "description": "Full city name.",
+                      "maxLength": 16384
+                    },
+                    "short_name": {
+                      "type": "string",
+                      "description": "Abbreviated city name.",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "long_name",
+                    "short_name"
+                  ],
+                  "additionalProperties": false
+                },
+                "street": {
+                  "type": "object",
+                  "properties": {
+                    "long_name": {
+                      "type": "string",
+                      "description": "Full street name.",
+                      "maxLength": 16384
+                    },
+                    "short_name": {
+                      "type": "string",
+                      "description": "Abbreviated street name.",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "long_name",
+                    "short_name"
+                  ],
+                  "additionalProperties": false
+                },
+                "street_number": {
+                  "type": "object",
+                  "properties": {
+                    "long_name": {
+                      "type": "string",
+                      "description": "Full street number.",
+                      "maxLength": 16384
+                    },
+                    "short_name": {
+                      "type": "string",
+                      "description": "Abbreviated street number.",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "long_name",
+                    "short_name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "lat",
+                "lng",
+                "place_id",
+                "address",
+                "country",
+                "city",
+                "street",
+                "street_number"
+              ],
+              "additionalProperties": false,
+              "description": "Answer for location questions. Requires a Google Maps place ID and structured address components."
+            },
+            "file": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "The file ID returned by the workforms upload endpoint.",
+                    "maxLength": 16384
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Original file name (e.g. \"image.png\").",
+                    "maxLength": 16384
+                  },
+                  "extension": {
+                    "type": "string",
+                    "description": "File extension (e.g. \"pdf\", \"png\").",
+                    "maxLength": 16384
+                  },
+                  "is_image": {
+                    "type": "boolean",
+                    "description": "Whether the file is an image."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Answer for file questions. Each file must be uploaded first to obtain a file ID. Up to the question's configured limit."
+            },
+            "signature": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The file ID returned by the workforms upload endpoint.",
+                  "maxLength": 16384
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Original file name (e.g. \"image.png\").",
+                  "maxLength": 16384
+                },
+                "extension": {
+                  "type": "string",
+                  "description": "File extension (e.g. \"pdf\", \"png\").",
+                  "maxLength": 16384
+                },
+                "is_image": {
+                  "type": "boolean",
+                  "description": "Whether the file is an image."
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "description": "Answer for signature questions. The file must be uploaded first to obtain a file ID."
+            }
+          },
+          "required": [
+            "question_id"
+          ],
+          "additionalProperties": false,
+          "description": "An answer for a single form question. Set question_id and exactly one answer field matching the question type. Subitems questions are not supported."
+        },
+        "description": "Array of answers to submit. Each answer specifies a question_id and the value for that question type."
+      },
+      "form_timezone_offset": {
+        "type": "integer",
+        "minimum": -840,
+        "maximum": 840,
+        "description": "The timezone offset of the submitter in minutes (e.g. -120 for UTC-2, 0 for UTC)."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "column_id": {
+              "type": "string",
+              "description": "The column ID this tag maps to.",
+              "maxLength": 16384
+            },
+            "value": {
+              "type": "string",
+              "description": "The tag value to submit.",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "column_id",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Tags to attach to the submission — each tag maps a value to a specific board column."
+      }
+    },
+    "required": [
+      "form_token",
+      "answers",
+      "form_timezone_offset"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

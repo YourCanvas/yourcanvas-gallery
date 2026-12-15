@@ -1,0 +1,422 @@
+{
+  "format": 9,
+  "id": "notion-content-calendar",
+  "version": 1,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Content calendar on Notion",
+  "line": "Upcoming posts from your Notion content calendar (Title, Channel, Status and Publish columns) in chronological order. Every 30 minutes.",
+  "taskName": "Notion content calendar",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=30"
+  },
+  "settings": {
+    "database": {
+      "kind": "text",
+      "label": "Content calendar address",
+      "pick": "Paste the calendar collection address",
+      "sample": "collection://55128d07-ef2e-815a-8b64-000b84aa845c"
+    },
+    "days": {
+      "kind": "number",
+      "label": "Days ahead",
+      "min": 1,
+      "max": 30,
+      "default": 7
+    }
+  },
+  "steps": [
+    {
+      "id": "rows",
+      "source": "notion",
+      "operation": "database.rows",
+      "input": {
+        "data_source_url": {
+          "$setting": "database"
+        },
+        "limit": 50
+      }
+    },
+    {
+      "id": "upcoming",
+      "list": {
+        "from": [
+          {
+            "$from": "rows",
+            "items": "results"
+          }
+        ],
+        "where": [
+          {
+            "not": {
+              "field": "date:Publish:start",
+              "equals": null
+            }
+          },
+          {
+            "any": [
+              {
+                "field": "date:Publish:start",
+                "day": "today"
+              },
+              {
+                "field": "date:Publish:start",
+                "after": "now"
+              }
+            ]
+          },
+          {
+            "field": "date:Publish:start",
+            "before": "now",
+            "days": {
+              "$setting": "days"
+            }
+          }
+        ],
+        "orderBy": {
+          "field": "date:Publish:start",
+          "dir": "asc"
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "tile": {
+    "label": "Content calendar",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "upcoming",
+        "path": "items"
+      },
+      "time": {
+        "$item": "date:Publish:start",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "Nothing scheduled ahead",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "tap": "open",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "value": {
+              "$item": "Title"
+            },
+            "lines": 2,
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              {
+                "$item": "Channel"
+              },
+              " · ",
+              {
+                "$item": "Status"
+              }
+            ],
+            "lines": 1,
+            "priority": "low",
+            "slot": "Channel and status"
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "timeline",
+        "items": {
+          "$from": "upcoming",
+          "path": "items"
+        },
+        "time": {
+          "$item": "date:Publish:start",
+          "as": "time"
+        },
+        "more": "{n} more",
+        "empty": "Nothing scheduled ahead",
+        "item": {
+          "type": "col",
+          "gap": "none",
+          "tap": "open",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "Title"
+              },
+              "lines": 2,
+              "key": "text"
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "parts": [
+                {
+                  "$item": "Channel"
+                },
+                " · ",
+                {
+                  "$item": "Status"
+                }
+              ],
+              "lines": 1
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "notion",
+          "operation": "page",
+          "input": {
+            "id": {
+              "$item": "url"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "text"
+              },
+              "when": {
+                "on": {
+                  "$open": "text"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Notion",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "url"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "rows": {
+      "results": [
+        {
+          "Title": "Autumn studio recap",
+          "Channel": "Instagram",
+          "Status": "Published",
+          "date:Publish:start": "2026-11-28",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c00"
+        },
+        {
+          "Title": "Winter coat lookbook reel",
+          "Channel": "Instagram",
+          "Status": "Ready",
+          "date:Publish:start": "2026-12-08",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c01"
+        },
+        {
+          "Title": "Design team hiring post",
+          "Channel": "LinkedIn",
+          "Status": "Draft",
+          "date:Publish:start": "2026-12-09",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c02"
+        },
+        {
+          "Title": "Holiday store hours",
+          "Channel": "Newsletter",
+          "Status": "Scheduled",
+          "date:Publish:start": "2026-12-11",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c03"
+        },
+        {
+          "Title": "Weekend studio picks",
+          "Channel": "Instagram",
+          "Status": "In review",
+          "date:Publish:start": "2026-12-13",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c04"
+        }
+      ],
+      "has_more": false
+    },
+    "upcoming": {
+      "items": [
+        {
+          "Title": "Winter coat lookbook reel",
+          "Channel": "Instagram",
+          "Status": "Ready",
+          "date:Publish:start": "2026-12-08",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c01"
+        },
+        {
+          "Title": "Design team hiring post",
+          "Channel": "LinkedIn",
+          "Status": "Draft",
+          "date:Publish:start": "2026-12-09",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c02"
+        },
+        {
+          "Title": "Holiday store hours",
+          "Channel": "Newsletter",
+          "Status": "Scheduled",
+          "date:Publish:start": "2026-12-11",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c03"
+        },
+        {
+          "Title": "Weekend studio picks",
+          "Channel": "Instagram",
+          "Status": "In review",
+          "date:Publish:start": "2026-12-13",
+          "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c04"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Contentkalender op Notion",
+      "line": "Geplande berichten uit je Notion-contentkalender (kolommen Title, Channel, Status en Publish) op datum. Elk halfuur.",
+      "taskName": "Notion-contentkalender",
+      "settings": {
+        "database": {
+          "label": "Adres van de contentkalender",
+          "pick": "Plak het collection-adres"
+        },
+        "days": {
+          "label": "Dagen vooruit"
+        }
+      },
+      "tile": {
+        "label": "Contentkalender",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Niets gepland de komende dagen",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets gepland de komende dagen",
+          "detail.open.view.children.2.value": "Open in Notion"
+        }
+      },
+      "sample": {
+        "rows": {
+          "results": [
+            {
+              "Title": "Terugblik najaar in de studio",
+              "Channel": "Instagram",
+              "Status": "Published",
+              "date:Publish:start": "2026-11-28",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c00"
+            },
+            {
+              "Title": "Winterjassen lookbook-video",
+              "Channel": "Instagram",
+              "Status": "Ready",
+              "date:Publish:start": "2026-12-08",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c01"
+            },
+            {
+              "Title": "Vacature ontwerpteam",
+              "Channel": "LinkedIn",
+              "Status": "Draft",
+              "date:Publish:start": "2026-12-09",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c02"
+            },
+            {
+              "Title": "Openingstijden feestdagen",
+              "Channel": "Nieuwsbrief",
+              "Status": "Scheduled",
+              "date:Publish:start": "2026-12-11",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c03"
+            },
+            {
+              "Title": "Weekendtips uit de studio",
+              "Channel": "Instagram",
+              "Status": "In review",
+              "date:Publish:start": "2026-12-13",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c04"
+            }
+          ],
+          "has_more": false
+        },
+        "upcoming": {
+          "items": [
+            {
+              "Title": "Winterjassen lookbook-video",
+              "Channel": "Instagram",
+              "Status": "Ready",
+              "date:Publish:start": "2026-12-08",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c01"
+            },
+            {
+              "Title": "Vacature ontwerpteam",
+              "Channel": "LinkedIn",
+              "Status": "Draft",
+              "date:Publish:start": "2026-12-09",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c02"
+            },
+            {
+              "Title": "Openingstijden feestdagen",
+              "Channel": "Nieuwsbrief",
+              "Status": "Scheduled",
+              "date:Publish:start": "2026-12-11",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c03"
+            },
+            {
+              "Title": "Weekendtips uit de studio",
+              "Channel": "Instagram",
+              "Status": "In review",
+              "date:Publish:start": "2026-12-13",
+              "url": "https://app.notion.com/p/55128d07ef2e812790d5db353fde5c04"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

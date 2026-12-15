@@ -1,0 +1,294 @@
+{
+  "format": 6,
+  "id": "f1-next-race",
+  "version": 1,
+  "group": "follow",
+  "wall": "denali",
+  "name": "Next Formula 1 race",
+  "line": "The coming Formula 1 races on a timeline, the next one first, with where they are. Every six hours.",
+  "taskName": "Next Formula 1 race",
+  "when": {
+    "rrule": "FREQ=HOURLY;INTERVAL=6"
+  },
+  "steps": [
+    {
+      "id": "season",
+      "source": "formula-1",
+      "operation": "races.season"
+    },
+    {
+      "id": "coming",
+      "list": {
+        "from": [
+          {
+            "$from": "season",
+            "items": "races"
+          }
+        ],
+        "where": [
+          {
+            "any": [
+              {
+                "field": "date",
+                "after": "now"
+              },
+              {
+                "field": "date",
+                "day": "today"
+              },
+              {
+                "field": "date",
+                "day": "tomorrow"
+              }
+            ]
+          }
+        ],
+        "orderBy": {
+          "field": "date",
+          "dir": "asc"
+        },
+        "limit": 10
+      }
+    }
+  ],
+  "tile": {
+    "label": "Formula 1",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "coming",
+        "path": "items"
+      },
+      "time": {
+        "$item": "date",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "No races ahead until the new calendar is out",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "lines": 2,
+            "value": {
+              "$item": "name"
+            },
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "lines": 1,
+            "priority": "low",
+            "slot": "Place",
+            "parts": [
+              {
+                "$item": "locality"
+              },
+              ", ",
+              {
+                "$item": "country"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "coming",
+          "path": "items"
+        },
+        "divide": true,
+        "empty": "No races ahead until the new calendar is out",
+        "columns": [
+          {
+            "header": "Round",
+            "value": {
+              "$item": "round",
+              "as": "number"
+            }
+          },
+          {
+            "header": "Race",
+            "value": {
+              "$item": "name"
+            }
+          },
+          {
+            "header": "Day",
+            "value": {
+              "$item": "date",
+              "as": "time"
+            }
+          },
+          {
+            "header": "Circuit",
+            "value": {
+              "$item": "circuit"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 2
+    },
+    "medium": {
+      "w": 6,
+      "h": 3
+    },
+    "narrow": {
+      "w": 8,
+      "h": 4
+    }
+  },
+  "sample": {
+    "season": {
+      "races": [
+        {
+          "round": 1,
+          "name": "Australian Grand Prix",
+          "circuit": "Albert Park Grand Prix Circuit",
+          "locality": "Melbourne",
+          "country": "Australia",
+          "date": "2027-03-07",
+          "time": "05:00:00Z",
+          "qualifying": "2027-03-06",
+          "sprint": null
+        },
+        {
+          "round": 2,
+          "name": "Chinese Grand Prix",
+          "circuit": "Shanghai International Circuit",
+          "locality": "Shanghai",
+          "country": "China",
+          "date": "2027-03-14",
+          "time": "07:00:00Z",
+          "qualifying": "2027-03-13",
+          "sprint": "2027-03-13"
+        },
+        {
+          "round": 3,
+          "name": "Japanese Grand Prix",
+          "circuit": "Suzuka Circuit",
+          "locality": "Suzuka",
+          "country": "Japan",
+          "date": "2027-03-28",
+          "time": "05:00:00Z",
+          "qualifying": "2027-03-27",
+          "sprint": null
+        },
+        {
+          "round": 4,
+          "name": "Bahrain Grand Prix",
+          "circuit": "Bahrain International Circuit",
+          "locality": "Sakhir",
+          "country": "Bahrain",
+          "date": "2027-04-11",
+          "time": "15:00:00Z",
+          "qualifying": "2027-04-10",
+          "sprint": null
+        },
+        {
+          "round": 5,
+          "name": "Miami Grand Prix",
+          "circuit": "Miami International Autodrome",
+          "locality": "Miami",
+          "country": "USA",
+          "date": "2027-05-02",
+          "time": "20:00:00Z",
+          "qualifying": "2027-05-01",
+          "sprint": "2027-05-01"
+        }
+      ]
+    },
+    "coming": {
+      "items": [
+        {
+          "round": 1,
+          "name": "Australian Grand Prix",
+          "circuit": "Albert Park Grand Prix Circuit",
+          "locality": "Melbourne",
+          "country": "Australia",
+          "date": "2027-03-07",
+          "time": "05:00:00Z",
+          "qualifying": "2027-03-06",
+          "sprint": null
+        },
+        {
+          "round": 2,
+          "name": "Chinese Grand Prix",
+          "circuit": "Shanghai International Circuit",
+          "locality": "Shanghai",
+          "country": "China",
+          "date": "2027-03-14",
+          "time": "07:00:00Z",
+          "qualifying": "2027-03-13",
+          "sprint": "2027-03-13"
+        },
+        {
+          "round": 3,
+          "name": "Japanese Grand Prix",
+          "circuit": "Suzuka Circuit",
+          "locality": "Suzuka",
+          "country": "Japan",
+          "date": "2027-03-28",
+          "time": "05:00:00Z",
+          "qualifying": "2027-03-27",
+          "sprint": null
+        },
+        {
+          "round": 4,
+          "name": "Bahrain Grand Prix",
+          "circuit": "Bahrain International Circuit",
+          "locality": "Sakhir",
+          "country": "Bahrain",
+          "date": "2027-04-11",
+          "time": "15:00:00Z",
+          "qualifying": "2027-04-10",
+          "sprint": null
+        },
+        {
+          "round": 5,
+          "name": "Miami Grand Prix",
+          "circuit": "Miami International Autodrome",
+          "locality": "Miami",
+          "country": "USA",
+          "date": "2027-05-02",
+          "time": "20:00:00Z",
+          "qualifying": "2027-05-01",
+          "sprint": "2027-05-01"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Volgende Formule 1-race",
+      "line": "De komende Formule 1-races op een tijdlijn, de eerstvolgende bovenaan, met waar ze zijn. Elke zes uur.",
+      "taskName": "Volgende Formule 1-race",
+      "tile": {
+        "label": "Formule 1",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen races tot de nieuwe kalender uit is",
+          "detail.view.empty": "Geen races tot de nieuwe kalender uit is",
+          "detail.view.columns.0.header": "Ronde",
+          "detail.view.columns.1.header": "Race",
+          "detail.view.columns.2.header": "Dag",
+          "detail.view.columns.3.header": "Circuit"
+        }
+      }
+    }
+  }
+}

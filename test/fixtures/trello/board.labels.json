@@ -1,0 +1,27 @@
+{
+  "labels": [
+    {
+      "id": "ari:cloud:trello::label/workspace/d2935e5b7ec843b14f9db1f3/20bc4aab4f297efdaf8f0315",
+      "objectId": "20bc4aab4f297efdaf8f0315",
+      "name": "",
+      "color": "green",
+      "uses": 0
+    },
+    {
+      "id": "ari:cloud:trello::label/workspace/d2935e5b7ec843b14f9db1f3/19f4d951fbfa668169a3f0f7",
+      "objectId": "19f4d951fbfa668169a3f0f7",
+      "name": "",
+      "color": "yellow",
+      "uses": 0
+    },
+    {
+      "id": "ari:cloud:trello::label/workspace/d2935e5b7ec843b14f9db1f3/e0dd17b4d30419fcdfe3fce6",
+      "objectId": "e0dd17b4d30419fcdfe3fce6",
+      "name": "",
+      "color": "orange",
+      "uses": 0
+    }
+  ],
+  "nextCursor": "eyJwYWdlIjoxfQ",
+  "hasMore": false
+}

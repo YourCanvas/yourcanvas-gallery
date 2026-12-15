@@ -1,0 +1,390 @@
+{
+  "id": "post.thread",
+  "title": "Open a post with its replies",
+  "description": "Opens one post by its author's handle and its id. It gives who posted it (with their picture), its whole text, when, its first picture, the numbers of replies, reposts and likes, whether you bookmarked it, and the replies X shows below it (each as a row of the lists, a long one cut where X cuts it).",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "handle": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_]{1,15}$",
+        "description": "The author's handle without the @, as the lists give it."
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9]{1,25}$",
+        "description": "The post's id, as the lists give it."
+      }
+    },
+    "required": [
+      "handle",
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      },
+      "handle": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string"
+      },
+      "text": {
+        "type": "string",
+        "description": "The post's whole text, as a bookmark takes it."
+      },
+      "link": {
+        "type": "string",
+        "pattern": "^https://x\\.com/"
+      },
+      "created": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "When it was posted: a moment, or a date alone where X shows only the day; null when the page shows neither."
+      },
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The poster's picture, as a picture's id the app shows; null when the page did not load one."
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The post's own first picture, or a video's still, as a picture's id the app shows; null when it has none."
+      },
+      "replies": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "reposts": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "likes": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "bookmarked": {
+        "type": "boolean",
+        "description": "Whether you bookmarked it."
+      },
+      "thread": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "handle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "link": {
+              "type": "string",
+              "pattern": "^https://x\\.com/"
+            },
+            "created": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "When it was posted: a moment, or a date alone where X shows only the day; null when the page shows neither."
+            },
+            "avatar": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The poster's picture, as a picture's id the app shows; null when the page did not load one."
+            },
+            "image": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The post's own first picture, or a video's still, as a picture's id the app shows (never a quoted post's); null when it has none."
+            },
+            "replies": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The number of replies, as X shows it (1.2K is 1200); null when it shows none."
+            },
+            "reposts": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The number of reposts, as X shows it; null when it shows none."
+            },
+            "likes": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "The number of likes, as X shows it; null when it shows none."
+            }
+          },
+          "required": [
+            "id",
+            "handle",
+            "name",
+            "text",
+            "link",
+            "created",
+            "avatar",
+            "image",
+            "replies",
+            "reposts",
+            "likes"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The replies the page shows below it, in X's order, never the posts above it that it replies to; X loads more as you scroll, this read does not."
+      }
+    },
+    "required": [
+      "id",
+      "handle",
+      "name",
+      "text",
+      "link",
+      "created",
+      "avatar",
+      "image",
+      "replies",
+      "reposts",
+      "likes",
+      "bookmarked",
+      "thread"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": "/{input.handle}/status/{input.id}"
+    },
+    {
+      "wait": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history']))"
+    },
+    {
+      "extract": {
+        "id": [
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[aria-current='page'][href='/{input.handle}/status/{input.id}']",
+            "get": "@href",
+            "after": "/status/"
+          },
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[href='/{input.handle}/status/{input.id}/history']",
+            "get": "@href",
+            "after": "/status/",
+            "before": "/history"
+          }
+        ],
+        "handle": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) :is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])",
+          "get": "@href",
+          "after": "/",
+          "before": "/status/"
+        },
+        "name": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[href='/{input.handle}'] div[dir='auto']",
+          "default": ""
+        },
+        "text": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) div[dir='auto'][lang]:not(div[role='link'] *)",
+          "default": ""
+        },
+        "link": [
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[aria-current='page'][href='/{input.handle}/status/{input.id}']",
+            "get": "@href",
+            "type": "url"
+          },
+          {
+            "css": "link[rel='canonical'][href$='/{input.handle}/status/{input.id}']",
+            "get": "@href",
+            "type": "url"
+          }
+        ],
+        "created": [
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) time",
+            "get": "@datetime",
+            "type": "date"
+          },
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[aria-current='page'][href='/{input.handle}/status/{input.id}']",
+            "type": "date"
+          },
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[aria-current='page'][href='/{input.handle}/status/{input.id}']",
+            "after": "· ",
+            "type": "date"
+          },
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[href='/{input.handle}/status/{input.id}/history'] time",
+            "type": "date"
+          },
+          {
+            "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) a[href='/{input.handle}/status/{input.id}/history'] time",
+            "after": "· ",
+            "type": "date",
+            "default": null
+          }
+        ],
+        "avatar": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) div.x-avatar img[src^='https://pbs.twimg.com/']",
+          "get": "@src",
+          "type": "picture",
+          "default": null
+        },
+        "image": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) :is(img[src^='https://pbs.twimg.com/media/'], img[src^='https://pbs.twimg.com/amplify_video_thumb/'], img[src^='https://pbs.twimg.com/ext_tw_video_thumb/']):not(div[role='link'][data-href*='/status/'] *)",
+          "get": "@src",
+          "type": "picture",
+          "default": null
+        },
+        "replies": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='reply'] button",
+          "get": "@aria-label",
+          "type": "number",
+          "default": null
+        },
+        "reposts": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='retweet'] button",
+          "get": "@aria-label",
+          "type": "number",
+          "default": null
+        },
+        "likes": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='like'] button",
+          "get": "@aria-label",
+          "type": "number",
+          "default": null
+        },
+        "bookmarked": {
+          "css": "div[data-navigation-stop]:not([role='link']) > article:has(:is(a[aria-current='page'][href='/{input.handle}/status/{input.id}'], a[href='/{input.handle}/status/{input.id}/history'])) [data-engagement-action='bookmark'] button[aria-pressed='true']",
+          "get": "exists"
+        },
+        "thread": {
+          "css": "li:has(div[data-navigation-stop]:not([role]) > article) ~ li div[role='article'][data-href*='/status/']",
+          "only": "div:has(a[data-base-ui-tooltip-trigger][href*='/status/'])",
+          "each": {
+            "id": {
+              "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+              "get": "@href",
+              "after": "/status/"
+            },
+            "handle": {
+              "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+              "get": "@href",
+              "after": "/",
+              "before": "/status/"
+            },
+            "name": {
+              "css": "span > a[href^='/']:not([href*='/status/']):has(> div)",
+              "default": ""
+            },
+            "text": {
+              "css": "div[dir='auto'][lang]:not(div[role='link'][data-href*='/status/'] *)",
+              "without": "button",
+              "default": ""
+            },
+            "link": {
+              "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+              "get": "@href",
+              "type": "url"
+            },
+            "created": [
+              {
+                "css": "time",
+                "get": "@datetime",
+                "type": "date"
+              },
+              {
+                "css": "a[data-base-ui-tooltip-trigger][href*='/status/']",
+                "type": "date",
+                "default": null
+              }
+            ],
+            "avatar": {
+              "css": "div.x-avatar img[src^='https://pbs.twimg.com/']:not(div[role='link'][data-href*='/status/'] *)",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "image": {
+              "css": ":is(img[src^='https://pbs.twimg.com/media/'], img[src^='https://pbs.twimg.com/amplify_video_thumb/'], img[src^='https://pbs.twimg.com/ext_tw_video_thumb/']):not(div[role='link'][data-href*='/status/'] *)",
+              "get": "@src",
+              "type": "picture",
+              "default": null
+            },
+            "replies": {
+              "css": "[data-engagement-action='reply'] button",
+              "get": "@aria-label",
+              "type": "number",
+              "default": null
+            },
+            "reposts": {
+              "css": "[data-engagement-action='retweet'] button",
+              "get": "@aria-label",
+              "type": "number",
+              "default": null
+            },
+            "likes": {
+              "css": "[data-engagement-action='like'] button",
+              "get": "@aria-label",
+              "type": "number",
+              "default": null
+            }
+          }
+        }
+      },
+      "as": "post"
+    }
+  ],
+  "returns": "post",
+  "test": {
+    "input": {
+      "handle": {
+        "$from": "home.list",
+        "path": "items.0.handle"
+      },
+      "id": {
+        "$from": "home.list",
+        "path": "items.0.id"
+      }
+    }
+  }
+}

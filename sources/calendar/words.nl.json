@@ -1,0 +1,16 @@
+{
+  "name": "Agenda",
+  "about": "Afspraken uit een agenda die je deelt via een link, van Google, Outlook of iCloud.",
+  "via": "iCal",
+  "settings": {
+    "calendar": {
+      "description": "Het privéadres van de agenda in iCal-formaat, zoals Outlook, Google Agenda of iCloud het geeft, of dat van een school of club. Wie het heeft kan de agenda lezen, dus het blijft op je eigen machine."
+    }
+  },
+  "operations": {
+    "events.list": {
+      "title": "Je afspraken",
+      "sends": "De engine vraagt de agenda op bij het adres van de agenda zelf, zoals elke agenda-app doet. Die site ziet je internetadres. Het adres blijft op je eigen machine."
+    }
+  }
+}

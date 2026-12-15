@@ -1,0 +1,58 @@
+{
+  "id": "integration.status.check",
+  "title": "Finish integration connection",
+  "description": "Checks an in-progress integration OAuth flow and finishes product setup.",
+  "effect": "action",
+  "tool": "check-integration-connection-status",
+  "input": {
+    "type": "object",
+    "properties": {
+      "integrationName": {
+        "type": "string",
+        "description": "The integration whose in-progress OAuth flow is being checked. Pass the name that show_connect_integration returned (e.g. gmail, googleCalendar), which is the canonical spelling even when a different one was sent in.",
+        "maxLength": 16384
+      },
+      "boardId": {
+        "description": "The boardId passed to show_connect_integration - with importData, the board to import into. Ignored for 'outlook'.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "importData": {
+        "description": "The importData passed to show_connect_integration. Nothing is imported into boardId unless it is true.",
+        "type": "boolean"
+      },
+      "knownConnections": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "connectionId": {
+              "type": "number"
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 16384
+            }
+          },
+          "required": [
+            "connectionId",
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The knownConnections returned by show_connect_integration. Pass it back unchanged on every poll — a connection whose id is missing here, or whose state here was not active, but is now active, is the one the user just (re-)authorized."
+      }
+    },
+    "required": [
+      "integrationName",
+      "knownConnections"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "id": "5387578151219615796",
+      "description": "Timeline drafting",
+      "start": "1796889600000",
+      "end": "1796892300000",
+      "duration": "45m",
+      "duration_ms": 2700000,
+      "billable": false,
+      "tags": [],
+      "user": {
+        "id": 314641518,
+        "username": "Robin Vale"
+      },
+      "task": {
+        "id": "1amrxaynb5g",
+        "name": "Finalize Q1 launch timeline",
+        "status": "draft"
+      },
+      "task_location": null
+    }
+  ],
+  "summary": {
+    "total_entries": 1,
+    "total_duration": "45m",
+    "total_duration_ms": 2700000,
+    "by_task": [
+      {
+        "task_id": "1amrxaynb5g",
+        "task_name": "Finalize Q1 launch timeline",
+        "total_duration": "45m",
+        "total_duration_ms": 2700000,
+        "entry_count": 1
+      }
+    ]
+  }
+}

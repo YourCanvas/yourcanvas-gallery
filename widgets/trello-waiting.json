@@ -1,0 +1,866 @@
+{
+ "format": 14,
+ "id": "trello-waiting",
+ "version": 2,
+ "group": "work",
+ "wall": "misty-forest",
+ "name": "Waiting in a Trello list",
+ "line": "The cards in one list of a Trello board, such as Waiting on client, the longest quiet first, with how long each has been quiet. Every hour.",
+ "taskName": "Waiting in a Trello list",
+ "when": {
+  "rrule": "FREQ=HOURLY"
+ },
+ "settings": {
+  "board": {
+   "kind": "choice",
+   "label": "Board",
+   "pick": "Which board should it show?",
+   "from": {
+    "source": "trello",
+    "operation": "boards",
+    "items": "boards",
+    "value": "url",
+    "label": "name",
+    "hint": "workspace.displayName"
+   },
+   "sample": "https://trello.com/b/Wr7kQ2pX/website-relaunch"
+  },
+  "list": {
+   "kind": "text",
+   "label": "The list's name, exactly as on the board",
+   "pick": "Type the list's name",
+   "sample": "Waiting on client"
+  }
+ },
+ "steps": [
+  {
+   "id": "board",
+   "source": "trello",
+   "operation": "cards.board",
+   "input": {
+    "boardIdOrUrl": {
+     "$setting": "board"
+    },
+    "limit": 50
+   }
+  },
+  {
+   "id": "waiting",
+   "list": {
+    "from": [
+     {
+      "$from": "board",
+      "items": "lists.cards",
+      "carry": [
+       {
+        "field": "name",
+        "as": "listName"
+       }
+      ]
+     }
+    ],
+    "where": [
+     {
+      "field": "listName",
+      "equals": {
+       "$setting": "list"
+      }
+     },
+     {
+      "not": {
+       "field": "closed",
+       "equals": true
+      }
+     }
+    ],
+    "orderBy": {
+     "field": "lastActivityAt",
+     "dir": "asc"
+    },
+    "limit": 30
+   }
+  }
+ ],
+ "tile": {
+  "label": "Waiting",
+  "sub": "{list}",
+  "view": {
+   "type": "col",
+   "gap": "sm",
+   "children": [
+    {
+     "type": "text",
+     "role": "kicker",
+     "parts": [
+      {
+       "count": {
+        "$from": "waiting",
+        "path": "items"
+       }
+      },
+      " waiting"
+     ],
+     "lines": 1,
+     "key": "value",
+     "slot": "How many"
+    },
+    {
+     "type": "repeat",
+     "items": {
+      "$from": "waiting",
+      "path": "items"
+     },
+     "fill": true,
+     "divide": true,
+     "more": "{n} more waiting",
+     "empty": "Nothing waits in this list",
+     "item": {
+      "type": "col",
+      "gap": "none",
+      "tap": "open",
+      "children": [
+       {
+        "type": "text",
+        "role": "title",
+        "value": {
+         "$item": "name"
+        },
+        "lines": 2,
+        "key": "text"
+       },
+       {
+        "type": "text",
+        "role": "meta",
+        "parts": [
+         "Active ",
+         {
+          "$item": "lastActivityAt",
+          "as": "relative"
+         }
+        ],
+        "lines": 1,
+        "tone": {
+         "bad": {
+          "field": "lastActivityAt",
+          "before": "now",
+          "days": -7
+         }
+        },
+        "slot": "Quiet for"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "detail": {
+   "view": {
+    "type": "repeat",
+    "items": {
+     "$from": "waiting",
+     "path": "items"
+    },
+    "divide": true,
+    "more": "{n} more waiting",
+    "empty": "Nothing waits in this list",
+    "item": {
+     "type": "col",
+     "gap": "none",
+     "tap": "open",
+     "children": [
+      {
+       "type": "text",
+       "role": "title",
+       "value": {
+        "$item": "name"
+       },
+       "lines": 2,
+       "key": "text"
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        "Active ",
+        {
+         "$item": "lastActivityAt",
+         "as": "relative"
+        }
+       ],
+       "lines": 1,
+       "tone": {
+        "bad": {
+         "field": "lastActivityAt",
+         "before": "now",
+         "days": -7
+        }
+       },
+       "slot": "Quiet for"
+      }
+     ]
+    }
+   },
+   "open": {
+    "read": {
+     "source": "trello",
+     "operation": "card",
+     "input": {
+      "cardIdOrUrl": {
+       "$item": "id"
+      }
+     }
+    },
+    "view": {
+     "type": "col",
+     "gap": "md",
+     "children": [
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        {
+         "$open": "list.name"
+        },
+        " · ",
+        {
+         "$open": "board.name"
+        }
+       ],
+       "lines": 1
+      },
+      {
+       "type": "text",
+       "role": "head",
+       "value": {
+        "$open": "name"
+       },
+       "lines": 4,
+       "tap": {
+        "link": {
+         "$open": "url"
+        }
+       }
+      },
+      {
+       "type": "col",
+       "gap": "none",
+       "when": {
+        "on": {
+         "$open": "complete"
+        },
+        "is": {
+         "not": {
+          "equals": true
+         }
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Due ",
+          {
+           "$open": "due.date",
+           "as": "time"
+          }
+         ],
+         "lines": 1,
+         "when": {
+          "on": {
+           "$open": "due.date"
+          },
+          "is": {
+           "after": "now"
+          }
+         }
+        },
+        {
+         "type": "text",
+         "role": "meta",
+         "parts": [
+          "Was due ",
+          {
+           "$open": "due.date",
+           "as": "time"
+          }
+         ],
+         "lines": 1,
+         "tone": "bad",
+         "when": {
+          "on": {
+           "$open": "due.date"
+          },
+          "is": {
+           "before": "now"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": "Marked done",
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "complete"
+        },
+        "is": {
+         "equals": true
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "parts": [
+        "Last activity ",
+        {
+         "$open": "lastActivityAt",
+         "as": "relative"
+        }
+       ],
+       "lines": 1,
+       "when": {
+        "on": {
+         "$open": "lastActivityAt"
+        },
+        "is": {
+         "not": {
+          "equals": null
+         }
+        }
+       }
+      },
+      {
+       "type": "text",
+       "role": "body",
+       "value": {
+        "$open": "description"
+       },
+       "when": {
+        "on": {
+         "$open": "description"
+        },
+        "is": {
+         "matches": "\\S"
+        }
+       }
+      },
+      {
+       "type": "repeat",
+       "items": {
+        "$open": "checklists"
+       },
+       "gap": "sm",
+       "empty": "No checklists",
+       "item": {
+        "type": "col",
+        "gap": "xs",
+        "children": [
+         {
+          "type": "text",
+          "role": "kicker",
+          "value": {
+           "$item": "name"
+          },
+          "lines": 1
+         },
+         {
+          "type": "repeat",
+          "items": {
+           "$item": "checkItems"
+          },
+          "empty": "No items",
+          "item": {
+           "type": "row",
+           "gap": "sm",
+           "align": "base",
+           "children": [
+            {
+             "type": "dot",
+             "tone": {
+              "good": {
+               "field": "state",
+               "equals": "COMPLETE"
+              },
+              "off": {
+               "not": {
+                "field": "state",
+                "equals": "COMPLETE"
+               }
+              }
+             }
+            },
+            {
+             "type": "text",
+             "role": "body",
+             "value": {
+              "$item": "name"
+             },
+             "lines": 2,
+             "grow": true
+            },
+            {
+             "type": "text",
+             "role": "meta",
+             "value": "done",
+             "lines": 1,
+             "when": {
+              "on": {
+               "$item": "state"
+              },
+              "is": {
+               "equals": "COMPLETE"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "repeat",
+       "items": {
+        "$open": "comments"
+       },
+       "gap": "sm",
+       "divide": true,
+       "empty": "No comments yet",
+       "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+         {
+          "type": "text",
+          "role": "meta",
+          "parts": [
+           {
+            "$item": "creator.fullName"
+           },
+           " · ",
+           {
+            "$item": "createdAt",
+            "as": "relative"
+           }
+          ],
+          "lines": 1
+         },
+         {
+          "type": "text",
+          "role": "body",
+          "value": {
+           "$item": "text"
+          },
+          "lines": 4
+         }
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "role": "meta",
+       "value": "Open in Trello",
+       "lines": 1,
+       "tap": {
+        "link": {
+         "$open": "url"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "size": {
+  "wide": {
+   "w": 2,
+   "h": 4
+  },
+  "medium": {
+   "w": 3,
+   "h": 6
+  },
+  "narrow": {
+   "w": 4,
+   "h": 8
+  }
+ },
+ "sample": {
+  "board": {
+   "lists": [
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0e01",
+     "name": "Doing",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d09",
+       "name": "Data export for the audit (draft)",
+       "description": "",
+       "url": "https://trello.com/c/Wt09aBc7/9",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-06T09:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      }
+     ]
+    },
+    {
+     "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0e02",
+     "name": "Waiting on client",
+     "cards": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d01",
+       "name": "Data export for the audit",
+       "description": "",
+       "url": "https://trello.com/c/Wt01aBc7/1",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-11-25T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d02",
+       "name": "Approve the new logo",
+       "description": "",
+       "url": "https://trello.com/c/Wt02aBc7/2",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-01T14:30:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d03",
+       "name": "Sign-off on the price page",
+       "description": "",
+       "url": "https://trello.com/c/Wt03aBc7/3",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-03T09:15:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d04",
+       "name": "Photos of the shop floor",
+       "description": "",
+       "url": "https://trello.com/c/Wt04aBc7/4",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T16:40:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": []
+      }
+     ]
+    }
+   ],
+   "hasNextPage": false,
+   "nextCursor": null,
+   "board": {
+    "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+    "name": "Website relaunch"
+   }
+  },
+  "waiting": {
+   "items": [
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d01",
+     "name": "Data export for the audit",
+     "description": "",
+     "url": "https://trello.com/c/Wt01aBc7/1",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-11-25T10:00:00.000Z",
+     "due": {
+      "date": null,
+      "complete": false
+     },
+     "labels": [],
+     "members": [],
+     "listName": "Waiting on client"
+    },
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d02",
+     "name": "Approve the new logo",
+     "description": "",
+     "url": "https://trello.com/c/Wt02aBc7/2",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-01T14:30:00.000Z",
+     "due": {
+      "date": null,
+      "complete": false
+     },
+     "labels": [],
+     "members": [],
+     "listName": "Waiting on client"
+    },
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d03",
+     "name": "Sign-off on the price page",
+     "description": "",
+     "url": "https://trello.com/c/Wt03aBc7/3",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-03T09:15:00.000Z",
+     "due": {
+      "date": null,
+      "complete": false
+     },
+     "labels": [],
+     "members": [],
+     "listName": "Waiting on client"
+    },
+    {
+     "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d04",
+     "name": "Photos of the shop floor",
+     "description": "",
+     "url": "https://trello.com/c/Wt04aBc7/4",
+     "closed": false,
+     "complete": false,
+     "lastActivityAt": "2026-12-05T16:40:00.000Z",
+     "due": {
+      "date": null,
+      "complete": false
+     },
+     "labels": [],
+     "members": [],
+     "listName": "Waiting on client"
+    }
+   ]
+  }
+ },
+ "i18n": {
+  "nl": {
+   "name": "Wachten in een Trello-lijst",
+   "line": "De kaarten in één lijst van een Trello-bord, zoals Wacht op klant, die het langst stil ligt eerst, met hoe lang elk al stil ligt. Elk uur.",
+   "taskName": "Wachten in een Trello-lijst",
+   "settings": {
+    "board": {
+     "label": "Bord",
+     "pick": "Welk bord moet hij laten zien?"
+    },
+    "list": {
+     "label": "De naam van de lijst, precies zoals op het bord",
+     "pick": "Typ de naam van de lijst"
+    }
+   },
+   "tile": {
+    "label": "Wacht",
+    "texts": {
+     "detail.open.view.children.2.children.0.parts.0": "Af op ",
+     "detail.open.view.children.2.children.1.parts.0": "Moest af op ",
+     "detail.open.view.children.3.value": "Afgevinkt",
+     "detail.open.view.children.4.parts.0": "Laatste activiteit ",
+     "detail.open.view.children.6.empty": "Geen checklists",
+     "detail.open.view.children.6.item.children.1.empty": "Geen items",
+     "detail.open.view.children.6.item.children.1.item.children.2.value": "klaar",
+     "detail.open.view.children.7.empty": "Nog geen reacties",
+     "detail.open.view.children.8.value": "Openen in Trello",
+     "view.children.0.parts.1": " wachten",
+     "view.children.1.item.children.1.parts.0": "Actief ",
+     "view.children.1.more": "nog {n} wachten",
+     "view.children.1.empty": "Niets wacht in deze lijst",
+     "detail.view.more": "nog {n} wachten",
+     "detail.view.item.children.1.parts.0": "Actief ",
+     "detail.view.empty": "Niets wacht in deze lijst"
+    }
+   },
+   "sample": {
+    "board": {
+     "lists": [
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0e01",
+       "name": "Bezig",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d09",
+         "name": "Data-export voor de audit (draft)",
+         "description": "",
+         "url": "https://trello.com/c/Wt09aBc7/9",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-06T09:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      },
+      {
+       "id": "ari:cloud:trello::list/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0e02",
+       "name": "Waiting on client",
+       "cards": [
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d01",
+         "name": "Data-export voor de audit",
+         "description": "",
+         "url": "https://trello.com/c/Wt01aBc7/1",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-11-25T10:00:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d02",
+         "name": "Nieuw logo laten goedkeuren",
+         "description": "",
+         "url": "https://trello.com/c/Wt02aBc7/2",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-01T14:30:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d03",
+         "name": "Akkoord op de prijzenpagina",
+         "description": "",
+         "url": "https://trello.com/c/Wt03aBc7/3",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-03T09:15:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        },
+        {
+         "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d04",
+         "name": "Foto's van de winkelvloer",
+         "description": "",
+         "url": "https://trello.com/c/Wt04aBc7/4",
+         "closed": false,
+         "complete": false,
+         "lastActivityAt": "2026-12-05T16:40:00.000Z",
+         "due": {
+          "date": null,
+          "complete": false
+         },
+         "labels": [],
+         "members": []
+        }
+       ]
+      }
+     ],
+     "hasNextPage": false,
+     "nextCursor": null,
+     "board": {
+      "id": "ari:cloud:trello::board/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0a1b",
+      "name": "Nieuwe website"
+     }
+    },
+    "waiting": {
+     "items": [
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d01",
+       "name": "Data-export voor de audit",
+       "description": "",
+       "url": "https://trello.com/c/Wt01aBc7/1",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-11-25T10:00:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": [],
+       "listName": "Waiting on client"
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d02",
+       "name": "Nieuw logo laten goedkeuren",
+       "description": "",
+       "url": "https://trello.com/c/Wt02aBc7/2",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-01T14:30:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": [],
+       "listName": "Waiting on client"
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d03",
+       "name": "Akkoord op de prijzenpagina",
+       "description": "",
+       "url": "https://trello.com/c/Wt03aBc7/3",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-03T09:15:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": [],
+       "listName": "Waiting on client"
+      },
+      {
+       "id": "ari:cloud:trello::card/workspace/5f0a9c2e1b7d4a8e3c6f0b12/6c1d2e3f4a5b6c7d8e9f0d04",
+       "name": "Foto's van de winkelvloer",
+       "description": "",
+       "url": "https://trello.com/c/Wt04aBc7/4",
+       "closed": false,
+       "complete": false,
+       "lastActivityAt": "2026-12-05T16:40:00.000Z",
+       "due": {
+        "date": null,
+        "complete": false
+       },
+       "labels": [],
+       "members": [],
+       "listName": "Waiting on client"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

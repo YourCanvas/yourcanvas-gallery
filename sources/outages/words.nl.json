@@ -1,0 +1,11 @@
+{
+  "name": "Stroomstoringen",
+  "about": "Storingen en gepland werk aan stroom en gas in jouw postcodegebied.",
+  "via": "open data van Liander",
+  "operations": {
+    "outages.list": {
+      "title": "Storingen en werkzaamheden in je postcodegebied",
+      "sends": "De vier cijfers van je postcode gaan naar de kaartdienst van Liander, bij Esri (services1.arcgis.com), die ze samen met je internetadres ziet."
+    }
+  }
+}

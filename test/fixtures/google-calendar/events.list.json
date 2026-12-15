@@ -1,0 +1,37 @@
+{
+  "summary": "Work",
+  "timeZone": "Europe/Amsterdam",
+  "accessRole": "owner",
+  "events": [
+    {
+      "id": "evt_standup_20261210",
+      "summary": "Morning stand-up",
+      "start": { "dateTime": "2026-12-10T09:15:00+01:00", "timeZone": "Europe/Amsterdam" },
+      "end": { "dateTime": "2026-12-10T09:30:00+01:00", "timeZone": "Europe/Amsterdam" },
+      "location": "Room 4.12",
+      "description": "<p>Quick check-in on today's priorities.</p>",
+      "status": "confirmed",
+      "eventType": "DEFAULT",
+      "availability": "AVAILABILITY_BUSY",
+      "htmlLink": "https://calendar.google.com/calendar/event?eid=standup1",
+      "conferenceData": {
+        "solutionName": "Google Meet",
+        "videoEntryPoint": { "uri": "https://meet.google.com/abc-defg-hij" }
+      },
+      "organizer": { "displayName": "Lena Brooks", "email": "lena.brooks@example.com" },
+      "recurringEventId": "evt_standup_series"
+    },
+    {
+      "id": "evt_ooo_20261211",
+      "summary": "Sam Porter out of office",
+      "start": { "date": "2026-12-11" },
+      "end": { "date": "2026-12-12" },
+      "status": "confirmed",
+      "eventType": "OUT_OF_OFFICE",
+      "availability": "AVAILABILITY_BUSY",
+      "htmlLink": "https://calendar.google.com/calendar/event?eid=ooo1",
+      "organizer": { "displayName": "Sam Porter", "email": "sam.porter@example.com" }
+    }
+  ],
+  "nextPageToken": "page_2_token"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "issues.count",
+  "title": "How many open issues",
+  "description": "How many issues are open, as the Open tab of GitHub's issues page counts them. Those are the ones assigned to you (assignee:@me), or those a search finds (a team's bugs). GitHub's own count of every open issue the search finds, not only its first pages.",
+  "effect": "read",
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "description": "Instead of yours, GitHub's own search words for the open issues to list, such as org:acme label:bug or repo:acme/web assignee:sanne."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "open": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "How many open issues GitHub counts for the search."
+      }
+    },
+    "required": [
+      "open"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "goto": [
+        "/issues/search?q=is%3Aissue+state%3Aopen+archived%3Afalse+{input.query}+sort%3Aupdated-desc",
+        "/issues/search?q=is%3Aissue+state%3Aopen+archived%3Afalse+assignee%3A%40me+sort%3Aupdated-desc"
+      ]
+    },
+    {
+      "wait": "main ul[aria-label='Filter issues by state'] a[aria-current='true'] [data-component='CounterLabel']"
+    },
+    {
+      "extract": {
+        "open": {
+          "css": "main ul[aria-label='Filter issues by state'] a[aria-current='true'] [data-component='CounterLabel']",
+          "type": "number"
+        }
+      },
+      "as": "count"
+    }
+  ],
+  "returns": "count"
+}

@@ -1,0 +1,44 @@
+{
+  "message": "Board activity retrieved",
+  "board_id": 8001002,
+  "board_name": "Product Launch",
+  "board_url": "https://harbor-studio.monday.com/boards/8001002",
+  "data": [
+    {
+      "created_at": "17969329333342416",
+      "event": "create_pulse",
+      "entity": "pulse",
+      "user_id": "9001001"
+    },
+    {
+      "created_at": "17969329326212938",
+      "event": "create_pulse",
+      "entity": "pulse",
+      "user_id": "9001001"
+    },
+    {
+      "created_at": "17969329295511398",
+      "event": "board_workspace_id_changed",
+      "entity": "board",
+      "user_id": "9001001"
+    },
+    {
+      "created_at": "17969329295239806",
+      "event": "update_board_name",
+      "entity": "board",
+      "user_id": "9001001"
+    },
+    {
+      "created_at": "17969329295162948",
+      "event": "create_column",
+      "entity": "board",
+      "user_id": "9001001"
+    },
+    {
+      "created_at": "17969329295094490",
+      "event": "create_group",
+      "entity": "board",
+      "user_id": "9001001"
+    }
+  ]
+}

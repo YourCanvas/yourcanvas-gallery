@@ -1,0 +1,354 @@
+{
+  "id": "template.add",
+  "title": "Save a project template",
+  "description": "Saves a reusable project template in your account or workspace.",
+  "effect": "action",
+  "tool": "add-template",
+  "input": {
+    "type": "object",
+    "properties": {
+      "projectId": {
+        "description": "Start from this project, like the app's \"Save as template\". It is copied, not changed.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "csvFileContent": {
+        "description": "Start from this CSV, e.g. from a project export or a file the user shared. Not with projectId.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "preview": {
+        "description": "Defaults to true: return the draft without saving (blank, or from the project or CSV), to show the user and edit it first. Pass false only once the user has seen the draft, or asked to save as is.",
+        "type": "boolean"
+      },
+      "content": {
+        "description": "The draft to save with preview: false, all of it: a draft with your edits, or one written from scratch. Anything left out isn't saved. With projectId, it replaces the project's content.",
+        "type": "object",
+        "properties": {
+          "projects": {
+            "minItems": 1,
+            "maxItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "viewStyle": {
+                  "type": "string",
+                  "enum": [
+                    "list",
+                    "board",
+                    "calendar",
+                    "table"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "icon": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "viewStyle"
+              ]
+            },
+            "description": "The project the template creates. Always one."
+          },
+          "sections": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "tasks": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "content": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "sectionId": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "parentId": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "priority": {
+                  "description": "p1 is the highest.",
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ]
+                },
+                "labels": {
+                  "maxItems": 50,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                },
+                "due": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "description": "ISO date or datetime.",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "string": {
+                      "description": "e.g. \"every monday at 9am\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "lang": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "isRecurring": {
+                      "type": "boolean"
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  }
+                },
+                "deadline": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "description": "ISO date or datetime.",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "string": {
+                      "description": "e.g. \"every monday at 9am\".",
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "lang": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "isRecurring": {
+                      "type": "boolean"
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  }
+                },
+                "duration": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "minute",
+                        "day"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "amount",
+                    "unit"
+                  ]
+                },
+                "responsibleUid": {
+                  "description": "Assignee user ID.",
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "assignedByUid": {
+                  "type": "string",
+                  "maxLength": 16384
+                }
+              },
+              "required": [
+                "id",
+                "content"
+              ]
+            },
+            "description": "In order. New tasks can use any ID that is unique in the content."
+          },
+          "comments": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "taskId": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "content": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "postedUid": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "postedAt": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "fileAttachment": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "taskId",
+                "content"
+              ]
+            }
+          },
+          "projectComments": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "postedUid": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "postedAt": {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                "fileAttachment": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "content"
+              ]
+            }
+          },
+          "projectViewOptionsDefaults": {
+            "maxItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {}
+            },
+            "description": "Calendar settings. Send back as received."
+          }
+        },
+        "required": [
+          "projects",
+          "sections",
+          "tasks",
+          "comments",
+          "projectComments",
+          "projectViewOptionsDefaults"
+        ]
+      },
+      "name": {
+        "description": "The name of the template. Required to save.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "description": {
+        "description": "Required to save. If the user gave none, write a one-sentence summary of the content.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "color": {
+        "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe. Defaults to the project's color, or charcoal.",
+        "type": "string",
+        "enum": [
+          "berry_red",
+          "red",
+          "orange",
+          "yellow",
+          "olive_green",
+          "lime_green",
+          "green",
+          "mint_green",
+          "teal",
+          "sky_blue",
+          "light_blue",
+          "blue",
+          "grape",
+          "violet",
+          "lavender",
+          "magenta",
+          "salmon",
+          "charcoal",
+          "grey",
+          "taupe"
+        ]
+      },
+      "workspace": {
+        "description": "Workspace name or ID to save the template to, instead of the user's personal templates. Assignees are kept only when saving a project to its own workspace.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "sharedWithWorkspaceMembers": {
+        "description": "Share a workspace template with the workspace's members. Defaults to false.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

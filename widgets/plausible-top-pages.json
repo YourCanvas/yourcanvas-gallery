@@ -1,0 +1,330 @@
+{
+  "format": 14,
+  "id": "plausible-top-pages",
+  "version": 2,
+  "group": "work",
+  "wall": "valley-cloud",
+  "name": "Top pages on Plausible",
+  "line": "The most visited pages on one Plausible site with visitors, views and bounce rate. Every 15 minutes.",
+  "taskName": "Plausible top pages",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "site": {
+      "kind": "choice",
+      "label": "Site",
+      "pick": "Which site should it follow?",
+      "from": {
+        "source": "plausible",
+        "operation": "sites.list",
+        "items": "sites",
+        "value": "domain",
+        "label": "domain"
+      },
+      "sample": "harbor-studio.example"
+    },
+    "period": {
+      "kind": "choice",
+      "label": "Period",
+      "options": [
+        {
+          "value": "day",
+          "label": "Today"
+        },
+        {
+          "value": "7d",
+          "label": "Last 7 days"
+        },
+        {
+          "value": "30d",
+          "label": "Last 30 days"
+        },
+        {
+          "value": "month",
+          "label": "This month"
+        }
+      ],
+      "default": "7d"
+    }
+  },
+  "steps": [
+    {
+      "id": "top",
+      "source": "plausible",
+      "operation": "stats.query",
+      "input": {
+        "site_id": {
+          "$setting": "site"
+        },
+        "metrics": [
+          "visitors",
+          "pageviews",
+          "bounce_rate"
+        ],
+        "date_range": {
+          "$setting": "period"
+        },
+        "dimensions": [
+          "event:page"
+        ],
+        "order_by": [
+          [
+            "visitors",
+            "desc"
+          ]
+        ],
+        "pagination": {
+          "limit": 30,
+          "offset": 0
+        }
+      }
+    }
+  ],
+  "tile": {
+    "label": "Top pages",
+    "sub": "{site} · {period.label}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "lines": 1,
+          "key": "value",
+          "slot": "Count",
+          "parts": [
+            {
+              "count": {
+                "$from": "top",
+                "path": "rows"
+              }
+            },
+            " pages"
+          ]
+        },
+        {
+          "type": "table",
+          "items": {
+            "$from": "top",
+            "path": "rows"
+          },
+          "grow": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No page visits in this period",
+          "columns": [
+            {
+              "header": "Page",
+              "value": {
+                "$item": "dimension"
+              }
+            },
+            {
+              "header": "Visitors",
+              "value": {
+                "$item": "metric_1",
+                "as": "number",
+                "decimals": 0
+              }
+            },
+            {
+              "header": "Views",
+              "priority": "low",
+              "value": {
+                "$item": "metric_2",
+                "as": "number",
+                "decimals": 0
+              }
+            },
+            {
+              "header": "Bounce",
+              "priority": "low",
+              "value": {
+                "$item": "metric_3",
+                "as": "number",
+                "decimals": 0,
+                "unit": "percent"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "top",
+          "path": "rows"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No page visits in this period",
+        "columns": [
+          {
+            "header": "Page",
+            "value": {
+              "$item": "dimension"
+            }
+          },
+          {
+            "header": "Visitors",
+            "value": {
+              "$item": "metric_1",
+              "as": "number",
+              "decimals": 0
+            }
+          },
+          {
+            "header": "Views",
+            "value": {
+              "$item": "metric_2",
+              "as": "number",
+              "decimals": 0
+            }
+          },
+          {
+            "header": "Bounce",
+            "value": {
+              "$item": "metric_3",
+              "as": "number",
+              "decimals": 0,
+              "unit": "percent"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "top": {
+      "site_id": "harbor-studio.example",
+      "from": "2026-12-03T00:00:00.000Z",
+      "to": "2026-12-09T23:59:59.000Z",
+      "total_rows": 5,
+      "metric_1": 612,
+      "metric_2": 890,
+      "metric_3": 38,
+      "metric_4": null,
+      "metric_5": null,
+      "metric_6": null,
+      "rows": [
+        {
+          "dimension": "/",
+          "subdimension": null,
+          "metric_1": 612,
+          "metric_2": 890,
+          "metric_3": 38,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "/pricing",
+          "subdimension": null,
+          "metric_1": 344,
+          "metric_2": 470,
+          "metric_3": 42,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "/blog/design-systems",
+          "subdimension": null,
+          "metric_1": 278,
+          "metric_2": 362,
+          "metric_3": 54,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "/docs/getting-started",
+          "subdimension": null,
+          "metric_1": 215,
+          "metric_2": 318,
+          "metric_3": 29,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        },
+        {
+          "dimension": "/about",
+          "subdimension": null,
+          "metric_1": 149,
+          "metric_2": 190,
+          "metric_3": 47,
+          "metric_4": null,
+          "metric_5": null,
+          "metric_6": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Populairste pagina's op Plausible",
+      "line": "De meest bezochte pagina's van één Plausible-site met bezoekers, weergaven en bouncepercentage. Elk kwartier.",
+      "taskName": "Plausible populairste pagina's",
+      "settings": {
+        "site": {
+          "label": "Site",
+          "pick": "Welke site moet hij volgen?"
+        },
+        "period": {
+          "label": "Periode",
+          "options": {
+            "day": {
+              "label": "Vandaag"
+            },
+            "7d": {
+              "label": "Laatste 7 dagen"
+            },
+            "30d": {
+              "label": "Laatste 30 dagen"
+            },
+            "month": {
+              "label": "Deze maand"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Populairste pagina's",
+        "sub": "{site} · {period.label}",
+        "texts": {
+          "view.children.0.parts.1": " pagina's",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen paginabezoeken in deze periode",
+          "view.children.1.columns.0.header": "Pagina",
+          "view.children.1.columns.1.header": "Bezoekers",
+          "view.children.1.columns.2.header": "Weergaven",
+          "view.children.1.columns.3.header": "Bounce",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen paginabezoeken in deze periode",
+          "detail.view.columns.0.header": "Pagina",
+          "detail.view.columns.1.header": "Bezoekers",
+          "detail.view.columns.2.header": "Weergaven",
+          "detail.view.columns.3.header": "Bounce"
+        }
+      }
+    }
+  }
+}

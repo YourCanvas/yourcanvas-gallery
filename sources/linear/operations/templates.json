@@ -1,0 +1,40 @@
+{
+  "id": "templates",
+  "title": "Templates",
+  "description": "Lists issue, project and document templates.",
+  "effect": "read",
+  "tool": "list_templates",
+  "input": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "description": "Filter by template type. Omit to return every type",
+        "type": "string",
+        "enum": [
+          "issue",
+          "project",
+          "document"
+        ]
+      },
+      "team": {
+        "description": "Team name or ID. Returns that team's templates plus workspace-level ones",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "templates": {
+        "type": "array",
+        "items": {}
+      }
+    },
+    "required": [
+      "templates"
+    ]
+  },
+  "extract": "text-json"
+}

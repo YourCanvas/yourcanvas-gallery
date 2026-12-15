@@ -1,0 +1,11 @@
+{
+  "name": "Domeinregistraties",
+  "about": "Wanneer een domeinnaam is geregistreerd en wanneer die verloopt, als het register dat deelt.",
+  "via": "domeinregisters",
+  "operations": {
+    "domain.events": {
+      "title": "De registratie van een domein",
+      "sends": "Het domein dat je geeft gaat naar rdap.org, dat de engine doorstuurt naar het register van het domein (zoals Verisign voor .com of SIDN voor .nl). Allebei zien ze je internetadres."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "brain.upload.part",
+  "title": "Get a Brain upload part link",
+  "description": "Requests an upload grant for one part of a Brain file upload.",
+  "effect": "action",
+  "tool": "clickup_get_brain_upload_part",
+  "input": {
+    "type": "object",
+    "properties": {
+      "upload": {
+        "type": "object",
+        "properties": {
+          "room_id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "root_comment_id": {
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^[1-9]\\d*$"
+          },
+          "upload_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+          },
+          "attachment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "room_id",
+          "upload_id",
+          "attachment_id"
+        ],
+        "additionalProperties": false
+      },
+      "part_number": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "upload",
+      "part_number"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bluesky",
+  "name": "Bluesky",
+  "about": "Anyone's posts and profile on Bluesky, or posts by hashtag.",
+  "via": "Bluesky public data",
+  "category": "social",
+  "site": "https://bsky.app",
+  "kind": "open",
+  "operationOrigins": [
+    "https://public.api.bsky.app",
+    "https://api.bsky.app"
+  ],
+  "pictureOrigins": [
+    "https://cdn.bsky.app"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "pacing": {
+    "minRefetchMs": 300000
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "contacts.search",
+  "title": "Search your contacts",
+  "description": "Finds people in your Google Contacts whose name, email, phone number or organisation starts with the words you give, such as a first name or a company. Each gives their name and email address only, at most 30.",
+  "effect": "read",
+  "tool": "search_contacts",
+  "args": {
+    "query": "{input.query}",
+    "maxResults": {
+      "$if": "{input.maxResults}",
+      "then": "{input.maxResults}",
+      "else": 10
+    }
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "The start of a name, email address, phone number or organisation."
+      },
+      "maxResults": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Contacts to return, at most 30. Ten when left out."
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Their name, empty when the contact has none."
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Their email address, null when the contact has none."
+            }
+          },
+          "required": [
+            "name",
+            "email"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "items": {
+      "path": "results",
+      "default": [],
+      "each": {
+        "name": {
+          "path": "name",
+          "type": "text",
+          "default": ""
+        },
+        "email": {
+          "path": "email",
+          "type": "text",
+          "default": null
+        }
+      }
+    }
+  }
+}

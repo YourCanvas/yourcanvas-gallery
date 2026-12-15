@@ -1,0 +1,30 @@
+{
+  "about": "Lees je feeds, inbox en bewaarde berichten op Reddit, of zoek naar berichten.",
+  "via": "de website",
+  "operations": {
+    "feed.list": {
+      "title": "Een feed bekijken"
+    },
+    "post.comments": {
+      "title": "De reacties op een post bekijken"
+    },
+    "search.list": {
+      "title": "Posts zoeken"
+    },
+    "inbox.list": {
+      "title": "Je inbox bekijken"
+    },
+    "saved.list": {
+      "title": "Bekijken wat je bewaarde"
+    },
+    "user.history": {
+      "title": "Je eigen posts en reacties bekijken"
+    },
+    "item.save": {
+      "title": "Een post of reactie bewaren"
+    },
+    "item.unsave": {
+      "title": "Een post of reactie niet meer bewaren"
+    }
+  }
+}

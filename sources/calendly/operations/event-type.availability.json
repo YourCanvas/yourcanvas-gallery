@@ -1,0 +1,137 @@
+{
+  "id": "event-type.availability",
+  "title": "A booking page's availability",
+  "description": "Reads the availability schedule rules assigned to a Calendly booking page.",
+  "effect": "read",
+  "tool": "event_types-list_event_type_availability_schedule",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "event_type": {
+        "description": "The URI associated with the event type",
+        "type": "string",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "event_type"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "collection": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "event_type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "availability_setting": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "availability_rule": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "timezone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "uri": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "user": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rules": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "intervals": {
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "items": {}
+                      },
+                      "wday": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "date": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "pagination": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "next_page": {},
+          "previous_page": {},
+          "next_page_token": {},
+          "previous_page_token": {}
+        }
+      }
+    },
+    "required": [
+      "collection"
+    ]
+  },
+  "extract": "structured"
+}

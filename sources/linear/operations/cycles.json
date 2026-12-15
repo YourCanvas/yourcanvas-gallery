@@ -1,0 +1,35 @@
+{
+  "id": "cycles",
+  "title": "Team cycles",
+  "description": "Lists a team's cycles with dates and progress history.",
+  "effect": "read",
+  "tool": "list_cycles",
+  "input": {
+    "type": "object",
+    "properties": {
+      "teamId": {
+        "type": "string",
+        "description": "Team name, key, or ID",
+        "maxLength": 16384
+      },
+      "type": {
+        "description": "Filter relative to the team's current cycle. Omit to return cycles without this filter",
+        "type": "string",
+        "enum": [
+          "current",
+          "previous",
+          "next"
+        ]
+      }
+    },
+    "required": [
+      "teamId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "array",
+    "items": {}
+  },
+  "extract": "text-json"
+}

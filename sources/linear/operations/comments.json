@@ -1,0 +1,151 @@
+{
+  "id": "comments",
+  "title": "Comments",
+  "description": "Lists comments on an issue, project, document, milestone or status update.",
+  "effect": "read",
+  "tool": "list_comments",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "default": 50,
+        "description": "Maximum number of results to return per page",
+        "type": "number",
+        "maximum": 250
+      },
+      "cursor": {
+        "description": "Omit for the first page. To continue, pass the previous response's cursor when hasNextPage is true",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "orderBy": {
+        "default": "updatedAt",
+        "description": "Timestamp to sort results by: creation time or last update time",
+        "type": "string",
+        "enum": [
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "issueId": {
+        "description": "Issue ID or identifier (e.g., LIN-123). P-prefixed identifiers (e.g., P-ENG-123) are projects, not issues (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "projectId": {
+        "description": "Project name, ID, identifier (e.g., P-ENG-123), or slug (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "initiativeId": {
+        "description": "Initiative name, ID, identifier (e.g., I-123), or slug (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "documentId": {
+        "description": "Document ID or slug (provide exactly one parent)",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "milestoneId": {
+        "description": "Milestone UUID (provide exactly one parent). Resolve milestone names via list_milestones first.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "statusUpdateId": {
+        "description": "Status update UUID (provide exactly one parent). Resolve status updates via get_status_updates first.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "statusUpdateType": {
+        "description": "Set only together with statusUpdateId; omit for issue, project, initiative, document, and milestone comments. Type of status update named by statusUpdateId, as returned by get_status_updates. Omit to check both project and initiative status updates.",
+        "type": "string",
+        "enum": [
+          "project",
+          "initiative"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "comments": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "body": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "attachments": {
+              "type": "array",
+              "items": {}
+            },
+            "createdAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "parentId": {},
+            "resolvedAt": {},
+            "quotedText": {},
+            "author": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "onBehalfOf": {}
+          }
+        }
+      },
+      "hasNextPage": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "comments"
+    ]
+  },
+  "extract": "text-json"
+}

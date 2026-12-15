@@ -1,0 +1,38 @@
+{
+  "id": "electricity-prices",
+  "name": "Electricity prices",
+  "about": "Hourly electricity prices for today and tomorrow, so you can use power when it's cheap.",
+  "via": "Nord Pool",
+  "category": "home",
+  "site": "https://www.nordpoolgroup.com",
+  "kind": "open",
+  "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "DE",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "LT",
+    "LU",
+    "LV",
+    "NL",
+    "NO",
+    "PL",
+    "RO",
+    "SE"
+  ],
+  "operationOrigins": [
+    "https://dataportal-api.nordpoolgroup.com"
+  ],
+  "contact": "https://yourcanvas.ai",
+  "credit": {
+    "text": "Day-ahead prices from Nord Pool",
+    "licence": "https://www.nordpoolgroup.com/en/About-us/terms-and-conditions-for-use/"
+  },
+  "pacing": {
+    "minRefetchMs": 3600000
+  }
+}

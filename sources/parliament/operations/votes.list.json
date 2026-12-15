@@ -1,0 +1,216 @@
+{
+  "id": "votes.list",
+  "title": "The newest votes",
+  "description": "The Tweede Kamer's newest decisions that were voted on, newest first. Each gives the motion, bill or amendment, the outcome, and how each party voted with its number of seats. A decision appears once the Kamer has recorded the party votes, often a day or two after the vote. One changed later moves to the top. From the Tweede Kamer's open data.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks the Tweede Kamer's open data service (gegevensmagazijn.tweedekamer.nl), which sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "description": "At most this many decisions. Twenty unless given."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "votes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "decided": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the decision was last recorded or changed."
+            },
+            "outcome": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The decision in the Kamer's words, such as Aangenomen. or Verworpen."
+            },
+            "kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The kind of decision, such as Stemmen - aangenomen."
+            },
+            "how": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "How it was voted on, such as Met handopsteken."
+            },
+            "number": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The case's number, such as 2026Z25754."
+            },
+            "caseKind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "What was voted on, such as Motie, Amendement or Wetgeving."
+            },
+            "subject": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Its subject in the Kamer's words."
+            },
+            "parties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "party": {
+                    "type": "string",
+                    "description": "The party (fractie) or member."
+                  },
+                  "vote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Voor, Tegen or Niet deelgenomen."
+                  },
+                  "seats": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Its number of seats."
+                  },
+                  "mistake": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "True when the party said afterwards it voted this way by mistake."
+                  }
+                },
+                "required": [
+                  "party",
+                  "vote",
+                  "seats",
+                  "mistake"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "decided",
+            "outcome",
+            "kind",
+            "how",
+            "number",
+            "caseKind",
+            "subject",
+            "parties"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "votes"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/OData/v4/2.0/Besluit",
+      "query": {
+        "$filter": "Verwijderd eq false and Stemming/any()",
+        "$orderby": "GewijzigdOp desc",
+        "$top": "20",
+        "$select": "StemmingsSoort,BesluitSoort,BesluitTekst,GewijzigdOp",
+        "$expand": "Stemming($select=ActorFractie,Soort,FractieGrootte,Vergissing),Zaak($select=Nummer,Soort,Onderwerp)"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "votes": {
+          "path": "value",
+          "each": {
+            "decided": {
+              "path": "GewijzigdOp",
+              "type": "date"
+            },
+            "outcome": {
+              "path": "BesluitTekst",
+              "type": "text",
+              "default": null
+            },
+            "kind": {
+              "path": "BesluitSoort",
+              "type": "text",
+              "default": null
+            },
+            "how": {
+              "path": "StemmingsSoort",
+              "type": "text",
+              "default": null
+            },
+            "number": {
+              "path": "Zaak.0.Nummer",
+              "type": "text",
+              "default": null
+            },
+            "caseKind": {
+              "path": "Zaak.0.Soort",
+              "type": "text",
+              "default": null
+            },
+            "subject": {
+              "path": "Zaak.0.Onderwerp",
+              "type": "text",
+              "default": null
+            },
+            "parties": {
+              "path": "Stemming",
+              "each": {
+                "party": {
+                  "path": "ActorFractie",
+                  "type": "text"
+                },
+                "vote": {
+                  "path": "Soort",
+                  "type": "text",
+                  "default": null
+                },
+                "seats": {
+                  "path": "FractieGrootte",
+                  "type": "number",
+                  "default": null
+                },
+                "mistake": {
+                  "path": "Vergissing",
+                  "default": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "as": "votes"
+    }
+  ],
+  "returns": "votes",
+  "limit": "{input.limit}"
+}

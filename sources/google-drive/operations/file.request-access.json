@@ -1,0 +1,48 @@
+{
+  "id": "file.request-access",
+  "title": "Request access to a file",
+  "description": "Sends an access request email to the owner of a Google Drive file, with an optional message. Waits for your approval of exactly this input.",
+  "effect": "action",
+  "sendsOut": true,
+  "tool": "request_access",
+  "input": {
+    "type": "object",
+    "properties": {
+      "fileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "The ID of the file to request access to."
+      },
+      "role": {
+        "enum": [
+          "writer",
+          "commenter",
+          "reader"
+        ],
+        "description": "The access role to request."
+      },
+      "emailMessage": {
+        "type": "string",
+        "maxLength": 2048,
+        "description": "Optional note included in the email sent to the file's owner."
+      }
+    },
+    "required": ["fileId", "role"],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "fileId": { "type": "string", "minLength": 1 },
+      "role": { "type": "string", "minLength": 1 }
+    },
+    "required": ["fileId", "role"],
+    "additionalProperties": false
+  },
+  "extract": "structured",
+  "map": {
+    "fileId": { "path": "fileId", "type": "text" },
+    "role": { "path": "role", "type": "text" }
+  }
+}

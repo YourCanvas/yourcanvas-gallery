@@ -1,0 +1,57 @@
+{
+  "id": "planner.events",
+  "title": "Calendar events",
+  "description": "The events of a planner calendar between two times (UTC).",
+  "effect": "read",
+  "tool": "trelloReadPlanner",
+  "call": {
+    "action": "list_events"
+  },
+  "input": {
+    "type": "object",
+    "properties": {
+      "plannerCalendarId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "providerAccountId": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "start": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "UTC, ISO 8601."
+      },
+      "end": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "UTC, ISO 8601."
+      },
+      "limit": {
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "cursor": {
+        "maxLength": 2048,
+        "minLength": 1,
+        "type": "string",
+        "description": "The nextCursor or endCursor of the page before."
+      }
+    },
+    "required": [
+      "plannerCalendarId",
+      "providerAccountId",
+      "start",
+      "end"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json"
+}

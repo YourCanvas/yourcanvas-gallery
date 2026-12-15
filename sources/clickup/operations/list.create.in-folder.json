@@ -1,0 +1,47 @@
+{
+  "id": "list.create.in-folder",
+  "title": "Create a list in a folder",
+  "description": "Creates a new list inside a ClickUp folder.",
+  "effect": "action",
+  "tool": "clickup_create_list_in_folder",
+  "input": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Name of the list.",
+        "maxLength": 16384
+      },
+      "folder_id": {
+        "type": "string",
+        "description": "ID of the folder to create the list in.",
+        "maxLength": 16384
+      },
+      "content": {
+        "description": "Description or content of the list.",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "status": {
+        "description": "Status of the list (uses folder default if not specified).",
+        "type": "string",
+        "maxLength": 16384
+      },
+      "workspace_id": {
+        "description": "Workspace ID (digits only). Only needed when you have multiple workspaces.",
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      }
+    },
+    "required": [
+      "name",
+      "folder_id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

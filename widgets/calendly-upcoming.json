@@ -1,0 +1,629 @@
+{
+  "format": 6,
+  "id": "calendly-upcoming",
+  "version": 1,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "Upcoming meetings on Calendly",
+  "line": "Your upcoming active or cancelled Calendly meetings, soonest first, ready to open in one tap. Every 15 minutes.",
+  "taskName": "Upcoming Calendly meetings",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "status": {
+      "kind": "choice",
+      "label": "Meetings to show",
+      "options": [
+        {
+          "value": "active",
+          "label": "Active meetings"
+        },
+        {
+          "value": "canceled",
+          "label": "Cancelled meetings"
+        }
+      ],
+      "default": "active"
+    }
+  },
+  "steps": [
+    {
+      "id": "me",
+      "source": "calendly",
+      "operation": "me",
+      "input": {}
+    },
+    {
+      "id": "meetings",
+      "source": "calendly",
+      "operation": "meetings.list",
+      "input": {
+        "user": {
+          "$from": "me",
+          "path": "resource.uri"
+        },
+        "status": {
+          "$setting": "status"
+        },
+        "sort": "start_time:desc",
+        "count": 100
+      }
+    },
+    {
+      "id": "upcoming",
+      "list": {
+        "from": [
+          {
+            "$from": "meetings",
+            "items": "collection"
+          }
+        ],
+        "where": [
+          {
+            "field": "start_time",
+            "after": "now"
+          }
+        ],
+        "orderBy": {
+          "field": "start_time",
+          "dir": "asc"
+        },
+        "limit": 30
+      }
+    }
+  ],
+  "tile": {
+    "label": "Meetings",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "upcoming",
+                "path": "items"
+              }
+            },
+            " upcoming"
+          ],
+          "lines": 1,
+          "key": "value",
+          "slot": "How many"
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "upcoming",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No upcoming meetings",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": "open",
+            "children": [
+              {
+                "type": "col",
+                "gap": "none",
+                "grow": true,
+                "children": [
+                  {
+                    "type": "text",
+                    "role": "title",
+                    "value": {
+                      "$item": "name"
+                    },
+                    "lines": 2,
+                    "key": "text"
+                  },
+                  {
+                    "type": "text",
+                    "role": "meta",
+                    "value": {
+                      "$item": "start_time",
+                      "as": "time"
+                    },
+                    "lines": 1
+                  }
+                ]
+              },
+              {
+                "type": "badge",
+                "value": {
+                  "cases": {
+                    "on": {
+                      "$item": "status"
+                    },
+                    "when": [
+                      {
+                        "is": {
+                          "equals": "active"
+                        },
+                        "value": "Booked"
+                      },
+                      {
+                        "is": {
+                          "equals": "canceled"
+                        },
+                        "value": "Cancelled"
+                      }
+                    ],
+                    "otherwise": "Scheduled"
+                  }
+                },
+                "tone": {
+                  "good": {
+                    "field": "status",
+                    "equals": "active"
+                  },
+                  "bad": {
+                    "field": "status",
+                    "equals": "canceled"
+                  }
+                },
+                "priority": "low",
+                "slot": "Status"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "upcoming",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No upcoming meetings",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "tap": "open",
+          "children": [
+            {
+              "type": "col",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "text",
+                  "role": "title",
+                  "value": {
+                    "$item": "name"
+                  },
+                  "lines": 2,
+                  "key": "text"
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "value": {
+                    "$item": "start_time",
+                    "as": "time"
+                  },
+                  "lines": 1
+                }
+              ]
+            },
+            {
+              "type": "badge",
+              "value": {
+                "cases": {
+                  "on": {
+                    "$item": "status"
+                  },
+                  "when": [
+                    {
+                      "is": {
+                        "equals": "active"
+                      },
+                      "value": "Booked"
+                    },
+                    {
+                      "is": {
+                        "equals": "canceled"
+                      },
+                      "value": "Cancelled"
+                    }
+                  ],
+                  "otherwise": "Scheduled"
+                }
+              },
+              "tone": {
+                "good": {
+                  "field": "status",
+                  "equals": "active"
+                },
+                "bad": {
+                  "field": "status",
+                  "equals": "canceled"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "calendly",
+          "operation": "meeting.get",
+          "input": {
+            "uri": {
+              "$item": "uri"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "resource.name"
+              },
+              "lines": 3
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "base",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    {
+                      "$open": "resource.start_time",
+                      "as": "time"
+                    },
+                    " · ",
+                    {
+                      "$open": "resource.invitees_counter.active",
+                      "as": "number"
+                    },
+                    " attending"
+                  ],
+                  "lines": 1
+                },
+                {
+                  "type": "badge",
+                  "value": {
+                    "cases": {
+                      "on": {
+                        "$open": "resource.status"
+                      },
+                      "when": [
+                        {
+                          "is": {
+                            "equals": "active"
+                          },
+                          "value": "Booked"
+                        },
+                        {
+                          "is": {
+                            "equals": "canceled"
+                          },
+                          "value": "Cancelled"
+                        }
+                      ],
+                      "otherwise": "Scheduled"
+                    }
+                  },
+                  "tone": {
+                    "good": {
+                      "field": "resource.status",
+                      "equals": "active"
+                    },
+                    "bad": {
+                      "field": "resource.status",
+                      "equals": "canceled"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "resource.meeting_notes_plain"
+              },
+              "when": {
+                "on": {
+                  "$open": "resource.meeting_notes_plain"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "me": {
+      "resource": {
+        "uri": "https://api.calendly.com/users/11111111-1111-4111-8111-111111111111",
+        "name": "Robin van Dijk"
+      }
+    },
+    "meetings": {
+      "collection": [
+        {
+          "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666663",
+          "name": "Onboarding kickoff",
+          "status": "active",
+          "start_time": "2026-12-09T13:00:00Z",
+          "end_time": "2026-12-09T13:45:00Z",
+          "invitees_counter": {
+            "total": 1,
+            "active": 1,
+            "limit": 1
+          },
+          "meeting_notes_plain": null
+        },
+        {
+          "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666662",
+          "name": "Design review with Harbor",
+          "status": "active",
+          "start_time": "2026-12-08T09:30:00Z",
+          "end_time": "2026-12-08T10:00:00Z",
+          "invitees_counter": {
+            "total": 2,
+            "active": 2,
+            "limit": 4
+          },
+          "meeting_notes_plain": null
+        },
+        {
+          "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666661",
+          "name": "Project intro call",
+          "status": "active",
+          "start_time": "2026-12-07T14:00:00Z",
+          "end_time": "2026-12-07T14:30:00Z",
+          "invitees_counter": {
+            "total": 1,
+            "active": 1,
+            "limit": 1
+          },
+          "meeting_notes_plain": "Walk through Q1 website scope."
+        },
+        {
+          "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666660",
+          "name": "Last week check-in",
+          "status": "active",
+          "start_time": "2026-12-06T10:00:00Z",
+          "end_time": "2026-12-06T10:30:00Z",
+          "invitees_counter": {
+            "total": 1,
+            "active": 1,
+            "limit": 1
+          },
+          "meeting_notes_plain": null
+        }
+      ]
+    },
+    "upcoming": {
+      "items": [
+        {
+          "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666661",
+          "name": "Project intro call",
+          "status": "active",
+          "start_time": "2026-12-07T14:00:00Z",
+          "end_time": "2026-12-07T14:30:00Z",
+          "invitees_counter": {
+            "total": 1,
+            "active": 1,
+            "limit": 1
+          },
+          "meeting_notes_plain": "Walk through Q1 website scope."
+        },
+        {
+          "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666662",
+          "name": "Design review with Harbor",
+          "status": "active",
+          "start_time": "2026-12-08T09:30:00Z",
+          "end_time": "2026-12-08T10:00:00Z",
+          "invitees_counter": {
+            "total": 2,
+            "active": 2,
+            "limit": 4
+          },
+          "meeting_notes_plain": null
+        },
+        {
+          "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666663",
+          "name": "Onboarding kickoff",
+          "status": "active",
+          "start_time": "2026-12-09T13:00:00Z",
+          "end_time": "2026-12-09T13:45:00Z",
+          "invitees_counter": {
+            "total": 1,
+            "active": 1,
+            "limit": 1
+          },
+          "meeting_notes_plain": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Komende afspraken op Calendly",
+      "line": "Je komende actieve of geannuleerde Calendly-afspraken, eerstvolgende bovenaan, met één tik te openen. Elk kwartier.",
+      "taskName": "Komende Calendly-afspraken",
+      "settings": {
+        "status": {
+          "label": "Afspraken tonen",
+          "options": {
+            "active": {
+              "label": "Actieve afspraken"
+            },
+            "canceled": {
+              "label": "Geannuleerde afspraken"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Afspraken",
+        "texts": {
+          "view.children.0.parts.1": " gepland",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Geen komende afspraken",
+          "view.children.1.item.children.1.value.cases.when.0.value": "Geboekt",
+          "view.children.1.item.children.1.value.cases.when.1.value": "Geannuleerd",
+          "view.children.1.item.children.1.value.cases.otherwise": "Gepland",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Geen komende afspraken",
+          "detail.view.item.children.1.value.cases.when.0.value": "Geboekt",
+          "detail.view.item.children.1.value.cases.when.1.value": "Geannuleerd",
+          "detail.view.item.children.1.value.cases.otherwise": "Gepland",
+          "detail.open.view.children.1.children.0.parts.3": " aanwezig",
+          "detail.open.view.children.1.children.1.value.cases.when.0.value": "Geboekt",
+          "detail.open.view.children.1.children.1.value.cases.when.1.value": "Geannuleerd",
+          "detail.open.view.children.1.children.1.value.cases.otherwise": "Gepland"
+        }
+      },
+      "sample": {
+        "me": {
+          "resource": {
+            "uri": "https://api.calendly.com/users/11111111-1111-4111-8111-111111111111",
+            "name": "Robin van Dijk"
+          }
+        },
+        "meetings": {
+          "collection": [
+            {
+              "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666663",
+              "name": "Startgesprek nieuwe klant",
+              "status": "active",
+              "start_time": "2026-12-09T13:00:00Z",
+              "end_time": "2026-12-09T13:45:00Z",
+              "invitees_counter": {
+                "total": 1,
+                "active": 1,
+                "limit": 1
+              },
+              "meeting_notes_plain": null
+            },
+            {
+              "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666662",
+              "name": "Ontwerpbespreking met Harbor",
+              "status": "active",
+              "start_time": "2026-12-08T09:30:00Z",
+              "end_time": "2026-12-08T10:00:00Z",
+              "invitees_counter": {
+                "total": 2,
+                "active": 2,
+                "limit": 4
+              },
+              "meeting_notes_plain": null
+            },
+            {
+              "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666661",
+              "name": "Kennismakingsgesprek project",
+              "status": "active",
+              "start_time": "2026-12-07T14:00:00Z",
+              "end_time": "2026-12-07T14:30:00Z",
+              "invitees_counter": {
+                "total": 1,
+                "active": 1,
+                "limit": 1
+              },
+              "meeting_notes_plain": "Planning voor Q1 doornemen."
+            },
+            {
+              "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666660",
+              "name": "Afstemming vorige week",
+              "status": "active",
+              "start_time": "2026-12-06T10:00:00Z",
+              "end_time": "2026-12-06T10:30:00Z",
+              "invitees_counter": {
+                "total": 1,
+                "active": 1,
+                "limit": 1
+              },
+              "meeting_notes_plain": null
+            }
+          ]
+        },
+        "upcoming": {
+          "items": [
+            {
+              "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666661",
+              "name": "Kennismakingsgesprek project",
+              "status": "active",
+              "start_time": "2026-12-07T14:00:00Z",
+              "end_time": "2026-12-07T14:30:00Z",
+              "invitees_counter": {
+                "total": 1,
+                "active": 1,
+                "limit": 1
+              },
+              "meeting_notes_plain": "Planning voor Q1 doornemen."
+            },
+            {
+              "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666662",
+              "name": "Ontwerpbespreking met Harbor",
+              "status": "active",
+              "start_time": "2026-12-08T09:30:00Z",
+              "end_time": "2026-12-08T10:00:00Z",
+              "invitees_counter": {
+                "total": 2,
+                "active": 2,
+                "limit": 4
+              },
+              "meeting_notes_plain": null
+            },
+            {
+              "uri": "https://api.calendly.com/scheduled_events/66666666-6666-4666-8666-666666666663",
+              "name": "Startgesprek nieuwe klant",
+              "status": "active",
+              "start_time": "2026-12-09T13:00:00Z",
+              "end_time": "2026-12-09T13:45:00Z",
+              "invitees_counter": {
+                "total": 1,
+                "active": 1,
+                "limit": 1
+              },
+              "meeting_notes_plain": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

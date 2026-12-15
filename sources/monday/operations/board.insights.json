@@ -1,0 +1,233 @@
+{
+  "id": "board.insights",
+  "title": "Board insights",
+  "description": "Groups and aggregates column values on a monday.com board.",
+  "effect": "read",
+  "tool": "board_insights",
+  "input": {
+    "type": "object",
+    "properties": {
+      "boardId": {
+        "type": "number",
+        "description": "The id of the board to get insights for"
+      },
+      "aggregations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "function": {
+              "type": "string",
+              "enum": [
+                "AVERAGE",
+                "COLOR",
+                "COUNT",
+                "COUNT_DISTINCT",
+                "COUNT_ITEMS",
+                "COUNT_SUBITEMS",
+                "DATE",
+                "DATE_TRUNC_DAY",
+                "DATE_TRUNC_MONTH",
+                "DATE_TRUNC_QUARTER",
+                "DATE_TRUNC_WEEK",
+                "DATE_TRUNC_YEAR",
+                "DURATION_RUNNING",
+                "END_DATE",
+                "EQUALS",
+                "FIRST",
+                "FLATTEN",
+                "HOUR",
+                "ID",
+                "IS_DONE",
+                "LABEL",
+                "LENGTH",
+                "LOWER",
+                "MAX",
+                "MEDIAN",
+                "MIN",
+                "MIN_MAX",
+                "ORDER",
+                "PERSON",
+                "PHONE_COUNTRY_SHORT_NAME",
+                "START_DATE",
+                "SUM",
+                "TRIM",
+                "UPPER"
+              ],
+              "description": "The function of the aggregation. For simple column value leave undefined"
+            },
+            "columnId": {
+              "type": "string",
+              "description": "The id of the column to aggregate. Required for every function except COUNT_ITEMS, which counts items and takes no column.",
+              "maxLength": 16384
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": "The aggregations to get. Before sending the aggregations, read guidelines.aggregation from get_column_type_info with fetchMode \"guidelines\" for a relevant column type on this board. Transformative functions and plain columns (no function) must be in group by."
+      },
+      "groupBy": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "description": "The columns to group by. All columns in the group by must be in the aggregations as well without a function."
+      },
+      "limit": {
+        "type": "number",
+        "maximum": 1000,
+        "description": "The limit of the results",
+        "default": 1000
+      },
+      "filters": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "columnId": {
+              "type": "string",
+              "description": "Ordinary column ids are board-specific. Use get_board_info with filters.columns.only to get them for the current board. Also accepts four virtual columns that get_board_info does not return - \"group\" (the group id goes in compareValue, e.g. \"group_mm6wsvcc\" - the columnId itself is always the literal \"group\"), \"__creation_log__\", \"__last_updated__\" and...",
+              "maxLength": 16384
+            },
+            "compareAttribute": {
+              "type": "string",
+              "description": "The attribute to compare the value to. This is OPTIONAL property.",
+              "maxLength": 16384
+            },
+            "compareValue": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16384
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "maxLength": 16384
+                  }
+                }
+              ],
+              "description": "The value to compare the attribute to. This can be a string or index value depending on the column type. The operators within_the_last and within_the_next are the exception - they take a two item array of [UNIT, AMOUNT] such as [\"DAYS\", 7]."
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "any_of",
+                "between",
+                "contains_terms",
+                "contains_text",
+                "ends_with",
+                "greater_than",
+                "greater_than_or_equals",
+                "is_empty",
+                "is_not_empty",
+                "lower_than",
+                "lower_than_or_equal",
+                "not_any_of",
+                "not_contains_text",
+                "starts_with",
+                "within_the_last",
+                "within_the_next"
+              ],
+              "default": "any_of",
+              "description": "The operator to use for the filter"
+            }
+          },
+          "required": [
+            "columnId",
+            "compareValue"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The configuration of filters to apply on the items. Use get_board_info with filters.columns.only for column ids and types on the board. Before sending the filters, use get_column_type_info with fetchMode \"guidelines\" and use data.guidelines.filter (null if that type has no documented rules)."
+      },
+      "filtersOperator": {
+        "type": "string",
+        "enum": [
+          "and",
+          "or"
+        ],
+        "default": "and",
+        "description": "The operator to use for the filters"
+      },
+      "orderBy": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "columnId": {
+              "type": "string",
+              "description": "The id of the column to order by",
+              "maxLength": 16384
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc",
+              "description": "The direction to order by"
+            }
+          },
+          "required": [
+            "columnId"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The columns to order by, will control the order of the items in the response"
+      }
+    },
+    "required": [
+      "boardId"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "board_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "board_url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "required": [
+      "data"
+    ]
+  },
+  "extract": "structured"
+}

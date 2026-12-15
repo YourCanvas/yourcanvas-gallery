@@ -1,0 +1,19 @@
+{
+  "comments": [
+    {
+      "id": "ari:cloud:trello::action/06b71041fc5e03eed87ba086",
+      "text": "Approve the new logo",
+      "createdAt": "2026-12-09T20:22:26.070Z",
+      "lastEditedAt": "2026-12-09T20:22:41.193Z",
+      "creator": {
+        "id": "ari:cloud:trello::user/7f4ee38169681f60871985bb",
+        "fullName": "Lena Brooks",
+        "avatarUrl": "https://trello-members.s3.amazonaws.com/339fc4e259f46f50d98efad9/avatar"
+      }
+    }
+  ],
+  "pageInfo": {
+    "endCursor": "eyJwYWdlIjoxfQ",
+    "hasNextPage": false
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "standings.teams",
+  "title": "Constructors' championship",
+  "description": "The Formula 1 constructors' championship of the current season after its latest race, leader first, with each team's points and wins. Its one entry under standings is missing before the season's first race.",
+  "effect": "read",
+  "sends": "Nothing of yours goes out. The engine asks the Jolpica F1 API (api.jolpi.ca) for the standings, and it sees your internet address.",
+  "input": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "season": {
+        "type": "integer",
+        "description": "The season, such as 2026."
+      },
+      "standings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "round": {
+              "type": "integer",
+              "description": "The round the standings are after."
+            },
+            "teams": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "position": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "The place in the championship, 1 for the leader."
+                  },
+                  "points": {
+                    "type": "number",
+                    "description": "Championship points."
+                  },
+                  "wins": {
+                    "type": "integer",
+                    "description": "Races won this season."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "The team's name, such as Ferrari."
+                  }
+                },
+                "required": [
+                  "position",
+                  "points",
+                  "wins",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The teams, leader first."
+            }
+          },
+          "required": [
+            "round",
+            "teams"
+          ],
+          "additionalProperties": false
+        },
+        "description": "The standings after the season's latest race, one entry; empty before its first race."
+      }
+    },
+    "required": [
+      "season",
+      "standings"
+    ],
+    "additionalProperties": false
+  },
+  "steps": [
+    {
+      "fetch": "/ergast/f1/current/constructorStandings.json",
+      "query": {
+        "limit": "100"
+      },
+      "body": "json"
+    },
+    {
+      "extract": {
+        "season": {
+          "path": "MRData.StandingsTable.season",
+          "type": "number"
+        },
+        "standings": {
+          "path": "MRData.StandingsTable.StandingsLists",
+          "each": {
+            "round": {
+              "path": "round",
+              "type": "number"
+            },
+            "teams": {
+              "path": "ConstructorStandings",
+              "each": {
+                "position": [
+                  {
+                    "path": "position",
+                    "type": "number"
+                  },
+                  {
+                    "path": "positionText",
+                    "type": "number",
+                    "default": null
+                  }
+                ],
+                "points": {
+                  "path": "points",
+                  "type": "number"
+                },
+                "wins": {
+                  "path": "wins",
+                  "type": "number"
+                },
+                "name": {
+                  "path": "Constructor.name",
+                  "type": "text"
+                }
+              }
+            }
+          }
+        }
+      },
+      "as": "standings"
+    }
+  ],
+  "returns": "standings"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "agent.external.connect",
+  "title": "Connect an external agent",
+  "description": "Connects a custom external agent to your monday.com account.",
+  "effect": "action",
+  "tool": "connect_external_agent",
+  "input": {
+    "type": "object",
+    "properties": {
+      "custom": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Display name of the custom external agent."
+          },
+          "callback_url": {
+            "description": "HTTPS webhook URL monday.com calls when this agent is @mentioned or assigned. Omit to create the agent without a webhook — it will not be triggerable until one is added.",
+            "type": "string",
+            "format": "uri",
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "description": "Provide this to connect a custom external agent."
+      }
+    },
+    "required": [
+      "custom"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}

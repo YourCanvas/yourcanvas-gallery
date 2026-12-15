@@ -1,0 +1,26 @@
+{
+  "id": "label.issue.retire",
+  "title": "Retire an issue label",
+  "description": "Retires an issue label so it cannot be applied to new issues.",
+  "effect": "action",
+  "tool": "retire_issue_label",
+  "input": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Label or label group ID",
+        "maxLength": 16384
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "text-json",
+  "sendsOut": true
+}

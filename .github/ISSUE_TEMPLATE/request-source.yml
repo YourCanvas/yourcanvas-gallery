@@ -1,0 +1,37 @@
+name: Request a source
+description: Ask for a site or service you want on your canvas.
+title: "Source request: "
+labels: ["source request"]
+body:
+  - type: markdown
+    attributes:
+      value: One site or service per request. We look at every one.
+  - type: input
+    id: site
+    attributes:
+      label: Site or service
+      placeholder: https://www.strava.com
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What should it read or do?
+      description: For example your latest runs, or a comment you post after you approve it.
+    validations:
+      required: true
+  - type: dropdown
+    id: account
+    attributes:
+      label: Does it need your account?
+      options:
+        - Yes, I sign in to see it
+        - No, it is open to everyone
+        - I am not sure
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: A link that helps
+      description: A page you want to see, a feed, or the site's own API documentation.

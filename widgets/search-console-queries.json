@@ -1,0 +1,322 @@
+{
+  "format": 6,
+  "id": "search-console-queries",
+  "version": 3,
+  "group": "work",
+  "wall": "city-blue-hour",
+  "name": "Your top searches",
+  "line": "The searches that bring people to your site from Google in the last 28 days, most clicks first, with your average position. Green in the top three, red past the first page. Every morning.",
+  "taskName": "Top searches in Google",
+  "when": {
+    "rrule": "FREQ=DAILY;BYHOUR=7;BYMINUTE=0"
+  },
+  "settings": {
+    "property": {
+      "kind": "text",
+      "label": "Your property, as Search Console names it",
+      "pick": "Pick your property",
+      "sample": "https://www.rosiesbakery.com/"
+    }
+  },
+  "steps": [
+    {
+      "id": "queries",
+      "source": "search-console",
+      "operation": "queries.list",
+      "input": {
+        "property": {
+          "$setting": "property"
+        },
+        "days": 28,
+        "limit": 500
+      }
+    }
+  ],
+  "tile": {
+    "label": "Top searches",
+    "sub": "{property}",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "text",
+          "role": "kicker",
+          "parts": [
+            {
+              "count": {
+                "$from": "queries",
+                "path": "items",
+                "where": {
+                  "field": "clicks",
+                  "above": 0
+                }
+              }
+            },
+            " searches brought a visit"
+          ],
+          "lines": 1,
+          "priority": "low",
+          "slot": "Number of searches"
+        },
+        {
+          "type": "table",
+          "items": {
+            "$from": "queries",
+            "path": "items"
+          },
+          "divide": true,
+          "more": "{n} more",
+          "empty": "No searches yet",
+          "columns": [
+            {
+              "header": "Search",
+              "value": {
+                "$item": "query"
+              }
+            },
+            {
+              "header": "Clicks",
+              "value": {
+                "$item": "clicks",
+                "as": "number"
+              }
+            },
+            {
+              "header": "Position",
+              "value": {
+                "$item": "position",
+                "as": "number"
+              },
+              "tone": {
+                "good": {
+                  "field": "position",
+                  "below": 3.5
+                },
+                "bad": {
+                  "field": "position",
+                  "above": 10
+                }
+              }
+            },
+            {
+              "header": "Shown",
+              "value": {
+                "$item": "impressions",
+                "as": "number"
+              },
+              "priority": "low"
+            }
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "table",
+        "items": {
+          "$from": "queries",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "No searches yet",
+        "columns": [
+          {
+            "header": "Search",
+            "value": {
+              "$item": "query"
+            }
+          },
+          {
+            "header": "Clicks",
+            "value": {
+              "$item": "clicks",
+              "as": "number"
+            }
+          },
+          {
+            "header": "Position",
+            "value": {
+              "$item": "position",
+              "as": "number"
+            },
+            "tone": {
+              "good": {
+                "field": "position",
+                "below": 3.5
+              },
+              "bad": {
+                "field": "position",
+                "above": 10
+              }
+            }
+          },
+          {
+            "header": "Shown",
+            "value": {
+              "$item": "impressions",
+              "as": "number"
+            },
+            "priority": "low"
+          }
+        ]
+      }
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 4,
+      "h": 4
+    },
+    "medium": {
+      "w": 6,
+      "h": 6
+    },
+    "narrow": {
+      "w": 8,
+      "h": 8
+    }
+  },
+  "sample": {
+    "queries": {
+      "items": [
+        {
+          "query": "doughnuts near me",
+          "clicks": 61,
+          "impressions": 840,
+          "ctr": 7.3,
+          "position": 2.1
+        },
+        {
+          "query": "rosie's bakery",
+          "clicks": 44,
+          "impressions": 120,
+          "ctr": 36.7,
+          "position": 1
+        },
+        {
+          "query": "order apple turnovers",
+          "clicks": 18,
+          "impressions": 610,
+          "ctr": 3,
+          "position": 5.4
+        },
+        {
+          "query": "christmas stollen",
+          "clicks": 9,
+          "impressions": 1930,
+          "ctr": 0.5,
+          "position": 11.8
+        },
+        {
+          "query": "gluten free bread near me",
+          "clicks": 4,
+          "impressions": 310,
+          "ctr": 1.3,
+          "position": 8.2
+        },
+        {
+          "query": "bakery open sunday",
+          "clicks": 2,
+          "impressions": 905,
+          "ctr": 0.2,
+          "position": 14.6
+        },
+        {
+          "query": "buy gingerbread cookies",
+          "clicks": 2,
+          "impressions": 140,
+          "ctr": 1.4,
+          "position": 9.9
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Je beste zoekopdrachten",
+      "line": "De zoekopdrachten waarmee mensen de afgelopen 28 dagen via Google op je site kwamen, de meeste klikken eerst, met je gemiddelde positie. Groen in de top drie, rood na de eerste pagina. Elke ochtend.",
+      "taskName": "Beste zoekopdrachten in Google",
+      "settings": {
+        "property": {
+          "label": "Je property, zoals Search Console hem noemt",
+          "pick": "Kies je property"
+        }
+      },
+      "tile": {
+        "label": "Zoekopdrachten",
+        "texts": {
+          "view.children.0.parts.1": " zoekopdrachten brachten een bezoek",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Nog geen zoekopdrachten",
+          "view.children.1.columns.0.header": "Zoekopdracht",
+          "view.children.1.columns.1.header": "Klikken",
+          "view.children.1.columns.2.header": "Positie",
+          "view.children.1.columns.3.header": "Getoond",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Nog geen zoekopdrachten",
+          "detail.view.columns.0.header": "Zoekopdracht",
+          "detail.view.columns.1.header": "Klikken",
+          "detail.view.columns.2.header": "Positie",
+          "detail.view.columns.3.header": "Getoond"
+        }
+      },
+      "sample": {
+        "queries": {
+          "items": [
+            {
+              "query": "oliebollen utrecht",
+              "clicks": 61,
+              "impressions": 840,
+              "ctr": 7.3,
+              "position": 2.1
+            },
+            {
+              "query": "bakkerij de vries",
+              "clicks": 44,
+              "impressions": 120,
+              "ctr": 36.7,
+              "position": 1
+            },
+            {
+              "query": "appelflappen bestellen",
+              "clicks": 18,
+              "impressions": 610,
+              "ctr": 3,
+              "position": 5.4
+            },
+            {
+              "query": "kerststol",
+              "clicks": 9,
+              "impressions": 1930,
+              "ctr": 0.5,
+              "position": 11.8
+            },
+            {
+              "query": "glutenvrij brood utrecht",
+              "clicks": 4,
+              "impressions": 310,
+              "ctr": 1.3,
+              "position": 8.2
+            },
+            {
+              "query": "bakker open zondag",
+              "clicks": 2,
+              "impressions": 905,
+              "ctr": 0.2,
+              "position": 14.6
+            },
+            {
+              "query": "speculaas kopen",
+              "clicks": 2,
+              "impressions": 140,
+              "ctr": 1.4,
+              "position": 9.9
+            }
+          ]
+        }
+      }
+    }
+  }
+}

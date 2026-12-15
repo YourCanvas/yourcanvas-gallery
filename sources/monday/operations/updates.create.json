@@ -1,0 +1,55 @@
+{
+  "id": "updates.create",
+  "title": "Post multiple updates",
+  "description": "Posts up to forty comments or replies across monday.com items.",
+  "effect": "action",
+  "tool": "create_updates",
+  "input": {
+    "type": "object",
+    "properties": {
+      "updates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "itemId": {
+              "type": "number",
+              "description": "The id of the item to which the update will be added"
+            },
+            "body": {
+              "type": "string",
+              "description": "The update text to be created. Do not use @ to mention users, use the mentionsList field instead. use html tags to format the text, dont use markdown.",
+              "maxLength": 16384
+            },
+            "mentionsList": {
+              "type": "string",
+              "description": "Optional JSON array of mentions in the format - [{\"id\" - \"123\", \"type\" - \"User\"}, {\"id\" - \"456\", \"type\" - \"Team\"}]. Valid types are - User, Team, Board, Project. To mention an AI agent, use type User with the agent's user id from list_users_and_teams. Type Agent adds no mention",
+              "maxLength": 16384
+            },
+            "parentId": {
+              "type": "number",
+              "description": "The ID of the update to reply to. Use this parameter when you want to reply on an existing update leave it empty if you want to create a new update. Replies cannot be nested - if this is the ID of a reply, the reply is posted on its parent update instead."
+            }
+          },
+          "required": [
+            "itemId",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 40,
+        "description": "The updates to post, up to 40 per call. Each entry posts one update (or reply, via parentId) on one item and returns its own result on success or a raw error message on failure."
+      }
+    },
+    "required": [
+      "updates"
+    ],
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object"
+  },
+  "extract": "structured",
+  "sendsOut": true
+}
