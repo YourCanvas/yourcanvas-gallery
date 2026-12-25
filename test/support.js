@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { checkGallery, checkProposal } from "../tools/gallery.js";
@@ -25,7 +25,7 @@ function folderWith(t, parts) {
 
 /** A small gallery in order: a few of the real sources, and widgets that read only those. */
 export function copy(t, { sources, widgets } = SMALL) {
-  const here = [...sources.map((id) => `sources/${id}`), ...widgets.map((id) => `widgets/${id}.json`)];
+  const here = [...sources.map((id) => `sources/${id}`), ...widgets.map((id) => `widgets/${id}.json`)].filter((part) => existsSync(path.join(ROOT, part)));
   const dir = folderWith(t, here);
   edit(dir, "owners.json", (owners) => {
     for (const id of Object.keys(owners)) if (!here.includes(id) && !here.includes(`widgets/${id}.json`)) delete owners[id];
