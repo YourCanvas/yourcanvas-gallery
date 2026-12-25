@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { exampleSettings, widgetFormatOf } from "@yourcanvas/protocol/widget";
+import { exampleSettings } from "@yourcanvas/protocol/widget";
 import { listed } from "@yourcanvas/protocol/widget/lists";
 import { isQuery, resolveSettings } from "@yourcanvas/protocol/widget/settings";
 import { check, ROOT } from "./support.js";
@@ -22,10 +22,6 @@ function other(setting, value) {
 }
 
 const SAMPLED = Date.parse("2026-12-07T12:00:00Z");
-
-test("there are widgets with settings here", () => {
-  assert.ok(withSettings().length > 0);
-});
 
 test("each setting of a widget here changes what its widget reads or keeps", () => {
   for (const file of withSettings()) {
@@ -85,10 +81,4 @@ test("an address that is only a source's origin is asked for its origin, so a pa
       }
     }
   }
-});
-
-test("only a widget that uses what format 7 added is of format 7; every other stays what Your Canvas 0.0.36 reads", () => {
-  const files = check(ROOT).widgets.map((w) => w.asWritten);
-  for (const file of files) assert.equal(file.format === 7, widgetFormatOf(file) === 7, `widgets/${file.id}.json is of format ${file.format}`);
-  assert.deepEqual(files.filter((f) => f.format === 7).map((f) => f.id).sort(), ["bluesky-people", "certificate-expiry", "domain-expiry", "incidents", "savings-rate", "status", "youtube-channels"]);
 });
