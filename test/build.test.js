@@ -1,15 +1,13 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createHash, generateKeyPairSync } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { CERT, nobody, png, standIn } from "./stand-in.js";
 import { BUNDLE_FILE, INDEX_FILE, INDEX_SIGNATURE_FILE, SIGNATURE_FILE, SOURCE_FORMAT, checkPackages, parseBundle, publicKeyOf, signedBy } from "@yourcanvas/protocol/bundle";
-import { edit, readJson, ROOT, serverIds, sourceIds, UNVERIFIED_READS, widgetIds } from "./support.js";
-
-const BUILD = path.join(ROOT, "tools/build.js");
+import { addTools, copy, edit, FEW, ROOT, serverIds, sourceIds, UNVERIFIED_READS, widgetIds } from "./support.js";
 
 function folder(t) {
   const dir = mkdtempSync(path.join(tmpdir(), "yc-gallery-build-"));
@@ -26,13 +24,23 @@ function testKey(dir) {
 
 const OFFLINE = { ...process.env, NODE_USE_ENV_PROXY: "1", HTTPS_PROXY: "http://127.0.0.1:9", HTTP_PROXY: "http://127.0.0.1:9", NO_PROXY: "localhost" };
 
-const build = (...args) => spawnSync(process.execPath, [BUILD, ...args], { encoding: "utf8", env: OFFLINE });
+const buildAt = (dir, ...args) => spawnSync(process.execPath, [path.join(dir, "tools/build.js"), ...args], { encoding: "utf8", env: OFFLINE });
+function buildSmall(t, ...args) {
+  const dir = copy(t);
+  addTools(dir);
+  return buildAt(dir, ...args);
+}
+
+const whole = mkdtempSync(path.join(tmpdir(), "yc-gallery-build-"));
+after(() => rmSync(whole, { recursive: true, force: true }));
+const wholeKey = testKey(whole);
+const wholeBuild = buildAt(ROOT, "--no-icons", "--key", wholeKey.file, "--serial", "7", "--out", path.join(whole, "dist"));
 
 test("a signed bundle, which the connection engine's verifier takes", (t) => {
+  assert.equal(wholeBuild.status, 0, wholeBuild.stderr);
   const dir = folder(t);
-  const key = testKey(dir);
-  const out = path.join(dir, "dist");
-  execFileSync(process.execPath, [BUILD, "--no-icons", "--key", key.file, "--serial", "7", "--out", out], { stdio: "pipe", env: OFFLINE });
+  const key = wholeKey;
+  const out = path.join(whole, "dist");
   const bytes = readFileSync(path.join(out, BUNDLE_FILE));
   const signature = readFileSync(path.join(out, SIGNATURE_FILE));
   assert.equal(signedBy(bytes, signature, [key.publicKey]), true);
@@ -148,7 +156,7 @@ test("without a key the bundle is unsigned, says so, and an old signature goes",
   const out = folder(t);
   writeFileSync(path.join(out, SIGNATURE_FILE), "an old signature\n");
   writeFileSync(path.join(out, INDEX_SIGNATURE_FILE), "an old signature\n");
-  const run = build("--no-icons", "--out", out);
+  const run = buildSmall(t, "--no-icons", "--out", out);
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /sources-bundle\.json \(serial 1\) UNSIGNED: no key was given/);
   assert.match(run.stdout, /index\.json UNSIGNED: no key was given/);
@@ -160,15 +168,15 @@ test("without a key the bundle is unsigned, says so, and an old signature goes",
 
 test("a key without a serial builds nothing", (t) => {
   const dir = folder(t);
-  const run = build("--no-icons", "--key", testKey(dir).file, "--out", path.join(dir, "dist"));
+  const run = buildAt(ROOT, "--no-icons", "--key", testKey(dir).file, "--out", path.join(dir, "dist"));
   assert.equal(run.status, 2);
   assert.match(run.stderr, /needs its serial/);
   assert.equal(existsSync(path.join(dir, "dist")), false);
 });
 
-test("the index holds each widget by its id with its one file whole, as it is here, and what only it knows of each source", (t) => {
-  const out = folder(t);
-  assert.equal(build("--no-icons", "--out", out).status, 0);
+test("the index holds each widget by its id with its one file whole, as it is here, and what only it knows of each source", () => {
+  assert.equal(wholeBuild.status, 0, wholeBuild.stderr);
+  const out = path.join(whole, "dist");
   const index = JSON.parse(readFileSync(path.join(out, "index.json"), "utf8"));
   assert.equal(index.format, 2);
   assert.deepEqual(index.widgets.map((w) => w.id), widgetIds());
@@ -234,7 +242,7 @@ test("--no-icons: an empty folder of icons, made fresh, and none in the bundle",
   const out = folder(t);
   mkdirSync(path.join(out, "source-icons"));
   writeFileSync(path.join(out, "source-icons", "weather"), png());
-  const run = build("--no-icons", "--out", out);
+  const run = buildSmall(t, "--no-icons", "--out", out);
   assert.equal(run.status, 0, run.stderr);
   assert.doesNotMatch(run.stdout, /Icons:/);
   assert.deepEqual(readdirSync(path.join(out, "source-icons")), [], "no icon left of an earlier build");
@@ -256,23 +264,9 @@ test("what is built goes to dist or outside this repo, so no icon lands in it", 
 });
 
 function copyWithSite(t, site) {
-  const dir = folder(t);
-  for (const part of ["sources", "widgets", "canvases", "owners.json", "withdrawn.json", "restored.json", "withdrawn-widgets.json", "tools", "package.json"]) {
-    cpSync(path.join(ROOT, part), path.join(dir, part), { recursive: true });
-  }
-  for (const part of ["node_modules"]) symlinkSync(path.join(ROOT, part), path.join(dir, part));
-  writeFileSync(path.join(dir, "icons.json"), "{}\n");
-  const servers = serverIds(dir);
-  for (const id of servers) rmSync(path.join(dir, "sources", id), { recursive: true });
-  for (const id of widgetIds(dir)) if (readJson(path.join(dir, "widgets"), `${id}.json`).steps.some((s) => servers.includes(s.source))) rmSync(path.join(dir, "widgets", `${id}.json`));
-  for (const id of readdirSync(path.join(dir, "sources"))) {
-    if (readJson(dir, `sources/${id}/source.json`).versions) {
-      edit(dir, `sources/${id}/source.json`, (s) => delete s.versions);
-      edit(dir, `sources/${id}/words.nl.json`, (w) => delete w.versions);
-      for (const op of readdirSync(path.join(dir, "sources", id, "operations"))) edit(dir, `sources/${id}/operations/${op}`, (o) => delete o.mcp);
-    }
-    edit(dir, `sources/${id}/source.json`, (s) => delete s.site);
-  }
+  const dir = copy(t, FEW);
+  addTools(dir);
+  for (const id of sourceIds(dir)) edit(dir, `sources/${id}/source.json`, (s) => delete s.site);
   edit(dir, "sources/weather/source.json", (s) => (s.site = site));
   const build = (...args) => new Promise((resolve) => {
     const child = spawn(process.execPath, [path.join(dir, "tools/build.js"), ...args], { env: { ...OFFLINE, NODE_EXTRA_CA_CERTS: CERT } });
@@ -389,7 +383,7 @@ test("a checkout with only part of the gallery's history builds nothing: it woul
   git(dir, "2026-11-05T10:00:00Z", "commit", "-q", "-m", "news");
   const buildIn = (checkout) => {
     symlinkSync(path.join(ROOT, "node_modules"), path.join(checkout, "node_modules"));
-    return spawnSync(process.execPath, [path.join(checkout, "tools/build.js"), "--no-icons", "--out", path.join(checkout, "dist")], { encoding: "utf8", env: OFFLINE });
+    return buildAt(checkout, "--no-icons", "--out", path.join(checkout, "dist"));
   };
   // As actions/checkout fetches by default: depth 1.
   const shallow = path.join(folder(t), "gallery");
